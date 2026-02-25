@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0084",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Paginación de resultados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si necesitas información sobre la configuración del sistema, ayuda con algún ticket, detalles de la API o guías de instalación, estoy aquí para asistirte con la documentación disponible.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Tengo un problema con los resultados que me devuelve la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Siento que estés teniendo inconvenientes con los resultados de la API. Para poder ayudarte mejor, ¿podrías darme más detalles sobre el error o el comportamiento que estás observando?\n\nBasado en la documentación técnica, aquí hay algunos puntos clave que podrías revisar:\n\n*   **Límites de Rate Limiting:** Si recibes un error **429 (Too Many Requests)**, es posible que hayas excedido tu cuota según tu tier (Gratis: 100 req/h, Básico: 1000 req/h, Pro: 10000 req/h).\n*   **Paginación:** Si no estás viendo todos los resultados esperados, recuerda que los endpoints de listado (como `/tickets` o `/users`) utilizan parámetros de paginación: `?page=N&per_page=M`.\n*   **Autenticación:** Asegúrate de que el header `Authorization: Bearer <token>` sea correcto y que el token no haya expirado.\n*   **Filtros:** Si los resultados no coinciden con lo que buscas, verifica los parámetros de filtrado como `status`, `priority`, `assignee` o `date_range`.\n\nSi me proporcionas el endpoint específico que estás consultando o el código de error que recibes, podré darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que solo me salen unos pocos registros y necesito ver todos.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo, el comportamiento que estás observando se debe a que los endpoints de listado de la API (como `/tickets` o `/users`) utilizan un sistema de **paginación** por defecto para optimizar el rendimiento.\n\nPara ver más registros o navegar por la lista completa, debes utilizar los siguientes parámetros en tu consulta:\n\n*   **`page`**: Indica el número de página que deseas consultar (ejemplo: `?page=2`).\n*   **`per_page`**: Define cuántos registros quieres recibir por cada respuesta (ejemplo: `?per_page=50`).\n\n**Ejemplo de consulta para el listado de tickets:**\n`GET https://api.ejemplo.com/v1/tickets?page=1&per_page=100`\n\n**Información importante sobre los límites:**\nSi estás realizando muchas peticiones para obtener todos los registros, ten en cuenta los límites de frecuencia (*Rate Limiting*) según tu plan:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n\nSi excedes estos límites, la API te devolverá un **error 429**. Puedes revisar los headers de respuesta `X-RateLimit-Remaining` para saber cuántas peticiones te quedan disponibles.\n\n¿Necesitas ayuda con algún endpoint específico o con el formato de la URL?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy consultando el endpoint de productos, pero se corta en el 25.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento los inconvenientes, pero revisando la documentación técnica disponible, el sistema cuenta con endpoints específicos para **Tickets** (`/tickets`) y **Usuarios** (`/users`). No dispongo de información detallada sobre un endpoint de \"Productos\" en el contexto estático actual.\n\nSin embargo, basándome en el comportamiento estándar de nuestra API:\n\n1.  **Paginación por defecto:** Es muy probable que el límite predeterminado de resultados por página sea de **25 registros**.\n2.  **Cómo ver más:** Intenta añadir el parámetro `per_page` a tu consulta para aumentar ese límite. Por ejemplo:\n    `GET /productos?per_page=50` o `GET /productos?per_page=100`.\n3.  **Navegación:** Para ver los siguientes registros después del 25, puedes usar el parámetro de página:\n    `GET /productos?page=2`.\n\n**Nota sobre límites de la API:**\nRecuerda que dependiendo de tu plan, tienes límites de peticiones por hora:\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Burst allowance:** 20 req/minuto.\n\nSi el problema persiste o recibes un código de error específico (como el **429** por exceso de peticiones), por favor házmelo saber.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya intenté lo que dices pero no entiendo bien cómo pasarle el número de página.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para pasar el número de página, debes añadirlo al final de la URL del endpoint utilizando un signo de interrogación `?` (si es el primer parámetro) o un ampersand `&` (si ya tienes otros parámetros).\n\nAquí tienes ejemplos claros de cómo estructurar la URL según lo que necesites:\n\n1.  **Para ver la segunda página (registros del 26 al 50):**\n    `GET https://api.ejemplo.com/v1/productos?page=2`\n\n2.  **Para ver más registros en una sola página (por ejemplo, 50 registros):**\n    `GET https://api.ejemplo.com/v1/productos?per_page=50`\n\n3.  **Para combinar ambos (Página 2 con 50 registros por página):**\n    `GET https://api.ejemplo.com/v1/productos?page=2&per_page=50`\n\n**Puntos clave a tener en cuenta:**\n*   **Sintaxis:** El primer parámetro siempre empieza con `?`. Los siguientes se separan con `&`.\n*   **Headers de respuesta:** La API te devolverá información útil en los encabezados para que sepas cuántos registros quedan:\n    *   `X-RateLimit-Limit`: Tu límite total.\n    *   `X-RateLimit-Remaining`: Cuántas peticiones te quedan antes de recibir un error 429.\n\nSi estás usando alguna herramienta específica (como **Postman** o **cURL**) y sigues teniendo problemas, puedo explicarte cómo poner los parámetros ahí.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me da error de sintaxis en la URL.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo un **error de sintaxis en la URL**, es muy probable que se deba a cómo estás estructurando los caracteres especiales (`?` y `&`) o a la falta de algún elemento en la dirección.\n\nAquí tienes una lista de verificación para corregir la sintaxis:\n\n1.  **Uso correcto de los separadores:**\n    *   El **primer** parámetro siempre debe ir después de un signo de interrogación `?`.\n    *   Los parámetros **siguientes** deben separarse con un ampersand `&`.\n    *   *Incorrecto:* `.../v1/tickets?page=2?per_page=50`\n    *   *Correcto:* `.../v1/tickets?page=2&per_page=50`\n\n2.  **Espacios en blanco:**\n    Asegúrate de que **no haya espacios** en ninguna parte de la URL. Los navegadores y herramientas de API no los procesan bien.\n\n3.  **Estructura completa de la URL:**\n    Verifica que la URL base sea correcta (incluyendo `https://` y la versión `/v1`). Según nuestra documentación técnica, la estructura debe ser:\n    `https://api.ejemplo.com/v1/tickets?page=2&per_page=50`\n\n4.  **Si usas cURL (Línea de comandos):**\n    Si estás ejecutando el comando desde una terminal, debes **encerrar la URL entre comillas dobles**, ya que el carácter `&` tiene un significado especial en sistemas como Linux o macOS:\n    `curl -H \"Authorization: Bearer <tu_token>\" \"https://api.ejemplo.com/v1/tickets?page=2&per_page=50\"`\n\n**Prueba rápida:**\nIntenta copiar y pegar exactamente esta estructura reemplazando solo el endpoint:\n`https://api.ejemplo.com/v1/tickets?per_page=100`\n\n¿Qué herramienta estás utilizando para hacer la consulta (Postman, el navegador, código en Python, cURL)? Esto me ayudará a darte el formato exacto.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me puedes dar un ejemplo exacto de cómo poner el limit y el offset?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Basado en la documentación técnica de nuestra API, el sistema no utiliza los términos `limit` y `offset`, sino que emplea **Paginación por Página y Cantidad** mediante los parámetros **`per_page`** (equivalente a *limit*) y **`page`** (que determina el *offset* automáticamente).\n\nAquí tienes el ejemplo exacto de cómo estructurar la URL:\n\n### Ejemplo para obtener 50 registros (Equivalente a Limit 50):\nSi quieres ver los primeros 50 resultados, usa el parámetro `per_page`:\n`GET https://api.ejemplo.com/v1/tickets?per_page=50`\n\n### Ejemplo para saltar registros (Equivalente a Offset):\nPara \"saltar\" los primeros registros y ver los siguientes, debes cambiar el número de página (`page`). Por ejemplo, si tienes un `per_page=50`, la página 2 te mostrará los registros del 51 al 100:\n`GET https://api.ejemplo.com/v1/tickets?page=2&per_page=50`\n\n---\n\n### Resumen de sintaxis:\n*   **`per_page=N`**: Define cuántos registros quieres recibir (el \"límite\").\n*   **`page=N`**: Define qué bloque de registros quieres ver (el \"salto\" o desplazamiento).\n\n**Importante:** \n1. Asegúrate de usar el signo **`?`** antes del primer parámetro y el **`&`** para separar los siguientes.\n2. Si estás usando la terminal (cURL), recuerda poner la URL entre comillas:\n   `curl -H \"Authorization: Bearer <TOKEN>\" \"https://api.ejemplo.com/v1/tickets?page=2&per_page=50\"`\n\n¿Te gustaría que verifiquemos si el error de sintaxis persiste con este formato?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:34:47.231233"
+}

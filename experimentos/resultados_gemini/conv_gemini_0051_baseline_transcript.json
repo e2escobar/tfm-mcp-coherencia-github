@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0051",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿me pueden ayudar con la configuración?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo. Para darte la mejor asistencia, ¿podrías indicarme qué tipo de configuración necesitas realizar?\n\nBasado en nuestra documentación, puedo ayudarte con los siguientes apartados:\n\n1.  **Configuración General:** Idioma, zona horaria y formato de fecha (Panel de Control > Configuración > General).\n2.  **Configuración de Notificaciones:** Canales (Email, SMS, Push, Slack/Teams) y tipos de eventos.\n3.  **Seguridad:** Configuración de roles (RBAC) o activación de Autenticación de Dos Factores (2FA).\n4.  **Instalación y Setup:** Variables de entorno, base de datos o despliegue con Docker.\n5.  **Integraciones:** Configuración con Slack, Jira, GitHub o Webhooks.\n\nSi estás comenzando, te recomiendo seguir la **Guía de Inicio Rápido** que toma aproximadamente 55 minutos e incluye la creación de cuenta, configuración inicial y personalización del workspace.\n\n¿Por dónde te gustaría empezar?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no encuentro por ningún lado el botón para crear el workspace.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. De acuerdo con nuestra **Guía de Inicio Rápido**, el proceso no comienza con un botón de \"crear workspace\" dentro de una interfaz ya abierta, sino con el registro de tu organización.\n\nPara crear tu espacio de trabajo (workspace), debes seguir estos pasos:\n\n1.  **Registro de la Organización:** Dirígete a la URL de registro: `https://app.ejemplo.com/signup`.\n2.  **Verificación:** Revisa tu bandeja de entrada y verifica tu email a través del enlace enviado (ten en cuenta que este link expira en 24 horas).\n3.  **Configuración Inicial:** Una vez verificado, el sistema te pedirá completar la información básica de la organización.\n4.  **Personalización:** Después de completar el registro, podrás ir a **Configuración > General** para establecer el idioma y la zona horaria, y a **Configuración > Usuarios** para invitar a tu equipo.\n\nSi ya tienes una cuenta y lo que buscas es personalizar un workspace existente, puedes definir las categorías de tickets, workflows y estados desde el panel de **Configuración**.\n\n¿Has podido acceder ya a la página de registro o necesitas ayuda con algún paso específico del formulario?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No, no me aparece esa opción en el menú de la izquierda.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si te refieres a que no ves las opciones de **Configuración** o **Panel de Control** en el menú lateral una vez que ya has iniciado sesión, esto se debe probablemente a un tema de **Permisos y Roles**.\n\nDe acuerdo con nuestro sistema de **RBAC (Role-Based Access Control)**, el acceso a las configuraciones está restringido según el rol asignado:\n\n1.  **Verifica tu Rol:** Solo los usuarios con rol de **Admin** (Administrador) tienen acceso completo a la configuración global, gestión de usuarios, facturación e integraciones.\n2.  **Limitaciones de otros roles:**\n    *   **Manager:** Puede gestionar equipos y reportes, pero no la configuración global.\n    *   **Agent/Viewer:** No tienen acceso a los menús de configuración del sistema.\n\n**¿Qué puedes hacer?**\n*   **Si eres el creador de la organización:** Asegúrate de haber iniciado sesión con la cuenta principal.\n*   **Si fuiste invitado:** Contacta al administrador de tu sistema para que eleve tu rango a **Admin** desde el apartado `Configuración > Usuarios`.\n*   **Interfaz:** Recuerda que el panel lateral puede estar en modo **colapsable o oculto**. Verifica si hay un icono de menú (hamburguesa) para desplegarlo totalmente.\n\nSi confirmas que eres Admin y aun así no visualizas las opciones, por favor dime si recibes algún error específico o si el menú aparece completamente vacío.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "A ver... sigo buscando y no veo nada de lo que me dices.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que no encuentres las opciones. Para ser lo más preciso posible y ayudarte a localizar lo que necesitas, revisemos estos puntos específicos de nuestra documentación técnica:\n\n1.  **Navegación Exacta:**\n    Para acceder a la configuración general, los pasos oficiales son:\n    *   Inicia sesión con tu cuenta de **Administrador**.\n    *   Busca en el menú principal el **Panel de Control**.\n    *   Dentro de este, selecciona **Configuración** y luego **General**.\n\n2.  **Personalización de la Interfaz (Layout):**\n    Es posible que no veas las opciones debido a cómo está configurada tu interfaz. El sistema permite tres estados para el panel lateral:\n    *   **Fijo:** Siempre visible.\n    *   **Colapsable:** Se encoge a iconos.\n    *   **Oculto:** No se ve a menos que lo actives.\n    Revisa si tienes algún icono de tres líneas (hamburguesa) que despliegue el menú.\n\n3.  **Verificación de URL Directa:**\n    Si no encuentras el botón en el menú, intenta acceder directamente a las secciones principales (siempre que ya hayas iniciado sesión):\n    *   **Login:** `https://app.ejemplo.com/login`\n    *   **Registro (si aún no tienes cuenta):** `https://app.ejemplo.com/signup`\n\n4.  **Problema de Permisos (RBAC):**\n    Si ves el menú pero las opciones de \"Configuración\" o \"Usuarios\" **no aparecen**, es definitivo que tu usuario no tiene el rol de **Admin**. Los roles **Agent** y **Viewer** tienen restringido el acceso a estas áreas por diseño del sistema.\n\n**¿Qué pantalla estás viendo actualmente?** Si me describes qué botones o secciones sí te aparecen en el menú de la izquierda (por ejemplo: \"Tickets\", \"Reportes\", \"Métricas\"), podré confirmarte qué rol tienes asignado y por qué no ves el resto de opciones.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya, por fin lo encontré. ¿Y ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que ya tienes acceso, te sugiero seguir los **Primeros Pasos** de nuestra guía de inicio para dejar tu entorno listo en unos minutos:\n\n1.  **Configuración Básica (10 min):**\n    *   Ve a **Configuración > General**: Establece el **Idioma** (soportamos 15), la **Zona horaria** y el **Formato de fecha/hora**.\n    *   Ve a **Configuración > Usuarios**: Comienza a invitar a tu equipo asignándoles sus roles (Manager, Agent o Viewer).\n\n2.  **Seguridad (Recomendado):**\n    *   Dirígete a **Configuración > Seguridad > Autenticación de Dos Factores** para activar el **2FA**. Puedes usar Google Authenticator o Authy para proteger tu cuenta.\n\n3.  **Personalización del Workspace (15 min):**\n    *   Define tus categorías de tickets.\n    *   Configura los **Workflows** (estados y prioridades) y establece tus **SLAs**.\n\n4.  **Integraciones (Opcional):**\n    *   Si usas **Slack** o **Teams**, puedes conectarlos en **Panel > Integraciones** para recibir notificaciones de tickets en tiempo real.\n\n**¿Te gustaría que te ayude con alguno de estos pasos específicos, como invitar a usuarios o configurar las notificaciones?**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me da un error al poner el nombre de la empresa.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte mejor, ¿podrías indicarme qué tipo de error te aparece exactamente? Dependiendo de dónde te encuentres en el proceso, el error podría deberse a varias causas según nuestra documentación técnica:\n\n1.  **Caracteres no permitidos:** Asegúrate de que el nombre no contenga símbolos especiales que el sistema pueda rechazar.\n2.  **Problemas de Conexión (Error de red):** Si el sistema no responde al guardar, podrías verificar:\n    *   Tu conexión a internet o firewall (puertos 80, 443).\n    *   Si hay un **Error 500 (Internal Server Error)**, revisa si la base de datos está accesible o si hay un problema de permisos en el servidor.\n3.  **Variables de Entorno (Si es una instalación propia):** Si estás configurando el sistema en tus propios servidores, asegúrate de que la variable `ALLOWED_HOSTS` incluya el dominio que estás intentando usar.\n4.  **Configuración de CORS:** Si estás accediendo desde un dominio distinto al configurado, podría haber un fallo de autenticación o validación.\n\n**Acciones rápidas que puedes intentar:**\n*   **Limpiar caché:** Ve a `Configuración > Sistema > Limpiar Caché` (si tienes acceso) o limpia las cookies de tu navegador.\n*   **Verificar Logs:** Si tienes acceso al servidor, revisa el archivo `/var/log/producto/error.log` para ver el detalle exacto del fallo.\n\nSi me proporcionas el **mensaje de error específico** o el **código HTTP** (por ejemplo, Error 400, 403 o 500), podré darte la solución exacta basada en el manual técnico.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dice que el dominio ya está ocupado, pero soy el dueño.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Este error ocurre cuando el **dominio** que intentas registrar ya existe en nuestra base de datos, lo cual suele suceder por dos razones principales según nuestro sistema de **Configuración y Seguridad**:\n\n1.  **Registro Previo:** Es posible que tú mismo u otro administrador de tu organización ya haya iniciado el proceso de registro anteriormente con ese mismo nombre de dominio.\n2.  **Configuración de ALLOWED_HOSTS:** Si estás realizando una instalación propia (Self-hosted), el error puede deberse a que el dominio ya está asignado en las variables de entorno (`ALLOWED_HOSTS`) de otra instancia.\n\n### ¿Qué puedes hacer para solucionarlo?\n\n*   **Recuperación de Acceso:** Si eres el dueño, intenta iniciar sesión en `https://app.ejemplo.com/login`. Si no recuerdas los datos, utiliza la opción **\"¿Olvidaste tu contraseña?\"** [kb_001] con tu email corporativo para recuperar el control del dominio.\n*   **Verificar Sesiones Activas:** Si ya tienes una cuenta, ve a **Configuración > Seguridad > Sesiones activas** para ver si hay alguien más de tu equipo que haya registrado el dominio primero.\n*   **Soporte por Plan:** Si el dominio está bloqueado por una cuenta antigua que no puedes recuperar, el tipo de ayuda dependerá de tu plan [kb_002]:\n    *   **Plan Básico:** Envíanos un ticket (respuesta en 24h).\n    *   **Plan Pro:** Contáctanos por el chat en vivo.\n    *   **Plan Enterprise:** Tienes una línea directa 24/7 para resolver este bloqueo de identidad de inmediato.\n\n**¿Recuerdas haber intentado el registro anteriormente o hay algún otro miembro de tu equipo con rol de Admin que pudiera haberlo hecho?**",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "¿Y cómo contacto con administración entonces?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Para contactar con el equipo de soporte o administración, los canales y tiempos de respuesta dependen del plan que tengas contratado, según nuestra **Base de Conocimiento [kb_002]**:\n\n### Canales disponibles por Plan:\n\n*   **Plan Básico:**\n    *   **Canal:** Email y sistema de tickets.\n    *   **Horario:** Lunes a Viernes, 9:00 - 18:00 GMT.\n    *   **Tiempo de respuesta:** 24 horas.\n\n*   **Plan Pro:**\n    *   **Canal:** Email, tickets y **Chat en vivo**.\n    *   **Horario:** Lunes a Viernes, 8:00 - 20:00 GMT.\n    *   **Tiempo de respuesta:** 4 horas.\n\n*   **Plan Enterprise:**\n    *   **Canal:** Todos los anteriores + **Teléfono dedicado** y **Slack privado**.\n    *   **Horario:** **24/7** (disponible en todo momento).\n    *   **Tiempo de respuesta:** 1 hora (Emergencias críticas tienen línea directa).\n\n### Cómo proceder ahora:\n\n1.  **Si puedes entrar a la plataforma:** Ve a **Panel > Soporte** para abrir un ticket directamente.\n2.  **Si no puedes entrar (problema de login/dominio):** Envía un correo electrónico desde tu dirección corporativa a nuestra dirección de soporte (la que utilizaste para el registro inicial).\n3.  **Si eres cliente Enterprise:** Utiliza el número de teléfono dedicado o el canal de Slack privado que se te asignó durante el onboarding para una resolución inmediata.\n\nComo mencionaste que el dominio aparece ocupado, te recomiendo incluir en tu mensaje una prueba de que eres el dueño para que el equipo de administración pueda liberar el dominio o darte acceso.\n\n¿Sabes qué plan tienes actualmente para indicarte el tiempo de espera estimado?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:18:31.014455"
+}

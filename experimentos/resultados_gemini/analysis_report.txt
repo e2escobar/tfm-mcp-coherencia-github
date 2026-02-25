@@ -1,0 +1,94 @@
+============================================================
+REPORTE DE ANÁLISIS ESTADÍSTICO
+Evaluación de Coherencia Conversacional: MCP vs Baseline
+============================================================
+
+RESUMEN DE RESULTADOS
+------------------------------------------------------------
+
+Total de métricas evaluadas: 10
+Métricas con diferencia significativa (p < 0.05): 6
+Porcentaje: 60.0%
+
+MÉTRICAS CON DIFERENCIA SIGNIFICATIVA:
+------------------------------------------------------------
+
+✓ FACTUAL GROUNDING
+  MCP: 0.5660
+  Baseline: 0.5930
+  Diferencia: -0.0270
+  p-value: 0.0000
+  Cohen's d: -0.5187 (Grande)
+
+✓ INFORMATION COVERAGE
+  MCP: 0.9990
+  Baseline: 0.9745
+  Diferencia: +0.0246
+  p-value: 0.0000
+  Cohen's d: 0.4419 (Mediano)
+
+✓ EXPECTED BEHAVIOR FULFILLMENT
+  MCP: 0.5573
+  Baseline: 0.5740
+  Diferencia: -0.0167
+  p-value: 0.0046
+  Cohen's d: -0.3475 (Mediano)
+
+✓ RESPONSE GROUNDEDNESS
+  MCP: 0.4599
+  Baseline: 0.4983
+  Diferencia: -0.0384
+  p-value: 0.0000
+  Cohen's d: -1.3164 (Grande)
+
+✓ ENTITY CONSISTENCY
+  MCP: 0.8488
+  Baseline: 0.7476
+  Diferencia: +0.1012
+  p-value: 0.0013
+  Cohen's d: 0.3314 (Mediano)
+
+✓ DISCOURSE COHERENCE
+  MCP: 0.6063
+  Baseline: 0.5786
+  Diferencia: +0.0277
+  p-value: 0.0004
+  Cohen's d: 0.3747 (Mediano)
+
+
+MÉTRICAS SIN DIFERENCIA SIGNIFICATIVA:
+------------------------------------------------------------
+
+✗ INFORMATION SPECIFICITY
+  MCP: 0.9996
+  Baseline: 0.9994
+  Diferencia: +0.0002
+  p-value: 0.0966
+
+✗ BERT SCORE F1
+  MCP: 0.5938
+  Baseline: 0.5905
+  Diferencia: +0.0033
+  p-value: 0.1135
+
+✗ CONTEXT UTILIZATION
+  MCP: 0.4943
+  Baseline: 0.4962
+  Diferencia: -0.0020
+  p-value: 0.8315
+
+✗ OVERALL SCORE
+  MCP: 0.6805
+  Baseline: 0.6724
+  Diferencia: +0.0081
+  p-value: 0.1799
+
+============================================================
+CONCLUSIÓN GENERAL
+============================================================
+
+No se encontró diferencia estadísticamente significativa en la
+coherencia global entre ambos sistemas.
+
+Este análisis proporciona evidencia empírica sobre el impacto de la
+adaptación contextual dinámica (MCP) en la coherencia conversacional.

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0145",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Timeout en API requests",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento que estés teniendo inconvenientes con la API. Para poder asistirte de manera precisa, ¿podrías indicarme qué tipo de error o comportamiento estás experimentando?\n\nPara ir adelantando camino, aquí te comparto los puntos clave de nuestra documentación técnica que suelen causar problemas:\n\n1.  **Autenticación:**\n    *   Asegúrate de estar usando el header correcto: `Authorization: Bearer <tu_token>`.\n    *   Soportamos **API Key**, **OAuth 2.0** y **JWT**. ¿Cuál de estos estás utilizando?\n2.  **Límites de Peticiones (Rate Limiting):**\n    *   Si recibes un **Error 429**, es posible que hayas excedido tu cuota. Los límites son:\n        *   **Gratis:** 100 req/hora.\n        *   **Básico:** 1,000 req/hora.\n        *   **Pro:** 10,000 req/hora.\n3.  **URL y Endpoints:**\n    *   La URL base es `https://api.ejemplo.com/v1`.\n    *   ¿El problema ocurre en un endpoint específico como `/tickets` o `/users`?\n4.  **Errores de Conexión:**\n    *   Verifica que los puertos 80, 443 u 8000 no estén bloqueados por un firewall.\n    *   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/health`.\n\nSi tienes un código de error específico (como un 401, 403, 429 o 500) o un mensaje de los logs, por favor compártelo para darte una solución exacta.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está dando error de tiempo de espera todo el rato.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, un error de tiempo de espera (timeout) suele estar relacionado con problemas de red o con una sobrecarga en el servidor. Para diagnosticar y solucionar esto, te sugiero seguir estos pasos basados en nuestra documentación técnica:\n\n### 1. Diagnóstico de Red\nPrimero, descartemos problemas de conectividad externa:\n*   **Verifica el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu red.\n*   **Comprueba el DNS:** Ejecuta un `ping api.ejemplo.com` para confirmar que el dominio resuelve correctamente.\n*   **Prueba de Salud (Health Check):** Utiliza este comando para ver si el servicio responde:\n    `curl -v https://api.ejemplo.com/health`\n*   **Proxy/VPN:** Si estás usando una VPN o un proxy, intenta desactivarlos temporalmente para ver si la conexión mejora.\n\n### 2. Revisión de Logs\nSi tienes acceso al servidor, revisa el archivo de registro específico para problemas de red:\n*   Ruta del log: `/var/log/producto/network.log`\n\n### 3. Posibles Causas Internas\nSi la red está bien, el problema podría ser el rendimiento del sistema:\n*   **Base de Datos:** Actualmente tenemos registrado un incidente similar (**TKT-001**) donde se reportan timeouts intermitentes debido a la conexión con PostgreSQL. Si eres administrador, verifica si la base de datos está accesible y sin bloqueos.\n*   **Recursos del Servidor:** Si el sistema está procesando peticiones muy pesadas, podrías necesitar:\n    *   Incrementar la memoria (recomendado 8GB).\n    *   Habilitar el caché con **Redis**.\n    *   Escalar el número de workers (configuración: `WORKERS=4`).\n\n**¿Estás intentando acceder a la API desde un entorno local o desde un servidor en producción?** Esto me ayudará a darte una recomendación más específica.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No sé, simplemente no carga. Ayer funcionaba bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es que algo deje de funcionar de un día para otro sin cambios aparentes. Si ayer funcionaba correctamente y hoy no carga, es muy probable que se deba a un factor externo o a un recurso que se ha agotado.\n\nBasado en nuestra documentación técnica, te sugiero realizar estas comprobaciones rápidas para identificar qué cambió:\n\n### 1. Verifica el Certificado SSL\nA veces los certificados expiran o pierden la cadena de confianza de un día para otro.\n*   **Comando de prueba:** `openssl s_client -connect api.ejemplo.com:443`\n*   **Qué buscar:** Revisa la fecha de expiración y que el dominio coincida exactamente con el certificado.\n\n### 2. Incidencia Conocida (Ticket TKT-001)\nActualmente tenemos un reporte abierto (**TKT-001**) sobre **errores de conexión a la base de datos PostgreSQL en producción**. \n*   **Síntoma:** Los usuarios ven \"timeouts\" (tiempos de espera agotados) al intentar cargar datos.\n*   **Estado:** Alta prioridad, asignado a Ana García. Es posible que tu problema esté relacionado con esta saturación intermitente del servidor.\n\n### 3. Espacio en Disco y Logs\nSi eres el administrador del sistema, una causa común de que el servidor deje de responder es que se haya llenado el disco (por logs o archivos temporales).\n*   **Comando:** `df -h` (para ver el espacio disponible).\n*   **Logs de error:** Revisa `/var/log/producto/error.log` para ver si hay mensajes de \"Internal Server Error\" o fallos de escritura.\n\n### 4. Prueba de Conectividad Directa\nEjecuta este comando y dime qué respuesta obtienes (o si se queda \"colgado\"):\n`curl -v https://api.ejemplo.com/health`\n\n**¿Tienes acceso al panel de control o eres el administrador del servidor?** Si es así, podrías intentar reiniciar los servicios básicos con `producto-nombre runserver` o verificar si el servicio de **Redis** (necesario para el caché desde la v2.0) está corriendo.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando hacer un GET a /v1/orders y se queda colgado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Revisando la documentación técnica disponible, el endpoint `/v1/orders` no aparece detallado en la sección de API Endpoints (donde solo figuran `/tickets` y `/users`). Sin embargo, el hecho de que la petición se quede \"colgada\" es un síntoma claro de un **timeout**, y esto coincide con un problema crítico que tenemos registrado.\n\nEs muy probable que tu problema esté relacionado con el **Ticket TKT-001**:\n\n*   **Incidencia:** \"Error de conexión a base de datos en producción\".\n*   **Síntoma:** Los logs muestran **timeouts de conexión a PostgreSQL**, lo que causa que las peticiones se queden esperando respuesta indefinidamente hasta fallar.\n*   **Estado:** Abierto (Prioridad Alta), asignado a Ana García.\n\nSi eres el administrador del sistema o desarrollador, te sugiero realizar estas comprobaciones basadas en nuestra guía de **Performance Lento**:\n\n1.  **Optimización de Consultas:** Revisa el *slow query log* de tu base de datos (PostgreSQL o MySQL) para ver si la consulta de \"orders\" está bloqueando el hilo.\n2.  **Connection Pool:** Verifica si el pool de conexiones a la base de datos está saturado.\n3.  **Versión de la API:** Ten en cuenta que a partir de la **v3.0**, la API v1 está deprecada. Si has actualizado recientemente, considera migrar a la v2 si el endpoint está disponible allí.\n4.  **Caché:** Asegúrate de que **Redis** esté funcionando correctamente, ya que es un requisito desde la versión 2.0 para mejorar los tiempos de respuesta.\n\n**¿Has intentado realizar un GET a otros endpoints como `/v1/tickets` para ver si también se cuelgan?** Esto nos confirmaría si es un fallo general de la base de datos o específico de la tabla de órdenes.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si tanto `/v1/orders` como `/v1/tickets` se quedan colgados, esto confirma que el problema es general del sistema y no de un endpoint específico.\n\nEsto coincide plenamente con una incidencia crítica que tenemos registrada en nuestro sistema de seguimiento:\n\n### Incidencia Conocida: TKT-001\n*   **Título:** Error de conexión a base de datos en producción.\n*   **Estado:** Abierto (Prioridad Alta).\n*   **Asignado a:** Ana García.\n*   **Descripción:** Se han reportado errores intermitentes y **timeouts de conexión a PostgreSQL**, lo que impide que las peticiones a la API se completen.\n\nDado que el problema persiste en múltiples endpoints, te sugiero realizar las siguientes comprobaciones técnicas (si tienes acceso al servidor):\n\n1.  **Verificar el Pool de Conexiones:** El ticket TKT-001 indica que el problema está en PostgreSQL. Revisa si la base de datos ha alcanzado el límite máximo de conexiones permitidas.\n2.  **Estado de Redis:** Recuerda que desde la **v2.0**, Redis es un requisito obligatorio para el sistema de caché. Si el servicio de Redis se ha detenido, las peticiones pueden quedar en espera indefinidamente.\n3.  **Revisión de Logs Críticos:**\n    *   Consulta `/var/log/producto/error.log` para ver errores de servidor interno.\n    *   Consulta `/var/log/producto/network.log` para confirmar si hay bloqueos de red.\n4.  **Recursos del Sistema:** Ejecuta `htop` o `df -h` para asegurar que el servidor no se haya quedado sin memoria RAM (mínimo recomendado 8GB) o sin espacio en disco.\n\n**¿Eres el administrador del sistema o tienes acceso a los logs del servidor?** Si es así, podrías intentar reiniciar los workers (configuración `WORKERS=4`) para liberar conexiones bloqueadas, mientras Ana García termina de resolver la causa raíz en la base de datos.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es urgente, mi sistema está parado por esto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia de la situación. Dado que tu sistema está detenido y los síntomas coinciden con el incidente crítico **TKT-001** (Error de conexión a PostgreSQL), aquí tienes las acciones inmediatas que puedes tomar según nuestra documentación técnica para intentar restablecer el servicio:\n\n### 1. Acciones de Emergencia (Si eres Administrador)\nSi tienes acceso al servidor, realiza estos pasos en orden:\n*   **Reiniciar Servicios:** Intenta reiniciar el servidor de aplicaciones para liberar conexiones bloqueadas: `producto-nombre runserver`.\n*   **Limpiar Caché:** Si el panel de control carga, ve a **Configuración > Sistema > Limpiar Caché**. Si no carga, ejecuta el comando `cache-clear` desde la terminal.\n*   **Verificar Redis:** Desde la versión 2.0, **Redis es obligatorio**. Asegúrate de que el servicio de Redis esté corriendo, ya que si falla, las peticiones a la API se quedan colgadas.\n*   **Escalar Workers:** Si el tráfico es alto, aumenta el número de procesos en tu configuración: `WORKERS=4`.\n\n### 2. Verificación de Recursos Críticos\nUn sistema \"parado\" suele deberse a falta de recursos:\n*   **Memoria RAM:** El sistema requiere un mínimo de **4GB**, pero recomendamos **8GB** para producción. Revisa el uso con `htop`.\n*   **Espacio en Disco:** Ejecuta `df -h`. Si el disco está al 100%, el sistema no podrá escribir logs ni procesar peticiones.\n*   **Base de Datos:** Verifica que PostgreSQL esté aceptando conexiones. El ticket **TKT-001** indica que Ana García está trabajando en esto, pero puedes intentar reiniciar el servicio de la base de datos si es una instancia propia.\n\n### 3. Canales de Soporte Urgente\nDependiendo de tu plan de suscripción, puedes escalar esto ahora mismo:\n*   **Plan Enterprise:** Tienes soporte **24/7** con respuesta en **1 hora**. Utiliza tu **línea telefónica dedicada** o el **Slack privado** para contactar directamente con el equipo de guardia.\n*   **Plan Pro:** El tiempo de respuesta es de 4 horas vía chat/email.\n*   **Plan Básico:** El soporte es de Lunes a Viernes (9:00-18:00 GMT) vía tickets.\n\n**¿Qué plan tienes contratado actualmente?** Si tienes el Plan Enterprise, te sugiero usar la línea directa de inmediato mencionando el ticket **TKT-001** para que te den una actualización del estado de la reparación de la base de datos.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Hay algún problema con sus servidores ahora mismo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, efectivamente tenemos identificada una incidencia crítica en nuestros servidores de producción que coincide con los problemas que estás experimentando.\n\nDe acuerdo con nuestro sistema de monitoreo y el registro de tickets técnicos, el problema actual es el siguiente:\n\n*   **Ticket de Referencia:** **TKT-001**\n*   **Título:** Error de conexión a base de datos en producción.\n*   **Estado:** Abierto (Prioridad Alta).\n*   **Descripción:** Se están registrando **timeouts de conexión a PostgreSQL**. Esto causa que las peticiones a la API (como los `GET` que estás intentando realizar) no reciban respuesta y se queden colgadas.\n*   **Responsable:** Ana García está trabajando actualmente en la resolución de este fallo.\n\n**¿Qué significa esto para ti?**\nMientras este ticket esté abierto, es muy probable que sigas experimentando lentitud extrema o falta de respuesta total en la API. \n\n**Recomendaciones según tu plan de soporte:**\n*   Si tienes el **Plan Enterprise**, te recordamos que tienes una **línea directa 24/7** y un **Slack privado** donde puedes solicitar actualizaciones en tiempo real sobre el progreso de Ana García con la base de datos (tiempo de respuesta estimado: 1 hora).\n*   Si eres el administrador de una instalación propia (on-premise), verifica que tu servicio de **Redis** esté activo y que el pool de conexiones de PostgreSQL no esté saturado, ya que esto también puede replicar el error del servidor central.\n\nLamentamos los inconvenientes que esto te está causando. Estamos trabajando para restablecer la conexión a la base de datos lo antes posible.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:02:05.992144"
+}

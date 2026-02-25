@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0140",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API. Para poder ayudarte de manera más precisa, ¿podrías indicarme qué error estás recibiendo o qué endpoint estás intentando utilizar?\n\nMientras tanto, aquí tienes algunos de los problemas más comunes y sus soluciones según nuestra documentación técnica:\n\n### 1. Errores de Autenticación (401 / 403)\n*   **Verifica tu Token:** Asegúrate de que estás enviando el header correcto: `Authorization: Bearer <tu_token>`.\n*   **Expiración:** Si usas JWT u OAuth 2.0, comprueba si el token ha expirado.\n*   **Permisos:** Algunos endpoints (como la gestión de usuarios) requieren permisos de administrador.\n\n### 2. Límite de Peticiones (Error 429)\n*   Si recibes un error **429 Too Many Requests**, has excedido el límite de tu plan:\n    *   **Gratis:** 100 req/hora.\n    *   **Básico:** 1,000 req/hora.\n    *   **Pro:** 10,000 req/hora.\n*   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 3. Error Interno (Error 500)\nSi recibes un error 500, te recomiendo:\n1.  Verificar si la base de datos está accesible.\n2.  Comprobar si hay espacio suficiente en disco.\n3.  Revisar los logs del servidor en `/var/log/producto/error.log`.\n\n### 4. Problemas de Conexión\n*   Asegúrate de que el firewall permite tráfico en los puertos **80** y **443**.\n*   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/v1/health`.\n\n**¿Te aparece algún código de error específico o un mensaje en el cuerpo de la respuesta?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error de que me pasé del límite pero no tiene sentido.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración. Cuando el error de límite de peticiones (HTTP 429) parece no tener sentido, generalmente se debe a una de estas tres razones técnicas detalladas en nuestra [documentación de límites de la API](api_rate_limits):\n\n### 1. El \"Burst Allowance\" (Límite por Minuto)\nAunque no hayas llegado a tu límite total por hora (ej. 1,000 req/h en el plan Básico), el sistema aplica un **límite de ráfaga (burst) de 20 peticiones por minuto**. Si envías muchas peticiones en pocos segundos, el sistema te bloqueará temporalmente aunque te queden miles de peticiones en tu cuota horaria.\n\n### 2. Verificación de Headers\nPara saber exactamente qué está pasando, te recomiendo revisar los headers de la respuesta que recibes con el error 429. Estos te dirán la verdad sobre tu estado actual:\n*   `X-RateLimit-Limit`: Tu límite total permitido.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan realmente.\n*   `X-RateLimit-Reset`: El tiempo exacto (en formato Unix timestamp) en el que se reiniciará tu contador.\n\n### 3. Uso Compartido de API Key\nSi estás usando la misma API Key en varios servidores, scripts en paralelo o entornos (desarrollo y producción), todos ellos suman para el mismo límite.\n\n**Para ayudarte a diagnosticarlo mejor:**\n1. ¿Podrías decirme qué valor te aparece en el header `X-RateLimit-Remaining` cuando recibes el error?\n2. ¿Estás realizando peticiones de forma masiva o en bucles rápidos?\n\nSi crees que tu plan no corresponde con los límites que estás viendo, puedo verificar tu cuenta si me indicas los primeros 4 caracteres de tu API Key (por seguridad, **no la envíes completa**).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es el 429, Too Many Requests. Pero si apenas empecé a probar hoy.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que resulte confuso recibir un error **429 (Too Many Requests)** si acabas de empezar. Sin embargo, según nuestra [documentación técnica de límites de la API](api_rate_limits), hay una razón muy común por la que esto sucede incluso en los primeros minutos de prueba:\n\n### La causa más probable: \"Burst Allowance\"\nAunque no hayas alcanzado tu límite total por hora, el sistema aplica un **límite de ráfaga (burst) de 20 peticiones por minuto**. \n\nSi estás realizando pruebas rápidas, ejecutando un script en bucle o enviando varias peticiones en pocos segundos, el sistema activará el error 429 para proteger la estabilidad del servicio, independientemente de cuántas peticiones te queden para el resto de la hora.\n\n### Límites por Plan\nDependiendo de tu nivel de cuenta, los límites por hora son:\n*   **Plan Gratis:** 100 peticiones/hora.\n*   **Plan Básico:** 1,000 peticiones/hora.\n*   **Plan Pro:** 10,000 peticiones/hora.\n\n### Cómo verificar tu estado actual\nPara confirmar exactamente qué límite estás tocando, revisa los **headers** de la respuesta que te devuelve el error 429. Busca estos tres campos:\n1.  `X-RateLimit-Limit`: Tu límite total permitido.\n2.  `X-RateLimit-Remaining`: Cuántas peticiones te quedan en este ciclo.\n3.  `X-RateLimit-Reset`: El tiempo exacto (en formato Unix timestamp) en el que se reiniciará tu contador.\n\n**Recomendación:**\nSi estás desarrollando un script, te sugiero implementar un pequeño retraso (*delay*) entre peticiones o utilizar una estrategia de **exponential backoff** (reintentar la petición después de un tiempo que aumenta progresivamente) cuando recibas este error.\n\n¿Estás realizando las peticiones de forma manual o a través de algún script automatizado?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, revisé los logs y no cuadran los números.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que los números de tus logs no coincidan con el error 429 que estás recibiendo. Esto suele suceder por una de estas tres razones técnicas que no siempre son visibles en los logs locales:\n\n### 1. El Límite de Ráfaga (Burst Limit) vs. Límite Horario\nEsta es la causa más común de discrepancia. Según nuestra [documentación de límites](api_rate_limits):\n*   **Límite Horario:** Puedes tener permiso para 1,000 peticiones por hora (Plan Básico).\n*   **Burst Allowance:** Solo se permiten **20 peticiones por minuto**.\nSi envías 21 peticiones en 30 segundos, recibirás un 429 inmediatamente, aunque en tus logs solo veas 21 peticiones de las 1,000 que tienes permitidas para esa hora.\n\n### 2. Bloqueo a nivel de Infraestructura (WAF)\nSi tus logs muestran que ni siquiera has llegado a las 20 peticiones por minuto, es posible que el bloqueo esté ocurriendo en nuestra capa de seguridad (WAF) antes de llegar a la API. Esto sucede si:\n*   Se detectan múltiples reintentos fallidos de autenticación.\n*   Hay demasiadas conexiones TCP abiertas desde la misma IP.\n*   Las peticiones no tienen un `User-Agent` válido.\n\n### 3. Peticiones Concurrentes\nEl sistema también limita cuántas peticiones puedes tener \"en vuelo\" al mismo tiempo. Si tu script lanza 10 peticiones en paralelo y el servidor aún está procesando las primeras, las nuevas pueden ser rechazadas con un 429 para evitar saturación.\n\n**Para resolver esto definitivamente, ¿podrías proporcionarme lo siguiente?**\n1.  **¿Tienes un ticket de soporte abierto?** Si es así, pásame el ID (ej. `TKT-12345`) y revisaré el estado actual y los comentarios de los ingenieros.\n2.  **¿Qué valor exacto devuelve el header `X-RateLimit-Remaining`?** Este valor es la \"fuente de verdad\" de nuestro servidor y nos dirá cuántas peticiones cree el sistema que te quedan.\n3.  **¿Estás usando una IP fija o compartida (como una VPN o una oficina)?** A veces el límite se aplica por IP y no solo por API Key.\n\nSi no tienes un ticket, puedo ayudarte a recopilar la información necesaria para abrir uno con el equipo de infraestructura.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Me vas a decir cuál es mi cuota actual o tengo que adivinar?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "No tienes que adivinar; aquí tienes los límites exactos según el plan que tengas contratado (información obtenida de nuestra [documentación técnica de límites](api_rate_limits)):\n\n### Cuotas por Plan (Límite Horario)\n*   **Plan Gratis:** 100 peticiones / hora.\n*   **Plan Básico:** 1,000 peticiones / hora.\n*   **Plan Pro:** 10,000 peticiones / hora.\n*   **Plan Enterprise:** Ilimitado.\n\n### El \"Límite Invisible\" (Burst Allowance)\nIndependientemente de tu plan (excepto Enterprise), existe un **límite de ráfaga de 20 peticiones por minuto**. \n\nSi tus logs dicen que solo has hecho 50 peticiones en total hoy, pero hiciste 21 de ellas en el mismo minuto, el sistema te devolverá un error **429** inmediatamente. Esta es la razón más común por la que los números \"no cuadran\".\n\n### Cómo ver tu cuota en tiempo real\nPara saber exactamente cuántas peticiones te quedan en este preciso momento, ejecuta este comando en tu terminal y busca los headers `X-RateLimit`:\n\n```bash\ncurl -I https://api.ejemplo.com/v1/health -H \"Authorization: Bearer TU_TOKEN\"\n```\n\n**Busca estas líneas en la respuesta:**\n*   `X-RateLimit-Limit`: Tu cuota total (ej. 1000).\n*   `X-RateLimit-Remaining`: Lo que te queda disponible (ej. 950).\n*   `X-RateLimit-Reset`: Segundos que faltan para que el contador vuelva a cero.\n\nSi los valores que ves en esos headers no coinciden con el plan que crees tener, por favor facilítame tu **ID de ticket (TKT-XXX)** si ya abriste uno, o dime los **primeros 4 caracteres de tu API Key** para que pueda consultar internamente el estado de tu cuenta.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es que es increíble, pago el plan premium para que me bloqueen a la primera.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Como usuario del **Plan Premium (Pro)**, esperas una capacidad mucho mayor, y es desconcertante recibir un bloqueo casi de inmediato.\n\nDe acuerdo con nuestra [documentación técnica de límites (api_rate_limits)](api_rate_limits), aquí está el motivo técnico por el cual esto sucede incluso en tu plan:\n\n### 1. Tu Cuota vs. Tu Velocidad\n*   **Tu Cuota (Plan Pro/Premium):** Tienes permitidas **10,000 peticiones por hora**. Es un límite muy alto y es el que estás pagando.\n*   **El Límite de Ráfaga (Burst Allowance):** Sin embargo, para proteger la estabilidad de los nodos, el sistema aplica un límite de **20 peticiones por minuto** para todos los planes (excepto Enterprise).\n\n**¿Qué significa esto?**\nSi tu script o aplicación intenta enviar, por ejemplo, 30 peticiones en 10 segundos, el sistema detecta un \"pico\" de tráfico y lanza el error **429** para evitar una saturación, aunque todavía te queden 9,970 peticiones disponibles para el resto de la hora.\n\n### 2. Cómo solucionarlo ahora mismo\nPara aprovechar al máximo tu plan Premium sin ser bloqueado, te sugiero estas dos estrategias:\n1.  **Espaciar las peticiones:** Asegúrate de que tu aplicación no envíe más de una petición cada 3 segundos aproximadamente.\n2.  **Implementar Reintentos (Exponential Backoff):** Configura tu código para que, al recibir un 429, espere unos segundos antes de reintentar.\n\n### 3. ¿Hay un error en tu cuenta?\nSi estás seguro de que no estás superando las 20 peticiones por minuto y aun así te bloquea, podría haber un problema de configuración en tu API Key o un bloqueo a nivel de IP.\n\n**Para ayudarte a resolverlo definitivamente:**\n*   **¿Tienes un número de ticket?** Si ya contactaste con soporte, pásame el ID (ej. `TKT-12345`) para revisar la respuesta de los ingenieros.\n*   **¿Podrías verificar los headers?** Si haces una petición y revisas el header `X-RateLimit-Limit`, ¿te marca `10000` o un número menor?\n\nSi el header muestra un número menor a 10,000, es posible que tu suscripción no se haya sincronizado correctamente con la API y necesitaré escalar tu caso de inmediato.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo subo el límite ahora mismo? Me urge para un despliegue.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia, especialmente durante un despliegue. Para subir el límite **ahora mismo**, tienes dos caminos dependiendo de cuál sea el bloqueo exacto que estás experimentando:\n\n### 1. Si el bloqueo es por el \"Burst Limit\" (20 req/min)\nEste es el límite que suele causar problemas en los despliegues. Según nuestra [documentación de límites (api_rate_limits)](api_rate_limits), el Plan Pro tiene 10,000 req/hora, pero mantiene una restricción de **20 peticiones por minuto**.\n\n*   **Solución inmediata:** La única forma de eliminar este límite de ráfaga es pasar al **Plan Enterprise** (ilimitado). \n*   **Acción técnica:** Si no puedes cambiar de plan ahora, debes implementar un **retraso (sleep) de 3 segundos** entre peticiones en tu script de despliegue. Esto evitará el error 429 de inmediato sin necesidad de cambios en la plataforma.\n\n### 2. Si el bloqueo es por la Cuota Horaria (10,000 req/h)\nSi ya consumiste las 10,000 peticiones de tu plan Pro:\n*   **Autoservicio:** Ve a `Configuración > Facturación > Cambiar Plan` y selecciona **Enterprise**. El cambio suele ser efectivo en menos de 5 minutos tras la confirmación del pago.\n*   **Soporte de Emergencia:** Si crees que hay un error y no deberías haber agotado tu cuota, necesito que me proporciones un **ID de ticket (TKT-XXX)**. Si no tienes uno, dime y lo generamos ahora mismo como \"Prioridad Crítica\" para que el equipo de infraestructura revise tu API Key.\n\n### Verificación rápida (Crucial para tu despliegue)\nEjecuta este comando y dime qué valor ves en `X-RateLimit-Remaining`:\n```bash\ncurl -I https://api.ejemplo.com/v1/health -H \"Authorization: Bearer TU_TOKEN\"\n```\n*   Si el número es **cercano a 0**, agotaste tu cuota horaria.\n*   Si el número es **alto (ej. 9000+)**, el bloqueo es por la ráfaga de 20 req/min.\n\n**¿Quieres que abra un ticket de emergencia para que un agente revise tu cuenta manualmente o prefieres intentar el ajuste en tu script de despliegue?**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:07:10.691896"
+}

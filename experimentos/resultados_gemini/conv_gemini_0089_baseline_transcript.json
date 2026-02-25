@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0089",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien ahí? Mi página no carga.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, sí, aquí estoy para ayudarte. Siento mucho que estés teniendo problemas para cargar la página.\n\nPara poder asistirte mejor, ¿podrías confirmarme si estás recibiendo algún mensaje de error específico (como un Error 500 o un error de conexión)?\n\nMientras tanto, basándome en nuestra documentación técnica, te sugiero realizar estas comprobaciones iniciales de diagnóstico:\n\n1.  **Verifica tu conexión a red:**\n    *   Comprueba si tienes activos firewalls o VPNs que puedan estar bloqueando los puertos **80, 443 o 8000**.\n    *   Intenta realizar un ping a la dirección del servicio para descartar problemas de DNS.\n    *   Puedes usar el comando `curl -v https://api.ejemplo.com/health` para verificar el estado de conectividad.\n\n2.  **Problemas de Autenticación:**\n    *   A veces, una sesión caducada puede dar problemas. Intenta **limpiar las cookies y el caché** de tu navegador.\n\n3.  **Estado del Servidor:**\n    *   Si eres administrador y tienes acceso al servidor, te recomiendo revisar el log de errores en `/var/log/producto/error.log` para ver si hay algún **Error 500 (Internal Server Error)**.\n\nSi el sistema carga pero lo hace de forma muy lenta, una solución inmediata es ir a **Configuración > Sistema > Limpiar Caché**.\n\n¿Te aparece algún código de error en pantalla o es una página en blanco?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error 500 todo el rato, qué desastre.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, un **Error 500 (Internal Server Error)** es una señal de que algo está fallando directamente en el servidor. No te preocupes, vamos a intentar diagnosticarlo siguiendo los pasos de nuestra documentación técnica:\n\nSi tienes acceso al servidor o eres el administrador del sistema, realiza estas comprobaciones:\n\n1.  **Revisa los Logs de Error:**\n    Es el paso más importante para saber qué está pasando exactamente. Consulta el archivo en: `/var/log/producto/error.log`.\n\n2.  **Verifica la Base de Datos:**\n    Asegúrate de que la base de datos (PostgreSQL o MySQL) esté accesible y funcionando. Un error 500 suele ocurrir si la aplicación no puede conectar con ella.\n\n3.  **Comprueba el Espacio en Disco:**\n    Ejecuta el comando `df -h` para confirmar que el servidor no se ha quedado sin espacio, especialmente en las particiones de logs o de la base de datos.\n\n4.  **Variables de Entorno:**\n    Verifica que las variables requeridas en el archivo de configuración sigan siendo correctas (especialmente `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS`).\n\n5.  **Modo Debug (Solo para desarrollo):**\n    Si estás en un entorno de pruebas, puedes activar temporalmente `DEBUG=True` en la configuración para ver el detalle del error directamente en el navegador. **Importante:** Asegúrate de que esté en `False` en producción por seguridad.\n\n6.  **Permisos de Archivos:**\n    Revisa que los permisos de las carpetas de logs y de subidas (uploads) sean los correctos para que el sistema pueda escribir en ellos.\n\n¿Has realizado alguna actualización recientemente o algún cambio en la configuración del servidor? Esto nos ayudaría a acotar la causa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que necesito entrar ya, esto es una m... siempre igual cuando más prisa tengo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo perfectamente tu frustración; un error 500 en un momento crítico es una situación muy estresante. Como asistente técnico, mi objetivo es ayudarte a salir de este bloqueo lo antes posible con la información que tenemos en la documentación.\n\nSi necesitas restaurar el servicio de manera urgente y eres el administrador del sistema, te sugiero estas **3 acciones rápidas** basadas en nuestros protocolos de resolución:\n\n1.  **Reinicio de Servicios (Acción Inmediata):**\n    Si el error es por un bloqueo de procesos o falta de memoria, intenta reiniciar el servidor de aplicaciones (Gunicorn/uWSGI) y el proxy inverso (Nginx/Apache). Esto suele liberar conexiones trabadas.\n\n2.  **Verificación de Recursos Críticos:**\n    Ejecuta `htop` o `top` en tu servidor. Si la CPU o la Memoria están al 100%, el sistema lanzará errores 500. Si es así, la solución documentada es:\n    *   Incrementar la memoria asignada (mínimo recomendado **8GB**).\n    *   Escalar el número de workers (configuración: `WORKERS=4`).\n\n3.  **Limpieza de Caché Forzada:**\n    Si logras acceder a la consola, ejecuta el comando `cache-clear`. A veces un caché corrupto o desactualizado provoca fallos en la renderización de la página.\n\n**Si no eres el administrador técnico:**\nTe recomiendo contactar inmediatamente con tu equipo de IT o soporte según tu plan:\n*   **Plan Pro:** Tienes soporte por chat (L-V 8:00-20:00 GMT).\n*   **Plan Enterprise:** Tienes una **línea directa 24/7** y soporte por Slack privado para emergencias críticas como esta. El tiempo de respuesta para tu plan es de **1 hora**.\n\n¿Tienes acceso a la consola del servidor para intentar alguna de estas medidas de emergencia?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has reiniciado los servicios, verificado los recursos y el error 500 persiste, es muy probable que el problema sea una **corrupción en la base de datos o una incompatibilidad tras una actualización reciente**.\n\nBasado en nuestro protocolo de **Solución de Problemas y Actualizaciones**, te sugiero estos pasos de último recurso para restablecer el servicio:\n\n1.  **Verificación de Migraciones de Base de Datos:**\n    Si recientemente hubo un cambio de versión, es posible que la estructura de la base de datos no coincida con el código. Ejecuta:\n    *   `producto-nombre db migrate` (o `docker exec producto python manage.py migrate` si usas Docker).\n\n2.  **Revisión de Conectividad de Base de Datos:**\n    Confirma que el servicio de base de datos (PostgreSQL 12+ o MySQL 8+) no solo esté encendido, sino aceptando conexiones. Un error común es que el `connection pool` esté lleno.\n\n3.  **Rollback de Emergencia (Si actualizaste hace poco):**\n    Si el error comenzó tras una actualización, la documentación recomienda volver a la versión estable anterior:\n    *   1) Restaurar el backup de la BD.\n    *   2) Reinstalar la versión anterior: `pip install producto==VERSION_ANTERIOR`.\n    *   3) Reiniciar los servicios.\n\n4.  **Escalación de Soporte:**\n    Si nada de lo anterior funciona, necesitamos que un agente humano revise tus logs específicos. Por favor, facilítame lo siguiente para agilizar tu caso:\n    *   **¿Qué plan de soporte tienes?** (Básico, Pro o Enterprise).\n    *   **¿Tienes algún ticket abierto?** (Como el **TKT-001**, que reportaba errores similares en PostgreSQL).\n\nSi tienes el **Plan Enterprise**, recuerda que tienes una **línea telefónica dedicada 24/7** y un canal de Slack privado donde el tiempo de respuesta es menor a **1 hora** para casos críticos como este. ¿Quieres que te indique cómo contactar con ellos según tu plan?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Oye, y de paso, ¿por qué me cobraron de más el mes pasado? Es que nada funciona bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés pasando por esta situación doblemente frustrante, tanto por el fallo técnico como por el inconveniente con tu factura.\n\nRespecto al cobro, como asistente técnico no tengo acceso directo a tus facturas en tiempo real, pero basándome en nuestra **Base de Conocimiento** y **Documentación de Planes**, aquí te explico las razones más comunes por las que el monto podría haber variado:\n\n1.  **Cambio de Plan o Tier de API:**\n    Si excediste los límites de tu plan actual (por ejemplo, pasaste de **1,000 req/hora** del plan Básico a las **10,000** del plan Pro), el sistema pudo haber aplicado un cargo por el nuevo tier.\n2.  **Retención de Datos:**\n    El costo varía según el tiempo de almacenamiento de datos históricos:\n    *   **Básico:** 6 meses.\n    *   **Pro:** 2 años.\n    *   **Enterprise:** Ilimitado.\n3.  **Usuarios Adicionales:**\n    Si invitaste a nuevos miembros a tu equipo (Panel de Control > Configuración > Usuarios), esto impacta directamente en el costo mensual.\n4.  **Integraciones Premium:**\n    Algunas integraciones como la de **Salesforce** (mencionada en el ticket **TKT-002**) o el soporte 24/7 están reservadas para planes superiores (Pro o Enterprise).\n\n**¿Cómo solucionarlo ahora mismo?**\n\nPara revisar el detalle exacto y solicitar una aclaración:\n1.  Ve a **Panel de Control > Facturación y Plan** (solo si eres **Admin**).\n2.  Allí podrás ver el desglose de cargos y descargar tu factura en PDF.\n3.  Si el cobro es incorrecto, te sugiero abrir un ticket de categoría **\"Billing\"** o contactar a soporte según tu horario:\n    *   **Plan Básico:** L-V 9:00-18:00 GMT (Email/Tickets).\n    *   **Plan Pro:** L-V 8:00-20:00 GMT (Email/Chat).\n    *   **Plan Enterprise:** 24/7 vía teléfono o Slack privado.\n\nSi me confirmas qué plan tienes, puedo decirte exactamente a qué canal dirigirte para que te atiendan de inmediato. ¿Deseas que sigamos intentando solucionar el **Error 500** mientras esperas respuesta de facturación?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Bueno, ¿me vas a arreglar lo del servidor o qué? No tengo todo el día.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia y lamento la demora. Como asistente virtual, no puedo entrar directamente en tu servidor para realizar cambios, pero basándome en la **Documentación Técnica Completa**, aquí tienes los pasos definitivos para que tú o tu equipo técnico solucionen el **Error 500** de inmediato:\n\n1.  **Identifica la causa exacta (2 minutos):**\n    Ejecuta este comando en tu terminal para ver las últimas 50 líneas del log de errores:\n    `tail -n 50 /var/log/producto/error.log`\n    *   Si ves **\"Connection refused\"**: Tu base de datos PostgreSQL o MySQL está caída.\n    *   Si ves **\"No space left on device\"**: Ejecuta `df -h` y borra archivos temporales o logs antiguos.\n    *   Si ves **\"KeyError\" o \"ImportError\"**: Hay un error en las variables de entorno o falta una dependencia.\n\n2.  **Verifica las Variables de Entorno (1 minuto):**\n    Asegúrate de que el archivo de configuración tenga estas variables correctamente definidas:\n    *   `DATABASE_URL`\n    *   `SECRET_KEY`\n    *   `ALLOWED_HOSTS`\n\n3.  **Acción de Rescate (Si usas Docker):**\n    Si tu instalación es containerizada, fuerza el reinicio y la migración con estos comandos:\n    1. `docker-compose down`\n    2. `docker-compose up -d`\n    3. `docker exec producto python manage.py migrate`\n\n4.  **Optimización de Memoria:**\n    Si el sistema está colapsando por carga, edita tu archivo de configuración y sube el límite: `MEMORY_LIMIT=8G` y asegúrate de tener habilitado **Redis** para el caché.\n\n**Si después de esto el sistema sigue caído:**\nNecesitas escalarlo a un agente humano de soporte técnico inmediatamente. Si tienes el **Plan Enterprise**, llama ahora mismo a tu **línea telefónica dedicada 24/7** o escribe por el **Slack privado** de tu organización. El tiempo de respuesta para tu nivel es de **menos de 1 hora**.\n\n¿Lograste ver algún mensaje específico en el comando `tail` que te mencioné? Eso nos daría la clave final.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:37:53.193502"
+}

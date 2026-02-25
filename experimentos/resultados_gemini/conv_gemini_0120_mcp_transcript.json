@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0120",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Filtrado de datos en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas tardes, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo inconvenientes con la API. Para poder ayudarte mejor, ¿podrías darme más detalles sobre el problema?\n\nBasado en nuestra documentación técnica, los problemas más comunes suelen estar relacionados con:\n\n1.  **Autenticación:** ¿Estás usando API Key (Bearer token), OAuth 2.0 o JWT?\n2.  **Límites de velocidad (Rate Limiting):** ¿Estás recibiendo un error **429 Too Many Requests**? (Recuerda que el tier básico permite 1000 req/hora).\n3.  **Endpoints específicos:** ¿El error ocurre al intentar gestionar tickets, usuarios o webhooks?\n4.  **Código de error:** ¿Recibes algún código HTTP específico (ej. 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error)?\n\nCualquier detalle adicional o el mensaje de error exacto que estés recibiendo me ayudará a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me están funcionando los filtros de búsqueda.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que estás teniendo problemas con los filtros de búsqueda en la API. Según nuestra documentación técnica, los filtros están disponibles principalmente para el endpoint de tickets.\n\nPara ayudarte a identificar por qué no están funcionando, por favor verifica que estés siguiendo el formato correcto. Aquí tienes los detalles de cómo deben aplicarse:\n\n### 1. Sintaxis de Filtros (Endpoint `/tickets`)\nSi estás listando tickets (`GET /tickets`), los parámetros de filtro permitidos son:\n*   **status**: (ej. `?status=open`)\n*   **priority**: (ej. `?priority=high`)\n*   **assignee**: ID del usuario asignado.\n*   **date_range**: Rango de fechas.\n\n**Ejemplo de consulta combinada:**\n`GET https://api.ejemplo.com/v1/tickets?status=open&priority=high`\n\n### 2. Paginación y Ordenamiento\nA veces, si los filtros parecen no devolver resultados, puede deberse a la paginación o al orden:\n*   **Paginación:** `?page=1&per_page=20`\n*   **Ordenamiento:** `?sort_by=created_at&order=desc`\n\n### 3. Verificaciones rápidas:\n*   **Autenticación:** Asegúrate de que tu token (Bearer, OAuth o JWT) tenga los permisos necesarios para acceder a esos recursos.\n*   **Formato de parámetros:** Los nombres de los filtros deben ir en minúsculas y como parámetros de consulta (query params).\n*   **Codificación:** Asegúrate de que los valores especiales (como fechas en `date_range`) estén correctamente codificados para URL (URL encoded).\n\n**Para darte una solución exacta, ¿podrías compartirme:**\n1. ¿A qué endpoint estás haciendo la petición? (ej: `/tickets`, `/users`)\n2. ¿Cuál es la URL completa (sin el token) que estás intentando consultar?\n3. ¿Recibes algún código de error (ej: 400 Bad Request) o simplemente la lista viene vacía?\n\n*Fuente: Documentación Técnica - API Endpoints (ID: api_endpoints_tickets)*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Uso el endpoint de listado de clientes.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte con los filtros de búsqueda en el listado de clientes, necesito confirmar qué endpoint estás utilizando exactamente, ya que en nuestra API los \"clientes\" pueden gestionarse de diferentes maneras según el módulo.\n\nBasado en la documentación técnica disponible, aquí tienes las posibilidades y cómo deberían funcionar los filtros:\n\n### 1. Si usas el endpoint de Usuarios (`GET /users`)\nSi tus clientes están registrados como usuarios con un rol específico, el endpoint es `/users`.\n*   **Filtros comunes:** `role`, `team`, `status`.\n*   **Ejemplo:** `GET /v1/users?role=customer`\n*   **Nota:** Este endpoint requiere permisos de **ADMIN** para listar a otros usuarios.\n\n### 2. Si usas el endpoint de Tickets (`GET /tickets`)\nSi estás buscando clientes a través de sus tickets:\n*   **Filtros permitidos:** `status`, `priority`, `assignee`, `date_range`.\n*   **Ejemplo:** `GET /v1/tickets?status=open&priority=high`\n\n### 3. Verificaciones de Sintaxis Obligatorias\nSi los filtros no están retornando resultados o ignoran los parámetros, revisa lo siguiente:\n1.  **Query Params:** Los filtros deben enviarse como parámetros en la URL (ej: `?campo=valor`), no en el cuerpo (body) de la petición GET.\n2.  **Minúsculas:** Todos los nombres de los parámetros (status, role, etc.) deben ir en minúsculas.\n3.  **Codificación URL:** Si el valor del filtro tiene espacios o caracteres especiales, asegúrate de que esté correctamente codificado (URL Encoded).\n4.  **Paginación:** Verifica si los resultados están en la siguiente página usando `?page=2`.\n\n**Para darte la solución exacta, ¿podrías indicarme:**\n*   ¿Cuál es la **URL completa** (sin el token) que estás llamando?\n*   ¿Qué **parámetros de filtro** estás intentando aplicar? (ej: nombre, email, empresa)\n*   ¿Recibes un error **400 Bad Request** o simplemente la lista viene completa sin filtrar?\n\n*Fuente: Documentación Técnica - API Endpoints (ID: api_endpoints_usuarios / api_endpoints_tickets)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé la documentación y puse los parámetros como dice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que ya has revisado la documentación y estás aplicando los parámetros, pero los filtros siguen sin funcionar. Para poder identificar si se trata de un error en la sintaxis, un problema de permisos o un comportamiento inesperado del endpoint, necesito que verifiquemos un par de detalles técnicos:\n\n### 1. Confirmación del Endpoint\nAunque te refieres al \"listado de clientes\", en nuestra API técnica los clientes suelen gestionarse a través del endpoint de **Usuarios**. ¿Estás utilizando `GET /v1/users`?\n\n### 2. Filtros Soportados vs. Intentados\nSegún la documentación técnica (`api_endpoints_usuarios`), el endpoint de usuarios permite gestionar roles y equipos, pero es más restrictivo con los filtros que el de tickets. \n\n**Por favor, confírmame lo siguiente:**\n*   **¿Qué URL exacta estás enviando?** (Ejemplo: `https://api.ejemplo.com/v1/users?role=customer&status=active`)\n*   **¿Qué parámetro no te está funcionando?** (Ejemplo: ¿intentas filtrar por `name`, `email` o un campo personalizado?)\n*   **¿Qué respuesta recibes?**\n    *   ¿Un código **200 OK** pero con la lista completa (ignora el filtro)?\n    *   ¿Un código **200 OK** pero la lista viene vacía?\n    *   ¿Un código **400 Bad Request**?\n\n### 3. Posibles causas comunes:\n*   **Permisos:** El listado de usuarios (`GET /users`) requiere **permisos de administrador**. Si tu token no tiene este nivel, los filtros podrían no aplicarse correctamente o la respuesta ser limitada.\n*   **Case Sensitivity:** Algunos filtros en el endpoint de usuarios son sensibles a mayúsculas/minúsculas. Asegúrate de que los valores coincidan exactamente con lo almacenado (ej: `role=customer` vs `role=Customer`).\n*   **Codificación:** Si buscas por un nombre con espacios, asegúrate de usar `%20` (ej: `?name=Juan%20Perez`).\n\nSi me proporcionas la URL (sin el token) y el parámetro específico que falla, puedo verificar en nuestra base de errores conocidos si hay algún reporte sobre ese filtro en particular.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "El de city=Madrid, pero me sigue trayendo a todo el mundo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por la aclaración. He revisado la documentación técnica de los endpoints de la API y he identificado el motivo por el cual el filtro `city=Madrid` no está surtiendo efecto.\n\nDe acuerdo con la documentación oficial (**ID: api_endpoints_usuarios**), el endpoint de listado de usuarios/clientes (`GET /users`) **no admite el parámetro `city` como un filtro nativo**. Cuando envías un parámetro que la API no reconoce, el sistema simplemente lo ignora y devuelve la lista completa de resultados.\n\n### Filtros Soportados para Usuarios\nActualmente, los únicos filtros que puedes aplicar directamente en la consulta `GET /users` son:\n*   **role**: Filtra por el rol del usuario (ej: `?role=customer`).\n*   **team**: Filtra por el equipo asignado.\n*   **status**: Filtra por el estado de la cuenta (ej: `?status=active`).\n\n### ¿Por qué no funciona `city=Madrid`?\n1.  **No es un campo nativo de filtrado:** Aunque el campo \"ciudad\" exista en el perfil del cliente, la API no tiene habilitada la búsqueda indexada por ese campo específico en este momento.\n2.  **Campos Personalizados:** Si \"city\" es un campo personalizado (custom field), estos suelen requerir una sintaxis diferente o, en algunos casos, no son filtrables directamente desde el endpoint principal de listado.\n\n### Soluciones Sugeridas:\n1.  **Filtrado en el lado del cliente:** Si la cantidad de datos no es masiva, puedes obtener el listado completo y aplicar el filtro de ciudad en tu propio código (JavaScript, Python, etc.).\n2.  **Uso de Roles/Equipos:** Si necesitas segmentar clientes por ubicación de forma recurrente, una práctica común es asignar a los usuarios a \"Teams\" basados en su ciudad (ej: `?team=Madrid`).\n3.  **Verificación de Atributos:** Asegúrate de que el campo se llame exactamente así en la respuesta JSON. Si el campo está dentro de un objeto de metadatos, no podrá filtrarse mediante query params estándar.\n\nSi necesitas filtrar por otro de los campos soportados (`role`, `team` o `status`), con gusto puedo ayudarte con la sintaxis correcta.\n\n*Fuente: Documentación Técnica - API Endpoints Usuarios (api_endpoints_usuarios)*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no filtra nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración. Si ya intentaste aplicar los filtros y la API sigue devolviendo la lista completa sin filtrar, es muy probable que estemos ante una de estas tres situaciones técnicas según nuestra documentación:\n\n### 1. El parámetro `city` no es compatible\nHe verificado la documentación técnica de los endpoints (`api_endpoints_usuarios`) y confirmo que **el parámetro `city` no es un filtro soportado** para el listado de usuarios/clientes. \n*   La API **ignora silenciosamente** cualquier parámetro que no reconoce y devuelve el listado completo por defecto. Por eso, aunque pongas `city=Madrid`, la API simplemente lo omite.\n\n### 2. Error de Sintaxis en los filtros soportados\nSi intentaste usar los filtros que sí están permitidos (`role`, `team` o `status`) y tampoco funcionaron, revisa estos puntos críticos:\n*   **El primer parámetro debe usar `?`**: `GET /v1/users?role=customer`\n*   **Parámetros adicionales usan `&`**: `GET /v1/users?role=customer&status=active`\n*   **Sin espacios:** Asegúrate de que no haya espacios alrededor del signo `=` (ej: `role = customer` fallará).\n*   **Minúsculas:** Los valores deben ir en minúsculas (ej: `status=active`, no `status=Active`).\n\n### 3. Permisos de la API Key\nLa documentación indica que el endpoint `/users` requiere **permisos de Administrador** para la mayoría de las operaciones de filtrado. Si tu API Key tiene un rol de \"Agente\" o \"Solo lectura\", es posible que la API te permita listar pero no aplicar filtros avanzados, devolviendo un set de datos genérico.\n\n---\n\n**Para resolver esto ahora mismo, por favor compárteme:**\n1.  **La URL exacta** que estás enviando (ejemplo: `https://api.ejemplo.com/v1/users?role=customer`).\n2.  **¿Qué filtros intentaste** además de `city`?\n3.  **¿Qué rol tiene el token** que estás usando? (Admin, Agente, etc.)\n\n**Sugerencia técnica:** Si necesitas filtrar por ciudad obligatoriamente, la solución actual es obtener el JSON completo y realizar el filtrado en tu aplicación (client-side filtering), ya que la base de datos de la API no tiene indexado el campo `city` para búsquedas directas.\n\n*Fuente: Documentación Técnica - API Endpoints Usuarios (api_endpoints_usuarios)*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me vas a ayudar o no? Necesito esto para hoy.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia y lamento la frustración. He verificado exhaustivamente la documentación técnica y la base de conocimientos para darte una respuesta definitiva y que no pierdas más tiempo intentando algo que la API no soporta actualmente.\n\nAquí está la situación técnica real:\n\n1.  **El filtro `city` NO existe:** El endpoint de usuarios (`GET /users`) **no admite** el parámetro `city` ni ningún filtro por ubicación geográfica. La API está diseñada para ignorar cualquier parámetro que no reconozca, por eso te devuelve la lista completa sin dar error.\n2.  **Filtros ÚNICOS soportados:** Para el listado de clientes/usuarios, los únicos filtros que la API procesará son:\n    *   `role` (ej: `customer`)\n    *   `team` (ej: `ventas`)\n    *   `status` (ej: `active`)\n\n### Solución inmediata para hoy:\nDado que necesitas esto hoy y la API no lo hace nativamente, tienes dos opciones:\n\n*   **Opción A (Recomendada): Filtrado en tu código.**\n    Haz la petición `GET /v1/users?role=customer` para obtener a todos los clientes y, en tu lenguaje de programación (Python, JS, etc.), filtra el JSON resultante buscando el campo donde guardas la ciudad.\n*   **Opción B (Workaround): Uso de \"Teams\".**\n    Si tienes control sobre la base de datos, podrías asignar a los usuarios de Madrid al equipo \"Madrid\" y entonces usar `GET /v1/users?team=Madrid`. Este filtro **sí** es nativo y funcionará.\n\n### Resumen de por qué no filtra:\nSi intentas `GET /v1/users?city=Madrid`, la API lee: *\"Dame todos los usuarios. (Ignoro 'city' porque no sé qué es)\"*. Por eso recibes a todo el mundo.\n\nSi necesitas que escale esto como una **solicitud de funcionalidad urgente** al equipo de desarrollo para futuras actualizaciones, puedo hacerlo ahora mismo. Pero para tu entrega de hoy, la solución es filtrar los datos una vez recibidos en tu aplicación.\n\n*Fuente: Documentación Técnica - API Endpoints Usuarios (api_endpoints_usuarios)*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:33:01.088897"
+}

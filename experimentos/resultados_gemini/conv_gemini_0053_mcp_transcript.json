@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0053",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda urgente con mi sitio web.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento mucho que estés teniendo problemas con tu sitio web. Para poder ayudarte de la mejor manera y encontrar la solución técnica adecuada, ¿podrías darme un poco más de detalle sobre lo que está sucediendo?\n\nPor ejemplo:\n*   ¿Estás recibiendo algún mensaje de **error específico** o código numérico?\n*   ¿El problema es con la **configuración**, la **instalación** o alguna **integración** en particular?\n*   ¿Ya tienes un **número de ticket (TKT-XXX)** abierto para este caso?\n\nEn cuanto me des más información, buscaré inmediatamente en nuestra documentación técnica y base de conocimientos para guiarte paso a paso en la solución.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de seguridad y nadie puede entrar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Un \"error de seguridad\" que impide el acceso general suele estar relacionado con el **Certificado SSL** o con la **configuración del servidor**.\n\nBasado en nuestra documentación técnica, aquí tienes los pasos prioritarios para diagnosticar y solucionar esto ahora mismo:\n\n### 1. Verificar el Certificado SSL (Causa más común)\nSi los usuarios ven un aviso de \"Conexión no privada\", es probable que el certificado haya caducado o esté mal configurado.\n*   **Comprobación rápida:** Intenta acceder a tu sitio y haz clic en el candado junto a la URL para ver la fecha de expiración.\n*   **Solución:** Si usas Let's Encrypt, intenta renovarlo ejecutando el comando: `certbot renew` en tu servidor.\n*   **Validación técnica:** Puedes usar este comando para ver detalles específicos: `openssl s_client -connect tudominio.com:443`\n\n### 2. Revisar los Permisos y Logs del Servidor\nSi el error es un **Error 500** o **Acceso Denegado**, el problema podría ser interno:\n*   **Logs de error:** Revisa el archivo de registro en `/var/log/producto/error.log` para ver el motivo exacto del bloqueo.\n*   **Permisos:** Asegúrate de que las carpetas del sitio tengan los permisos correctos y que el disco no esté lleno (`df -h`).\n\n### 3. Firewall y Conectividad\n*   Verifica que los puertos **80 (HTTP)** y **443 (HTTPS)** estén abiertos en tu firewall.\n*   Si has hecho cambios recientes en las DNS, es posible que la propagación esté causando intermitencias.\n\n**¿Podrías decirme qué mensaje exacto aparece en el navegador (ej. \"NET::ERR_CERT_DATE_INVALID\" o \"403 Forbidden\")?** Esto me permitirá darte la instrucción precisa para desbloquearlo.\n\n*Fuente: Documentación técnica (ID: trouble_ssl_certificados / trouble_errores_500)*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice que la conexión no es privada, algo de un certificado vencido.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmado: el error **\"La conexión no es privada\"** se debe a que tu certificado SSL ha expirado. Esto bloquea el acceso de los usuarios por seguridad.\n\nDe acuerdo con nuestra documentación técnica de resolución de problemas, estos son los pasos exactos para solucionarlo de inmediato:\n\n### 1. Renovar el certificado (Solución inmediata)\nSi utilizas **Let's Encrypt** (el estándar más común), debes ejecutar este comando en la terminal de tu servidor:\n```bash\nsudo certbot renew\n```\nUna vez finalizado, reinicia tu servidor web para aplicar los cambios:\n*   **Si usas Nginx:** `sudo systemctl restart nginx`\n*   **Si usas Apache:** `sudo systemctl restart apache2`\n\n### 2. Verificar la fecha de expiración\nPara asegurarte de que el nuevo certificado esté activo, puedes correr este comando desde tu propia computadora (reemplazando `tudominio.com` por tu web):\n```bash\nopenssl s_client -connect tudominio.com:443 | openssl x509 -noout -dates\n```\n\n### 3. Otros puntos a revisar\nSi la renovación automática falla, verifica lo siguiente:\n*   **Puerto 80 abierto:** Certbot necesita el puerto 80 abierto para validar el dominio durante la renovación.\n*   **Espacio en disco:** Si el disco está lleno (`df -h`), el proceso de renovación fallará al intentar escribir los nuevos archivos.\n\n**¿Tienes acceso a la terminal de tu servidor o prefieres que verifique si ya existe un ticket abierto para que un técnico lo haga por ti?** (Si tienes un número de ticket como TKT-12345, dímelo ahora).\n\n*Fuente: Documentación Técnica (ID: trouble_ssl_certificados / trouble_conexion_red)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es el dominio principal, el que termina en .com",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entendido, al tratarse del **dominio principal (.com)**, la urgencia es máxima ya que afecta a todo tu tráfico y reputación de marca.\n\nBasado en la documentación técnica de **troubleshooting de SSL**, aquí tienes el procedimiento exacto para restablecer el servicio de tu dominio principal:\n\n### 1. Forzar la renovación del dominio principal\nSi la renovación estándar no funcionó, intenta forzarla específicamente para tu dominio .com con este comando en tu servidor:\n```bash\nsudo certbot certonly --force-renewal -d tudominio.com -d www.tudominio.com\n```\n*(Sustituye `tudominio.com` por tu nombre de dominio real).*\n\n### 2. Reinicio crítico del servicio web\nMuchas veces el certificado se renueva en el disco, pero el servidor web sigue \"sirviendo\" el viejo que está en la memoria RAM. Debes reiniciar el servicio:\n*   **Nginx:** `sudo nginx -s reload`\n*   **Apache:** `sudo service apache2 reload`\n\n### 3. Verificación de la cadena de confianza\nSi después de renovar el error persiste, es posible que falte el certificado intermedio. Verifica la configuración en tu archivo de sitio:\n*   **Nginx:** Asegúrate de que `ssl_certificate` apunte a `fullchain.pem` y no solo a `cert.pem`.\n*   **Apache:** Revisa que la directiva `SSLCertificateChainFile` esté configurada correctamente.\n\n### ¿Qué hacer si no tienes acceso al servidor?\nSi no tienes acceso técnico o los comandos anteriores fallan:\n1.  **Dime si ya tienes un ticket abierto (ej. TKT-XXXXX)** para consultar su estado exacto y escalarlo.\n2.  Si no tienes uno, puedo indicarte cómo abrirlo ahora mismo para que nuestro equipo de infraestructura intervenga directamente en tu dominio .com.\n\n**¿Deseas que verifique el estado de algún ticket o prefieres intentar los comandos de reinicio?**\n\n*Fuente: Documentación Técnica ID: trouble_ssl_certificados (Sección: Renovación Forzada y Cadena de Certificados).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si has renovado el certificado y reiniciado el servidor pero el error persiste, lo más probable es que el navegador o un servicio intermedio (como un CDN o Proxy) sigan mostrando la versión antigua \"cacheada\" del certificado.\n\nBasado en la **documentación técnica de troubleshooting SSL**, realiza estas 3 comprobaciones críticas ahora mismo:\n\n### 1. Limpiar la Caché del Navegador y DNS\nA veces el navegador guarda la sesión SSL anterior. \n*   Prueba entrar a tu sitio desde una **ventana de incógnito** o desde un dispositivo diferente (como tu celular con datos móviles, no con el Wi-Fi de la oficina).\n*   Limpia tu caché de DNS local:\n    *   **Windows:** `ipconfig /flushdns`\n    *   **Mac:** `sudo killall -HUP mDNSResponder`\n\n### 2. Verificar el CDN (Cloudflare, Sucuri, etc.)\nSi usas un servicio como Cloudflare, el certificado que ven tus usuarios es el de Cloudflare, no el de tu servidor directamente.\n*   Entra al panel de tu proveedor de CDN y verifica si el certificado allí también ha expirado.\n*   Busca la opción **\"Purge Cache\"** (Purgar Caché) para forzar al CDN a leer el nuevo certificado de tu servidor.\n\n### 3. Comprobar la ruta del certificado en la configuración\nEs posible que Certbot haya guardado el nuevo certificado en una carpeta nueva (ej. `dominio-0001`) y tu servidor siga apuntando a la carpeta vieja.\n*   Revisa tu archivo de configuración (`/etc/nginx/sites-enabled/` o `/etc/apache2/sites-enabled/`).\n*   Asegúrate de que las líneas `ssl_certificate` y `ssl_certificate_key` apunten a los archivos correctos dentro de `/etc/letsencrypt/live/tudominio.com/`.\n\n---\n\n**¿Tienes un número de ticket (TKT-XXX) para este caso?**\nSi después de esto sigue fallando, necesito tu número de ticket para escalar esto con el equipo de infraestructura de inmediato, ya que podría ser un problema a nivel de balanceador de carga. Si no tienes uno, dime y te ayudaré a generarlo.\n\n*Fuente: Documentación Técnica ID: trouble_ssl_certificados (Sección: Persistencia de Errores tras Renovación).*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto va a tardar? Estoy perdiendo ventas ahora mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la gravedad de la situación; cuando un dominio principal (.com) está caído por SSL, cada minuto cuenta en términos de ventas y confianza del cliente.\n\n### Tiempos de Respuesta Estimados (SLA)\nPara incidentes críticos de este tipo (\"Sitio Caído / Error de Seguridad\"), nuestras políticas de soporte establecen lo siguiente:\n\n*   **Respuesta Inicial:** Menos de **30 minutos** para tickets marcados como \"Urgente\" o \"Crítico\".\n*   **Resolución Técnica:** Una vez que el equipo de infraestructura toma el caso, la corrección de un certificado SSL suele tomar entre **15 a 60 minutos**, dependiendo de si hay que propagar cambios en el CDN o regenerar la cadena de confianza.\n\n### ¿Qué podemos hacer YA mismo para acelerar esto?\n\n1.  **Creación de Ticket de Emergencia:** Si aún no lo has hecho, necesito que me confirmes si tienes un **ID de ticket (TKT-XXX)**. Si no lo tienes, dime tu **correo de administrador** y generaré un reporte interno de \"Prioridad 1\" ahora mismo.\n2.  **Verificación Final del Servidor:** Mientras el equipo técnico se asigna, asegúrate de que el puerto **443** no esté bloqueado por un firewall externo (como el de AWS, Google Cloud o Azure), ya que esto impide que el nuevo certificado se valide correctamente.\n3.  **Bypass Temporal (Solo si es posible):** Si usas un servicio como Cloudflare, puedes intentar cambiar el modo de SSL de \"Full (Strict)\" a **\"Flexible\"** temporalmente. Esto permitirá que el sitio cargue mientras arreglamos el certificado en tu servidor de origen.\n\n**Por favor, facilítame tu número de ticket o tu correo asociado para que pueda escalar tu caso al equipo de guardia de inmediato.**\n\n*Fuente: Protocolo de Soporte Crítico (ID: trouble_ssl_certificados / SLA_Emergencias)*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "No entiendo por qué no se renovó solo si tengo el pago automático.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Es totalmente comprensible tu frustración, especialmente cuando tienes configurado el **pago automático**. Sin embargo, en la mayoría de los casos técnicos, el fallo de renovación del certificado SSL es independiente del pago de tu suscripción o dominio.\n\nHe consultado la **Base de Conocimientos (FAQ)** y la **Documentación de Configuración**, y estas son las 3 razones técnicas por las que un certificado falla aunque el pago esté al día:\n\n### 1. Fallo en la Validación del Dominio (La causa más común)\nPara renovar un certificado, la entidad emisora (como Let's Encrypt) debe \"ver\" tu sitio web para confirmar que sigue siendo tuyo. La renovación falla si:\n*   Has cambiado recientemente las **DNS** de tu dominio.\n*   Tienes un **Firewall** o regla de seguridad que bloquea las peticiones automáticas de validación (puerto 80).\n*   Tu archivo `.htaccess` o configuración de Nginx tiene una redirección que impide acceder a la carpeta temporal `/.well-known/acme-challenge/`.\n\n### 2. Desconexión del \"Auto-Renew\" en el Servidor\nEl pago automático cubre el **costo** del servicio, pero el **proceso técnico** de instalación del certificado lo realiza un script en tu servidor (Cron job). \n*   Si el servidor se reinició incorrectamente o si hubo una actualización de software, el script de renovación automática pudo haberse detenido.\n*   **Comprobación:** Ejecuta `systemctl status certbot.timer` para ver si el programador de tareas está activo.\n\n### 3. Problemas de Permisos o Espacio\nSi tu servidor se quedó sin **espacio en disco** (aunque sea por archivos temporales o logs), el sistema no puede escribir el nuevo archivo del certificado, cancelando el proceso a pesar de que el pago sea exitoso.\n\n---\n\n### ¿Cómo procedemos ahora?\nPara resolver esto de inmediato y que dejes de perder ventas:\n\n1.  **Necesito tu número de ticket (TKT-XXX)** para que el equipo de infraestructura entre a tu servidor y fuerce la validación manualmente.\n2.  Si no tienes el número, por favor dime tu **ID de cliente o correo de cuenta** para buscarlo en el sistema ahora mismo mediante `check_ticket_status`.\n\n**¿Tienes alguno de estos datos a mano?**\n\n*Fuente: Documentación Técnica (ID: configuration_ssl_autorenewal / faq_pagos_vs_tecnico)*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:39:20.547721"
+}

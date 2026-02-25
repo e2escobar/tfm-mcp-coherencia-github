@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0133",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi página web no carga y me urge.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia de tu situación. Para diagnosticar por qué tu página no carga, te sugiero seguir estos pasos de resolución de problemas basados en nuestra documentación técnica:\n\n### 1. Diagnóstico de Red y Conexión\nPrimero, debemos descartar problemas de conectividad externa:\n*   **Verifica el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos.\n*   **Comprueba el DNS:** Realiza un `ping` a tu dominio para confirmar que resuelve correctamente.\n*   **Estado del SSL:** Verifica que el certificado no haya expirado y que la cadena de confianza sea válida.\n*   **Prueba de salud:** Ejecuta el comando `curl -v https://api.ejemplo.com/health` para ver el detalle de la respuesta del servidor.\n\n### 2. Revisión del Servidor (Si obtienes un error 500)\nSi la conexión llega al servidor pero este falla, realiza lo siguiente:\n*   **Revisa los Logs:** Consulta el archivo de errores en `/var/log/producto/error.log`.\n*   **Base de Datos:** Verifica que la base de datos esté accesible y que no haya problemas de conexión.\n*   **Espacio en Disco:** Ejecuta `df -h` para asegurarte de que el servidor no se haya quedado sin espacio.\n*   **Variables de Entorno:** Confirma que `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS` estén correctamente configuradas.\n\n### 3. Logs Específicos\nPuedes encontrar más detalles sobre fallos de red en:\n*   `/var/log/producto/network.log`\n\n**¿Recibes algún código de error específico en el navegador (como 404, 500 o 502) o algún mensaje de \"Tiempo de espera agotado\"?** Esto me ayudaría a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un cartel rojo gigante que dice que la conexión no es privada.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Ese mensaje indica un problema con el **certificado SSL/TLS** de tu sitio. El navegador no puede establecer una conexión segura y, por seguridad, bloquea el acceso.\n\nBasado en nuestra documentación técnica sobre **Problemas con SSL/Certificados**, te sugiero realizar las siguientes comprobaciones:\n\n1.  **Verificar la fecha de expiración:** Confirma que el certificado no haya caducado. Si usas **Let's Encrypt**, puedes intentar renovarlo con el comando: `certbot renew`.\n2.  **Validar el dominio:** Asegúrate de que el nombre de dominio que estás visitando coincida exactamente con el nombre configurado en el certificado.\n3.  **Comprobar la cadena de certificados:** Verifica que la cadena de confianza esté completa y correctamente instalada en tu servidor (Nginx o Apache).\n4.  **Diagnóstico mediante comando:** Puedes obtener detalles técnicos del error ejecutando este comando en tu terminal:\n    `openssl s_client -connect tudominio.com:443`\n5.  **Limpieza local:** En algunos casos, el error persiste por datos antiguos en el navegador. Intenta **limpiar las cookies y la caché** de tu navegador.\n\n**¿Has realizado algún cambio reciente en la configuración de Nginx/Apache o has renovado el certificado últimamente?** Esto nos ayudaría a identificar si el problema está en la configuración del proxy inverso.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, pone algo de NET::ERR_CERT_DATE_INVALID.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Ese error específico, **`NET::ERR_CERT_DATE_INVALID`**, confirma que el navegador detecta que el certificado SSL de tu sitio ha **expirado** o aún no es válido.\n\nDe acuerdo con nuestra documentación técnica sobre **Problemas con SSL/Certificados**, debes seguir estos pasos para solucionarlo:\n\n1.  **Renovación del Certificado:**\n    Si utilizas **Let's Encrypt**, ejecuta el siguiente comando en tu servidor para forzar la renovación:\n    ```bash\n    certbot renew\n    ```\n    Después de renovarlo, asegúrate de reiniciar tu servidor web (Nginx o Apache) para que cargue el nuevo certificado.\n\n2.  **Verificar la Fecha del Servidor:**\n    Asegúrate de que la fecha y hora de tu servidor sean correctas. Si el reloj del servidor está desfasado, la validación del certificado fallará. Puedes revisar esto en **Panel de Control > Configuración > General** (opciones de zona horaria y formato).\n\n3.  **Comprobar la Cadena de Certificados:**\n    Valida que la cadena completa esté instalada. Puedes usar este comando para ver los detalles de las fechas de validez:\n    ```bash\n    openssl s_client -connect tudominio.com:443 -servername tudominio.com | openssl x509 -noout -dates\n    ```\n\n4.  **Revisar Configuración del Proxy Inverso:**\n    Verifica que en tu configuración de **Nginx o Apache** las rutas a los archivos `.crt` y `.key` sean las correctas y apunten a los archivos actualizados.\n\n**¿Sabes si utilizas Let's Encrypt o un proveedor de certificados externo?** Si es un proveedor externo, deberás descargar el nuevo archivo desde su panel y subirlo manualmente a tu servidor.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es el certificado SSL, creo que se venció ayer y no se renovó solo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que el proceso de renovación automática haya fallado. Para solucionar esto de inmediato y restablecer el acceso a tu página, sigue estos pasos basados en nuestra **Documentación Técnica**:\n\n### 1. Forzar la renovación manual\nSi utilizas **Let's Encrypt** (el proveedor más común para renovaciones automáticas), accede a tu servidor por terminal y ejecuta:\n```bash\ncertbot renew\n```\nEste comando intentará renovar todos los certificados que estén próximos a vencer o ya vencidos.\n\n### 2. Reiniciar el servidor web\nUna vez que el certificado se haya renovado con éxito, es **imprescindible** reiniciar tu servidor para que cargue los nuevos archivos. Dependiendo de lo que uses, ejecuta uno de estos comandos:\n*   **Para Nginx:** `sudo systemctl restart nginx`\n*   **Para Apache:** `sudo systemctl restart apache2`\n\n### 3. Verificar la nueva fecha de validez\nPuedes confirmar que el cambio se aplicó correctamente ejecutando este comando desde la terminal:\n```bash\nopenssl s_client -connect tudominio.com:443 -servername tudominio.com | openssl x509 -noout -dates\n```\nDeberías ver una nueva fecha de expiración en el campo `notAfter`.\n\n### 4. ¿Por qué no se renovó solo? (Prevención)\nPara evitar que esto vuelva a ocurrir, te sugiero revisar:\n*   **Logs de errores:** Revisa `/var/log/producto/network.log` para ver si hubo bloqueos de red durante el intento de renovación.\n*   **Configuración de Nginx/Apache:** Asegúrate de que el puerto **80** esté abierto y no esté bloqueado por un firewall, ya que muchos métodos de validación de certificados lo requieren para confirmar la propiedad del dominio.\n\n**Si después de ejecutar `certbot renew` recibes algún mensaje de error específico, por favor compártelo conmigo para decirte cómo proceder.**",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no me digas lo de siempre.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Si la renovación manual no ha funcionado, el problema suele estar en la **cadena de confianza** o en que el servidor web sigue apuntando a los archivos antiguos.\n\nAquí tienes 3 pasos técnicos específicos para solucionar esto, basados en nuestra documentación de **Problemas con SSL/Certificados**:\n\n### 1. Verificar la ruta de los archivos en el Servidor\nEs común que el certificado se renueve en una carpeta, pero tu servidor web (Nginx o Apache) esté configurado para leer una ruta distinta o una copia antigua.\n*   **Nginx:** Revisa tu archivo de configuración (usualmente en `/etc/nginx/sites-available/`) y busca las líneas `ssl_certificate` y `ssl_certificate_key`.\n*   **Apache:** Busca las líneas `SSLCertificateFile` y `SSLCertificateKeyFile`.\n*   **Acción:** Asegúrate de que apunten a los archivos recién generados (si usas Let's Encrypt, suelen estar en `/etc/letsencrypt/live/[tu-dominio]/`).\n\n### 2. Comprobar la Cadena de Certificados Completa\nEl error `NET::ERR_CERT_DATE_INVALID` también ocurre si el certificado intermedio ha expirado, aunque el tuyo sea nuevo.\n*   **Solución:** Asegúrate de que en tu configuración de Nginx/Apache estés usando el archivo que contiene la cadena completa (usualmente llamado `fullchain.pem` en Let's Encrypt) y no solo el certificado individual (`cert.pem`).\n\n### 3. Limpieza de Caché y Estado SSL Local\nA veces el servidor ya está bien, pero tu navegador o sistema operativo mantienen el \"estado SSL\" antiguo en memoria.\n*   **Navegador:** Intenta acceder desde una **ventana de incógnito** o limpia las cookies y la caché (como se indica en la sección de *Errores de Autenticación*).\n*   **Sistema:** Si usas Windows, puedes ir a *Opciones de Internet > Contenido > Borrar estado SSL*.\n\n### 4. Diagnóstico de Red (Proxy/VPN)\nSi utilizas un **Proxy inverso o una VPN**, el certificado que está fallando podría ser el del proxy y no el de tu servidor de aplicaciones.\n*   **Prueba:** Desactiva cualquier VPN o Proxy y ejecuta:\n    `curl -vI https://tudominio.com`\n    Revisa la línea que dice `start date` y `expire date` en la salida del comando para ver qué certificado está recibiendo realmente el mundo exterior.\n\n**¿Podrías confirmarme si al ejecutar el comando `openssl` que te pasé antes, la fecha que aparece es la nueva o sigue siendo la de ayer?** Esto nos dirá si el problema es el archivo en el servidor o la configuración del servicio web.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Pero cuánto va a tardar esto? Estoy perdiendo clientes por un error vuestro.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración que genera esta situación y el impacto que tiene en tu negocio. Mi objetivo es ayudarte a resolverlo lo antes posible con la información técnica disponible.\n\nRespecto a los tiempos de respuesta y resolución, estos dependen del plan de soporte que tengas contratado:\n\n*   **Plan Enterprise:** Tiempo de primera respuesta de **1 hora** (disponible 24/7).\n*   **Plan Pro:** Tiempo de primera respuesta de **4 horas** (Lunes-Viernes 8:00-20:00 GMT).\n*   **Plan Básico:** Tiempo de primera respuesta de **24 horas** (Lunes-Viernes 9:00-18:00 GMT).\n\nSi ya ejecutaste la renovación y el sistema sigue mostrando el error, es muy probable que el problema no sea el certificado en sí, sino que el servidor web no ha actualizado la información en memoria. Para solucionarlo de inmediato, te sugiero realizar estas dos acciones críticas:\n\n1.  **Reinicio Forzado del Servicio Web:**\n    A veces, un simple `restart` no es suficiente si hay procesos colgados. Intenta detener e iniciar el servicio:\n    *   **Nginx:** `sudo systemctl stop nginx && sudo systemctl start nginx`\n    *   **Apache:** `sudo systemctl stop apache2 && sudo systemctl start apache2`\n\n2.  **Verificación de la Ruta del Certificado (Paso Crucial):**\n    Si renovaste con Let's Encrypt, asegúrate de que tu configuración de Nginx/Apache apunte al archivo **`fullchain.pem`** y no a `cert.pem`. El error `DATE_INVALID` ocurre frecuentemente cuando el certificado intermedio (que está en la cadena completa) no se envía correctamente al navegador.\n    *   Revisa en tu archivo de configuración que la línea sea:\n        `ssl_certificate /etc/letsencrypt/live/[tu-dominio]/fullchain.pem;`\n\n3.  **Caché de Red Externa:**\n    Si utilizas un servicio de terceros como un CDN o un Proxy Inverso externo, es posible que el certificado viejo esté cacheado allí. En ese caso, deberías purgar la caché de ese servicio.\n\n**¿Podrías confirmarme si al entrar desde una ventana de incógnito o desde un dispositivo diferente (como tu móvil con datos, no con el Wi-Fi de la oficina) el error persiste?** Esto nos confirmará si el problema es el servidor o una caché local de red.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dime los pasos para forzar la renovación desde el panel de control ahora mismo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "De acuerdo con la documentación técnica disponible, la renovación de certificados SSL se realiza a través de la **línea de comandos (terminal)** del servidor. Actualmente, el Panel de Control no dispone de un botón específico para \"Forzar renovación de SSL\" de forma gráfica.\n\nSin embargo, para resolverlo de la manera más rápida posible desde la configuración del sistema, estos son los pasos que puedes seguir:\n\n### 1. Verificación en el Panel de Control\nAunque la renovación es técnica, puedes revisar el estado de las integraciones que podrían estar afectando:\n1.  Inicia sesión como **Administrador**.\n2.  Navega a **Panel de Control > Configuración > General**.\n3.  Verifica que la **Zona Horaria** sea la correcta (si el reloj del sistema está mal, la validación del certificado fallará).\n\n### 2. Procedimiento Técnico (Única forma de forzarlo)\nPara forzar la renovación ahora mismo, debes ejecutar estos comandos en la terminal de tu servidor (donde está instalada la aplicación):\n\n1.  **Ejecutar la renovación:**\n    ```bash\n    sudo certbot renew --force-renewal\n    ```\n    *(El flag `--force-renewal` obligará al sistema a generar uno nuevo aunque crea que todavía es válido).*\n\n2.  **Reiniciar el servicio para aplicar cambios:**\n    *   Si usas Nginx: `sudo systemctl restart nginx`\n    *   Si usas Apache: `sudo systemctl restart apache2`\n\n### 3. Si no tienes acceso a la terminal\nSi no tienes acceso técnico para ejecutar comandos, te sugiero lo siguiente:\n*   **Revisar el Plan de Soporte:** Si estás en el **Plan Enterprise**, tienes una **línea directa 24/7** y un **Slack privado** donde un ingeniero puede entrar y hacerlo por ti en menos de 1 hora.\n*   **Abrir un Ticket Urgente:** Ve a la sección de soporte y etiqueta el problema como \"Crítico\" para que sea asignado inmediatamente.\n\n**¿Tienes acceso a la consola del servidor o prefieres que te indique cómo contactar con el equipo técnico según tu plan de soporte?** Si me confirmas tu plan, puedo decirte el tiempo de respuesta esperado.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:49:21.998411"
+}

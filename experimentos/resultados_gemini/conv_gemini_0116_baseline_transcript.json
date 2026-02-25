@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0116",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Paginación de resultados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, tengo un problema con los resultados de la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Siento que estés teniendo inconvenientes con los resultados de la API. Para poder asistirte de manera precisa, ¿podrías darme más detalles sobre lo que está sucediendo?\n\nMientras tanto, aquí te comparto algunos puntos clave de nuestra documentación técnica que suelen estar relacionados con problemas en los resultados:\n\n1.  **Límites de Peticiones (Rate Limiting):**\n    *   Si recibes un error **429**, es posible que hayas excedido tu cuota. Los límites son:\n        *   **Gratis:** 100 req/hora.\n        *   **Básico:** 1,000 req/hora.\n        *   **Pro:** 10,000 req/hora.\n    *   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n2.  **Paginación:**\n    *   Si sientes que faltan datos en la respuesta, recuerda que los endpoints de listado (como `/tickets` o `/users`) utilizan paginación. Puedes controlarla con los parámetros:\n        *   `?page=N` (Número de página).\n        *   `?per_page=M` (Cantidad de resultados por página).\n\n3.  **Filtros y Ordenamiento:**\n    *   Asegúrate de que no haya filtros aplicados que estén limitando los resultados (como `status`, `priority` o `date_range`).\n    *   Puedes ordenar los resultados usando `?sort_by=created_at&order=desc`.\n\n4.  **Autenticación:**\n    *   Verifica que tu token no haya expirado y que el header sea correcto: `Authorization: Bearer <token>`.\n\n¿Te aparece algún código de error específico (como 401, 403, 429 o 500) o los datos simplemente no son los que esperabas?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que solo me devuelve 20 registros y tengo mas de 500 en la base de datos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Esto sucede porque la API utiliza un sistema de **paginación** por defecto para optimizar el rendimiento y la velocidad de respuesta.\n\nPara acceder a todos tus registros (los más de 500 que mencionas), debes utilizar los parámetros de paginación en tu consulta:\n\n1.  **Aumentar el número de registros por página:**\n    Puedes usar el parámetro `per_page` para recibir más resultados en una sola llamada.\n    *   Ejemplo: `GET /tickets?per_page=100` (esto te devolvería 100 registros en lugar de los 20 por defecto).\n\n2.  **Navegar por las páginas:**\n    Para ver los siguientes registros, utiliza el parámetro `page`.\n    *   Página 1: `GET /tickets?page=1&per_page=50`\n    *   Página 2: `GET /tickets?page=2&per_page=50` (aquí verías del registro 51 al 100).\n\n**Resumen de parámetros disponibles:**\n*   `?page=N`: Especifica el número de página que quieres consultar.\n*   `?per_page=M`: Especifica cuántos registros quieres ver por página.\n*   `?sort_by=created_at&order=desc`: Útil para asegurarte de que estás viendo los registros más recientes primero.\n\nSi estás automatizando esto, te recomiendo revisar los headers de respuesta de la API, ya que suelen incluir información sobre el total de páginas disponibles. ¿Necesitas ayuda con la sintaxis de algún endpoint específico como `/tickets` o `/users`?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya se que hay paginacion pero no entiendo como pasar a la siguiente hoja, la documentacion es un desastre.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración cuando la implementación no es clara. Para pasar a la siguiente \"hoja\" o página, simplemente debes incrementar el número en el parámetro `page` de tu URL de consulta.\n\nAquí tienes un ejemplo concreto de cómo navegar por tus 500 registros usando el endpoint de tickets:\n\n1.  **Para ver la primera página (registros 1 al 20):**\n    `GET https://api.ejemplo.com/v1/tickets?page=1&per_page=20`\n\n2.  **Para pasar a la segunda página (registros 21 al 40):**\n    `GET https://api.ejemplo.com/v1/tickets?page=2&per_page=20`\n\n3.  **Para pasar a la tercera página (registros 41 al 60):**\n    `GET https://api.ejemplo.com/v1/tickets?page=3&per_page=20`\n\n**Un consejo para avanzar más rápido:**\nDado que tienes más de 500 registros, puedes aumentar el límite por página para no tener que hacer tantas llamadas. Por ejemplo, si usas `per_page=100`, solo necesitarás 5 o 6 páginas:\n\n*   **Página 1 (1-100):** `?page=1&per_page=100`\n*   **Página 2 (101-200):** `?page=2&per_page=100`\n*   ...y así sucesivamente.\n\n**Recuerda:**\n*   El parámetro `page` es el que te permite \"saltar\" de una hoja a otra.\n*   El parámetro `per_page` define qué tan grande es cada hoja.\n\n¿Estás intentando listar **tickets** o **usuarios**? Si me confirmas cuál, puedo darte la URL exacta que deberías usar en tu código o herramienta de pruebas (como Postman o cURL).",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el endpoint de /v1/orders.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento informarte que, según la documentación técnica que tengo disponible, **no cuento con información específica sobre un endpoint llamado `/v1/orders`**.\n\nLos endpoints principales documentados para nuestra API son:\n*   **Tickets:** `/v1/tickets`\n*   **Usuarios:** `/v1/users`\n\nEs posible que estés buscando información sobre un módulo que no está incluido en mi base de conocimientos actual o que el nombre del endpoint sea distinto. Sin embargo, si el sistema de órdenes sigue el mismo estándar que el resto de nuestra API (como el de tickets y usuarios), la lógica de paginación debería ser exactamente la misma:\n\n1.  **Para la segunda página:** `GET /v1/orders?page=2&per_page=20`\n2.  **Para la tercera página:** `GET /v1/orders?page=3&per_page=20`\n\nSi estás intentando gestionar pedidos relacionados con alguna de nuestras integraciones (como **Salesforce**, **Jira** o **GitHub**), por favor dímelo para ver si puedo orientarte mejor con la información que tengo sobre esos sistemas.\n\n¿Podrías verificar si el endpoint que necesitas es realmente `/v1/tickets`? Si es así, puedo darte todos los detalles sobre sus filtros y parámetros.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y me sigue dando los mismos 20 primeros, me estoy cabreando ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si al cambiar el parámetro `page=2` sigues recibiendo exactamente los mismos 20 registros que en la primera página, es muy probable que el servidor no esté procesando los parámetros de tu consulta o estés recibiendo una respuesta cacheada.\n\nAquí tienes los pasos técnicos para solucionar esto de inmediato:\n\n### 1. Verifica la sintaxis de la URL\nAsegúrate de que estás usando el signo `?` para el primer parámetro y `&` para los siguientes. Si usas mal los separadores, la API ignorará todo lo que venga después.\n*   **Correcto:** `https://api.ejemplo.com/v1/tickets?page=2&per_page=20`\n*   **Incorrecto:** `https://api.ejemplo.com/v1/tickets?page=2?per_page=20` o `.../tickets&page=2`\n\n### 2. Limpia la Caché del Sistema\nEs posible que estés viendo una versión guardada de la primera consulta.\n*   **Desde la terminal:** Ejecuta el comando `cache-clear`.\n*   **Desde el Panel de Control:** Ve a **Configuración > Sistema > Limpiar Caché**.\n*   **En tu cliente (Postman/Navegador):** Intenta realizar la petición en una ventana de incógnito o limpia las cookies/caché del navegador.\n\n### 3. Prueba con un comando cURL (Diagnóstico directo)\nPara descartar problemas en tu código o herramienta actual, intenta ejecutar esto en tu terminal (sustituyendo tu token):\n```bash\ncurl -v \"https://api.ejemplo.com/v1/tickets?page=2&per_page=20\" -H \"Authorization: Bearer <TU_TOKEN>\"\n```\n*Si el comando cURL te devuelve datos distintos, el problema está en cómo tu aplicación construye la URL.*\n\n### 4. Nota sobre el endpoint `/v1/orders`\nComo te mencioné anteriormente, **el endpoint `/v1/orders` no aparece en mi documentación técnica oficial**. Los únicos endpoints de listado que tengo confirmados son:\n*   `GET /v1/tickets`\n*   `GET /v1/users`\n\nSi estás usando `/v1/orders` y la paginación no funciona, es posible que ese endpoint específico no soporte los parámetros `page` y `per_page` de la misma manera que los tickets. **Te sugiero probar con `/v1/tickets`** para confirmar si el problema es general del sistema o solo de ese endpoint de órdenes.\n\n¿Podrías intentar la prueba con el comando cURL o con el endpoint de `/v1/tickets` y decirme si el resultado cambia?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me funciona el parametro page, me da error 400 cada vez que lo intento.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Un error **400 (Bad Request)** significa que el servidor no puede procesar la solicitud porque hay algo incorrecto en la forma en que se enviaron los parámetros.\n\nSi estás recibiendo este error específicamente al añadir el parámetro `page`, estas son las causas más probables según nuestra documentación técnica:\n\n### 1. Valor del parámetro no válido\nEl parámetro `page` debe ser un **número entero positivo**. El error 400 aparecerá si:\n*   Estás usando `page=0` (la paginación suele empezar en 1).\n*   Estás usando letras o símbolos (ej. `page=dos` o `page=2.5`).\n*   El valor está vacío (ej. `page=`).\n\n### 2. Error en la estructura de la URL\nAsegúrate de que la URL esté bien formada. Si es el único parámetro, debe ir después de un signo de interrogación `?`. Si hay más, se separan con `&`.\n*   **Correcto:** `/v1/tickets?page=2`\n*   **Correcto:** `/v1/tickets?page=2&per_page=20`\n*   **Incorrecto:** `/v1/tickets&page=2` (falta el `?`)\n\n### 3. El endpoint no soporta paginación\nComo te mencioné anteriormente, **el endpoint `/v1/orders` no está en nuestra documentación oficial**. Es muy probable que, si ese endpoint existe en tu entorno, no esté configurado para aceptar los parámetros `page` o `per_page`, y por eso el servidor responde con un error 400 al recibirlos.\n\n**Para salir de dudas, te pido que hagas esta prueba rápida:**\nIntenta hacer la petición al endpoint que **sí está documentado** y que sabemos que soporta paginación:\n`GET https://api.ejemplo.com/v1/tickets?page=1`\n\n*   **Si esta petición funciona:** El problema es que el endpoint `/v1/orders` no admite paginación o usa parámetros diferentes.\n*   **Si esta petición también da error 400:** Por favor, revisa si estás enviando algún otro header o parámetro mal formado.\n\n¿Podrías confirmar si el error persiste incluso usando el endpoint de `/v1/tickets`?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error **400 (Bad Request)** persiste incluso intentando con el endpoint de `/v1/tickets`, el problema no es el parámetro `page` en sí, sino la estructura general de la petición que estás enviando.\n\nPara resolver esto de forma definitiva, por favor verifica estos 4 puntos críticos:\n\n### 1. El Método HTTP\nAsegúrate de que estás usando el método **GET**.\n*   Si intentas usar `POST`, `PATCH` o `DELETE` con parámetros de paginación en la URL, el servidor podría devolver un error 400.\n*   **Correcto:** `GET /v1/tickets?page=1`\n\n### 2. Formato del Header de Autorización\nUn error común que genera el 400 es un header mal formado. Debe ser exactamente así:\n*   **Key:** `Authorization`\n*   **Value:** `Bearer <tu_token_aquí>` (asegúrate de que haya un espacio entre 'Bearer' y el token).\n\n### 3. Caracteres Invisibles o Espacios\nSi estás copiando y pegando la URL, a veces se incluyen espacios al final o caracteres no válidos.\n*   Asegúrate de que no haya espacios antes o después del signo `?` o `=`.\n*   **Ejemplo limpio:** `https://api.ejemplo.com/v1/tickets?page=2&per_page=20`\n\n### 4. Prueba de Fuego (cURL)\nPara descartar que el problema sea tu herramienta (Postman, código, etc.), copia y pega este comando en tu terminal (sustituyendo `<TU_TOKEN>`):\n\n```bash\ncurl -X GET \"https://api.ejemplo.com/v1/tickets?page=1&per_page=10\" \\\n     -H \"Authorization: Bearer <TU_TOKEN>\" \\\n     -v\n```\n\n**¿Qué nos dirá el resultado?**\n*   **Si el cURL funciona:** El problema está en la configuración de tu cliente de API (headers ocultos, método incorrecto, etc.).\n*   **Si el cURL también da error 400:** Entonces el problema está en el servidor o en el token. En ese caso, te sugiero revisar los logs del sistema si tienes acceso: `/var/log/producto/network.log`.\n\n**Nota importante sobre `/v1/orders`:**\nInsisto en que **ese endpoint no existe en nuestra documentación oficial**. Si estás forzando la paginación en un endpoint que no la soporta (o que no existe), el servidor siempre te devolverá un error 400 o 404. Por favor, haz la prueba únicamente con `/v1/tickets` para confirmar si el sistema de paginación global está funcionando.\n\n¿Qué resultado te da el comando cURL?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "A ver, dime de una vez el formato exacto del query string para que esto funcione.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "El formato exacto y obligatorio para que el query string funcione en nuestra API es el siguiente:\n\n### Estructura base:\n`URL_DEL_ENDPOINT?page=VALOR&per_page=VALOR`\n\n### Reglas de oro:\n1.  **El primer parámetro** siempre empieza con un signo de interrogación **`?`**.\n2.  **Los parámetros siguientes** se unen con el símbolo ampersand **`&`**.\n3.  **Sin espacios:** No debe haber espacios en ninguna parte de la cadena.\n4.  **Valores numéricos:** Tanto `page` como `per_page` deben ser números enteros positivos.\n\n---\n\n### Ejemplos concretos (Copia y pega):\n\n*   **Para ver la página 2 (con los 20 registros por defecto):**\n    `https://api.ejemplo.com/v1/tickets?page=2`\n\n*   **Para ver la página 2, pero mostrando 50 registros por página:**\n    `https://api.ejemplo.com/v1/tickets?page=2&per_page=50`\n\n*   **Para ver la página 5, con 100 registros por página y ordenados por fecha:**\n    `https://api.ejemplo.com/v1/tickets?page=5&per_page=100&sort_by=created_at&order=desc`\n\n---\n\n### ¿Por qué te puede estar dando error 400?\nSi copias este formato y sigue fallando, revisa esto:\n*   **¿Estás usando `/v1/orders`?** Como te mencioné, ese endpoint **no está documentado**. Si el sistema no lo reconoce o no admite paginación en esa ruta específica, te dará error 400 siempre. **Prueba con `/v1/tickets`** para confirmar que tu formato es correcto.\n*   **¿El número de página es 0?** El sistema solo acepta `page=1` o superior.\n*   **¿Hay un espacio al final?** A veces, al copiar la URL en herramientas como Postman, se cuela un espacio al final que rompe la petición.\n\n**Prueba ahora mismo con esta URL exacta:**\n`https://api.ejemplo.com/v1/tickets?page=1&per_page=10`\n\nSi esta URL te devuelve los primeros 10 tickets, entonces el formato está bien y el problema es el endpoint de \"orders\" que estás intentando usar.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:13:00.109252"
+}

@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0074",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar integración con Slack",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si lo deseas, puedo asistirte con:\n*   Configuración inicial de tu cuenta y onboarding.\n*   Información sobre el sistema de tickets (estados, asignaciones o detalles técnicos).\n*   Guías de instalación (Python, Docker, bases de datos).\n*   Uso de la API e integraciones (Slack, Jira, GitHub).\n*   Solución de problemas técnicos (errores 500, lentitud, conexión).\n\nQuedo atento a tu consulta.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero configurar la integración con Slack pero no sé por dónde empezar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la integración con **Slack**, puedes seguir estos pasos detallados basados en nuestra documentación técnica:\n\n1.  **Preparación en Slack:**\n    *   Ve a [api.slack.com](https://api.slack.com) y crea una nueva **Slack App**.\n    *   Obtén el **OAuth token** generado para tu aplicación.\n\n2.  **Configuración en nuestra plataforma:**\n    *   Inicia sesión y navega al **Panel de Control**.\n    *   Ve a la sección de **Integraciones** > **Slack**.\n    *   Introduce el OAuth token obtenido en el paso anterior.\n\n3.  **Personalización de notificaciones:**\n    *   Selecciona los canales específicos de Slack donde deseas recibir las alertas.\n    *   Configura los eventos que activarán notificaciones (por ejemplo: nuevo ticket, actualizaciones o menciones).\n\n4.  **Uso de comandos:**\n    Una vez activa, tu equipo podrá interactuar directamente desde Slack usando los siguientes comandos:\n    *   `/ticket`: Para interactuar con tickets.\n    *   `/status`: Para consultar estados.\n    *   `/assign`: Para asignar tickets a miembros del equipo.\n\n**Nota:** Si necesitas notificaciones más granulares (inmediatas, resúmenes diarios o semanales), puedes ajustarlas también desde la **Configuración de Notificaciones** en el Panel de Control.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No veo esa opción en el menú de configuración.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ver y gestionar la sección de **Integraciones** y configurar **Slack**, es necesario contar con el rol de **Administrador (Admin)**.\n\nSegún nuestro sistema de permisos y roles:\n*   **Admin:** Tiene acceso completo a la configuración, gestión de usuarios, facturación e **integraciones/webhooks**.\n*   **Manager, Agent y Viewer:** Tienen restricciones en el acceso a la configuración global del sistema.\n\n**Pasos para solucionar esto:**\n1.  **Verifica tu rol:** Asegúrate de haber iniciado sesión con una cuenta que tenga permisos de Administrador.\n2.  **Ruta de acceso:** Una vez logueado como Admin, la ruta exacta es: **Panel de Control > Configuración > Integraciones > Slack**.\n3.  **Si eres Manager o Agente:** Deberás solicitar a un Administrador de tu organización que realice la configuración o que eleve tus permisos de manera temporal o permanente a través de **Configuración > Usuarios**.\n\n¿Deseas que revise si hay algún otro requisito técnico para la integración una vez que tengas el acceso?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya entré ahí, pero ahora me pide un Client ID y no sé de dónde sacarlo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para obtener el **Client ID** y completar la integración, debes obtenerlo directamente desde el panel de control de tu aplicación en Slack. Sigue estos pasos:\n\n1.  **Accede a Slack API:** Ve al sitio donde creaste tu aplicación: [api.slack.com/apps](https://api.slack.com/apps).\n2.  **Selecciona tu App:** Haz clic en el nombre de la aplicación que creaste para esta integración.\n3.  **Basic Information:** En el menú lateral izquierdo, selecciona **\"Basic Information\"**.\n4.  **App Credentials:** Desplázate hacia abajo hasta la sección llamada **\"App Credentials\"**. Allí encontrarás los campos:\n    *   **App ID**\n    *   **Client ID** (el que necesitas copiar)\n    *   **Client Secret**\n\n**Importante:**\n*   Copia el **Client ID** y pégalo en el campo correspondiente en nuestro Panel de Control (Integraciones > Slack).\n*   Recuerda que también necesitarás el **OAuth Token** que mencionamos anteriormente para que la comunicación entre ambas plataformas sea exitosa.\n\nUna vez que guardes estos datos, podrás seleccionar los canales de Slack para las notificaciones y empezar a usar los comandos `/ticket`, `/status` y `/assign`.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿En la consola de Slack? Espera que miro...",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Exacto, en la consola de **Slack API** ([api.slack.com/apps](https://api.slack.com/apps)).\n\nUna vez que selecciones tu aplicación, busca la sección **\"Basic Information\"** en el menú de la izquierda. Desliza hacia abajo hasta que veas el apartado **\"App Credentials\"**. Ahí es donde verás el **Client ID** (una cadena de números y letras).\n\n**Un consejo adicional:**\nMientras estás ahí, asegúrate también de copiar el **Client Secret** si el sistema te lo solicita, ya que ambos suelen ser necesarios para establecer el \"apretón de manos\" (OAuth) entre las dos plataformas.\n\nAvísame cuando los tengas o si encuentras alguna dificultad en esa pantalla.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo tengo, pero me da un error de redirección al guardar.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Ese error de redirección suele ocurrir cuando la **Redirect URL** (URL de redireccionamiento) no está configurada correctamente en el panel de Slack. Para que la autenticación OAuth funcione, Slack necesita saber a qué dirección segura debe enviar la confirmación.\n\nSigue estos pasos en la consola de Slack ([api.slack.com/apps](https://api.slack.com/apps)):\n\n1.  En el menú lateral izquierdo de tu aplicación, busca la sección **OAuth & Permissions**.\n2.  Busca el apartado llamado **Redirect URLs**.\n3.  Haz clic en **\"Add New Redirect URL\"**.\n4.  Ingresa la URL de tu instancia (generalmente es `https://app.ejemplo.com/auth/slack/callback` o la URL que te indique nuestro panel de configuración bajo el campo de Client ID).\n5.  **IMPORTANTE:** Haz clic en **\"Add\"** y luego en **\"Save URLs\"** (es un error común olvidar guardar este paso).\n\n**Otras verificaciones rápidas:**\n*   **HTTPS:** Asegúrate de que la URL empiece con `https://`, ya que Slack no permite redirecciones inseguras (HTTP) para aplicaciones en producción.\n*   **Whitelist:** Verifica que tu dominio esté en la lista de `ALLOWED_HOSTS` en las variables de entorno de tu instalación, si estás gestionando el servidor.\n\nIntenta guardar nuevamente en nuestro panel después de actualizar esto en Slack. ¿Te sigue apareciendo el mismo error?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿El Redirect URL? No lo puse, ¿cuál es?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "La **Redirect URL** (URL de redireccionamiento) es indispensable para que Slack se comunique de forma segura con nuestra plataforma.\n\nDebes ingresar la siguiente URL en la sección **OAuth & Permissions** de tu aplicación en Slack:\n\n*   **`https://app.ejemplo.com/auth/slack/callback`**\n\n**Pasos para aplicarla:**\n1.  En la consola de Slack ([api.slack.com/apps](https://api.slack.com/apps)), ve a **OAuth & Permissions**.\n2.  Busca el botón **\"Add New Redirect URL\"**.\n3.  Pega la URL de arriba: `https://app.ejemplo.com/auth/slack/callback`.\n4.  Haz clic en **Add** y, muy importante, haz clic en **Save URLs** al final de esa sección.\n\n**Nota técnica:** Si estás utilizando una instalación personalizada o un dominio propio, asegúrate de que el dominio coincida con el que configuraste en la variable de entorno `ALLOWED_HOSTS` de tu servidor. \n\nUna vez guardado en Slack, intenta completar el proceso nuevamente desde nuestro panel de **Integraciones > Slack**. Debería dejarte guardar sin errores de redirección ahora.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya parece que conectó. ¿Cómo sé si está funcionando bien?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Para confirmar que la integración con **Slack** está funcionando correctamente, puedes realizar las siguientes pruebas de verificación:\n\n1.  **Enviar un Evento de Prueba:**\n    *   Ve a **Panel de Control > Integraciones > Webhooks**.\n    *   Selecciona el webhook de Slack que acabas de configurar.\n    *   Haz clic en el botón **\"Enviar Evento de Prueba\"**. Deberías recibir una notificación inmediata en el canal de Slack que seleccionaste.\n\n2.  **Probar Comandos en Slack:**\n    Entra a cualquier canal donde hayas instalado la App y escribe uno de los siguientes comandos:\n    *   `/status`: Debería devolverte un resumen del estado del sistema o de tus tickets.\n    *   `/ticket`: Para verificar que la interfaz de creación/consulta se despliega correctamente.\n\n3.  **Verificar Logs de Entrega:**\n    *   En la sección de Webhooks, puedes revisar los **\"Logs de deliveries\"**. El sistema guarda un registro de los últimos 30 días. Si ves estados en verde o exitosos, la comunicación es correcta.\n\n4.  **Prueba de Ticket Real:**\n    *   Crea un ticket de prueba en nuestra plataforma (puedes asignártelo a ti mismo).\n    *   Si configuraste la notificación de \"nuevo ticket\", deberías ver el aviso en Slack al instante.\n\n**Dato adicional:** Recuerda que si el envío falla, el sistema tiene un **retry automático** de 3 veces con *exponential backoff* (reintenta a 1 min, 5 min y 15 min). Los encabezados de estas notificaciones incluyen siempre la firma `X-Webhook-Signature` para garantizar la seguridad.\n\n¿Pudiste ver el mensaje de prueba en Slack?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:13:52.355284"
+}

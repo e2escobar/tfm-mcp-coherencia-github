@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0219",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, buenas tardes. ¿En qué puedo ayudarte hoy?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me acabo de registrar y me piden que haga un ticket de prueba.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece que estoy teniendo dificultades técnicas para acceder a las herramientas necesarias. Sin embargo, puedo ayudarte manualmente con el proceso de creación de un ticket de prueba. ¿Podrías indicarme:\n\n1. ¿Qué plataforma o servicio está utilizando?\n2. ¿Qué tipo de ticket necesita crear (soporte técnico, solicitud de acceso, etc)?\n3. ¿Tiene algún número de referencia o código de registro?\n\nCon esta información, puedo guiarte paso a paso para crear el ticket correctamente.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo se supone que hago eso? No veo ningún botón claro.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración. Para ayudarte mejor, ¿podrías responder a estas preguntas?\n\n1. ¿Qué plataforma o servicio está utilizando? (Ej: Slack, Jira, GitHub, etc)\n2. ¿Qué tipo de ticket necesita crear? (Soporte técnico, solicitud de acceso, configuración, etc)\n3. ¿Ves algún menú de \"Soporte\", \"Ayuda\" o \"Tickets\" en la interfaz?\n\nCon esta información, te puedo mostrar exactamente dónde buscar el botón y cómo completar el proceso.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale. ¿Y qué le pongo de título?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para crear un título claro y útil para tu ticket de prueba, sigue este formato:\n\n**\"[Tipo de problema] - [Breve descripción del asunto]\"**\n\nEjemplos:\n- \"Prueba - Verificación de configuración inicial\"\n- \"Soporte - No aparece el botón de creación de tickets\"\n- \"Test - Comprobación de integración con [nombre del servicio]\"\n\n¿Tienes algún detalle específico que quieras incluir en el título? Por ejemplo, si estás reportando un problema técnico, puedes mencionar el servicio o producto afectado. Si es un ticket de prueba genérico, simplemente indica \"Test\" o \"Prueba\" como prefijo. \n\n¿Te gustaría que te ayude a redactar uno basado en tu situación?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es solo para el onboarding, para probar que todo funcione.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Aunque no pude acceder a guías específicas, te propongo un título claro para tu ticket de prueba:\n\n**\"Test - Verificación de Onboarding\"**  \no  \n**\"Prueba - Comprobación del proceso de inicio\"**\n\nEste título indica que es un ticket de prueba y su propósito. Si necesitas personalizarlo más (por ejemplo, incluir un servicio específico o equipo), dime los detalles y te ayudo a ajustarlo. ¿Quieres crear el ticket ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, gracias por confirmar que ya lo hiciste. Si necesitas ayuda con algo más durante el onboarding o tienes preguntas sobre el proceso, no dudes en decírmelo. ¡Estoy aquí para ayudarte! 😊",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Ahora tengo que esperar a que alguien responda o qué sigue?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no pude acceder a información específica sobre el proceso de onboarding en este momento. Sin embargo, en general, después de crear un ticket de prueba:\n\n1. **Espera la confirmación**: El sistema podría enviar un mensaje de confirmación a tu correo o dentro de la plataforma.\n2. **Revisa el estado del ticket**: Si tienes el ID del ticket (por ejemplo, TKT-123), puedes consultar su estado mediante el botón \"Ver estado del ticket\" (si está disponible).\n3. **Soporte técnico**: Si no hay respuesta en 24-48 horas, contacta al equipo de soporte directamente para asegurarte de que se procesó correctamente.\n\n¿Tienes el ID de tu ticket? Si me lo compartes, puedo ayudarte a verificar su estado (si es posible).",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T21:26:00.073249"
+}

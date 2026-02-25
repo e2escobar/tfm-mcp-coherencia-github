@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0030",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar tema oscuro en interfaz",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo una duda con la configuración de la pantalla.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a personalizar la visualización de tu interfaz. De acuerdo con nuestra documentación, tienes varias opciones para ajustar la pantalla a tu gusto:\n\n*   **Temas:** Puedes elegir entre los modos Claro, Oscuro o de Alto Contraste.\n*   **Layout (Diseño):** Dispones de tres estilos de densidad de información: Compacto, Cómodo o Espacioso.\n*   **Panel Lateral:** Puedes configurarlo como Fijo, Colapsable u Oculto para ganar más espacio de trabajo.\n*   **Widgets:** El panel principal permite configurar widgets según tus necesidades.\n\nPara realizar estos cambios, ve a la sección de **Personalización de Interfaz** dentro de la configuración de tu usuario u organización.\n\n¿Deseas que te ayude con algún ajuste específico de estos o tienes alguna otra duda sobre la interfaz?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me molesta mucho el brillo blanco, ¿cómo le hago para que no se vea así?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para reducir el brillo blanco de la interfaz, la mejor opción es activar el **Tema oscuro**.\n\nPuedes realizar este ajuste siguiendo estos pasos:\n\n1. Inicia sesión en tu cuenta.\n2. Ve a las opciones de **Personalización de Interfaz** (dentro de la configuración de tu usuario).\n3. En la sección de **Temas**, selecciona la opción **Oscuro**.\n\nSi necesitas una visibilidad aún más específica debido a la sensibilidad al brillo, también tienes disponible el tema de **Alto contraste** en ese mismo menú.\n\n¿Te gustaría que te ayude con alguna otra configuración de la interfaz, como el diseño del panel o los widgets?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, quiero el tema oscuro pero no lo encuentro por ninguna parte.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para activar el **Tema oscuro**, debes seguir estos pasos específicos dentro de la plataforma:\n\n1.  **Inicia sesión** con tu cuenta de usuario.\n2.  Haz clic en tu **Perfil** o accede directamente a la **Configuración**.\n3.  Busca la sección de **Personalización de Interfaz**.\n4.  Dentro del apartado de **Temas**, verás tres opciones: Claro, **Oscuro** y Alto contraste. Selecciona \"Oscuro\".\n\n**Nota importante:** Si eres un administrador y deseas cambiar esto para toda la organización, debes navegar a **Panel de Control > Configuración > General**, aunque generalmente la personalización de interfaz se puede realizar por usuario individual para que cada quien elija su preferencia.\n\nSi después de seguir estos pasos sigues sin ver la opción, por favor confírmame si tienes un rol de **Admin**, **Manager**, **Agent** o **Viewer**, para verificar si tienes los permisos necesarios para acceder a ese menú de configuración.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en los ajustes generales y no me sale nada de apariencia.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no lo encuentres en los ajustes generales de la organización porque esa sección está más enfocada a parámetros globales (como el idioma o la zona horaria).\n\nPara cambiar al **Tema oscuro**, debes buscar específicamente en tu configuración personal de usuario. Sigue estos pasos:\n\n1.  Haz clic en tu **Perfil** (usualmente en la esquina superior o en el menú lateral).\n2.  Busca la opción **Personalización de Interfaz** (esta es distinta a la \"Configuración General\").\n3.  Allí encontrarás el apartado de **Temas**, donde podrás seleccionar el modo **Oscuro**.\n\nSi aun así no te aparece la opción, podría deberse a tu **Rol de Usuario**:\n*   Los roles **Admin, Manager y Agent** tienen acceso a la operación y configuración básica/avanzada.\n*   El rol **Viewer** es de solo lectura, aunque generalmente debería permitirte cambiar tu propio tema visual.\n\n¿Podrías confirmarme si ves alguna opción que diga \"Perfil\" o \"Preferencias de Usuario\" en tu menú principal? Allí es donde suele residir la configuración de apariencia individual.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "A ver, espera que estoy mirando...",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Claro, tómate tu tiempo. \n\nRecuerda que la opción que buscas se llama específicamente **\"Personalización de Interfaz\"**. Una vez que la encuentres, ahí dentro verás la sección de **\"Temas\"** donde podrás elegir el modo **Oscuro**.\n\nSi logras entrar, también podrás aprovechar para ajustar el **Layout** (Compacto, Cómodo o Espacioso) si quieres que la información se vea más organizada.\n\nAvísame en cuanto lo encuentres o si necesitas que te guíe con algún otro paso. Quedo a la espera.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me sale ese botón, ¿seguro que es en la última versión?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, la **Personalización de Interfaz** es una característica estándar en la documentación actual. Sin embargo, si no visualizas la opción, es posible que se deba a una de las siguientes razones relacionadas con la versión o tu rol:\n\n1.  **Versión del Sistema:** Si estás en una versión muy antigua (anterior a la **v2.0**), la arquitectura era distinta. A partir de la **v2.0** se introdujeron cambios importantes y en la **v3.0** se requiere Python 3.10+. Puedes verificar tu versión en el pie de página o en el panel de administración.\n2.  **Permisos de Rol:** Aunque los temas suelen ser para todos, si tienes un rol de **Viewer (Solo lectura)**, tus permisos de modificación están limitados. Los roles con más acceso a configuraciones son **Admin** y **Manager**.\n3.  **Ruta de Acceso:** Asegúrate de no estar buscando en \"Configuración General\" (donde solo verás Idioma, Zona Horaria y Formato de fecha). La ruta correcta para el tema es:\n    *   **Tu Perfil > Personalización de Interfaz > Temas.**\n\nSi confirmas que estás en la última versión y aun así no aparece, ¿podrías decirme qué opciones ves al hacer clic en tu nombre de usuario o perfil? Así podré orientarte mejor.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo vi, estaba escondido en el submenú.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Me alegra que hayas podido encontrarlo. El submenú de **Personalización de Interfaz** es donde reside toda la configuración visual.\n\nAhora que ya tienes el **Tema oscuro** activado para descansar la vista, recuerda que en esa misma sección puedes ajustar otras opciones si lo deseas:\n\n*   **Layout:** Si sientes que hay demasiada información de golpe, puedes cambiarlo a **\"Espacioso\"**.\n*   **Panel lateral:** Puedes ponerlo como **\"Colapsable\"** para tener más área de trabajo libre.\n\n¿Hay algo más en lo que pueda ayudarte con la configuración de tu cuenta o con algún ticket de soporte?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya cambió. ¿Esto se queda así siempre o tengo que volver a ponerlo si cierro sesión?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Se queda guardado de forma permanente en tu perfil. No tendrás que volver a configurarlo cada vez que inicies sesión.\n\nSegún la documentación de **Configuración por usuario y por organización**, tus preferencias de personalización (como el tema oscuro, el layout y la configuración del panel lateral) se vinculan directamente a tu cuenta. \n\nIncluso si accedes desde un navegador diferente o desde la aplicación móvil, el sistema mantendrá el **Tema oscuro** activo hasta que tú decidas cambiarlo manualmente.\n\n¿Te gustaría ajustar algo más de tu perfil, como las **Preferencias de Notificaciones** o la **Seguridad (2FA)**?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:47:44.151779"
+}

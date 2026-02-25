@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0014",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar webhooks",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Buenas tardes! ¿En qué puedo ayudarte hoy?\n\nSi tienes alguna duda sobre la configuración de tu cuenta, necesitas soporte técnico con algún error, o quieres consultar el estado de un ticket, estoy aquí para asistirte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Necesito configurar los webhooks porque no me están llegando las alertas.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar correctamente los webhooks y solucionar el problema de las alertas que no estás recibiendo, sigue estos pasos basados en nuestra documentación técnica:\n\n### 1. Proceso de Configuración\nPara asegurar que el webhook esté bien establecido, dirígete al panel de administración y sigue esta ruta:\n1. Ve a **Panel** > **Integraciones** > **Webhooks** > **Nuevo**.\n2. **URL de destino:** Asegúrate de que la URL sea **HTTPS** (obligatorio por seguridad).\n3. **Selección de eventos:** Verifica que hayas marcado los eventos específicos que necesitas (ej. `ticket.created`, `alert.triggered`).\n4. **Validación:** Si usas un *Secret* para validar la firma HMAC, confirma que coincida en tu servidor de destino.\n\n### 2. Diagnóstico: ¿Por qué no llegan las alertas?\nSi la configuración parece correcta pero sigues sin recibir datos, revisa lo siguiente:\n\n*   **Prueba de Envío:** Utiliza el botón **\"Enviar Evento de Prueba\"** en la configuración del webhook. Esto te confirmará si el problema es de red o de configuración de eventos.\n*   **Reintentos Automáticos:** El sistema realiza hasta 3 reintentos automáticos (a los 1, 5 y 15 minutos). Si tu servidor devuelve un error (4xx o 5xx), el envío fallará.\n*   **Logs de Entrega:** Puedes revisar los logs de \"Deliveries\" en la misma sección de Webhooks (disponibles por 30 días) para ver el código de respuesta HTTP que devolvió tu servidor.\n*   **Headers:** Verifica que tu servidor acepte los headers `X-Webhook-Signature` y `X-Event-Type`.\n\n**¿Has podido realizar una prueba de envío desde el panel o te aparece algún código de error específico en los logs?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "En el panel de desarrollador, donde dice Webhooks.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entendido, si te encuentras específicamente en el **Panel de Desarrollador** dentro de la sección de **Webhooks**, aquí tienes los pasos precisos y las razones técnicas por las cuales las alertas podrían no estar llegando:\n\n### Pasos para la configuración en el Panel de Desarrollador:\n1.  **Registro del Endpoint:** Haz clic en \"Añadir Endpoint\" o \"Nuevo Webhook\".\n2.  **URL de Destino:** Debe ser una URL accesible públicamente y **obligatoriamente HTTPS**. Si estás probando localmente, asegúrate de usar un túnel (como ngrok).\n3.  **Selección de Eventos:** Para recibir alertas, asegúrate de haber marcado los eventos correctos. Los más comunes son:\n    *   `alert.triggered` o `incident.opened` (para alertas de sistema).\n    *   `ticket.created` / `ticket.updated` (si tus alertas dependen de tickets).\n4.  **Secreto de Firma (Secret):** El sistema generará un *Secret*. Cópialo; lo necesitarás en tu código para validar el header `X-Webhook-Signature` mediante HMAC-SHA256.\n\n### ¿Por qué no te llegan las alertas? (Checklist de Troubleshooting)\nSegún nuestra base de conocimientos, estas son las causas más frecuentes:\n\n*   **Fallo de SSL/TLS:** Si tu servidor tiene un certificado SSL inválido o autofirmado, el sistema cancelará el envío por seguridad.\n*   **Código de Respuesta HTTP:** El sistema espera un **HTTP 200 OK** o **204 No Content**. Si tu servidor responde con un 3xx (redirección), 4xx o 5xx, se considerará un fallo.\n*   **Timeout:** Tu servidor debe responder en menos de **10 segundos**. Si tarda más, la conexión se cierra.\n*   **Filtro de IP:** Asegúrate de que tu firewall no esté bloqueando nuestras IPs de salida (puedes consultar el listado de IPs permitidas en la sección de seguridad del panel).\n*   **Logs de Entrega:** En el mismo Panel de Desarrollador, busca la pestaña **\"Deliveries\"** o **\"Logs\"**. Ahí verás exactamente qué error está devolviendo tu servidor (ej. `500 Internal Server Error` o `Connection Refused`).\n\n**Recomendación:** Utiliza el botón **\"Test Webhook\"** o **\"Enviar evento de prueba\"** que aparece al final de la configuración. Si el test falla, el panel te mostrará el mensaje de error exacto que recibió nuestro sistema.\n\n¿Te aparece algún código de error específico en la pestaña de Logs o Deliveries?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya puse la URL de mi endpoint pero me sale un error al intentar guardar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver el error al guardar la URL de tu endpoint, ¿podrías confirmarme si te aparece algún mensaje o código específico (por ejemplo: *\"Invalid URL\"*, *\"SSL Verification Failed\"*, o un error *500*)?\n\nBasado en la documentación técnica de resolución de problemas, las causas más comunes por las que el panel rechaza una URL al intentar guardarla son:\n\n1.  **Protocolo No Soportado:** El sistema solo permite URLs con **HTTPS**. Si estás intentando usar `http://`, el panel no te dejará guardar por motivos de seguridad.\n2.  **Certificado SSL Inválido:** El servidor realiza una comprobación rápida. Si el certificado de tu endpoint está expirado, es autofirmado o no tiene la cadena de confianza completa, el guardado fallará.\n3.  **URL No Alcanzable (Timeout):** El panel intenta validar que el dominio existe y responde. Si tu servidor tiene un firewall que bloquea nuestras IPs o si el DNS aún no ha propagado, se producirá un error de conexión.\n4.  **Error de Formato:** Asegúrate de que no haya espacios en blanco al inicio o al final de la URL, y que el dominio esté correctamente escrito (ej. `https://tusitio.com/webhook`).\n\n**Acciones recomendadas para diagnosticar:**\n*   **Prueba con una herramienta externa:** Intenta pegar tu URL en [Webhook.site](https://webhook.site) o usar `curl -v https://tu-endpoint.com` para verificar que el SSL sea válido.\n*   **Verifica el Firewall:** Asegúrate de que tu servidor acepte peticiones entrantes en el puerto 443.\n\nSi me indicas el texto exacto del error que te muestra el panel, podré darte la solución específica.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dice Error 400 Bad Request, pero la URL funciona bien en mi navegador.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El error **400 Bad Request** al intentar guardar la URL de un webhook (especialmente cuando la URL sí carga en tu navegador) suele indicar que el sistema de validación del panel de desarrollador ha encontrado un problema técnico con la estructura o la respuesta inicial del endpoint.\n\nAquí te detallo las razones más probables según nuestros protocolos de integración:\n\n### 1. El endpoint no responde con un código de éxito a la validación inicial\nCuando guardas la URL, nuestro sistema envía una petición de prueba (usualmente un `POST` vacío o un `GET` de verificación). Si tu servidor:\n*   Requiere autenticación previa (como un login o un token que no estás enviando en los headers).\n*   Responde con algo que no sea **HTTP 200 OK** (por ejemplo, si tu código espera datos específicos y al no recibirlos devuelve un error).\n*   **Solución:** Asegúrate de que tu endpoint acepte peticiones `POST` y devuelva un `200 OK` incluso si el cuerpo del mensaje está vacío.\n\n### 2. Problemas con el Certificado SSL (Muy común)\nAunque el navegador te permita entrar, el sistema de webhooks es mucho más estricto:\n*   **Certificados Intermedios:** Si a tu servidor le falta la \"cadena de certificados\" completa (CA Bundle), el navegador puede ignorarlo, pero nuestra API rechazará la conexión con un 400.\n*   **Protocolo TLS:** Asegúrate de que tu servidor soporte **TLS 1.2 o superior**. Versiones antiguas (TLS 1.0/1.1) son rechazadas automáticamente.\n\n### 3. Restricciones de Red o Firewall\nTu navegador accede desde tu red local, pero nuestro servidor accede desde nuestras IPs fijas:\n*   Si tienes un firewall o un servicio como Cloudflare, podría estar bloqueando la petición de validación pensando que es un ataque bot.\n*   **Solución:** Verifica que no estés bloqueando User-Agents desconocidos o IPs externas.\n\n### 4. Formato de la URL\n*   Asegúrate de que no haya **caracteres especiales ocultos** o espacios al final de la URL.\n*   La URL debe ser absoluta y pública (ej. `https://api.tudominio.com/webhooks/v1`). No se permiten direcciones IP locales (como `127.0.0.1` o `localhost`).\n\n**¿Qué puedes intentar ahora?**\n1.  Revisa los logs de acceso de tu servidor justo en el momento en que pulsas \"Guardar\" para ver si recibes la petición y qué código de error registra tu propio servidor.\n2.  Prueba tu URL en una herramienta como [SSL Labs](https://www.ssllabs.com/ssltest/) para confirmar que la cadena de certificados es válida (\"Chain issues: None\").\n\nSi el error persiste, ¿podrías decirme si estás usando algún servicio intermedio como Cloudflare, Nginx o un túnel tipo ngrok?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya verifiqué que sea HTTPS.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Aunque ya confirmaste que la URL es **HTTPS**, el error **400 Bad Request** al momento de guardar indica que la validación automática que hace nuestro sistema está fallando. \n\nBasado en casos técnicos similares, aquí están las 3 razones más probables por las que el panel rechaza una URL HTTPS con un error 400:\n\n### 1. Respuesta Incompatible del Endpoint (La más común)\nCuando haces clic en \"Guardar\", nuestro servidor envía una petición **POST** de verificación a tu URL. \n*   **El problema:** Si tu código espera un JSON específico y, al recibir la prueba vacía de nuestro sistema, responde con un error (como un `400` o `500`), el panel de desarrollador interpretará que la URL no es válida.\n*   **La solución:** Configura tu endpoint para que, si no recibe datos o recibe la petición de validación, responda siempre con un código **HTTP 200 OK**.\n\n### 2. Bloqueo por User-Agent o Firewall\nMuchos servidores y servicios como Cloudflare bloquean peticiones que no provienen de un navegador común.\n*   **El problema:** Nuestro sistema de validación usa un User-Agent propio. Si tu servidor ve una petición que no reconoce, puede rechazarla con un 400 o 403.\n*   **La solución:** Revisa los logs de acceso de tu servidor (ej. Nginx o Apache) justo en el segundo en que intentas guardar. Si ves una petición denegada, deberás permitir nuestro User-Agent o nuestras IPs de salida.\n\n### 3. Cadena de Certificados Incompleta (SSL Chain)\nAunque el navegador muestre el candado verde, puede que falte el certificado intermedio en tu servidor.\n*   **El problema:** Los navegadores modernos son inteligentes y \"rellenan\" los certificados que faltan, pero las APIs de backend (como la nuestra) son estrictas. Si falta el *CA-Bundle*, la conexión se cierra y el panel lanza un error 400.\n*   **Cómo verificar:** Prueba tu URL en [SSL Labs](https://www.ssllabs.com/ssltest/). Si en los resultados aparece **\"Chain issues: Incomplete\"**, esa es la causa.\n\n**¿Qué puedes hacer ahora?**\n1.  **Revisa tus logs:** ¿Ves alguna entrada de nuestra IP intentando conectar cuando das a guardar? ¿Qué código de error registra tu servidor?\n2.  **Prueba temporal:** Si puedes, intenta apuntar temporalmente a un servicio como `webhook.site`. Si ahí sí te deja guardar, confirmaremos que el problema está en la configuración de respuesta o seguridad de tu servidor actual.\n\nSi logras ver el error en tus logs, dímelo y te ayudaré a ajustar el código de tu endpoint.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que añadir algún token o cabecera especial para que lo acepte?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar correctamente el webhook y que el sistema acepte tu URL sin el error 400, aquí tienes los detalles técnicos sobre las cabeceras y la validación:\n\n### 1. Cabeceras que ENVÍA nuestro sistema (Tú debes aceptarlas)\nNuestro sistema enviará las peticiones a tu endpoint con estas cabeceras. Tu servidor debe estar configurado para no bloquearlas:\n*   **`X-Webhook-Signature`**: Contiene una firma **HMAC-SHA256** generada con el *Secret* que ves en el panel. Sirve para que verifiques que la petición realmente viene de nosotros.\n*   **`X-Event-Type`**: Indica qué evento ocurrió (ej. `ticket.created`).\n*   **`Content-Type: application/json`**: Todas nuestras notificaciones se envían en formato JSON.\n\n### 2. ¿Necesitas añadir un Token para guardar la URL?\n**No para el guardado inicial en nuestro panel**, pero hay dos escenarios comunes donde podrías necesitarlo en **tu servidor**:\n\n*   **Autenticación en tu Endpoint:** Si tu servidor requiere un token para aceptar peticiones (ej. `Authorization: Bearer XYZ`), debes incluir ese token como un **parámetro en la propia URL** al momento de guardarla en nuestro panel, así:\n    `https://tu-dominio.com/webhook?token=MI_TOKEN_SECRETO`\n    *Nuestro panel no permite añadir cabeceras personalizadas estáticas en el formulario de configuración, por lo que pasarlos por la URL es la práctica estándar.*\n\n*   **Validación de la Firma (Recomendado):** Una vez que guardes la URL, recibirás el **Webhook Secret**. No es una cabecera que tú pongas para guardar, sino un código que usas en tu backend para validar la cabecera `X-Webhook-Signature` que te enviaremos en cada alerta.\n\n### 3. Por qué sigues viendo el Error 400 al guardar\nSi ya tienes HTTPS y la URL es correcta, el error 400 al pulsar \"Guardar\" suele ser porque tu servidor está rechazando nuestra **petición de validación inicial** por falta de alguna de estas cosas:\n1.  **Falta de Token en la URL:** Si tu servidor devuelve `401 Unauthorized` o `400 Bad Request` porque no ve un token de acceso que tú mismo programaste, el panel fallará.\n2.  **Validación de JSON:** Si tu código falla cuando recibe un cuerpo de mensaje vacío (que es lo que enviamos para probar la conexión), devolverá un error 400. \n    *   **Solución:** Asegúrate de que tu código haga algo como: `if (body == null) return res.status(200).send(\"OK\");`\n\n**Resumen de acción:**\nPrueba a poner tu URL con un parámetro de prueba (ej. `https://tu-endpoint.com/webhook?test=1`). Si tu servidor requiere una cabecera `Authorization`, cámbialo temporalmente para que acepte peticiones de nuestras IPs o usa el parámetro en la URL.\n\n¿Tu servidor tiene alguna capa de seguridad como **Cloudflare**, **ModSecurity** o requiere algún tipo de **API Key** para recibir datos?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:06:22.579463"
+}

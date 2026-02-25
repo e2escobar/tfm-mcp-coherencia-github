@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0122",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar backup automático",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas tardes, tengo una duda sobre mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Buenas tardes! Con gusto te ayudo con tu cuenta.\n\nPara poder darte la información más precisa, ¿podrías decirme qué duda específica tienes?\n\nMientras tanto, te comparto los aspectos principales que puedes configurar en tu cuenta:\n\n1.  **Perfil Personal:** Puedes actualizar tu foto, información básica y zona horaria.\n2.  **Seguridad:** Es recomendable activar la autenticación de dos factores (2FA) y revisar tus sesiones activas.\n3.  **Notificaciones:** Puedes elegir recibir alertas por email, notificaciones push o integraciones como Slack/Teams.\n4.  **Privacidad:** Tienes control sobre la visibilidad de tu perfil y la exportación de tus datos (GDPR).\n5.  **Integraciones:** Puedes conectar tu calendario o servicios de almacenamiento.\n\n¿Tu duda está relacionada con alguno de estos puntos o necesitas ayuda con algo más específico? (Fuente: Guía de Configuración de Cuenta)",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero configurar los backups pero que se hagan solos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar los backups (exportación de datos) de forma automática, es importante distinguir entre la exportación manual y la automatización mediante herramientas externas, ya que el sistema maneja estas opciones de la siguiente manera:\n\n### 1. Exportación Manual (Desde el Panel)\nSi deseas realizar un respaldo puntual de tus datos, puedes hacerlo siguiendo estos pasos:\n1. Ve al **Panel de Control** > **Reportes** > **Exportar Datos**.\n2. Selecciona el **rango de fechas** (dependiendo de tu plan, puedes exportar desde 6 meses hasta datos ilimitados).\n3. Elige el **tipo de datos** que necesitas (tickets, usuarios, métricas o logs de auditoría).\n4. Selecciona el **formato** (CSV, JSON o Excel).\n5. Haz clic en exportar; recibirás un enlace de descarga directa o un correo electrónico cuando el archivo esté listo.\n\n### 2. Backups Automáticos (Vía API)\nActualmente, la función de **exportaciones programadas** para que se realicen \"solas\" está disponible exclusivamente a través de nuestra **API**. Esto permite integrar el sistema con tus propios scripts o herramientas de almacenamiento (como AWS S3 o Google Drive).\n\nPara configurar esto, necesitarás:\n*   **Autenticación:** Utilizar una **API Key** (Bearer token) o **OAuth 2.0**.\n*   **Endpoints:** Utilizar los endpoints de consulta (como `GET /tickets` o `GET /users`) para extraer la información de forma periódica.\n*   **Límites:** Ten en cuenta que la frecuencia permitida depende de tu plan (desde 1,000 hasta 10,000 peticiones por hora).\n\n**Nota importante sobre los planes:**\n*   **Plan Básico:** Exportación de hasta 6 meses de antigüedad.\n*   **Plan Pro:** Exportación de hasta 2 años.\n*   **Plan Enterprise:** Exportación de datos históricos ilimitados.\n\n*(Fuente: Base de Conocimiento kb_006 y Documentación Técnica de API)*\n\n¿Te gustaría que te ayude con los detalles técnicos para configurar la API o prefieres revisar primero las opciones de exportación manual?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No veo esa opcion de programacion por ningun lado en el panel.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes razón en no encontrarla, y te pido una disculpa por la confusión inicial: **la opción de \"programar\" backups automáticos no existe dentro del panel visual (interfaz de usuario).**\n\nActualmente, el sistema funciona de la siguiente manera respecto a los respaldos:\n\n1.  **En el Panel (Manual):** Solo puedes realizar exportaciones de forma manual desde **Panel > Reportes > Exportar Datos**. No hay un botón para dejar programada una frecuencia (diaria/semanal) desde aquí.\n2.  **Automatización (Vía API):** La única forma de que los backups se hagan \"solos\" es configurando una tarea externa que llame a nuestra **API**. Esto es lo que permite que los datos se extraigan automáticamente sin intervención humana.\n\n### ¿Cómo podrías automatizarlo?\nSi tienes conocimientos técnicos o cuentas con un equipo de desarrollo, pueden usar los siguientes recursos:\n*   **Endpoint:** `GET /api/v2/exports`\n*   **Autenticación:** Requiere un **Bearer Token** (que generas en tu perfil de usuario).\n*   **Frecuencia:** Puedes programar un \"cron job\" o un script para que solicite el backup cada 24 horas, por ejemplo.\n\n**¿Te gustaría que te proporcione la documentación técnica de la API para configurar esto, o prefieres que te ayude con los pasos para la exportación manual desde el panel?**\n\n*(Fuente: Base de Conocimiento kb_006 - Exportación de datos)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy en configuracion avanzada y sigue sin aparecer nada de copias.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. El motivo por el que no ves la opción en **Configuración Avanzada** es que esa sección está destinada a parámetros técnicos del sistema (como variables de entorno o permisos), pero no a la gestión de datos.\n\nPara lo que necesitas, debes dirigirte a una sección distinta:\n\n### 1. Ubicación Correcta para Exportaciones (Manuales)\nLas opciones de respaldo y descarga de datos se encuentran en:\n*   **Panel de Control** > **Reportes** > **Exportar Datos**.\n\nDesde ahí podrás seleccionar el rango de fechas, el tipo de información (tickets, usuarios, logs) y el formato (CSV, JSON o Excel).\n\n### 2. ¿Por qué no ves la \"Programación\"?\nComo te mencionaba anteriormente, **no existe un botón de \"Programar Backup\" en la interfaz visual** (el panel que estás viendo). El sistema está diseñado para que las automatizaciones se gestionen de forma externa por seguridad y eficiencia:\n\n*   **Para que se hagan \"solos\":** Debes usar la **API** del sistema. Esto permite que un script externo solicite los datos periódicamente sin que tú tengas que entrar al panel.\n*   **Documentación técnica:** El endpoint que necesitas es `GET /api/v2/exports`.\n\n**Resumen de lo que puedes hacer ahora:**\n1.  **Si necesitas un backup ya mismo:** Ve a **Reportes > Exportar Datos** y lánzalo manualmente.\n2.  **Si necesitas que sea automático:** ¿Tienes acceso a un desarrollador o te gustaría que te pase los detalles técnicos de la API para configurarlo con una herramienta externa?\n\n*(Fuente: Base de Conocimiento kb_006 - Exportación de datos históricos)*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "A ver... vale, ya lo encontre, ¿pero como elijo la hora exacta?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si te refieres a la sección de **Reportes > Exportar Datos**, no verás una opción para elegir la \"hora exacta\" porque esa herramienta es para **exportaciones manuales e inmediatas**. En cuanto haces clic en \"Exportar\", el sistema comienza a procesar los datos de ese momento.\n\nPara que los backups se realicen a una **hora exacta y de forma automática**, la única vía es a través de nuestra **API**. Aquí te explico cómo funciona:\n\n### ¿Cómo elegir la hora exacta? (Vía API)\nDado que el panel no tiene un programador visual, debes usar un servicio externo (como un \"Cron Job\" en tu servidor o herramientas como Zapier/Make) para llamar a nuestra API en el horario que prefieras.\n\n1.  **Configura el horario en tu servidor:** Por ejemplo, puedes programar que todos los días a las **03:00 AM** se ejecute un script.\n2.  **Llamada a la API:** El script debe enviar una petición `GET` al endpoint de exportación:\n    *   `GET /api/v2/exports`\n3.  **Autenticación:** Debes incluir tu **API Key** en la cabecera (Header) de la petición:\n    *   `Authorization: Bearer TU_TOKEN_AQUÍ`\n\n### ¿Por qué no está en el panel?\nEl sistema está diseñado para que las exportaciones masivas se gestionen de forma externa para no afectar el rendimiento de tu panel durante las horas de mayor uso.\n\n**Resumen:**\n*   **En el Panel:** Es manual y ocurre \"ahora mismo\". No hay selector de hora.\n*   **Vía API:** Tú decides la hora exacta programando la llamada desde fuera del sistema.\n\nSi necesitas ayuda para generar tu **API Key** o quieres que te proporcione un ejemplo de cómo se vería el código para programar esta tarea, dímelo y con gusto te ayudo.\n\n*(Fuente: Base de Conocimiento kb_006 y Documentación Técnica de API)*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Y si se apaga el ordenador se hace igual la copia?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Depende de cómo hayas configurado el proceso, pero en la mayoría de los casos **la respuesta es sí**, la copia se realiza aunque apagues tu ordenador. Aquí te explico los dos escenarios:\n\n### 1. Si haces una Exportación Manual (desde el Panel)\nUna vez que haces clic en el botón **\"Exportar\"** en la sección de Reportes:\n*   **El trabajo lo hace nuestro servidor:** No importa si cierras el navegador o apagas tu ordenador inmediatamente después de darle al botón.\n*   **Recibirás un correo:** Cuando el sistema termine de procesar tus datos, te enviará un email con un enlace de descarga. Podrás abrir ese correo y descargar el archivo cuando vuelvas a encender tu equipo.\n\n### 2. Si usas la Automatización (vía API)\nAquí es donde debes tener cuidado, ya que depende de **dónde** esté funcionando el \"programa\" o script que pide la copia:\n*   **En un Servidor o la Nube (Recomendado):** Si usas un servidor externo o herramientas como Zapier/Make, la copia se hará siempre a la hora exacta, sin importar si tu ordenador personal está encendido o apagado.\n*   **En tu propio Ordenador:** Si instalaste un script que corre localmente en tu PC (como un \"Tarea programada\" de Windows), entonces **no se hará la copia** si el equipo está apagado, ya que el programa no podrá ejecutarse para pedirle los datos al sistema.\n\n**En resumen:**\n*   **Manual:** Sí se hace (te llega por email).\n*   **Automático:** Solo si el script de automatización está en un servidor que siempre esté encendido.\n\n¿Te gustaría que te ayude a verificar si tu plan actual permite las exportaciones automáticas vía API para dejarlo configurado en un servidor?\n\n*(Fuente: Base de Conocimiento kb_006 - Exportación de datos)*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, configurado. ¿Ya estaria entonces?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Para estar 100% seguros de que todo quedó como esperas, me gustaría confirmar qué fue lo que configuraste exactamente, ya que el sistema se comporta de forma distinta según el método:\n\n### 1. Si realizaste una Exportación Manual (en Reportes > Exportar):\n*   **¿Ya terminó?** Recibirás un correo electrónico con el enlace de descarga en unos minutos (el tiempo depende del volumen de datos).\n*   **¿Se repetirá?** No. Esta acción es de una sola vez. Tendrás que volver a entrar y darle al botón cada vez que quieras un respaldo nuevo.\n\n### 2. Si configuraste una Automatización (vía API):\n*   **¿Dónde corre el script?** Si lo pusiste en un servidor externo (como AWS, Google Cloud o un servicio de automatización como Zapier), entonces **sí, ya estaría listo** y se ejecutará a la hora que programaste aunque apagues tu ordenador.\n*   **¿Cómo verificarlo?** Te recomiendo revisar los logs de tu script mañana a la hora programada para confirmar que recibió los datos correctamente.\n\n### 3. Si configuraste una Integración (como Google Drive o Dropbox):\n*   **¿Viste la opción de \"Sincronización\"?** Algunas integraciones permiten que los archivos exportados se guarden directamente en tu nube. Si vinculaste tu cuenta en **Configuración > Integraciones**, asegúrate de que los permisos estén concedidos.\n\n**¿Te llegó ya el correo de confirmación o configuraste algún script de API?** Si tienes algún número de ticket (ej. **TKT-12345**) donde te estuvieran ayudando con esto, puedo consultar su estado para darte más detalles.\n\n*(Fuente: Guía de Configuración de Cuenta y Base de Conocimiento kb_006)*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:35:44.690831"
+}

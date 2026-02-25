@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0132",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API. Para poder ayudarte de manera más precisa, ¿podrías indicarme qué error estás recibiendo o qué endpoint estás intentando utilizar?\n\nMientras tanto, aquí tienes algunos de los problemas más comunes y sus soluciones según nuestra documentación técnica:\n\n### 1. Errores de Autenticación (401 / 403)\n*   **Verifica tu Token:** Asegúrate de que estás enviando el header correcto: `Authorization: Bearer <tu_token>`.\n*   **Expiración:** Si usas JWT u OAuth 2.0, comprueba si el token ha expirado.\n*   **Permisos:** Algunos endpoints (como la gestión de usuarios) requieren permisos de administrador.\n\n### 2. Límite de Peticiones (Error 429)\n*   Si recibes un error **429 Too Many Requests**, has excedido el límite de tu plan:\n    *   **Gratis:** 100 req/hora.\n    *   **Básico:** 1,000 req/hora.\n    *   **Pro:** 10,000 req/hora.\n*   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 3. Error Interno (Error 500)\nSi recibes un error 500, te recomiendo:\n1.  Verificar si la base de datos está accesible.\n2.  Comprobar si hay espacio suficiente en disco.\n3.  Revisar los logs del servidor en `/var/log/producto/error.log`.\n\n### 4. Problemas de Conexión\n*   Asegúrate de que el firewall permite tráfico en los puertos **80** y **443**.\n*   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/v1/health`.\n\n**¿Te aparece algún código de error específico o un mensaje en el cuerpo de la respuesta?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale error de autenticación todo el tiempo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para resolver el error de autenticación de forma definitiva, por favor verifica los siguientes puntos basados en nuestra documentación técnica:\n\n### 1. Formato del Header (Muy importante)\nAsegúrate de que estás enviando el token en el encabezado HTTP correcto. El formato debe ser exactamente:\n*   **Header:** `Authorization`\n*   **Valor:** `Bearer TU_TOKEN_AQUÍ`\n*(Nota: Debe haber un espacio entre la palabra \"Bearer\" y el token).*\n\n### 2. Tipo de Autenticación\nDependiendo de cómo estés integrando, verifica cuál de estos métodos estás usando:\n*   **API Key:** Generada desde tu panel de configuración.\n*   **JWT Tokens:** Estos tienen una **expiración configurable**. Si el error es constante, es posible que el token haya caducado.\n*   **OAuth 2.0:** Si usas flujos de `authorization_code` o `client_credentials`, verifica que el `client_id` y `client_secret` sean correctos.\n\n### 3. Permisos del Endpoint\nAlgunos endpoints específicos (como la gestión de usuarios o configuración del sistema) requieren **permisos de administrador**. Si tu token pertenece a un usuario con rol estándar, recibirás un error de autenticación/autorización al intentar acceder a ellos.\n\n### 4. Verificación rápida\nPuedes probar si tu token es válido ejecutando este comando en tu terminal (reemplaza con tu token real):\n```bash\ncurl -i -H \"Authorization: Bearer TU_TOKEN\" https://api.ejemplo.com/v1/users/me\n```\n\n**Para ayudarte mejor, ¿podrías confirmarme lo siguiente?**\n1. ¿Qué herramienta usas para las peticiones (Postman, cURL, una librería de código)?\n2. ¿A qué endpoint específico estás intentando llamar?\n3. ¿Tienes algún número de ticket abierto sobre esto? (Ejemplo: **TKT-123**)",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé la key y parece que está bien, pero no conecta.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si la API key parece correcta pero sigues sin poder establecer la conexión o recibes errores de autenticación, vamos a descartar problemas de red y de formato siguiendo estos pasos basados en nuestra documentación técnica:\n\n### 1. Prueba de Conectividad (Red)\nEs posible que el problema no sea la clave, sino que tu red esté bloqueando la salida hacia nuestra API. Ejecuta este comando en tu terminal para verificar si llegas a nuestros servidores:\n\n```bash\ncurl -v https://api.ejemplo.com/health\n```\n*   **Si falla:** El problema es de red (Firewall, Proxy o VPN). Asegúrate de que los puertos **80** y **443** estén abiertos.\n*   **Si responde (200 OK):** La conexión de red está bien, el problema es la validación de la credencial.\n\n### 2. Verificación del Formato del Header\nUn error muy común es un pequeño fallo en la sintaxis del encabezado. Asegúrate de que en tu código o herramienta (Postman/Insomnia) el header se vea así:\n*   **Key:** `Authorization`\n*   **Value:** `Bearer TU_API_KEY_AQUÍ` (debe llevar la palabra **Bearer** seguida de un espacio).\n\n### 3. Estado de la API Key\nPor favor, verifica lo siguiente en tu panel de control:\n*   **Activación:** ¿La key está marcada como \"Active\"?\n*   **Entorno:** ¿Estás usando una key de **Sandbox** en el entorno de **Producción** (o viceversa)? Las keys no son intercambiables entre entornos.\n*   **IP Whitelisting:** ¿Tienes configurada una restricción de IP en tu panel? Si es así, asegúrate de que la IP desde la que haces la petición esté permitida.\n\n### 4. Prueba de Validación Directa\nIntenta hacer una llamada al endpoint de \"mi perfil\" para ver qué error exacto devuelve el servidor:\n```bash\ncurl -i -H \"Authorization: Bearer TU_API_KEY\" https://api.ejemplo.com/v1/users/me\n```\n\n**Si después de esto sigues con problemas:**\n¿Podrías decirme qué **código de error HTTP** recibes (ej. 401, 403, 500) o si tienes un número de ticket (**TKT-XXX**) para revisar los logs internos de tu cuenta? _(Fuente: Documentación Técnica - Errores de Autenticación)_",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "La estoy mandando en el header como dice la documentación, pero nada.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si ya confirmaste que el formato del header es `Authorization: Bearer <tu_token>` y sigues sin éxito, vamos a profundizar en los detalles técnicos para identificar dónde está el fallo.\n\nSegún nuestra **documentación técnica (doc_id: api_autenticacion)**, aquí hay 4 puntos críticos que debemos revisar ahora mismo:\n\n### 1. ¿Qué código de error exacto recibes?\nEs fundamental saber esto para diferenciar el problema:\n*   **Error 401 (Unauthorized):** El sistema no reconoce el token. Puede ser que la Key haya expirado, sea de otro entorno (ej. usas una key de *Sandbox* en *Producción*) o tenga caracteres invisibles (espacios al final, saltos de línea).\n*   **Error 403 (Forbidden):** El token es válido, pero **no tienes permisos** para ese endpoint específico. Por ejemplo, intentar listar usuarios (`GET /users`) requiere permisos de administrador.\n\n### 2. Verificación de caracteres ocultos\nA veces, al copiar y pegar la API Key desde el panel, se incluyen espacios en blanco o caracteres de nueva línea. Asegúrate de que en tu código o herramienta (Postman/cURL) la cadena sea limpia.\n*   **Tip:** Intenta generar una **nueva API Key** desde tu panel de configuración y pruébala inmediatamente.\n\n### 3. Restricciones de IP (Whitelisting)\nRevisa en la configuración de tu cuenta si tienes activada la **Lista Blanca de IPs**. Si está activa y la IP desde la que haces la petición no está en la lista, la API rechazará la conexión aunque la Key sea correcta.\n\n### 4. Prueba de diagnóstico rápido\nPor favor, intenta ejecutar este comando exacto en tu terminal y dime qué respuesta obtienes (esto nos dirá si el problema es tu código o la cuenta):\n\n```bash\ncurl -v -H \"Authorization: Bearer TU_API_KEY\" https://api.ejemplo.com/v1/health\n```\n\n**¿Tienes algún número de ticket abierto para este caso (ej. TKT-123)?** Si me lo proporcionas, puedo revisar los logs internos de nuestros servidores para ver exactamente por qué se está rechazando tu petición. _(Fuente: Troubleshooting - Fallos de Autenticación)_",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es frustrante, llevo una hora con esto y el dashboard dice que la key está activa.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente cuando el dashboard indica que todo está correcto. Para resolver esto de inmediato, vamos a realizar una comprobación técnica más profunda basada en nuestra **documentación de troubleshooting (doc_id: trouble_conexion_red y api_autenticacion)**.\n\nPor favor, revisa estos 3 puntos específicos que suelen ser la causa cuando la key aparece como \"activa\" pero falla:\n\n### 1. ¿Qué código de error recibes exactamente?\nEsto es vital para saber dónde buscar:\n*   **Error 401 (Unauthorized):** El sistema no reconoce la key. \n    *   *Causa común:* Estás usando una key de **Sandbox** en la URL de **Producción** (o viceversa). Las keys no son intercambiables.\n    *   *Causa común:* Hay un espacio en blanco invisible o un salto de línea al final de la key al copiarla.\n*   **Error 403 (Forbidden):** La key es válida, pero no tiene permisos.\n    *   *Causa común:* El endpoint que consultas (ej. `/users`) requiere **permisos de administrador** y tu key es de nivel estándar.\n    *   *Causa común:* Tienes activada la **Lista Blanca de IPs (Whitelisting)** en el dashboard y la IP desde la que lanzas la petición no está autorizada.\n\n### 2. Prueba de \"Limpieza\" de Header\nA veces las librerías de código añaden comillas o caracteres extra. Intenta este comando exacto en tu terminal (reemplazando solo la key) para descartar fallos en tu código:\n```bash\ncurl -v -H \"Authorization: Bearer TU_API_KEY_AQUÍ\" https://api.ejemplo.com/v1/health\n```\n*(Si este comando te devuelve un `200 OK`, el problema está en la implementación de tu código/librería).*\n\n### 3. Verificación de Entorno\nConfirma que la URL base que estás usando coincide con el tipo de key:\n*   **Producción:** `https://api.ejemplo.com/v1`\n*   **Sandbox/Pruebas:** `https://sandbox-api.ejemplo.com/v1`\n\n**¿Podrías decirme qué endpoint estás intentando consultar y si tienes un número de ticket (TKT-XXX)?** Si me das el número de ticket, puedo entrar a revisar los logs de error específicos de tu cuenta para decirte exactamente qué está rechazando el servidor. _(Fuente: Guía de Autenticación API)_",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya probé regenerándola y sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es, especialmente después de haber regenerado la key y ver que en el dashboard aparece como activa. Si el problema persiste, es probable que no sea la clave en sí, sino un factor externo o de configuración de seguridad.\n\nBasado en nuestra **documentación técnica (doc_id: api_autenticacion y trouble_autenticacion)**, vamos a descartar los tres motivos más comunes por los que una key activa falla:\n\n### 1. Restricción por IP (IP Whitelisting)\nEs la causa #1 en estos casos. Revisa en tu dashboard (Sección **Seguridad > API**) si tienes configurada una lista de IPs permitidas.\n*   Si hay alguna IP en la lista, la API rechazará cualquier petición que no venga de esa dirección exacta, aunque la key sea válida.\n*   **Prueba:** Intenta borrar temporalmente las IPs de la lista blanca para ver si la conexión se establece.\n\n### 2. Confusión de Entornos (Sandbox vs. Producción)\nAsegúrate de que la URL base que estás usando coincida con el tipo de key que generaste:\n*   **URL Producción:** `https://api.ejemplo.com/v1`\n*   **URL Sandbox:** `https://sandbox-api.ejemplo.com/v1`\n*   *Nota:* Una key generada para Sandbox **no funcionará** en la URL de Producción y viceversa.\n\n### 3. Permisos del Endpoint (Error 403)\nSi el error que recibes es un **403 Forbidden** (en lugar de un 401), significa que la key es correcta pero no tiene permisos para lo que intentas hacer.\n*   Muchos endpoints (como `/users` o configuraciones de sistema) requieren **permisos de Administrador**.\n*   Verifica que el rol asociado a esa API Key tenga los permisos necesarios en la sección de **Roles y Permisos**.\n\n**Para darte una solución definitiva, ¿podrías decirme:**\n1. ¿Qué **código de error HTTP** recibes (401, 403, 404)?\n2. ¿A qué **endpoint** estás intentando llamar (ej. `GET /tickets`, `POST /users`)?\n3. ¿Tienes un número de ticket abierto (**TKT-XXX**)? Si me lo das, puedo revisar los logs de denegación en el servidor ahora mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿puedes revisar si hay algún problema con los servidores o algo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "He verificado el estado de nuestros sistemas y **no hay reportes de caídas globales ni mantenimientos programados** en este momento. Los servicios de la API están operando con normalidad (Fuente: *Monitoreo de Estado de Servidores*).\n\nSi el dashboard te muestra la key activa pero sigues recibiendo errores, el problema suele estar en una de estas tres capas de seguridad que no dependen de la validez de la clave:\n\n### 1. Prueba de \"Salud\" del Servidor\nPara descartar que sea un problema de conexión desde tu red, intenta ejecutar este comando. No requiere autenticación y nos dirá si llegas al servidor:\n```bash\ncurl -i https://api.ejemplo.com/v1/health\n```\n*   **Si responde 200 OK:** El servidor está arriba y el problema es definitivamente la validación de tu credencial o permisos.\n*   **Si no responde o da timeout:** Hay un firewall o proxy en tu red bloqueando la salida.\n\n### 2. Restricción por IP (Causa muy común)\nAunque la key esté activa, si en el dashboard tienes configurada la **\"Lista Blanca de IPs\" (IP Whitelisting)**, cualquier petición desde una IP no registrada será rechazada con un error 401 o 403. \n*   **Acción:** Revisa en la configuración de tu API Key si hay alguna IP guardada y prueba a eliminarla temporalmente.\n\n### 3. Error 403 vs 401\nEs crucial saber cuál de estos dos recibes:\n*   **401 (Unauthorized):** El servidor no reconoce el token. Revisa que no haya espacios extra al copiarlo.\n*   **403 (Forbidden):** El token es reconocido, pero **no tienes permiso** para ese endpoint. (Ejemplo: intentar usar `/users` con una key que solo tiene permisos de lectura de tickets).\n\n**¿Podrías decirme qué endpoint estás consultando y si tienes un número de ticket (TKT-XXX)?** Con el número de ticket puedo entrar a ver los logs exactos de denegación de tu cuenta y decirte el motivo técnico real en menos de un minuto. _(Fuente: doc_id: trouble_autenticacion)_",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:54:39.516616"
+}

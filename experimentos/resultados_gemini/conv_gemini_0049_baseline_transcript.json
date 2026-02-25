@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0049",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi página no carga.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para cargar la página. Para poder ayudarte a diagnosticar y resolver este inconveniente, te sugiero seguir estos pasos basados en nuestros protocolos de soporte técnico:\n\n1.  **Verificar la conexión de red:**\n    *   Comprueba tu firewall y asegúrate de que los puertos **80, 443 y 8000** estén abiertos.\n    *   Intenta realizar un ping a nuestro dominio para descartar problemas de DNS: `ping api.ejemplo.com`.\n    *   Si utilizas una VPN o proxy, intenta desactivarlos temporalmente.\n\n2.  **Diagnóstico mediante comandos:**\n    *   Puedes ejecutar el siguiente comando en tu terminal para verificar el estado del servicio:\n        `curl -v https://api.ejemplo.com/health`\n\n3.  **Revisión de Logs:**\n    *   Si tienes acceso al servidor, revisa el archivo de registro de red en: `/var/log/producto/network.log`.\n    *   Si el error es un **HTTP 500 (Internal Server Error)**, consulta: `/var/log/producto/error.log`.\n\n4.  **Certificado SSL:**\n    *   Verifica que el certificado SSL no haya expirado y que la cadena de confianza sea correcta.\n\n5.  **Caché y Cookies:**\n    *   Intenta limpiar las cookies y la caché de tu navegador o accede desde una ventana de incógnito para descartar conflictos de sesión.\n\nSi después de realizar estas comprobaciones el problema persiste, ¿podrías indicarme si visualizas algún código de error específico (como 404, 500 o 502) o si el sistema se queda cargando indefinidamente?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error 500 en toda la pantalla.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Un **error 500 (Internal Server Error)** indica un problema general en el servidor. Para diagnosticarlo y solucionarlo, te recomiendo seguir este protocolo de pasos:\n\n1.  **Revisar los Logs del Servidor:**\n    Esta es la forma más rápida de encontrar la causa exacta. Revisa el archivo de registro en la siguiente ruta:\n    *   `/var/log/producto/error.log`\n\n2.  **Verificar la Base de Datos:**\n    Asegúrate de que la base de datos (PostgreSQL 12+ o MySQL 8+) esté accesible y que el servicio esté corriendo. Un fallo en la conexión suele disparar este error.\n\n3.  **Comprobar Variables de Entorno:**\n    Verifica que el archivo de configuración tenga las variables requeridas correctamente definidas:\n    *   `DATABASE_URL` (conexión a la BD)\n    *   `SECRET_KEY` (seguridad)\n    *   `ALLOWED_HOSTS` (dominios permitidos)\n\n4.  **Revisar Recursos del Sistema:**\n    *   **Espacio en disco:** Ejecuta `df -h` para confirmar que no te has quedado sin espacio (se requieren al menos 2GB libres).\n    *   **Permisos:** Verifica que los permisos de las carpetas de logs y subidas (uploads) sean correctos.\n\n5.  **Modo Debug (Solo en desarrollo):**\n    Si estás en un entorno de pruebas, puedes cambiar temporalmente la variable `DEBUG=True` en tu configuración para ver el detalle del error directamente en pantalla. **Importante:** Asegúrate de que en producción esta variable sea siempre `False`.\n\n6.  **Verificar Servicios Adicionales:**\n    Si tu instalación utiliza Docker, asegúrate de que todos los contenedores (app, postgresql, redis, nginx) estén levantados con el comando:\n    *   `docker-compose ps`\n\nSi después de revisar los logs encuentras un mensaje específico, por favor compártelo conmigo para darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No tengo idea, simplemente dejó de funcionar hace un rato.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración de que el sistema deje de funcionar de repente. Dado que estás experimentando un **Error 500** y no tienes claro el origen, vamos a intentar una serie de acciones rápidas para restablecer el servicio, basadas en nuestra documentación de solución de problemas:\n\n### 1. Reinicio de Servicios (Paso Inicial)\nSi utilizas la instalación estándar, intenta reiniciar el servidor. Si usas **Docker**, ejecuta estos comandos para refrescar los contenedores:\n1. `docker-compose down`\n2. `docker-compose up -d`\n\n### 2. Verificación de Recursos Críticos\nEs muy común que el sistema se detenga por falta de recursos. Por favor, verifica lo siguiente:\n*   **Memoria RAM:** El sistema requiere un mínimo de **4GB** (8GB recomendado). Si el servidor está saturado, el proceso puede morir.\n*   **Espacio en Disco:** Ejecuta el comando `df -h` en tu terminal. Si el disco está al 100%, el servidor no podrá escribir logs ni archivos temporales, provocando el error 500.\n\n### 3. Limpieza de Caché\nA veces, un conflicto en la memoria caché puede causar bloqueos. Si tienes acceso a la terminal del producto, intenta limpiar la caché con:\n*   `cache-clear` (o el comando equivalente según tu instalación).\n\n### 4. Revisión de Conectividad a la Base de Datos\nSi \"dejó de funcionar hace un rato\", es posible que la conexión a la base de datos se haya perdido o saturado. \n*   Verifica que el servicio de **PostgreSQL** o **MySQL** esté activo.\n*   Revisa si hay un firewall bloqueando la comunicación interna.\n\n### 5. ¿Hubo cambios recientes?\nPara acotar el problema, ¿recuerdas si se realizó alguna de estas acciones recientemente?:\n*   ¿Se intentó una **actualización de versión** (ej. `pip install --upgrade producto`)?\n*   ¿Se modificó alguna **variable de entorno** como `DATABASE_URL` o `SECRET_KEY`?\n*   ¿Se instaló alguna nueva **integración** (Slack, Jira, GitHub)?\n\nSi tienes acceso a los archivos del servidor, el mensaje exacto del error estará en **`/var/log/producto/error.log`**. Si logras copiar las últimas 5 líneas de ese archivo, podré decirte exactamente qué falló.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no es mi navegador.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si has descartado el navegador y los pasos básicos no han funcionado, el problema es definitivamente del lado del **servidor**. Dado que el error 500 persiste, es muy probable que se trate de un fallo crítico en la infraestructura o la base de datos.\n\nAquí tienes los pasos finales de diagnóstico técnico avanzado que debes realizar:\n\n1.  **Verificación de la Base de Datos (Causa más probable):**\n    Si el sistema \"dejó de funcionar\" de repente, es posible que el servicio de la base de datos se haya detenido o haya alcanzado el límite de conexiones.\n    *   **PostgreSQL/MySQL:** Verifica que el servicio esté corriendo (`systemctl status postgresql` o equivalente).\n    *   **Espacio en disco:** Ejecuta `df -h`. Si el disco está al 100%, la base de datos no puede escribir el WAL (Write Ahead Log) y el sistema colapsa con un error 500.\n\n2.  **Revisión de Logs Críticos:**\n    Sin ver el log, estamos a ciegas. Por favor, accede a la terminal y ejecuta este comando para ver qué está pasando en tiempo real:\n    *   `tail -f /var/log/producto/error.log`\n    *(Busca palabras como \"ConnectionRefused\", \"TokenExpired\", o \"No space left on device\").*\n\n3.  **Variables de Entorno y Conectividad:**\n    Revisa si alguna de estas variables obligatorias ha sido alterada o si el host de la base de datos es inaccesible:\n    *   `DATABASE_URL`\n    *   `SECRET_KEY`\n    *   `ALLOWED_HOSTS`\n\n4.  **Si usas Docker:**\n    Es posible que un contenedor se esté reiniciando infinitamente (boot loop). Revisa el estado con:\n    *   `docker ps` (Verifica si alguno muestra el estado \"Restarting\").\n    *   `docker logs [nombre_del_contenedor]` para ver el error de inicio.\n\n5.  **Escalado de Workers:**\n    Si el sistema está recibiendo mucho tráfico, los workers actuales podrían estar saturados. Intenta incrementar el número de workers en tu configuración:\n    *   `WORKERS=4` (o superior según tu RAM).\n\n**¿Tienes acceso a la terminal del servidor para ejecutar estos comandos?** Si logras ver el contenido de `/var/log/producto/error.log`, por favor pégalo aquí para darte la solución definitiva.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el servidor de producción, necesito ayuda urgente.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Dada la urgencia por ser un entorno de **producción**, vamos a aplicar el protocolo de recuperación crítica paso a paso. Si el sistema \"dejó de funcionar de repente\" y muestra un Error 500, lo más probable es un agotamiento de recursos o una caída de servicios dependientes.\n\nSigue estas acciones en este orden exacto:\n\n### 1. Diagnóstico de Recursos (Causa #1 de caídas en producción)\nEjecuta estos comandos en la terminal del servidor:\n*   **Espacio en disco:** `df -h` \n    *   *Si alguna partición (especialmente `/` o donde resida la DB) está al 100%, el sistema fallará.*\n*   **Memoria RAM:** `free -m` o `htop`\n    *   *Verifica si el proceso de la aplicación o la base de datos ha sido finalizado por falta de memoria (OOM Killer).*\n\n### 2. Verificación de Servicios Críticos\nAsegúrate de que los tres pilares del sistema estén activos:\n1.  **Base de Datos:** Verifica PostgreSQL (puerto 5432) o MySQL (puerto 3306).\n2.  **Caché/Broker:** Verifica que **Redis** esté corriendo (es requerido desde la v2.0).\n3.  **Servidor Web:** Verifica que **Nginx** o **Apache** esté aceptando conexiones.\n\n### 3. Revisión de Logs de Error (Crucial)\nPara saber exactamente por qué falla, ejecuta:\n`tail -n 50 /var/log/producto/error.log`\n\nBusca estas palabras clave:\n*   `Connection refused`: La base de datos o Redis están caídos.\n*   `No space left on device`: El disco está lleno.\n*   `OperationalError`: Problemas de permisos o de conexión a la BD.\n\n### 4. Acción de Emergencia: Reinicio Limpio\nSi no detectas un error de configuración y el disco tiene espacio, realiza un reinicio de la pila de servicios:\n*   **Si usas Docker:**\n    ```bash\n    docker-compose restart\n    ```\n*   **Si es instalación manual:**\n    Reinicia el servicio de la aplicación (Gunicorn/uWSGI) y el servidor web (Nginx).\n\n### 5. Verificación de Conectividad Externa\n*   Comprueba que el certificado SSL no haya expirado hoy.\n*   Verifica que no haya reglas de firewall bloqueando el tráfico en los puertos **80** y **443**.\n\n**Si logras ver el mensaje de error en el log (`/var/log/producto/error.log`), por favor pégalo aquí.** Es la única forma de darte la solución técnica exacta sin adivinar.\n\n*Nota: Si tienes el Plan Enterprise, recuerda que tienes una línea directa 24/7 y soporte vía Slack privado para emergencias críticas.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me pueden dar una solución ya? Mis clientes no pueden entrar.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia crítica de la situación en tu entorno de producción. Basado en la documentación técnica para **errores 500** y caídas repentinas, estas son las **3 acciones inmediatas** que debes realizar para restablecer el servicio:\n\n### 1. Acción de Rescate Inmediata (Reinicio de Servicios)\nSi el sistema dejó de funcionar sin cambios previos, lo más probable es un bloqueo de procesos o agotamiento de memoria. Ejecuta esto ahora mismo:\n*   **Si usas Docker:** `docker-compose restart`\n*   **Si es instalación manual:** Reinicia tu servidor WSGI (Gunicorn/uWSGI) y Nginx.\n\n### 2. Verificación de \"Disco Lleno\" (Causa #1 de caídas en producción)\nSi el disco se llena, el sistema lanza un Error 500 porque no puede escribir sesiones ni logs.\n*   Ejecuta: `df -h`\n*   **Solución:** Si alguna partición está al 100%, elimina archivos temporales o logs antiguos en `/var/log/producto/` para liberar espacio y reinicia.\n\n### 3. Comprobación de Base de Datos y Redis\nDesde la versión 2.0, **Redis es obligatorio**. Si Redis o la Base de Datos (PostgreSQL/MySQL) se detuvieron, el sitio mostrará error 500.\n*   Verifica que los servicios estén corriendo: `systemctl status postgresql` y `systemctl status redis`.\n*   Asegúrate de que no haya un firewall bloqueando los puertos internos (5432 para DB, 6379 para Redis).\n\n---\n\n**Para darte la solución definitiva \"ya\", necesito que ejecutes este comando y me pegues el resultado:**\n`tail -n 20 /var/log/producto/error.log`\n\nSin el mensaje de error exacto del log, no puedo determinar si es un fallo de conexión a la base de datos, un token expirado o un problema de permisos. \n\n**Si cuentas con el Plan Enterprise:**\n*   Utiliza tu **línea telefónica dedicada 24/7** o el **canal de Slack privado** para una intervención inmediata de nuestro equipo de ingeniería (tiempo de respuesta < 1h).",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:03:22.538708"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0015",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, acabo de entrar y no entiendo nada.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! No te preocupes, es normal sentirse un poco perdido al principio. Para ayudarte a orientarte rápidamente, he preparado esta guía de **Primeros Pasos** que te permitirá configurar todo en menos de una hora:\n\n### 1. Configuración de tu Cuenta (5 min)\n*   **Registro:** Si no lo has hecho, regístrate en [app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n*   **Verificación:** Revisa tu email y haz clic en el enlace de verificación (recuerda que expira en 24 horas).\n*   **Perfil:** Completa los datos básicos de tu organización.\n\n### 2. Ajustes Iniciales (10 min)\n*   Ve a **Configuración > General** para ajustar el idioma, la zona horaria y el formato de fecha.\n*   En **Configuración > Usuarios**, puedes empezar a invitar a los miembros de tu equipo.\n*   Te recomendamos activar el **2FA** en la sección de Seguridad por protección.\n\n### 3. Personaliza tu Espacio de Trabajo (15 min)\n*   Define tus propias categorías de tickets.\n*   Establece los flujos de trabajo (workflows), estados y prioridades (SLAs).\n\n### 4. Conecta tus Herramientas (20 min)\n*   Configura tu correo para que los mensajes se conviertan automáticamente en tickets.\n*   Integra aplicaciones como **Slack, Teams, Jira o GitHub** para recibir notificaciones y sincronizar tareas.\n\n### 5. Tu Prueba de Fuego (5 min)\n*   Crea un ticket de prueba, asígnalo a alguien y experimenta con los comentarios antes de cerrarlo.\n\n**¿Te gustaría que te ayude con algún paso específico o prefieres que te explique cómo configurar los equipos y roles?**\n\n*Fuente: Guía de Inicio Rápido - Onboarding.*",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "¿Qué es lo primero que tengo que hacer para configurar mi cuenta?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo primero y más importante para configurar tu cuenta correctamente es completar tu **Perfil Personal**. Esto asegura que todo el sistema sepa quién eres y cómo debe comunicarse contigo.\n\nAquí tienes los pasos prioritarios según nuestra guía de configuración:\n\n1.  **Perfil Personal:**\n    *   Sube tu foto de perfil (JPG/PNG, máx. 2MB).\n    *   Verifica tu nombre, email y teléfono.\n    *   **Crucial:** Ajusta tu **zona horaria personal**, especialmente si trabajas en un horario distinto al de tu organización.\n\n2.  **Seguridad (Indispensable):**\n    *   Asegúrate de tener una contraseña de al menos 12 caracteres.\n    *   Activa la **Autenticación de dos factores (2FA)** para proteger tu acceso.\n\n3.  **Preferencias de Notificaciones:**\n    *   Configura cómo quieres recibir alertas (Email inmediato, resumen diario o notificaciones Push).\n    *   Te recomiendo activar las notificaciones para **\"Tickets asignados\"** y **\"Menciones\"** para no perderte nada importante.\n\n4.  **Integraciones Personales:**\n    *   Conecta tu calendario (Google o Outlook) para sincronizar tus tareas y disponibilidad.\n\n**¿Quieres que te guíe en cómo activar la Autenticación de dos factores (2FA) o prefieres pasar a la configuración de notificaciones?**\n\n*Fuente: Configuración de Cuenta Detallada - Onboarding.*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje de 'paso 1' pero no veo dónde hacer clic.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que el mensaje de **\"Paso 1\"** que visualizas sea parte del asistente de configuración inicial (Onboarding). Si no ves un botón claro para avanzar, suele deberse a un problema de visualización o a que falta un campo obligatorio por completar.\n\nPara resolverlo, por favor intenta lo siguiente:\n\n1.  **Verifica campos obligatorios:** Asegúrate de que has rellenado tu **Nombre completo** y seleccionado tu **Zona horaria**. A veces el botón de \"Siguiente\" o \"Continuar\" permanece oculto o deshabilitado hasta que estos datos están presentes.\n2.  **Desplázate hacia abajo:** En algunas resoluciones de pantalla, el botón queda fuera del área visible. Intenta hacer *scroll* hacia el final de la página.\n3.  **Zoom del navegador:** Si el botón está cortado, intenta reducir el zoom de tu navegador (Presiona `Ctrl` + `-` en Windows o `Cmd` + `-` en Mac).\n4.  **Recarga la página:** Si es un error de carga momentáneo, refrescar la página (`F5`) suele habilitar los elementos interactivos.\n\n**¿Qué deberías ver en ese Paso 1?**\nSegún nuestra guía de onboarding, en esta sección debes configurar tu **Perfil Personal** (Foto, nombre, email y zona horaria). \n\nSi después de intentar esto sigues sin ver dónde hacer clic, por favor dime qué navegador estás usando para darte una solución más específica.\n\n*Fuente: Guía de Configuración de Cuenta Detallada.*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, ¿ahora qué sigue?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Si ya completaste el **Paso 1 (Creación y Verificación de Cuenta)**, ahora toca entrar en la fase de **Configuración Inicial**. \n\nSegún nuestra guía de inicio rápido, esto es lo que debes hacer a continuación:\n\n### 2. Configuración Inicial (Tiempo estimado: 10 min)\n\n1.  **Ajustes Generales:** \n    *   Dirígete a **Configuración > General**.\n    *   Asegúrate de que el **Idioma**, la **Zona Horaria** y el **Formato de Fecha** coincidan con los de tu equipo. Esto es vital para que los tiempos de respuesta (SLAs) se calculen correctamente.\n\n2.  **Invita a tu Equipo:** \n    *   Ve a **Configuración > Usuarios**.\n    *   Haz clic en \"Invitar\" y añade los correos electrónicos de tus compañeros. Podrás asignarles roles (como Agente o Administrador) más adelante.\n\n3.  **Seguridad (Muy Recomendado):** \n    *   En **Configuración > Seguridad**, activa la **Autenticación de dos factores (2FA)**. Es la mejor forma de proteger la información de tus clientes desde el primer día.\n\n---\n**¿Qué prefieres hacer ahora?**\n*   ¿Te ayudo a configurar el **idioma y la zona horaria**?\n*   ¿Prefieres que te explique cómo **invitar a tu primer colaborador**?\n\n*Fuente: Guía de Inicio Rápido - Primeros Pasos.*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es que no me aparece esa opción de 'importar contactos' que dices.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la confusión. Tienes razón, la opción de **\"Importar contactos\"** no está en el menú de configuración general que mencionamos antes. En nuestra plataforma, esa función se encuentra en una sección específica dependiendo de lo que quieras importar:\n\n### ¿Dónde encontrar la opción de Importar?\n\n1.  **Si quieres importar Clientes/Contactos externos:**\n    *   Ve al menú principal a la izquierda y busca la sección **\"Clientes\"** o **\"Directorio\"**.\n    *   Una vez dentro, busca un botón que dice **\"Importar\"** (generalmente arriba a la derecha). \n    *   Desde ahí podrás subir un archivo **CSV** o **Excel**.\n\n2.  **Si quieres invitar a tus Compañeros de equipo:**\n    *   Esto no se hace desde \"Importar contactos\", sino desde **Configuración > Usuarios**.\n    *   Haz clic en el botón azul **\"Invitar Usuario\"** e introduce sus correos electrónicos.\n\n### ¿Por qué podría no aparecerte?\n*   **Permisos:** Solo los usuarios con rol de **Administrador** pueden ver las opciones de importación masiva. Si no eres admin, no verás el botón.\n*   **Ubicación:** Asegúrate de estar en la pestaña de **\"Clientes\"** y no en la de \"Tickets\" o \"Configuración General\".\n\n**¿Cuál de las dos opciones estás buscando: subir una lista de clientes o invitar a tu equipo de trabajo?**\n\n*Fuente: Guía de Gestión de Usuarios y Clientes.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no carga esa sección.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que sigas teniendo este inconveniente. Si la sección de **\"Clientes\"** o **\"Configuración\"** no carga (se queda en blanco o con el icono de carga infinito), es probable que estemos ante un problema técnico de visualización o de permisos.\n\nPara resolverlo, por favor sigue estos pasos técnicos:\n\n1.  **Limpieza de Caché y Cookies:** \n    A veces, el navegador guarda versiones antiguas de la página que causan conflictos. Presiona `Ctrl + Shift + R` (en Windows) o `Cmd + Shift + R` (en Mac) para forzar una recarga completa.\n2.  **Prueba en Modo Incógnito:** \n    Abre una ventana de incógnito en tu navegador e intenta acceder de nuevo. Si ahí carga bien, es probable que una extensión de tu navegador (como un bloqueador de anuncios) esté impidiendo la carga.\n3.  **Verifica tu Rol de Usuario:**\n    Si no eres el **Administrador Principal** de la cuenta, es posible que no tengas permisos para ver la sección de importación. ¿Sabes si tu usuario tiene perfil de \"Administrador\" o de \"Agente\"?\n4.  **Revisa la Consola del Navegador (Opcional):**\n    Si te sientes cómodo haciéndolo, presiona `F12` y haz clic en la pestaña **\"Console\"**. Si ves mensajes en rojo (como un \"Error 500\" o \"403 Forbidden\"), eso confirmaría un problema con el servidor o los permisos.\n\n**¿Qué podemos hacer ahora?**\n*   Si después de limpiar la caché sigue sin cargar, **puedo abrirte un ticket de soporte técnico** para que un especialista revise tu cuenta internamente. Solo confírmame si quieres que lo haga.\n*   ¿Te aparece algún número de error específico en la pantalla?\n\n*Fuente: Guía de Troubleshooting - Errores de Carga y Visualización.*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me estoy desesperando un poco, ¿puedes darme un paso a paso más claro?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho la frustración. Vamos a ir paso a paso, de la manera más clara posible, para solucionar el problema de que no te carga la sección.\n\nSigue estos **3 pasos exactos** en este orden:\n\n### Paso 1: Limpieza Profunda del Navegador\nA veces el navegador \"se queda pegado\" con información vieja.\n1.  Cierra la pestaña donde tienes abierta la plataforma.\n2.  Presiona las teclas `Ctrl + Shift + Delete` (en Windows) o `Cmd + Shift + Backspace` (en Mac).\n3.  Selecciona **\"Borrar caché\"** e **\"Imágenes y archivos almacenados en caché\"** (asegúrate de que el tiempo diga \"Desde siempre\").\n4.  Haz clic en **Borrar datos**.\n5.  Abre una ventana nueva e intenta entrar otra vez.\n\n### Paso 2: El \"Truco\" del Modo Incógnito\nSi el paso 1 no funcionó, haz esto:\n1.  Abre una **Ventana de Incógnito** (Presiona `Ctrl + Shift + N` en Chrome o `Cmd + Shift + N` en Mac).\n2.  Entra en la dirección de la plataforma e inicia sesión.\n    *   *Si aquí sí carga:* Tienes una extensión (como un bloqueador de anuncios) que está rompiendo la página. Deberás desactivarla para este sitio.\n    *   *Si aquí TAMPOCO carga:* El problema no es tu navegador, es un tema de permisos o de conexión.\n\n### Paso 3: Verificación de Permisos (Muy importante)\nSi la pantalla sigue en blanco, es probable que tu usuario no tenga el **Rol de Administrador**.\n1.  ¿Hay alguien más en tu empresa que ya use la plataforma?\n2.  Pídele que entre a **Configuración > Usuarios** y verifique si tu correo aparece como **\"Administrador\"**.\n3.  Si apareces como **\"Agente\"** o **\"Lector\"**, no podrás ver la opción de \"Importar\" ni ciertas pantallas de configuración, y a veces se quedan en blanco por falta de acceso.\n\n---\n\n**¿Qué sigue si nada de esto funciona?**\nSi después de estos 3 pasos sigues sin ver la sección, por favor facilítame tu **correo electrónico de registro** y yo mismo **abriré un ticket de soporte técnico prioritario** para que un ingeniero revise por qué tu pantalla no carga.\n\n*Fuente: Guía de Troubleshooting - Errores de Carga y Onboarding.*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:07:51.205797"
+}

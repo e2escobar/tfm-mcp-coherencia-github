@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0138",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar integración con Slack",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. ¿Me pueden ayudar con una cosa de Slack?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Claro que sí, con gusto te ayudo con la configuración de la integración de Slack.\n\nPara conectar el sistema con Slack, debes seguir estos pasos:\n\n1.  **Crear la App:** Ve a [api.slack.com](https://api.slack.com) y crea una nueva Slack App.\n2.  **Obtener Token:** Genera y obtén el **OAuth token** de la aplicación que creaste.\n3.  **Vincular en el Panel:** Dirígete en nuestra plataforma a **Panel > Integraciones > Slack** e ingresa el token.\n4.  **Configurar Canales:** Selecciona los canales específicos donde deseas recibir las notificaciones.\n\n**Información adicional útil:**\n*   **Eventos soportados:** Recibirás alertas por nuevos tickets, actualizaciones y menciones.\n*   **Comandos disponibles:** Puedes interactuar desde Slack usando `/ticket`, `/status` y `/assign`.\n*   **Notificaciones personales:** También puedes configurar en tu perfil personal (Paso 5 de la configuración de cuenta) si deseas recibir solo menciones o todos los eventos.\n\n¿Necesitas ayuda con algún paso específico de este proceso?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que quiero configurar la integración pero no encuentro dónde se hace.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la integración de Slack a nivel de organización, debes seguir esta ruta en la plataforma:\n\n1.  Inicia sesión con una cuenta que tenga rol de **Admin** (ya que solo los administradores pueden gestionar integraciones globales).\n2.  Navega a **Panel > Integraciones**.\n3.  Selecciona la opción **Slack**.\n\nSi lo que buscas es configurar tus **notificaciones personales** de Slack (y no la integración de todo el equipo), la ruta es:\n*   **Perfil > Configuración de cuenta > Paso 5: Integraciones Personales**.\n\n**Nota importante:** Si no visualizas la opción en el Panel, es posible que tu rol de usuario sea *Manager*, *Agent* o *Viewer*, los cuales no tienen permisos para modificar la configuración global de integraciones. ¿Sabes qué rol tienes asignado actualmente?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Estoy en la parte de Configuración > Aplicaciones, pero no veo el botón por ningún lado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. Según nuestra documentación técnica, la ruta que estás siguiendo (**Configuración > Aplicaciones**) no es la correcta para activar la integración de Slack.\n\nPara encontrar la sección de Slack, debes dirigirte a:\n\n1.  **Panel** (en el menú principal).\n2.  **Integraciones**.\n3.  **Slack**.\n\nSi no visualizas la opción **\"Integraciones\"** en tu menú, es muy probable que se deba a una de estas dos razones:\n\n*   **Permisos de Rol:** Solo los usuarios con el rol de **Admin** (Administrador) tienen acceso para configurar integraciones globales. Si tu rol es *Manager*, *Agent* o *Viewer*, no verás esta opción.\n*   **Ruta Incorrecta:** Asegúrate de buscar \"Integraciones\" directamente en el panel lateral, fuera del menú de \"Configuración General\".\n\n**¿Podrías confirmarme si ves la opción \"Integraciones\" en tu panel lateral o si sabes qué rol tiene asignado tu usuario?**",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, soy el administrador de la cuenta.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, al tener el rol de **Admin** tienes acceso total a todas las funciones de configuración e integración.\n\nLa razón por la que no encuentras la opción es que no se encuentra en el menú de \"Configuración > Aplicaciones\". La ruta exacta que debes seguir es:\n\n1.  Dirígete al menú principal y selecciona **Panel**.\n2.  Busca la sección de **Integraciones**.\n3.  Haz clic en **Slack**.\n\nUna vez allí, verás los campos para:\n*   Ingresar el **OAuth token** (que obtienes en [api.slack.com](https://api.slack.com)).\n*   Seleccionar los **canales** para las notificaciones.\n\n**Recuerda:** Si también quieres que los tickets se sincronicen con otras herramientas, en esa misma sección de **Integraciones** encontrarás las opciones para **Jira** y **GitHub**.\n\n¿Logras ver la opción de \"Integraciones\" ahora en tu panel?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no me sale nada de Slack.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas teniendo problemas para visualizar la opción. Siendo Administrador, la sección **debería** estar disponible en la ruta mencionada.\n\nSi al entrar en **Panel > Integraciones** la lista te aparece vacía o no ves el botón de Slack, te sugiero realizar estas acciones de diagnóstico basadas en nuestra documentación técnica:\n\n1.  **Limpiar la caché del sistema:** Ve a **Configuración > Sistema > Limpiar Caché**. A veces, la interfaz de usuario no se actualiza correctamente y esto fuerza la recarga de todos los módulos disponibles (según el [kb_004]).\n2.  **Verificar el Plan de tu organización:** La documentación clasifica a Slack/Teams como una **\"integración empresarial\"**. Asegúrate de que tu organización no esté en el \"Plan Básico\", ya que las integraciones avanzadas suelen estar disponibles a partir del **Plan Pro** o **Enterprise**.\n3.  **Refrescar la sesión:** Cierra sesión completamente y vuelve a ingresar. Esto asegura que todos tus permisos de **Admin** se sincronicen correctamente con la interfaz actual.\n4.  **Comprobar el Layout:** Verifica en la configuración de interfaz que el panel lateral no esté en modo \"oculto\" o \"colapsable\", lo que podría estar impidiendo que veas todas las opciones del menú.\n\n**Una pregunta para descartar problemas visuales:** ¿Logras ver otras integraciones en esa misma sección, como **Jira** o **GitHub**, o la pantalla de \"Integraciones\" te aparece totalmente en blanco?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que instalar algo antes en mi espacio de trabajo o qué?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, exactamente. Antes de que la integración funcione en nuestra plataforma, debes realizar una configuración previa en tu espacio de trabajo de Slack para obtener las credenciales necesarias.\n\nAquí tienes los pasos que debes seguir **fuera** de nuestra plataforma:\n\n1.  **Crear la App en Slack:**\n    *   Ve al sitio web [api.slack.com](https://api.slack.com).\n    *   Inicia sesión con tu cuenta de Slack y haz clic en **\"Create New App\"**.\n    *   Dale un nombre (por ejemplo: \"Soporte Técnico\") y selecciona tu espacio de trabajo.\n\n2.  **Obtener el Token:**\n    *   Dentro de la configuración de tu nueva App en Slack, busca la sección de **\"OAuth & Permissions\"**.\n    *   Instala la App en tu espacio de trabajo.\n    *   Copia el **OAuth Token** que se generará (normalmente empieza por `xoxb-` o `xoxp-`).\n\n3.  **Vincularlo en nuestra plataforma:**\n    *   Ahora sí, con ese token en mano, ve a **Panel > Integraciones > Slack** en nuestra aplicación.\n    *   Pega el token en el campo correspondiente y guarda los cambios.\n\n**Nota:** Si estás intentando integrar otras herramientas, el proceso varía:\n*   Para **GitHub**, sí debes instalar la \"GitHub App\" directamente.\n*   Para **Jira**, necesitas generar un \"API token\" desde tu cuenta de Atlassian.\n\n¿Ya tienes acceso a [api.slack.com](https://api.slack.com) para crear la aplicación?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, pásame el enlace directo porque esto no me funciona.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Aquí tienes los enlaces directos para que puedas avanzar rápidamente:\n\n1.  **Para crear la aplicación en Slack (Externo):**\n    [https://api.slack.com](https://api.slack.com)\n    *(Aquí es donde debes hacer clic en **\"Create New App\"** y obtener tu **OAuth token**).*\n\n2.  **Para entrar a tu cuenta en nuestra plataforma:**\n    [https://app.ejemplo.com/login](https://app.ejemplo.com/login)\n    *(Una vez dentro, la ruta directa es **Panel > Integraciones > Slack**).*\n\n**Resumen rápido de lo que debes hacer en el sitio de Slack:**\n*   Crea la App.\n*   Ve a **OAuth & Permissions**.\n*   Instala la App en tu espacio de trabajo.\n*   Copia el **OAuth Token** (el código largo que empieza por `xoxb-`).\n\n**¿Qué hacer si sigues sin ver la opción de Slack en nuestra plataforma?**\nSi después de entrar a [https://app.ejemplo.com/login](https://app.ejemplo.com/login) y navegar a **Panel > Integraciones** sigues sin ver nada, por favor intenta lo siguiente:\n*   Ve a **Configuración > Sistema > Limpiar Caché**.\n*   Verifica que tu organización no esté en el **Plan Básico**, ya que esta integración requiere un plan superior (**Pro** o **Enterprise**).\n\n¿Lograste entrar al sitio de Slack con el enlace?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:54:26.015852"
+}

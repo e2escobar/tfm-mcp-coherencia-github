@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0122",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar backup automático",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas tardes, tengo una duda sobre mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Buenas tardes! Estoy aquí para ayudarte con cualquier duda que tengas sobre tu cuenta.\n\nPara poder asistirte de la mejor manera, ¿podrías indicarme qué necesitas consultar? Basado en nuestra documentación, puedo ayudarte con temas como:\n\n*   **Seguridad:** Reseteo de contraseña o configuración de autenticación de dos factores (2FA).\n*   **Configuración de Perfil:** Cambio de idioma (soportamos 15 idiomas), zona horaria o foto de perfil.\n*   **Notificaciones:** Ajustes de alertas por email, SMS, Push o Slack/Teams.\n*   **Roles y Permisos:** Información sobre lo que puedes hacer según tu rol (Admin, Manager, Agent o Viewer).\n*   **Exportación de datos:** Cómo obtener tus datos históricos.\n\nDime los detalles de tu consulta y con gusto te guiaré paso a paso.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero configurar los backups pero que se hagan solos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "De acuerdo con la documentación técnica disponible, la automatización de respaldos o exportaciones de datos se maneja de la siguiente manera:\n\n1.  **Exportaciones programadas vía API:**\n    Si buscas que la extracción de datos sea automática, esta opción está disponible a través de nuestra **API**. Según la información de la base de conocimiento [kb_006], puedes programar exportaciones de tickets, usuarios, métricas y logs de auditoría.\n\n2.  **Exportación manual (Panel de Control):**\n    Desde la interfaz de usuario, puedes realizar exportaciones manuales siguiendo estos pasos:\n    *   Navega a **Panel > Reportes > Exportar Datos**.\n    *   Selecciona el rango de fechas (hasta 5 años según tu plan).\n    *   Elige el formato (CSV, JSON o Excel).\n    *   El sistema te permitirá la descarga directa o te enviará un email cuando el archivo esté listo.\n\n3.  **Backups de Base de Datos (Nivel Técnico):**\n    Para backups completos del sistema (Base de Datos + Archivos), la documentación técnica indica que deben realizarse manualmente como parte del proceso de mantenimiento o antes de una actualización. Si utilizas una instalación con **Docker**, los datos se mantienen en volúmenes de persistencia, pero la programación de copias de seguridad automáticas de la base de datos (PostgreSQL o MySQL) debe configurarse directamente en el servidor de base de datos.\n\n**Nota sobre límites de retención de datos:**\nTen en cuenta que la capacidad de exportar datos históricos depende de tu plan:\n*   **Plan Básico:** Hasta 6 meses.\n*   **Plan Pro:** Hasta 2 años.\n*   **Plan Enterprise:** Ilimitado.\n\nSi necesitas asistencia técnica para configurar las exportaciones automáticas a través de la API, puedo proporcionarte los detalles de los endpoints de tickets o usuarios. ¿Te gustaría ver esa información?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No veo esa opcion de programacion por ningun lado en el panel.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes razón en tu observación. Lamento la confusión, pero es importante aclarar que **la opción de programar exportaciones automáticas no está disponible directamente en la interfaz gráfica (Panel de Control)**.\n\nSegún la documentación técnica (referencia `[kb_006]`), el comportamiento del sistema es el siguiente:\n\n1.  **En el Panel de Control:** Solo puedes realizar **exportaciones manuales**. Los pasos son:\n    *   Ir a **Panel > Reportes > Exportar Datos**.\n    *   Seleccionar el rango de fechas y el formato (CSV, JSON, Excel).\n    *   Hacer clic en exportar para recibir el archivo por email o descarga directa.\n\n2.  **Para Automatización (Backups \"solos\"):** Esta funcionalidad está reservada exclusivamente para ser configurada a través de la **API**. Esto significa que se requiere un script o una tarea programada externa que llame a nuestros endpoints de la API de forma recurrente.\n\n**Si tienes conocimientos técnicos o cuentas con un desarrollador, puedes automatizarlo usando:**\n*   **Endpoint de Tickets:** `GET /tickets` con filtros de fecha.\n*   **Endpoint de Usuarios:** `GET /users`.\n*   **Autenticación:** Necesitarás una **API Key** (enviada en el header como `Authorization: Bearer <token>`).\n\nSi lo que buscas es un respaldo total de la base de datos (no solo exportar tickets), la documentación de **Instalación con Docker** menciona que los datos se guardan en volúmenes de persistencia, pero la programación de copias de seguridad automáticas de la base de datos (PostgreSQL/MySQL) debe gestionarse a nivel de servidor o infraestructura.\n\n¿Te gustaría que te proporcione los detalles técnicos de la API para intentar configurar una exportación automática por esa vía?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy en configuracion avanzada y sigue sin aparecer nada de copias.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración al no encontrar esa opción. Sin embargo, debo aclararte que, según nuestra documentación técnica, **no existe una sección de \"Copias de seguridad\" o \"Backups\" dentro del panel de configuración de la interfaz de usuario.**\n\nLa razón por la que no la ves en \"Configuración Avanzada\" (o cualquier otro menú) es la siguiente:\n\n1.  **Exportación de Datos (Manual):** La única herramienta disponible en la interfaz para obtener tus datos está en **Panel > Reportes > Exportar Datos**. Esta opción es manual y no permite programación automática desde ahí.\n2.  **Backups del Sistema (Técnico):** Los respaldos completos de la base de datos (PostgreSQL/MySQL) se gestionan a nivel de **servidor o infraestructura**, no desde el panel de control de la aplicación. Por ejemplo, si usas Docker, la persistencia está en los volúmenes, pero la programación de la copia debe hacerse con herramientas externas al software.\n3.  **Automatización (API):** Como mencioné anteriormente, la única forma de que las exportaciones se hagan \"solas\" es utilizando la **API**. No hay un botón en el panel para activar \"backups automáticos\".\n\n**Si lo que necesitas es automatizar la extracción de tus tickets y usuarios para tener un respaldo, los pasos técnicos serían:**\n\n*   **Autenticación:** Usar un Token JWT o API Key.\n*   **Endpoint de Tickets:** `GET https://api.ejemplo.com/v1/tickets`\n*   **Endpoint de Usuarios:** `GET https://api.ejemplo.com/v1/users`\n\nSi no tienes un perfil técnico para configurar la API, lamentablemente **no podrás programar estas copias para que se ejecuten automáticamente desde el panel de usuario actual.** Tendrías que realizar la exportación manual periódicamente desde la sección de **Reportes**.\n\n¿Te gustaría que te brinde los detalles de los límites de la API o los encabezados necesarios para que un desarrollador pueda ayudarte a configurarlo?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "A ver... vale, ya lo encontre, ¿pero como elijo la hora exacta?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Me alegra que hayas localizado la sección de exportación en **Panel > Reportes > Exportar Datos**.\n\nSin embargo, es importante aclarar que, al tratarse de una **exportación manual**, el sistema no ofrece una opción para programar una \"hora exacta\" de ejecución futura desde el panel. El proceso se inicia en el momento en que tú confirmas la solicitud.\n\nSi estás viendo una configuración relacionada con el tiempo, es probable que sea una de estas dos:\n\n1.  **Zona Horaria:** En **Panel de Control > Configuración > General**, puedes definir tu zona horaria (UTC, local o personalizada). Esto es fundamental para que los datos que exportes tengan la hora correcta de tu región.\n2.  **Rango de Fechas:** Al exportar, el sistema te permite elegir el periodo de los datos (por ejemplo, los últimos 6 meses o un rango específico), pero esto define *qué* datos se incluyen, no *cuándo* se realiza la copia.\n\n**Para lograr que una copia se haga a una hora exacta de forma automática:**\n\nComo mencionamos anteriormente, la documentación técnica indica que esto solo es posible mediante la **API**. Un desarrollador tendría que configurar un script externo (usando una tarea programada o \"cron job\") que llame a los endpoints de la API (como `GET /tickets`) a la hora que tú desees.\n\n**Resumen de lo que puedes configurar en el panel:**\n*   **Qué exportar:** Tickets, usuarios, métricas o logs.\n*   **Rango:** Hasta 5 años (según tu plan).\n*   **Formato:** CSV, JSON o Excel.\n*   **Zona Horaria:** Para que los reportes coincidan con tu reloj local.\n\nSi necesitas los detalles técnicos de la API para que alguien de tu equipo técnico programe esa tarea a una hora específica, puedo proporcionarte la URL base y los métodos de autenticación. ¿Te gustaría?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Y si se apaga el ordenador se hace igual la copia?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si realizas la exportación desde el panel (**Panel > Reportes > Exportar Datos**), el hecho de que se complete o no con tu ordenador apagado depende de la opción que elijas al momento de solicitarla:\n\n1.  **Si eliges la opción de \"Email\":**\n    **Sí, se hace igual.** Una vez que haces clic en exportar, la solicitud se envía a nuestros servidores. El sistema procesará los datos de forma interna y, cuando el archivo esté listo, te enviará un correo electrónico con el enlace de descarga. No importa si apagas tu ordenador en ese intervalo.\n\n2.  **Si eliges \"Descarga directa\":**\n    **Necesitas mantener el ordenador encendido y el navegador abierto.** En este caso, el archivo se descarga directamente a través de tu navegador una vez que el servidor termina de generarlo. Si cierras la sesión o apagas el equipo antes de que termine, la descarga se cancelará.\n\n3.  **Si estás usando la API para automatizarlo:**\n    *   Si el script de automatización está corriendo en **tu propio ordenador**, la copia **no se hará** si este se apaga.\n    *   Si el script está configurado en un **servidor externo** (como se recomienda para procesos automáticos), la copia se realizará sin problemas independientemente de tu ordenador personal.\n\n**En resumen:** Para mayor seguridad y comodidad, te recomiendo seleccionar siempre la opción de **recibir el archivo por email**. Así te aseguras de que el servidor trabaje de forma independiente y recibas tus datos aunque no estés conectado.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, configurado. ¿Ya estaria entonces?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si has solicitado la exportación manual a través de **Panel > Reportes > Exportar Datos** y seleccionaste la opción de **Email**, entonces **sí, para esta solicitud específica ya estaría todo listo**.\n\nSin embargo, es muy importante aclarar un punto para que no haya confusiones en el futuro:\n\n1.  **Es una acción de una sola vez:** Lo que has configurado ahora es una petición para que el sistema te envíe tus datos *en este momento*. El sistema **no volverá a hacer otra copia automáticamente** mañana o la próxima semana por su cuenta. Para tener una copia nueva, tendrías que repetir el proceso manualmente.\n2.  **El siguiente paso:** Ahora solo debes esperar a que te llegue el correo electrónico con el enlace de descarga. Recuerda que, dependiendo de la cantidad de datos (puedes exportar hasta 5 años de historial según tu plan), el proceso puede tardar unos minutos. Si no lo recibes pronto, te sugiero revisar tu carpeta de spam.\n3.  **Para que sea \"automático\" de verdad:** Si tu objetivo sigue siendo que las copias se generen \"solas\" de forma recurrente (por ejemplo, todos los lunes a las 8:00 AM), recuerda que la única vía es a través de la **API**, lo cual requiere un pequeño desarrollo técnico externo.\n\n**¿Hay algo más en lo que pueda ayudarte con tu cuenta o con el sistema de tickets?** Por ejemplo, si quieres verificar qué tickets tienes asignados actualmente (como el **TKT-001** o el **TKT-015** que están abiertos), puedo darte esos detalles.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:34:24.840145"
+}

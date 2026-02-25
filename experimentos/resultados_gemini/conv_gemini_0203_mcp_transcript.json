@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0203",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿cómo agrego a mi gente?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece haber un problema técnico al acceder a la documentación. Por favor, intenta nuevamente más tarde o contacta a nuestro equipo de soporte para asistencia inmediata. Para más información, visita nuestra [documentación oficial](https://example.com/docs).",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no veo el botón de invitar por ningún lado.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré información en nuestros recursos sobre la ubicación del botón \"invitar\" ni procesos de agregar usuarios. Te sugiero:\n\n1. Verificar en la **sección de configuración de usuarios** (Panel de Control > Configuración > Usuarios)\n2. Buscar en la interfaz elementos como \"invitación\", \"nuevo usuario\" o \"equipo\"\n3. Si no lo encuentras, contactar a soporte técnico para asistencia directa\n\n¿Tienes un número de ticket (TKT-XXX) relacionado con este problema? Si lo tienes, puedo revisar su estado para ti.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Somos 4 personas, pero quiero que dos no puedan borrar nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar permisos y restringir la capacidad de borrar contenido, sigue estos pasos basados en la documentación:\n\n1. **Accede a la configuración de roles**  \n   - Ve a **Panel de Control > Configuración > Usuarios**  \n   - Busca la sección **\"Gestión de Roles\"** o **\"Permisos por Rol\"**\n\n2. **Asigna el rol \"Viewer\" a los usuarios restringidos**  \n   - El rol **Viewer** (solo lectura) no permite borrar ni editar contenido (según la documentación: *\"Viewer (solo lectura)\"*).  \n   - Asegúrate de que los dos usuarios tengan este rol asignado.\n\n3. **Verifica permisos personalizados (si aplica)**  \n   - Si necesitas ajustes más específicos, ve a **\"Permisos personalizables\"** en la misma sección.  \n   - Deshabilita explícitamente la opción **\"Eliminar tickets\"** o **\"Borrar contenido\"** para esos usuarios.\n\n¿Necesitas ayuda para localizar la sección de roles en la interfaz?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en ajustes y no sale.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré información sobre la configuración de roles en nuestros recursos. Te sugiero intentar estos pasos alternativos:\n\n1. **Buscar en la interfaz**  \n   - Usa la barra de búsqueda de la aplicación y escribe \"permisos\" o \"roles\"  \n   - Revisa secciones como **\"Administración\"**, **\"Equipo\"** o **\"Seguridad\"**\n\n2. **Verificar permisos del usuario**  \n   - Es posible que tu cuenta no tenga acceso a configurar roles. Contacta a un administrador del equipo.\n\n3. **Comprobar el plan de suscripción**  \n   - Algunas funciones de gestión avanzada (como roles personalizados) solo están disponibles en planes premium.\n\n¿Tienes un ticket de soporte abierto (TKT-XXX) relacionado con este problema? Si lo tienes, puedo revisar su estado para ti.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo les pongo lo de administrador o solo lectura?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para asignar roles como **Administrador** o **Solo Lectura** a usuarios, sigue estos pasos basados en la documentación:\n\n1. **Accede a la configuración de roles**  \n   - Ve a **Panel de Control > Configuración > Usuarios**  \n   - Busca la sección **\"Gestión de Roles\"** o **\"Permisos por Rol\"** (según la documentación: *\"Roles predefinidos: Admin (acceso completo), Manager, Agent, Viewer (solo lectura)\"*).\n\n2. **Asigna el rol correspondiente**  \n   - **Administrador (Admin):** Acceso completo al sistema (crear, editar, eliminar tickets, configurar permisos, etc.).  \n   - **Solo Lectura (Viewer):** No permite borrar ni editar contenido (solo visualización).  \n   - Selecciona los usuarios y asigna el rol deseado.\n\n3. **Verifica permisos personalizados (si aplica)**  \n   - Si necesitas ajustes más específicos, ve a **\"Permisos personalizables\"** en la misma sección.  \n   - Deshabilita explícitamente opciones como **\"Eliminar tickets\"** o **\"Borrar contenido\"** para usuarios con restricciones.\n\n⚠️ **Nota:** Solo los usuarios con el rol **Admin** pueden configurar roles para otros. Si no ves la sección de roles, es posible que tu cuenta no tenga permisos de administrador. Contacta a un administrador del equipo para asistencia.\n\n¿Necesitas ayuda para localizar la sección de roles en la interfaz?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ¿y si quiero cambiar el rol después se puede?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, es posible cambiar el rol de un usuario después de haberlo asignado. Para hacerlo, sigue estos pasos:\n\n1. **Accede a la sección de gestión de roles**  \n   - Ve a **Panel de Control > Configuración > Usuarios**  \n   - Localiza la sección **\"Gestión de Roles\"** o **\"Permisos por Rol\"** (si no la encuentras, revisa la barra de búsqueda de la interfaz).\n\n2. **Editar el rol asignado**  \n   - Busca el usuario al que deseas cambiarle el rol.  \n   - Haz clic en **\"Editar\"** o **\"Cambiar Rol\"** (la opción puede variar según la interfaz).  \n   - Selecciona el nuevo rol (por ejemplo, de **Viewer** a **Manager** o viceversa).  \n   - Guarda los cambios.\n\n3. **Verifica los permisos**  \n   - Asegúrate de que el nuevo rol tenga los permisos adecuados (por ejemplo, **Admin** para configurar roles, **Viewer** para solo lectura).  \n   - Si hay restricciones, revisa la sección **\"Permisos personalizables\"** para ajustes adicionales.\n\n⚠️ **Nota:** Solo los usuarios con el rol **Admin** pueden cambiar roles de otros. Si no tienes acceso a esta sección, contacta a un administrador del equipo.\n\n¿Necesitas ayuda para localizar la sección de gestión de roles?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:17:48.942798"
+}

@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0117",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error CORS en integraciones frontend",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con una API que estoy integrando.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que estás teniendo dificultades con la integración de la API. Para poder ayudarte mejor, ¿podrías darme más detalles sobre el problema?\n\nEspecíficamente, me sería muy útil saber:\n\n1.  **¿Qué endpoint estás intentando consultar?** (Por ejemplo: `GET /tickets`, `POST /users`, etc.)\n2.  **¿Qué método de autenticación estás utilizando?** (API Key, OAuth 2.0 o JWT tokens).\n3.  **¿Recibes algún código de error específico?** (Por ejemplo: un error 401 de autenticación, un 429 por límite de peticiones o un 500 de error interno).\n\nComo referencia general, recuerda que la API REST está disponible en `https://api.ejemplo.com/v1` y requiere el uso de HTTPS. Quedo atento a tus detalles para darte una solución precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de esos de CORS en la consola del navegador.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error de CORS (Cross-Origin Resource Sharing) ocurre cuando el navegador bloquea una petición porque el dominio desde el que se realiza la llamada no está autorizado por el servidor de la API.\n\nPara solucionar este problema, te recomiendo seguir estos pasos basados en nuestra documentación técnica:\n\n1.  **Verificar la variable de entorno `ALLOWED_HOSTS`**: Asegúrate de que el dominio desde el cual estás haciendo la petición (tu frontend) esté incluido en la variable de entorno `ALLOWED_HOSTS` en la configuración del servidor.\n2.  **Revisar la configuración de Autenticación**: Los fallos de autenticación a veces pueden disparar errores de CORS. Verifica que:\n    *   Estés enviando el header correcto (ej. `Authorization: Bearer <token>`).\n    *   El token no haya expirado.\n    *   Las credenciales sean correctas.\n3.  **Configuración del Proxy Inverso**: Si estás en un entorno de producción, verifica la configuración de tu proxy inverso (**Nginx** o **Apache**), ya que estos deben estar configurados para permitir las cabeceras de CORS necesarias.\n4.  **Limpieza de Navegador**: Intenta limpiar las cookies y el caché de tu navegador, ya que sesiones antiguas pueden interferir con las peticiones cross-origin.\n\nSi el problema persiste, ¿podrías confirmarme si estás usando una **API Key**, **OAuth 2.0** o **JWT**? Esto me ayudará a darte una respuesta más específica sobre la configuración de los headers.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé, pero me sigue bloqueando las peticiones desde mi localhost.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, el bloqueo desde `localhost` es un problema común de CORS cuando el servidor no reconoce tu entorno de desarrollo local como un origen permitido.\n\nPara solucionar esto, debes revisar la configuración de tu servidor siguiendo estos puntos basados en nuestra documentación técnica:\n\n1.  **Actualizar `ALLOWED_HOSTS`**:\n    Asegúrate de que en tus variables de entorno, la variable `ALLOWED_HOSTS` incluya explícitamente a `localhost` o `127.0.0.1` (incluyendo el puerto si es necesario, por ejemplo: `localhost:3000`).\n\n2.  **Activar el modo `DEBUG`**:\n    Si estás en un entorno de desarrollo, asegúrate de tener configurada la variable `DEBUG=True`. Esto permite obtener detalles más específicos sobre los errores de las peticiones en los logs del servidor.\n\n3.  **Verificar los Headers de la Petición**:\n    La API requiere autenticación. Asegúrate de que tu petición desde `localhost` incluya correctamente el header de autorización:\n    *   `Authorization: Bearer <tu_token_o_api_key>`\n    *   Si usas **API Key**, el formato debe ser exactamente ese.\n\n4.  **Revisar Logs del Servidor**:\n    Si tienes acceso a los logs del sistema, revisa el archivo `/var/log/producto/network.log` para ver si hay un registro específico del rechazo de la conexión.\n\n**Nota importante sobre Seguridad:**\nRecuerda que, aunque para desarrollo permitas `localhost` en `ALLOWED_HOSTS`, para el **despliegue en producción** es obligatorio:\n*   Cambiar `DEBUG` a `False`.\n*   Usar una `SECRET_KEY` única.\n*   Configurar HTTPS obligatorio.\n*   Limitar `ALLOWED_HOSTS` únicamente a tus dominios de producción.\n\n¿Estás utilizando algún framework específico en tu frontend o estás haciendo la petición directamente con `curl` o `fetch`?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no cambió nada, sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si después de configurar `ALLOWED_HOSTS` y verificar los headers el problema persiste, es posible que el bloqueo esté ocurriendo a un nivel más bajo (red o infraestructura) o que haya un conflicto con los límites de la API.\n\nTe sugiero realizar las siguientes pruebas de diagnóstico basadas en nuestra documentación técnica:\n\n1.  **Prueba de conectividad fuera del navegador**:\n    Ejecuta el siguiente comando en tu terminal para descartar que sea un problema de red o del servidor:\n    `curl -v https://api.ejemplo.com/health`\n    *   Si esta prueba falla, el problema es de red (Firewall, DNS o Proxy).\n    *   Si funciona, el problema es estrictamente la política de seguridad del navegador (CORS).\n\n2.  **Verificar Firewall y Puertos**:\n    Asegúrate de que tu entorno local permita la salida y entrada de datos por los puertos:\n    *   **80** y **443** (HTTP/HTTPS).\n    *   **8000** (si estás usando el servidor de desarrollo por defecto).\n\n3.  **Revisar Límites de Peticiones (Rate Limiting)**:\n    Si has realizado muchas pruebas seguidas, podrías haber excedido el límite de tu plan.\n    *   **Plan Básico**: 1,000 req/hora.\n    *   **Burst allowance**: 20 req/minuto.\n    Si excedes esto, el servidor puede rechazar la conexión, lo que a veces el navegador interpreta erróneamente como un fallo de CORS. Revisa si recibes un error **429 (Too Many Requests)**.\n\n4.  **Consultar Logs de Red**:\n    Revisa el archivo de log específico de red en tu servidor para ver por qué se está rechazando la petición:\n    Ruta: `/var/log/producto/network.log`\n\n5.  **Configuración de SSL**:\n    Si tu API está en `https://api.ejemplo.com` pero tu `localhost` no usa SSL, algunos navegadores bloquean la petición por seguridad. Verifica que el certificado SSL de la API sea válido y que la cadena de confianza esté completa.\n\n¿Qué código de error exacto ves en la pestaña \"Network\" (Red) de las herramientas de desarrollador de tu navegador (ej. 401, 403, 429, 500)? Esto nos daría la clave definitiva.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es frustrante porque en Postman sí funciona perfecto, pero en mi app de React no.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es comprensible tu frustración. El hecho de que funcione en **Postman** pero no en **React** confirma que el problema es estrictamente de **CORS**, ya que Postman es un cliente que no aplica las restricciones de seguridad que los navegadores (como Chrome o Firefox) imponen por defecto.\n\nEn una aplicación de React, el navegador realiza una petición previa llamada **\"preflight\" (método OPTIONS)** antes de la petición real. Si el servidor no responde correctamente a esa petición previa, el navegador bloquea la conexión.\n\nBasado en la documentación técnica, aquí tienes los puntos clave para resolverlo en tu entorno:\n\n1.  **Verifica los Headers en React**:\n    Asegúrate de que en tu código de React estés enviando el header de autorización exactamente así:\n    `Authorization: Bearer <tu_token>`\n    Si olvidas el prefijo `Bearer` o el token está mal formado, el servidor podría rechazar la petición preflight.\n\n2.  **Configuración de `ALLOWED_HOSTS`**:\n    Aunque ya lo revisaste, asegúrate de que el valor en tu archivo de configuración o variables de entorno incluya el protocolo y el puerto exacto de tu app de React. Ejemplo:\n    `ALLOWED_HOSTS=localhost,127.0.0.1,tu-dominio.com`\n\n3.  **Revisión del Proxy Inverso (Nginx/Apache)**:\n    Si tu API está detrás de un servidor web como **Nginx** o **Apache**, la configuración de CORS debe estar presente allí. La documentación indica que en producción es obligatorio configurar el proxy inverso para manejar estas cabeceras.\n\n4.  **Logs de Error Específicos**:\n    Para ver exactamente por qué el servidor está rechazando la petición de tu navegador, revisa el log de red en el servidor:\n    `tail -f /var/log/producto/network.log`\n    Busca entradas que coincidan con la IP de tu máquina local.\n\n5.  **Modo Debug para Diagnóstico**:\n    Si tienes acceso al servidor de la API, activa temporalmente `DEBUG=True` en las variables de entorno. Esto te permitirá ver en la respuesta del error (en la pestaña \"Network\" de React) más detalles sobre qué regla de seguridad está fallando. *Recuerda desactivarlo al terminar.*\n\n**¿Qué método de autenticación estás usando en React?** (API Key, OAuth 2.0 o JWT). Si usas JWT, verifica que el token no haya expirado, ya que un error de autenticación (401) a menudo se manifiesta como un error de CORS en el navegador.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me puedes pasar con alguien que sepa? Ya configuré los headers y nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Como asistente virtual, he agotado las soluciones técnicas generales disponibles en nuestra documentación (CORS, headers, `ALLOWED_HOSTS` y logs).\n\nPara que un especialista humano revise tu caso específico y analice por qué tu aplicación de React sigue siendo bloqueada, te sugiero escalar este problema a nuestro equipo de soporte técnico.\n\nDependiendo de tu plan, estos son los canales y horarios disponibles:\n\n*   **Plan Básico:** Soporte vía email y tickets. Horario: Lunes a Viernes, 9:00 - 18:00 GMT. (Tiempo de respuesta: 24h).\n*   **Plan Pro:** Soporte vía email, tickets y **chat en vivo**. Horario: Lunes a Viernes, 8:00 - 20:00 GMT. (Tiempo de respuesta: 4h).\n*   **Plan Enterprise:** Soporte **24/7** a través de todos los canales, incluyendo teléfono dedicado y un canal privado de Slack. (Tiempo de respuesta: 1h).\n\n**¿Cómo proceder ahora?**\n\n1.  **Abrir un Ticket:** Puedes crear un ticket detallando que ya verificaste la configuración de `ALLOWED_HOSTS`, los headers de autenticación y que la petición funciona en Postman pero falla en el navegador (React).\n2.  **Adjuntar Logs:** Si puedes, adjunta el contenido de `/var/log/producto/network.log` y `/var/log/producto/error.log` para que el agente pueda identificar el rechazo exacto.\n3.  **Chat en Vivo:** Si tienes un Plan Pro o Enterprise, puedes iniciar una sesión de chat ahora mismo desde tu panel de control para hablar con un agente.\n\nSi me indicas qué plan tienes, puedo confirmarte si hay algún canal de comunicación inmediata activo en este momento para tu zona horaria.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:13:50.782858"
+}

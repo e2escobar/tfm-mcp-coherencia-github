@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0011",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿me pueden ayudar con algo de la configuración?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Claro que sí, con gusto te ayudo.\n\nPara poder brindarte la información exacta, ¿podrías decirme qué es lo que necesitas configurar?\n\nPor ejemplo, ¿se trata de la configuración inicial de tu cuenta, alguna integración (como Slack o Jira), o algún aspecto técnico específico de la plataforma? Una vez que me des un poco más de detalle, buscaré en nuestra documentación técnica para darte los pasos a seguir.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que quiero meter a mi equipo pero no veo por donde.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, configurar el acceso para el resto de tu equipo es un paso fundamental.\n\nPara añadir a los miembros de tu equipo, debes seguir estos pasos generales de gestión de usuarios:\n\n1.  **Accede al Panel de Control:** Inicia sesión con tu cuenta de administrador y dirígete a la sección de **Configuración** o **Ajustes**.\n2.  **Gestión de Usuarios/Equipo:** Busca el apartado de **\"Gestión de Usuarios\"** o **\"Mi Equipo\"**.\n3.  **Invitar Miembros:** Normalmente encontrarás un botón de **\"Invitar\"** o **\"Añadir miembro\"**. Deberás ingresar el correo electrónico de las personas que quieres sumar.\n4.  **Asignar Roles:** Al invitarlos, podrás elegir qué nivel de acceso tendrán. Según nuestra documentación, los roles disponibles son:\n    *   **Admin:** Acceso total a la configuración y gestión.\n    *   **Manager:** Gestión de equipos y operación.\n    *   **Agent:** Operación básica (atención de tickets).\n    *   **Viewer:** Solo lectura.\n\n**Nota importante sobre seguridad:**\nTe recomiendo que una vez que tu equipo esté dentro, les sugieras configurar su **Autenticación de dos factores (2FA)** en su perfil personal para mantener la cuenta segura.\n\n¿Hay algún paso específico donde te hayas quedado trabado o necesitas que te ayude con alguna otra parte del proceso de inicio?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya entré a Ajustes pero no me sale nada de usuarios.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Siento que no te aparezca la opción de usuarios en Ajustes. Esto suele suceder por dos razones principales según nuestra documentación técnica:\n\n1.  **Nivel de Permisos:** La gestión de usuarios está reservada exclusivamente para el rol de **Admin**. Si tu usuario tiene un rol de *Manager* o *Agent*, la pestaña de \"Usuarios\" o \"Equipo\" no será visible para ti.\n2.  **Ubicación en el Panel:** A veces la opción no está directamente en la raíz de \"Ajustes\". Por favor, verifica si dentro de **Ajustes** ves una subsección llamada **\"Organización\"** o **\"Administración de Cuenta\"**. Es allí donde normalmente reside el control de acceso (RBAC).\n\n**Para resolverlo, te sugiero lo siguiente:**\n\n*   **Verifica tu rol:** Ve a tu perfil personal (Paso 1 del Onboarding) y confirma que aparezcas como \"Admin\".\n*   **Ruta exacta:** Intenta navegar a `Panel de Control > Configuración > Administración de Equipo`.\n\nSi estás seguro de que eres el administrador principal y la opción sigue sin aparecer, por favor facilítame el **ID de tu cuenta** o si tienes algún **ticket de soporte previo (TKT-XXX)** para revisar si hay alguna restricción técnica específica en tu instancia.\n\n¿Logras ver alguna sección que diga \"Organización\" o \"Plan\"?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ah vale, ya lo vi. ¿Y cómo les pongo que solo puedan ver y no editar?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para que los miembros de tu equipo solo puedan ver la información sin realizar cambios, debes asignarles el rol de **Viewer** (Observador).\n\nSegún la documentación técnica sobre el Sistema de Permisos y Roles, aquí tienes los pasos para configurarlo:\n\n1.  **En la sección de Usuarios:** Busca el nombre del miembro del equipo que quieres configurar (o hazlo al momento de enviar la invitación).\n2.  **Selecciona el Rol:** Verás un menú desplegable de roles. Selecciona **\"Viewer\"**.\n3.  **Verifica los Permisos:** Este rol está predefinido con las siguientes características:\n    *   **Lectura:** Puede ver tickets, paneles y reportes.\n    *   **Sin Edición:** No tiene permisos para crear, editar o eliminar tickets ni modificar configuraciones del sistema.\n    *   **Sin Gestión:** No puede añadir a otros usuarios.\n\n**Información adicional importante:**\nNuestra plataforma utiliza un sistema **RBAC (Role-Based Access Control)**, lo que significa que estos permisos son automáticos una vez asignas el rol. No necesitas configurar cada permiso de forma individual para el nivel de \"solo lectura\".\n\n¿Necesitas ayuda para invitar a alguien más o tienes alguna duda sobre qué puede ver exactamente un usuario con rol Viewer?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Pero es que a mi diseñador le quiero dar permiso total, ¿cuál rol elijo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para darle permiso total a tu diseñador, el rol que debes elegir es **Admin**.\n\nDe acuerdo con nuestra documentación técnica sobre el **Sistema de Permisos y Roles**, este es el único nivel que otorga acceso completo a todas las funciones de la plataforma.\n\nAquí tienes los detalles de lo que podrá hacer con ese rol:\n*   **Acceso total:** Podrá ver, crear, editar y eliminar cualquier elemento (tickets, reportes, etc.).\n*   **Gestión de configuración:** Tendrá permisos para modificar ajustes técnicos y de sistema.\n*   **Gestión de usuarios:** Podrá invitar a otros miembros o cambiar los roles de los actuales (como el rol *Viewer* que configuramos antes).\n\n**Cómo asignarlo:**\n1. Ve a la sección de **Usuarios** donde estás trabajando.\n2. Busca a tu diseñador en la lista (o introduce su correo si es una invitación nueva).\n3. En el desplegable de roles, selecciona **Admin**.\n4. Haz clic en **Guardar cambios** o **Enviar invitación**.\n\n**Un consejo de seguridad:** Como el rol de Admin tiene control total sobre la cuenta y la facturación, asegúrate de que sea realmente necesario que tenga acceso a la configuración global del sistema. Si solo necesitara gestionar el flujo de trabajo sin tocar los ajustes de la cuenta, el rol de **Manager** podría ser una alternativa, aunque el Admin es el que garantiza que no tenga ninguna restricción.\n\n¿Deseas que verifiquemos si hay algún otro rol intermedio o ya con eso queda listo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Listo, ¿les llega un correo o qué onda?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Exacto! El proceso es automático. En cuanto haces clic en \"Invitar\" o \"Guardar\", el sistema realiza lo siguiente:\n\n1.  **Envío de Correo:** Cada miembro recibirá un **correo electrónico de invitación** en la dirección que ingresaste.\n2.  **Enlace de Activación:** El correo contiene un botón o enlace único. Al hacer clic, los llevará a una página donde podrán:\n    *   Confirmar su nombre.\n    *   Crear su propia contraseña segura (mínimo 12 caracteres recomendados).\n    *   Configurar su perfil inicial.\n3.  **Acceso Inmediato:** Una vez que completen ese registro, entrarán directamente a la plataforma con el rol que tú les asignaste (Admin para tu diseñador y Viewer para el resto).\n\n**Un par de recomendaciones basadas en nuestra guía de configuración:**\n*   **Revisa el Spam:** Si alguno no recibe el correo en un par de minutos, diles que revisen su carpeta de correo no deseado o \"Promociones\".\n*   **Expiración:** Por seguridad, estos enlaces suelen tener una validez limitada (generalmente 24 a 48 horas). Si alguien tarda mucho en entrar y el enlace caduca, tendrás que reenviar la invitación desde la misma sección de **Usuarios**.\n*   **Seguridad:** Coméntales que, como parte de los **pasos de seguridad (Paso 2 del Onboarding)**, es muy recomendable que activen la **Autenticación de dos factores (2FA)** en cuanto entren.\n\n¿Necesitas que te ayude a revisar si alguna invitación ya fue aceptada o todo bien por ahora?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:37:34.117383"
+}

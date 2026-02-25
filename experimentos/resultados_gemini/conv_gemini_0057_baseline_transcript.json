@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0057",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problemas de autenticación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema para entrar a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a tu cuenta. Para poder ayudarte mejor, ¿podrías decirme qué tipo de error estás experimentando?\n\nDependiendo de tu situación, aquí tienes las soluciones más comunes basadas en nuestra documentación:\n\n1.  **Si olvidaste tu contraseña:**\n    *   Ve a la página de inicio de sesión: `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu email registrado para recibir un enlace de restablecimiento (válido por 24 horas).\n    *   Asegúrate de que la nueva contraseña tenga al menos 8 caracteres, incluyendo mayúsculas, números y símbolos.\n\n2.  **Si tienes problemas con la Autenticación de Dos Factores (2FA):**\n    *   Verifica el código en tu aplicación autenticadora (Google Authenticator, Authy, etc.).\n    *   Si no tienes acceso al dispositivo, utiliza los **códigos de recuperación** que se te proporcionaron al configurar el 2FA.\n\n3.  **Otras verificaciones rápidas:**\n    *   **Credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n    *   **Navegador:** Intenta limpiar las cookies y el caché de tu navegador.\n    *   **Estado del usuario:** Es posible que tu cuenta haya sido deshabilitada por un administrador; si sospechas esto, contacta al administrador de tu organización.\n\nSi recibes algún código de error específico (como un error 500 o un fallo de red), por favor dímelo para darte los pasos técnicos de diagnóstico.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dice que la contraseña es incorrecta pero estoy seguro de que es la que siempre uso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás seguro de que la contraseña es la correcta pero el sistema no la reconoce, te recomiendo seguir estos pasos en orden para descartar problemas comunes:\n\n1.  **Verificación de seguridad:**\n    *   Asegúrate de que no tengas activada la tecla **Bloq Mayús**.\n    *   Verifica que el teclado esté en el idioma correcto (esto puede cambiar caracteres especiales).\n\n2.  **Restablecimiento de contraseña (Recomendado):**\n    *   Ve a `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu email. Recibirás un enlace de reseteo válido por **24 horas**.\n    *   Crea una nueva contraseña de al menos **8 caracteres** (debe incluir mayúsculas, números y símbolos).\n\n3.  **Limpieza de datos del navegador:**\n    *   A veces, las **cookies o el caché** del navegador pueden causar conflictos con sesiones antiguas. Intenta limpiar el historial de navegación o intenta acceder desde una **ventana de incógnito**.\n\n4.  **Estado de la cuenta:**\n    *   Si después de restablecer la contraseña sigues sin poder entrar, es posible que tu usuario haya sido **deshabilitado** o que tus permisos hayan cambiado. En este caso, deberás contactar al **Admin** de tu organización, ya que ellos tienen acceso completo a la gestión de usuarios y roles.\n\n¿Deseas que verifiquemos si hay algún problema de red o de servidor que pudiera estar afectando el inicio de sesión?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no me llega ningun correo de recuperacion.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no has recibido el correo de recuperación después de solicitarlo, te recomiendo realizar las siguientes comprobaciones basadas en nuestra documentación técnica:\n\n1.  **Revisión de Bandeja de Entrada:**\n    *   Verifica la carpeta de **Spam o Correo no deseado**.\n    *   Asegúrate de que el email que ingresaste es exactamente el mismo con el que te registraste en la organización.\n\n2.  **Estado del Usuario:**\n    *   Es posible que tu usuario esté **deshabilitado** en el sistema. Los usuarios deshabilitados no reciben correos de restablecimiento.\n    *   Debes contactar al **Administrador (Admin)** de tu organización para que verifique tu estado en `Configuración > Usuarios`.\n\n3.  **Configuración de Red/Seguridad:**\n    *   Si estás en una red corporativa, el firewall o el filtro de correo podría estar bloqueando los mensajes de `ejemplo.com`.\n    *   Verifica con tu equipo de IT si hay bloqueos en los puertos estándar o en el dominio.\n\n4.  **Problemas Técnicos del Servidor:**\n    *   Si eres el administrador del sistema, revisa los logs de errores en `/var/log/producto/error.log` para ver si hay fallos en el servicio de correo (`EMAIL_HOST`).\n    *   Verifica que las variables de entorno `EMAIL_HOST` y `EMAIL_PORT` estén correctamente configuradas.\n\n**Nota importante:** El enlace de reseteo tiene una validez de **24 horas**. Si el correo llega tarde, asegúrate de que no haya expirado.\n\nSi nada de esto funciona y eres un usuario de **Plan Enterprise**, recuerda que tienes una **línea directa 24/7** y soporte por **teléfono dedicado** para resolver emergencias de acceso de inmediato. En planes Básico o Pro, el tiempo de respuesta es de 24h y 4h respectivamente a través de tickets.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revise en spam y no hay nada, sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que has agotado las opciones de autoservicio (revisar spam y solicitar el reenvío), el problema probablemente requiere una intervención administrativa o técnica de mayor nivel. Aquí están los pasos finales que debes seguir según nuestra documentación:\n\n1. **Contactar a tu Administrador (Recomendado):**\n   Es muy probable que tu usuario esté **deshabilitado** o que haya un error en el **mapeo de tu perfil**. Solo un usuario con rol de **Admin** puede:\n   *   Verificar tu estado en `Panel de Control > Configuración > Usuarios`.\n   *   Confirmar que tu dirección de correo electrónico sea la correcta en el sistema.\n   *   Revisar si hay restricciones de seguridad activas (como bloqueo por intentos fallidos).\n\n2. **Verificar el Estado del Servidor de Correo (Si eres Administrador):**\n   Si tienes acceso al servidor, el problema podría estar en la salida de correos:\n   *   **Logs de error:** Revisa `/var/log/producto/error.log` para buscar fallos en el envío de emails.\n   *   **Variables de entorno:** Asegúrate de que `EMAIL_HOST` y `EMAIL_PORT` estén configurados correctamente.\n   *   **Conexión:** Verifica que el firewall no esté bloqueando la conexión con el servidor SMTP.\n\n3. **Escalar a Soporte Técnico:**\n   Si eres el administrador principal y no puedes solucionar el envío de correos, debes contactar a nuestro soporte según tu plan:\n   *   **Plan Enterprise:** Tienes **línea directa 24/7**, teléfono dedicado y canal de Slack privado (tiempo de respuesta: 1 hora).\n   *   **Plan Pro:** Soporte vía chat o ticket (tiempo de respuesta: 4 horas).\n   *   **Plan Básico:** Soporte vía email/ticket (tiempo de respuesta: 24 horas).\n\n**¿Eres el administrador de la organización o un usuario final?** Esto me ayudará a darte instrucciones más específicas sobre cómo escalar este caso.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es que me urge entrar porque tengo que descargar una factura hoy mismo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia por obtener tu factura hoy mismo. Dado que no estás recibiendo el correo de recuperación y necesitas el documento de inmediato, estas son tus mejores opciones según nuestro sistema de gestión de datos y soporte:\n\n1. **Solicita la factura a tu Administrador (Camino más rápido):**\n   Cualquier usuario con rol **Admin** de tu organización tiene acceso a la sección de **Facturación y Plan**. Ellos pueden descargar la factura por ti y enviártela directamente sin que necesites entrar a tu cuenta.\n\n2. **Si eres el único Administrador:**\n   Si no hay otro administrador que pueda ayudarte, el acceso a los datos de facturación depende de tu plan de soporte para acelerar la recuperación:\n   *   **Plan Enterprise:** Llama a la **línea directa 24/7** o escribe por el **Slack privado**. El tiempo de respuesta es de **1 hora** para emergencias críticas.\n   *   **Plan Pro:** Abre un ticket o usa el chat. El tiempo de respuesta es de **4 horas**.\n   *   **Plan Básico:** El tiempo de respuesta es de hasta **24 horas**.\n\n3. **Exportación de Datos (Información de contexto):**\n   Ten en cuenta que el sistema permite la exportación de métricas y auditorías desde **Panel > Reportes > Exportar Datos**, pero esto también requiere acceso de administrador. Si logras que otro administrador entre, él podrá obtener toda la información financiera necesaria en formato **PDF, Excel o CSV**.\n\n**Recomendación inmediata:** Contacta ahora mismo al **Administrador** de tu cuenta o al departamento de contabilidad de tu empresa. Ellos pueden entrar a `Configuración > Usuarios` para ver qué sucede con tu acceso y, mientras tanto, descargarte la factura desde el panel de administración.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿No pueden simplemente resetearla ustedes? Llevo media hora intentando.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración, especialmente con la urgencia de la factura. Sin embargo, como asistente virtual de soporte técnico, **no tengo acceso directo a tu base de datos ni permisos para resetear contraseñas manualmente** por razones de seguridad y cumplimiento de protocolos de acceso.\n\nDe acuerdo con nuestra documentación de **Sistema de Permisos y Roles**, el control de las cuentas está distribuido de la siguiente manera:\n\n1.  **Autogestión:** El usuario debe usar el enlace de recuperación en `https://app.ejemplo.com/login`. Si el correo no llega (como en tu caso), el siguiente paso es administrativo.\n2.  **Administración de tu Organización:** Solo un usuario con rol de **Admin** en tu empresa puede gestionar tu usuario, verificar por qué no recibes correos, o incluso cambiar tu rol/permisos en `Panel de Control > Configuración > Usuarios`.\n3.  **Soporte Técnico Oficial:** Si eres el único administrador y el sistema de correo ha fallado globalmente, debes contactar al equipo de soporte humano según tu plan:\n    *   **Plan Enterprise:** Respuesta en **1 hora** vía teléfono dedicado o Slack privado.\n    *   **Plan Pro:** Respuesta en **4 horas** vía chat/ticket.\n    *   **Plan Básico:** Respuesta en **24 horas** vía email.\n\n**Mi recomendación para solucionar esto AHORA:**\nSi hay alguien más en tu empresa con acceso de **Admin** o **Manager**, esa persona puede entrar en menos de un minuto, descargar la factura por ti desde el panel de reportes/facturación y enviártela. Esta es la vía más rápida para cumplir con tu entrega de hoy.\n\nSi eres el **único administrador**, por favor indícame tu **Plan de Soporte** para darte los datos de contacto directo (teléfono o chat) que corresponden a tu nivel de servicio.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, intentare una vez mas pero no creo que funcione.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, es frustrante cuando el sistema no responde como debería. Si vas a realizar un último intento, te sugiero seguir estos pasos exactos para maximizar las posibilidades de éxito:\n\n1.  **Limpieza previa:** Antes de solicitar el correo, limpia las **cookies y el caché** de tu navegador o intenta abrir la página de login (`https://app.ejemplo.com/login`) en una **ventana de incógnito**. Esto evita conflictos con sesiones previas.\n2.  **Verificación del Email:** Asegúrate de escribir tu dirección de correo electrónico manualmente (sin copiar y pegar) para evitar espacios invisibles al final.\n3.  **Espera de 5 minutos:** Una vez que solicites el reseteo, espera al menos 5 minutos antes de volver a intentarlo, ya que múltiples solicitudes seguidas pueden bloquear temporalmente el envío por seguridad.\n4.  **Revisión Exhaustiva:** Además de **Spam**, revisa las carpetas de **Promociones** o **Social** si usas Gmail, ya que a veces los correos de sistema se filtran allí.\n\n**Si después de esto sigue sin llegarte el correo:**\nNo pierdas más tiempo intentándolo tú solo. Como mencionas que te urge la factura hoy mismo, la solución definitiva es:\n*   **Contactar al Administrador de tu empresa:** Ellos pueden entrar a `Configuración > Usuarios` y verificar si tu email está correcto o si tu cuenta está bloqueada. También pueden descargar la factura por ti desde el área de **Reportes/Facturación**.\n*   **Soporte Directo:** Si eres el administrador principal, utiliza el canal de soporte de tu plan (Teléfono/Slack para **Enterprise** - 1h de respuesta; Chat para **Pro** - 4h de respuesta).\n\nEstaré aquí por si recibes algún código de error específico (como un Error 500 o 429) para decirte exactamente qué significa. ¡Espero que logres entrar esta vez!",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:05:17.761272"
+}

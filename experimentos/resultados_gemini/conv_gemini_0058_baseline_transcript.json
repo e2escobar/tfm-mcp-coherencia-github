@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0058",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar backup automático",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con algo de los archivos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo. ¿Podrías darme más detalles sobre lo que necesitas hacer con los archivos?\n\nBasado en la documentación técnica, puedo asistirte en temas como:\n\n*   **Exportación de datos:** Si necesitas descargar reportes históricos en formatos CSV, JSON o Excel.\n*   **Instalación:** Si tienes dudas sobre los requisitos de espacio en disco (mínimo 2GB) o persistencia de datos con volúmenes en Docker.\n*   **Configuración de perfil:** Si necesitas subir una foto de perfil (máximo 2MB en JPG/PNG).\n*   **Integraciones:** Si necesitas conectar servicios de almacenamiento como Google Drive, Dropbox o OneDrive.\n*   **Solución de problemas:** Si tienes errores de permisos de archivos en los logs o problemas con adjuntos en tickets.\n\nDime qué estás intentando realizar para darte los pasos exactos.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que quiero que se guarden solos pero no encuentro la opción esa de backup.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Según la documentación técnica disponible, el sistema no cuenta con una opción de \"backup automático\" que se active mediante un simple botón en la interfaz de usuario, ya que el proceso de respaldo depende del tipo de instalación que tengas.\n\nPara asegurar tus datos, aquí tienes las opciones según tu caso:\n\n1.  **Si usas el Plan Enterprise:**\n    Las actualizaciones automáticas y la gestión avanzada están disponibles en este plan. Te recomiendo contactar a tu soporte dedicado (disponible 24/7 por teléfono o Slack) para confirmar si tienen configurada la retención automática de tu instancia.\n\n2.  **Si realizas una actualización manual:**\n    La documentación especifica que **antes de cada actualización** (usando `pip install --upgrade producto`) es obligatorio realizar un **backup completo** de la base de datos y de los archivos de forma manual.\n\n3.  **Si usas Docker:**\n    El sistema utiliza **volúmenes para la persistencia de datos**. Para asegurar tus archivos, debes realizar el respaldo de esos volúmenes en tu servidor.\n\n4.  **Si necesitas exportar datos históricos periódicamente:**\n    Aunque no es un backup del sistema completo, puedes programar exportaciones:\n    *   Ve a **Panel > Reportes > Exportar Datos**.\n    *   Puedes elegir el rango de fechas y el formato (CSV, JSON, Excel).\n    *   *Nota:* Las exportaciones programadas solo están disponibles a través de la **API**.\n\nSi lo que buscas es configurar una tarea automática de respaldo del servidor, esta información no se encuentra en el panel de configuración general y normalmente debe ser configurada por un administrador de sistemas en el servidor donde está instalado el producto (Linux/Windows).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Estoy en Windows 11, la versión pro.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que estás utilizando **Windows 11** y cuentas con el **Plan Pro**, aquí tienes la información relevante para tu entorno y nivel de suscripción:\n\n### 1. Respaldo de Datos (Exportación)\nComo usuario del **Plan Pro**, tienes una ventaja en la retención de datos: puedes exportar hasta **2 años de historial** (a diferencia del plan básico que solo permite 6 meses). Para hacerlo:\n1. Navega a **Panel > Reportes > Exportar Datos**.\n2. Selecciona el rango de fechas y el formato deseado (Excel, CSV o JSON).\n3. El sistema te enviará un email o te dará un enlace de descarga directa.\n\n### 2. Requisitos de Instalación en Windows\nPara que el sistema funcione correctamente en Windows 11, asegúrate de cumplir con los requisitos técnicos:\n*   **Python:** Versión 3.10+ (recomendado 3.11+).\n*   **Memoria:** Mínimo 4GB de RAM (8GB recomendado).\n*   **Base de datos:** En entornos de producción sobre Windows, se recomienda usar **PostgreSQL 12+** o **MySQL 8+** (SQLite solo se recomienda para desarrollo).\n\n### 3. Consideraciones de Seguridad\nAl estar en el Plan Pro, te sugiero reforzar la seguridad de tu instalación local:\n*   **2FA:** Activa la autenticación de dos factores en **Configuración > Seguridad > Autenticación de Dos Factores**.\n*   **Variables de Entorno:** Asegúrate de que tu archivo de configuración tenga una `SECRET_KEY` única y que `DEBUG` esté configurado en `False` si el sistema es accesible por otros.\n\n### 4. Sobre el Backup Automático\nLa documentación no menciona una herramienta nativa de \"autoguardado\" o \"backup automático\" dentro de la aplicación para Windows. Para realizar un respaldo completo de tu instalación:\n1. Detén el servidor.\n2. Haz una copia manual de tu base de datos (PostgreSQL/MySQL).\n3. Copia la carpeta de archivos subidos (uploads) y el archivo de configuración.\n\n¿Necesitas ayuda con los comandos específicos para actualizar el sistema o con la configuración de alguna variable de entorno en Windows?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No me sale nada de 'Configuración avanzada', me estoy liando con tanto menú.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es normal que te sientas así, el sistema tiene bastantes opciones. El motivo por el que no encuentras \"Configuración avanzada\" es porque **ese menú no existe con ese nombre** en nuestra interfaz.\n\nPara realizar las tareas de configuración o exportación que hemos comentado, debes buscar estas rutas específicas en tu panel:\n\n1.  **Para exportar tus datos (lo más parecido a un backup de archivos):**\n    *   Busca en el menú lateral: **Panel** > **Reportes** > **Exportar Datos**.\n    *   Desde ahí podrás bajar tus tickets y métricas en Excel o CSV.\n\n2.  **Para configuraciones generales (idioma, hora, etc.):**\n    *   Ve a: **Panel de Control** > **Configuración** > **General**.\n    *   *(Nota: Debes haber iniciado sesión como **Administrador** para ver esta opción).*\n\n3.  **Para seguridad y 2FA:**\n    *   Ve a: **Configuración** > **Seguridad** > **Autenticación de Dos Factores**.\n\n**Un consejo para no liarte:** Si lo que quieres es asegurar que no se pierda nada antes de tocar algo, lo más importante es la opción de **Exportar Datos** en el menú de **Reportes**.\n\n¿Cuál de estas tres cosas es la que intentas configurar ahora mismo? Así te guío paso a paso solo en esa.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya, ya lo vi.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Me alegra que lo hayas encontrado. \n\nSi vas a realizar la exportación ahora, recuerda que al estar en el **Plan Pro** puedes seleccionar un rango de hasta **2 años de antigüedad**.\n\n¿Hay algo más en lo que pueda ayudarte con la configuración o con algún ticket de soporte?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, pero ¿cómo sé si se está haciendo cada día? No quiero perder las fotos.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu preocupación por las fotos y la continuidad de tus datos.\n\nSi te refieres a la opción de **Exportar Datos** que acabas de encontrar, **no se hace automáticamente cada día**. Es un proceso manual: tienes que entrar y solicitar la descarga cada vez que quieras un respaldo.\n\nPara asegurar que no pierdas las fotos y archivos, aquí te aclaro cómo funciona el sistema según la documentación:\n\n1.  **Las fotos no se guardan en el Excel/CSV:** Cuando exportas datos desde el panel de Reportes, obtienes la información de los tickets (texto, fechas, estados), pero **no descarga los archivos físicos o fotos** de forma automática en ese paquete.\n2.  **Exportaciones programadas:** La única forma de automatizar esto para que ocurra \"cada día\" es a través de la **API**. Esto requiere conocimientos técnicos para configurar una tarea que solicite la exportación periódicamente.\n3.  **Integraciones de almacenamiento:** Si quieres que los archivos estén seguros fuera del sistema, te recomiendo configurar una integración personal:\n    *   Ve a **Configuración > Integraciones Personales**.\n    *   Puedes conectar **Google Drive, Dropbox o OneDrive**. Esto facilita la gestión de los archivos adjuntos.\n4.  **Plan Enterprise:** Solo el Plan Enterprise ofrece **actualizaciones y gestiones automáticas**. En el Plan Pro que utilizas, la responsabilidad de los backups diarios recae en el administrador del sistema (en este caso, tú, al tenerlo en Windows 11).\n\n**Mi recomendación:**\nComo estás en Windows 11, lo más seguro para tus fotos es que hagas una copia manual de la carpeta de \"uploads\" de tu instalación con regularidad, o que utilices la integración con **OneDrive** (que ya viene en Windows) para sincronizar esa carpeta de archivos automáticamente.\n\n¿Te gustaría que te explique cómo conectar alguna de estas cuentas de almacenamiento?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ok, lo pruebo luego entonces.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entendido. Solo ten en cuenta que si decides configurar la integración con **Google Drive, Dropbox o OneDrive** más tarde, deberás ir a la sección de **PASO 5: INTEGRACIONES PERSONALES** dentro de tu configuración de perfil.\n\nSi en algún momento necesitas retomar esto o tienes problemas con algún ticket (como el **TKT-003** que mencionaba errores en exportaciones grandes de Excel), aquí estaré para ayudarte.\n\n¡Que tengas un buen día!",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:05:00.483480"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0014",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar webhooks",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si necesitas información sobre la configuración del sistema, instalación, uso de la API o ayuda con algún ticket de soporte, estoy aquí para asistirte con la documentación disponible.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Necesito configurar los webhooks porque no me están llegando las alertas.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar correctamente los webhooks y asegurarte de recibir las alertas, sigue estos pasos detallados según nuestra documentación técnica:\n\n### Pasos para la configuración:\n1.  **Acceso:** Ve al **Panel > Integraciones > Webhooks** y haz clic en **Nuevo**.\n2.  **URL de destino:** Ingresa la URL donde deseas recibir las notificaciones. Es obligatorio que la URL sea **HTTPS**.\n3.  **Selección de eventos:** Elige los eventos que deseas monitorear (por ejemplo: `ticket.created`, `ticket.updated`, `ticket.closed`, `user.created` o `comment.added`).\n4.  **Seguridad (Opcional):** Puedes configurar un *Secret* para validar la autenticidad de las peticiones mediante la firma HMAC-SHA256 que se incluye en el header `X-Webhook-Signature`.\n5.  **Prueba:** Utiliza el botón **\"Enviar Evento de Prueba\"** para verificar la conectividad.\n\n### Información técnica importante sobre el envío:\nSi las alertas no están llegando, ten en cuenta el comportamiento del sistema:\n*   **Reintentos:** El sistema realiza un reintento automático hasta 3 veces con un retraso exponencial (*exponential backoff*) de 1 minuto, 5 minutos y 15 minutos.\n*   **Headers de verificación:** Cada envío incluye los headers `X-Webhook-Signature`, `X-Event-Type` y `X-Delivery-ID`.\n*   **Logs:** Puedes revisar los logs de las entregas (*deliveries*) en el panel, los cuales están disponibles durante 30 días para diagnóstico.\n\n**¿Deseas que revisemos algún error específico en los logs o necesitas ayuda con la validación de la firma HMAC?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "En el panel de desarrollador, donde dice Webhooks.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Exacto, en el **Panel de Control**, dentro de la sección de **Integraciones > Webhooks**, es donde debes realizar la configuración.\n\nPara asegurarte de que las alertas comiencen a llegar correctamente, verifica lo siguiente dentro de ese apartado:\n\n1.  **URL de Destino:** Confirma que la URL ingresada sea **HTTPS**. El sistema no enviará alertas a direcciones que no sean seguras.\n2.  **Eventos Seleccionados:** Asegúrate de haber marcado los eventos específicos que necesitas (por ejemplo, `ticket.created` o `ticket.updated`). Si no hay eventos seleccionados, no se enviará ninguna notificación.\n3.  **Botón de Prueba:** Utiliza el botón **\"Enviar Evento de Prueba\"** que aparece allí mismo. Esto te confirmará si el servidor de destino está respondiendo correctamente.\n4.  **Revisión de Logs:** En esa misma sección del panel, puedes ver los **Logs de deliveries** de los últimos 30 días. Si hay fallos, verás el código de error ahí.\n\n**Nota técnica:** Recuerda que el sistema intentará reenviar la alerta automáticamente 3 veces (a los 1, 5 y 15 minutos) si la primera entrega falla.\n\n¿Has intentado ya enviar el evento de prueba o te aparece algún error específico en los logs de esa sección?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya puse la URL de mi endpoint pero me sale un error al intentar guardar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si te aparece un error al intentar guardar la configuración del webhook en el panel, te recomiendo verificar los siguientes puntos técnicos basados en nuestra documentación:\n\n1.  **Protocolo HTTPS Obligatorio:** Asegúrate de que la URL de tu endpoint comience con `https://`. El sistema no permite guardar endpoints que utilicen `http://` por razones de seguridad.\n2.  **Formato de la URL:** Verifica que la URL sea válida y no contenga espacios o caracteres especiales no permitidos.\n3.  **Selección de Eventos:** Debes seleccionar al menos un evento (como `ticket.created` o `ticket.updated`) antes de intentar guardar la configuración.\n4.  **Permisos de Usuario:** Asegúrate de tener el rol de **Admin**, ya que es el único perfil con permisos para gestionar la configuración de sistema, integraciones y webhooks.\n5.  **Estado del Servidor:** Si el error persiste, intenta realizar un **\"health check\"** de la API con el comando: `curl -v https://api.ejemplo.com/health` para descartar problemas de conectividad general.\n\n**¿Te aparece algún código de error específico (como 403, 400 o 500) o algún mensaje de texto al intentar guardar?** Esto me ayudaría a darte una solución más precisa.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dice Error 400 Bad Request, pero la URL funciona bien en mi navegador.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El error **400 Bad Request** al intentar guardar un webhook suele indicar que el sistema ha detectado un formato de datos que no cumple con los requisitos técnicos, independientemente de que la URL cargue en tu navegador.\n\nBasado en la documentación técnica, revisa estos tres puntos críticos que suelen causar este error específico:\n\n1.  **Protocolo HTTPS:** Aunque la URL funcione en el navegador, el sistema **requiere obligatoriamente HTTPS** para los webhooks. Si tu URL es `http://`, el servidor rechazará la configuración con un error 400.\n2.  **Eventos no seleccionados:** El sistema arroja un error de solicitud incorrecta si intentas guardar el webhook sin haber marcado al menos un evento (por ejemplo: `ticket.created` o `comment.added`). Asegúrate de seleccionar los eventos en el listado antes de hacer clic en guardar.\n3.  **Caracteres en la URL:** Verifica que la URL no contenga caracteres especiales no codificados o espacios al final. El navegador suele corregir esto automáticamente, pero la API de configuración es estricta con el formato.\n\n**Acción recomendada:**\nIntenta configurar el webhook nuevamente asegurándote de:\n*   Que la URL empiece con `https://`.\n*   Tener seleccionados los eventos que necesitas.\n*   Si estás usando un **Secret** para la firma HMAC, asegúrate de que no tenga caracteres no permitidos.\n\nSi después de verificar esto el error persiste, ¿podrías confirmarme si estás intentando guardar algún evento específico o si has configurado un *Secret* para la firma?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya verifiqué que sea HTTPS.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya confirmaste que la URL es **HTTPS**, el error **400 Bad Request** al intentar guardar suele reducirse a dos causas técnicas específicas según nuestra documentación de integraciones:\n\n1.  **Falta de Eventos Seleccionados:** El sistema rechazará la solicitud si intentas guardar el webhook con la lista de eventos vacía. Asegúrate de marcar al menos una casilla (por ejemplo: `ticket.created`, `ticket.updated` o `comment.added`) antes de hacer clic en guardar.\n2.  **Formato del Secret (HMAC):** Si estás completando el campo **\"Secret\"** para validar la firma `X-Webhook-Signature`, asegúrate de que no contenga caracteres inválidos. El sistema espera un formato de cadena estándar para generar el hash HMAC-SHA256.\n\n**Prueba rápida para descartar:**\nIntenta guardar el webhook ingresando **únicamente la URL HTTPS** y seleccionando **un solo evento** (como `ticket.created`), dejando el campo *Secret* vacío.\n\nSi aun así el error persiste, ¿podrías decirme si estás intentando configurar esto a través de la interfaz del Panel o directamente mediante la API con un `POST /webhooks`?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que añadir algún token o cabecera especial para que lo acepte?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás intentando configurar el webhook a través de la **interfaz del Panel de Control**, no necesitas añadir tokens o cabeceras manualmente; el sistema se encarga de la autenticación de tu sesión de administrador.\n\nSin embargo, si estás intentando crear el webhook directamente a través de nuestra **API (POST /webhooks)**, sí es obligatorio incluir lo siguiente para evitar un error 400 o 401:\n\n1.  **Header de Autenticación:** Debes incluir tu token en el header:\n    `Authorization: Bearer <tu_token_aquí>`\n2.  **Content-Type:** Asegúrate de enviar el header:\n    `Content-Type: application/json`\n3.  **Cuerpo de la petición (JSON):** La API espera un formato específico. Asegúrate de que tu JSON incluya:\n    *   `url`: (Debe ser HTTPS).\n    *   `events`: (Un array con al menos un evento, ej: `[\"ticket.created\"]`).\n\n**Información sobre seguridad (HMAC):**\nUna vez configurado, el sistema enviará automáticamente en cada notificación los siguientes headers que **tu servidor** debería estar preparado para recibir:\n*   `X-Webhook-Signature`: (Firma HMAC-SHA256 si configuraste un Secret).\n*   `X-Event-Type`: (El tipo de evento que se dispara).\n*   `X-Delivery-ID`: (ID único de la entrega).\n\n**¿Estás realizando la configuración desde la interfaz web o mediante una herramienta como Postman/cURL usando la API?** Si es por API, el error 400 suele ser por un JSON mal formado o la falta del array de eventos.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:06:55.086762"
+}

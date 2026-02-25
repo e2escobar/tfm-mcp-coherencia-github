@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0074",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar integración con Slack",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero configurar la integración con Slack pero no sé por dónde empezar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la integración con Slack, puedes seguir estos pasos detallados en nuestra documentación técnica:\n\n1.  **Crear la App en Slack:** Dirígete a [api.slack.com](https://api.slack.com) y crea una nueva aplicación.\n2.  **Obtener el Token:** Genera y obtén el **OAuth token** de tu aplicación de Slack.\n3.  **Configuración en el Panel:** Ve a tu panel de control, navega a **Panel > Integraciones > Slack** e introduce el token obtenido.\n4.  **Seleccionar Canales:** Elige los canales específicos donde deseas recibir las notificaciones.\n\n**Información adicional sobre la integración:**\n*   **Eventos soportados:** Recibirás notificaciones por nuevos tickets, actualizaciones y menciones.\n*   **Comandos disponibles:** Puedes usar comandos directamente en Slack como `/ticket`, `/status` y `/assign`.\n\n¿Necesitas ayuda con algún paso específico de este proceso? (Fuente: *Integración con Slack*)",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No veo esa opción en el menú de configuración.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que no encuentres la opción. Es posible que esto se deba a un tema de permisos o al tipo de plan que tienes activo.\n\nBasado en la documentación técnica y el sistema de roles, aquí hay un par de razones por las cuales la opción podría no ser visible:\n\n1.  **Permisos de Administrador:** La configuración de integraciones a nivel organizacional (como Slack) requiere el rol de **Admin**. Si tu rol es *Manager*, *Agent* o *Viewer*, no verás esta opción en el panel general.\n2.  **Tipo de Plan:** Según el documento `config_general_notificaciones`, la integración con Slack/Teams se considera una **\"integración empresarial\"**. Por favor, verifica si tu plan actual incluye integraciones de terceros.\n3.  **Ubicación de la configuración:** Asegúrate de estar buscando en el lugar correcto:\n    *   **Configuración de la Organización:** `Panel de Control > Configuración > Integraciones` (Para conectar Slack a todo el equipo).\n    *   **Configuración Personal:** `Perfil > Preferencias > Notificaciones` (Aquí solo verás Slack si la integración ya fue habilitada previamente por un administrador).\n\n**Para ayudarte mejor, ¿podrías confirmarme lo siguiente?**\n*   ¿Tienes permisos de Administrador en la plataforma?\n*   ¿Qué plan tienes contratado actualmente?\n\nSi crees que deberías tener acceso y aun así no aparece, puedo ayudarte a abrir un ticket de soporte para que un técnico revise tu cuenta. (Fuente: *Sistema de Permisos y Roles / Configuración de Notificaciones*)",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya entré ahí, pero ahora me pide un Client ID y no sé de dónde sacarlo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El **Client ID** es un identificador único que Slack asigna a la aplicación que creaste en su plataforma. Para obtenerlo, debes seguir estos pasos en el portal de desarrolladores de Slack:\n\n1.  **Accede a tus Apps:** Ve a [api.slack.com/apps](https://api.slack.com/apps) e inicia sesión con tu cuenta de Slack.\n2.  **Selecciona tu App:** Haz clic en el nombre de la aplicación que creaste para esta integración.\n3.  **Ve a Basic Information:** En el menú lateral izquierdo, asegúrate de estar en la sección **\"Settings\"** > **\"Basic Information\"**.\n4.  **Sección App Credentials:** Baja hasta encontrar el apartado llamado **\"App Credentials\"**.\n5.  **Copia el Client ID:** Allí verás el campo **Client ID**. Cópialo y pégalo en nuestro panel de configuración.\n\n**Nota importante:** Es muy probable que justo debajo del Client ID también te pida el **Client Secret**. Asegúrate de tenerlo a mano también (tendrás que hacer clic en \"Show\" para verlo).\n\n¿Pudiste localizarlo con estos pasos o necesitas que revisemos algo más? (Fuente: *Guía de Integración con Slack / api.slack.com*)",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿En la consola de Slack? Espera que miro...",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Claro! Tómate tu tiempo. Estaré aquí esperando.\n\nSolo como recordatorio, una vez que encuentres el **Client ID**, es muy probable que también necesites el **Client Secret** (que está justo debajo) y configurar la **Redirect URL** en la sección de \"OAuth & Permissions\" de Slack para que la conexión funcione correctamente.\n\nAvísame en cuanto lo tengas o si te surge alguna duda mientras navegas por la consola de Slack.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo tengo, pero me da un error de redirección al guardar.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Ese error de redirección (comúnmente un `redirect_uri_mismatch`) ocurre porque Slack necesita saber exactamente a qué dirección debe enviar la información después de que autorices la conexión, y esa dirección debe coincidir perfectamente con la que tenemos configurada en nuestro sistema.\n\nPara solucionarlo, sigue estos pasos:\n\n1.  **Copia la URL de Redirección desde nuestro Panel:**\n    *   Regresa a la pantalla donde estabas configurando Slack en nuestro panel (`Panel > Integraciones > Slack`).\n    *   Busca un campo que diga **\"Redirect URL\"** o **\"Callback URL\"**. Debería aparecer una dirección que empieza con `https://...`. Cópiala.\n\n2.  **Pégala en la Consola de Slack:**\n    *   Vuelve a [api.slack.com/apps](https://api.slack.com/apps) y entra en tu aplicación.\n    *   En el menú lateral izquierdo, ve a **\"OAuth & Permissions\"**.\n    *   Baja hasta la sección **\"Redirect URLs\"**.\n    *   Haz clic en **\"Add New Redirect URL\"** y pega la dirección que copiaste de nuestro panel.\n    *   **¡Importante!** Haz clic en **\"Add\"** y luego en **\"Save URLs\"** (el botón suele estar un poco más abajo).\n\n3.  **Reintenta la conexión:**\n    *   Vuelve a nuestro panel e intenta guardar o autorizar la integración nuevamente.\n\n**¿Por qué sucede esto?**\nEs una medida de seguridad de OAuth 2.0 para asegurar que los datos de tu cuenta solo se envíen a sitios autorizados. Si falta un solo carácter o una barra diagonal (`/`) al final, Slack rechazará la conexión por seguridad.\n\nSi no logras ver la URL en nuestro panel, por favor dime la URL base que usas para entrar a la plataforma (ej: `empresa.ejemplo.com`) y te indicaré cuál debería ser el formato correcto. (Fuente: *Guía de Autenticación API / Configuración de Slack*)",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿El Redirect URL? No lo puse, ¿cuál es?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "La **Redirect URL** (o Callback URL) es fundamental para que Slack pueda comunicarse de vuelta con nuestra plataforma de forma segura.\n\nEsta URL **se genera automáticamente para tu instancia** y deberías poder verla en el mismo lugar donde estás configurando la integración. Sigue estos pasos para localizarla:\n\n1.  **En nuestro Panel:** Ve a `Panel > Integraciones > Slack`.\n2.  **Busca el campo:** Justo debajo o al lado de donde ingresaste el *Client ID* y el *Client Secret*, verás un campo de solo lectura llamado **\"Redirect URL\"** o **\"OAuth Callback URL\"**.\n3.  **Copia la dirección:** Debería tener un formato similar a este: `https://tu-dominio.com/api/integrations/slack/callback`.\n\n### Cómo configurarla en Slack:\nUna vez que la tengas copiada, debes autorizarla en la consola de Slack para evitar el error de redirección:\n\n1.  Entra en [api.slack.com/apps](https://api.slack.com/apps) y selecciona tu aplicación.\n2.  En el menú lateral, haz clic en **\"OAuth & Permissions\"**.\n3.  Busca la sección **\"Redirect URLs\"** y haz clic en **\"Add New Redirect URL\"**.\n4.  Pega la URL que copiaste de nuestro panel.\n5.  **¡Muy importante!** Haz clic en **\"Add\"** y luego presiona el botón **\"Save URLs\"** al final de esa sección.\n\n**¿Por qué es necesaria?**\nEs una medida de seguridad del protocolo OAuth 2.0. Si la URL que intenta usar nuestra plataforma no está registrada exactamente igual (incluyendo el `https` y las barras `/`) en la consola de Slack, la conexión será rechazada por seguridad.\n\nSi no logras ver la URL en nuestro panel, por favor confírmame la dirección (URL) que usas para acceder a nuestra plataforma y te daré el formato exacto que debes usar. (Fuente: *Guía de Configuración de Integraciones / OAuth 2.0*)",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya parece que conectó. ¿Cómo sé si está funcionando bien?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente noticia! Si ya lograste conectar la integración, hay tres formas rápidas de verificar que todo esté funcionando correctamente:\n\n### 1. Prueba un comando en Slack\nVe a cualquier canal de Slack donde hayas habilitado la integración y escribe uno de los siguientes comandos:\n*   `/status` (Debería devolverte un resumen de los tickets abiertos).\n*   `/ticket` (Debería abrir un formulario o darte opciones para crear un ticket).\n\nSi Slack te responde con información de nuestra plataforma, la conexión es exitosa.\n\n### 2. Genera una notificación de prueba\nLa forma más común de verificar el flujo de datos es creando un evento real:\n1.  Crea un **ticket de prueba** en nuestro panel.\n2.  Asegúrate de que el ticket esté en una categoría o asignado a un equipo que tenga notificaciones de Slack activadas.\n3.  Revisa el canal de Slack configurado; deberías recibir una notificación casi instantánea con los detalles del ticket.\n\n### 3. Verifica los \"Eventos Soportados\"\nAsegúrate de que en nuestro panel (`Panel > Integraciones > Slack`) tengas marcados los eventos que quieres recibir. Los eventos que nuestra plataforma envía a Slack son:\n*   **Nuevo ticket:** Notifica cuando se abre un caso.\n*   **Actualizaciones:** Notifica cuando cambia el estado o se añade un comentario.\n*   **Menciones:** Notifica cuando alguien te etiqueta en un ticket.\n\n**¿Qué pasa si no recibes nada?**\n*   Revisa que hayas **invitado a nuestra App al canal** de Slack (escribe `/invite @NombreDeTuApp` en el canal si es privado).\n*   Asegúrate de haber seleccionado al menos un canal en la configuración de nuestro panel.\n\n¿Pudiste probar alguno de los comandos? (Fuente: *Documentación de Integración con Slack*)",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:46:05.172223"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0013",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi sitio web no carga.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la carga de tu sitio. Para poder ayudarte a diagnosticar y resolver el problema, te recomiendo seguir estos pasos de diagnóstico basados en nuestra documentación técnica:\n\n### 1. Diagnóstico de Red y Conectividad\n*   **Verificar el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos.\n*   **Comprobar el DNS:** Puedes intentar hacer un ping a la dirección de la API (`api.ejemplo.com`) para descartar problemas de resolución de nombres.\n*   **Certificado SSL:** Verifica que el certificado no esté expirado y que la cadena de confianza sea válida. Puedes usar el comando:\n    `openssl s_client -connect tu-dominio.com:443`\n*   **Prueba de salud:** Ejecuta un comando curl para ver el estado detallado:\n    `curl -v https://api.ejemplo.com/health`\n\n### 2. Revisión del Servidor (Error 500)\nSi el sitio intenta cargar pero devuelve un error interno, realiza lo siguiente:\n*   **Revisar Logs:** Consulta el archivo de errores en `/var/log/producto/error.log`.\n*   **Base de Datos:** Verifica que el servicio de base de datos (PostgreSQL o MySQL) esté accesible y no haya alcanzado el límite de conexiones.\n*   **Espacio en disco:** Ejecuta `df -h` para confirmar que el servidor tiene espacio disponible.\n\n### 3. Problemas de Performance\nSi el sitio carga pero de manera extremadamente lenta:\n*   **Memoria:** Verifica si necesitas incrementar la memoria asignada en la configuración (`MEMORY_LIMIT=8G`).\n*   **Caché:** Intenta limpiar la caché desde el Panel de Control en **Configuración > Sistema > Limpiar Caché**.\n\n**¿Recibes algún código de error específico (como un 404, 500 o 502) o algún mensaje en el navegador?** Esto me ayudaría a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me aparece un error de privacidad en el navegador.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Ese tipo de error suele estar relacionado con problemas en los **certificados SSL/TLS**. Basado en nuestra documentación técnica, te sugiero realizar las siguientes comprobaciones para solucionar el problema:\n\n### 1. Diagnóstico del Certificado\nEjecuta el siguiente comando en tu terminal para obtener detalles del estado de tu conexión segura:\n`openssl s_client -connect tu-dominio.com:443`\n\n### 2. Causas comunes y Soluciones\n*   **Fecha de expiración:** Verifica si el certificado ha caducado. Si utilizas Let's Encrypt, puedes intentar renovarlo con:\n    `certbot renew`\n*   **Coincidencia de dominio:** Asegúrate de que el nombre de dominio al que estás accediendo coincida exactamente con el nombre configurado en el certificado.\n*   **Cadena de confianza:** Comprueba que la cadena de certificados completa esté instalada correctamente en tu servidor web (Nginx o Apache).\n*   **Configuración del servidor:** Revisa que el puerto **443** esté correctamente configurado y que el tráfico HTTPS sea obligatorio (`HTTPS=True`).\n\n### 3. Pasos adicionales para el usuario\nSi el servidor parece estar bien configurado, intenta lo siguiente:\n*   **Limpiar cookies y caché** de tu navegador, ya que a veces almacenan certificados antiguos o corruptos.\n*   **Verificar la fecha y hora** de tu dispositivo local; si están desincronizadas, el navegador marcará cualquier certificado como inválido por seguridad.\n\nSi después de estas revisiones el error persiste, te recomiendo consultar los logs específicos en `/var/log/producto/network.log` para identificar fallos en el handshake SSL.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de que el certificado expiró, pero se supone que es automático.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el certificado ha expirado a pesar de tener una renovación automática, es probable que el proceso haya fallado por alguna de las siguientes causas documentadas:\n\n### 1. Intento de Renovación Manual\nSi utilizas **Let's Encrypt**, puedes intentar forzar la renovación inmediatamente con el siguiente comando:\n`certbot renew`\n\n### 2. Causas Comunes del Fallo en la Renovación Automática\n*   **Bloqueo de Puertos:** El proceso de renovación automática suele requerir acceso a través del puerto **80** o **443**. Verifica que tu firewall no esté bloqueando estas conexiones.\n*   **Configuración del Servidor Web:** Si has realizado cambios recientes en **Nginx** o **Apache**, es posible que el desafío de validación (HTTP-01) esté fallando.\n*   **DNS desactualizado:** Si cambiaste la IP de tu servidor recientemente, el proveedor de certificados no podrá validar la propiedad del dominio. Puedes verificarlo con:\n    `ping api.ejemplo.com`\n\n### 3. Pasos de Resolución Técnica\n1.  **Verificar Logs de Red:** Revisa el archivo `/var/log/producto/network.log` para ver si hay registros de intentos de conexión fallidos durante la validación del certificado.\n2.  **Reiniciar Servicios:** Una vez renovado el certificado, asegúrate de reiniciar tu servidor web (Nginx/Apache) para que cargue el nuevo archivo.\n3.  **Health Check:** Ejecuta `curl -v https://api.ejemplo.com/health` para confirmar si el servidor ya reconoce el certificado actualizado.\n\nSi cuentas con el **Plan Enterprise**, recuerda que tienes soporte **24/7** y una línea directa para emergencias críticas que pueden ayudarte con la configuración de certificados en tiempo real. ¿Deseas que verifiquemos si hay algún ticket abierto relacionado con tu infraestructura?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el panel de control y parece estar todo bien, pero el error sigue ahí.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el panel de control indica que todo está correcto pero el error de certificado expirado persiste en el navegador, es muy probable que se trate de un problema de **caché desactualizada** o un **desajuste entre el servidor y el proxy inverso**.\n\nAquí tienes los pasos específicos para resolverlo según nuestra documentación técnica:\n\n### 1. Limpieza de Caché (Crítico)\nA veces el servidor tiene el nuevo certificado, pero el navegador o el sistema de caché siguen entregando el antiguo:\n*   **En el Servidor:** Ejecuta el comando `cache-clear` desde la terminal.\n*   **En el Panel:** Ve a **Configuración > Sistema > Limpiar Caché**.\n*   **En tu Navegador:** Limpia las cookies y la caché, o intenta acceder desde una ventana de incógnito para descartar que sea un error local.\n\n### 2. Reinicio de Servicios de Proxy\nSi utilizas un proxy inverso como **Nginx** o **Apache** (común en instalaciones con Docker o Producción), el certificado puede haberse renovado en el disco pero el servicio no lo ha \"leído\" aún.\n*   Reinicia el servicio de Nginx o Apache.\n*   Si usas Docker, ejecuta: `docker-compose restart nginx` (o el nombre de tu servicio de proxy).\n\n### 3. Verificación de la Cadena de Certificados\nEl panel puede marcarlo como \"Verde\", pero si la **cadena de confianza** completa no está configurada correctamente en los archivos de Nginx/Apache, los navegadores seguirán mostrando el error de privacidad.\n*   Asegúrate de que el archivo del certificado incluya tanto el certificado del dominio como los certificados intermedios (Full Chain).\n\n### 4. Comprobación Externa Final\nPara estar totalmente seguros de qué está viendo el mundo exterior, ejecuta este comando desde una terminal externa:\n`curl -vI https://tu-dominio.com`\n\nBusca la línea que dice `expire date`. Si la fecha que aparece ahí es antigua pero en tu panel es nueva, definitivamente es un problema de **reinicio de servicios** o de **caché en el proxy/CDN**.\n\n**¿Utilizas alguna integración como Cloudflare o un proxy inverso frente a tu servidor?** Esto podría explicar por qué el panel interno se ve bien pero el navegador sigue viendo el certificado viejo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto tiempo más va a estar así? Estoy perdiendo ventas.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente cuando esto afecta directamente a tus ventas. Basado en nuestra documentación técnica, aquí tienes los tiempos estimados y los pasos para acelerar la resolución:\n\n### 1. Tiempo Estimado de Resolución\n*   **Si es un problema de reinicio de servicios:** La solución es inmediata (menos de **1 minuto**) tras ejecutar el reinicio de Nginx/Apache o el contenedor de Docker.\n*   **Si es propagación de caché/DNS:** Puede tomar desde unos pocos minutos hasta **15-30 minutos** después de limpiar la caché del sistema.\n*   **Si requiere intervención de soporte:** Dependiendo de tu plan, los tiempos de respuesta son:\n    *   **Plan Enterprise:** 1 hora (Soporte 24/7 con línea directa).\n    *   **Plan Pro:** 4 horas (Lunes-Viernes 8:00-20:00 GMT).\n    *   **Plan Básico:** 24 horas.\n\n### 2. Acciones Inmediatas para Minimizar Pérdidas\nPara intentar restablecer el servicio **ahora mismo**, te sugiero realizar estas tres acciones en este orden:\n\n1.  **Forzar el Reinicio del Servidor Web:** Si tienes acceso a la terminal, reinicia el servicio que sirve el tráfico (Nginx, Apache o Docker). Esto obliga al sistema a leer el nuevo certificado que el panel ya marca como válido.\n2.  **Limpiar la Caché del Sistema:** Ve a **Panel de Control > Configuración > Sistema > Limpiar Caché**. Esto eliminará cualquier versión antigua del certificado que esté siendo servida por error.\n3.  **Verificar el Estado desde un Dispositivo Externo:** Accede a tu sitio desde una red diferente (por ejemplo, datos móviles) para confirmar si el error es general o solo está persistiendo en tu red local por caché de DNS.\n\n### 3. Soporte Directo\nSi tu organización tiene el **Plan Enterprise**, te recomiendo utilizar la **línea telefónica dedicada** o el **canal de Slack privado** para que un ingeniero revise tu configuración de SSL en tiempo real, ya que estos canales tienen prioridad máxima para emergencias críticas.\n\nSi prefieres que revise si hay algún ticket de infraestructura abierto para tu cuenta, por favor confírmame si has notado algún otro error (como un Error 500) en los logs de `/var/log/producto/error.log`.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya borré la caché y sigue igual de roto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has limpiado la caché y el error persiste, el problema es que el **servidor web (Nginx/Apache)** o el **contenedor Docker** sigue entregando el certificado viejo que tiene en memoria, a pesar de que el panel de control diga que el nuevo ya está listo.\n\nPara solucionar esto de inmediato y restablecer tus ventas, debes realizar un **reinicio forzado de los servicios**, no solo de la caché. Sigue estos pasos según tu tipo de instalación:\n\n### 1. Si usas Docker (Recomendado)\nEs la causa más común: el contenedor no ha \"leído\" el nuevo archivo de certificado. Ejecuta estos comandos en tu terminal:\n1. `docker-compose restart nginx` (o el nombre de tu servicio de proxy).\n2. `docker-compose up -d` (para asegurar que todos los servicios estén arriba con la configuración actual).\n\n### 2. Si es una Instalación Manual (Linux)\nReinicia el servidor web para que cargue los nuevos certificados del disco:\n*   **Nginx:** `sudo systemctl restart nginx`\n*   **Apache:** `sudo systemctl restart apache2`\n\n### 3. Verificación de la Ruta del Certificado\nSi después de reiniciar sigue fallando, verifica en tu archivo de configuración (`/etc/nginx/sites-available/default` o similar) que las rutas de los certificados apunten al archivo correcto:\n*   `ssl_certificate /ruta/a/fullchain.pem;`\n*   `ssl_certificate_key /ruta/a/privkey.pem;`\n\n### 4. Diagnóstico Final de Error\nSi el navegador sigue bloqueando el acceso, por favor intenta este comando y dime qué fecha te devuelve:\n`curl -vI https://tu-dominio.com 2>&1 | grep \"expire date\"`\n\n**¿Qué plan de soporte tienes activo?** \n*   Si eres **Enterprise**, tienes una **línea directa 24/7** y un **Slack privado** donde un ingeniero puede entrar a tu servidor y corregir la ruta del certificado en minutos.\n*   Si eres **Pro**, el tiempo de respuesta es de **4 horas** (Lunes-Viernes 8:00-20:00 GMT).\n\nSi el reinicio del servicio no lo arregla, es posible que el archivo del certificado en el disco no se haya actualizado realmente, a pesar de lo que muestra el panel. En ese caso, habría que revisar los permisos de escritura en la carpeta de certificados.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Arréglalo ya, necesito que el SSL funcione ahora mismo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Como asistente virtual de soporte técnico, no tengo acceso directo a tus servidores, archivos o configuraciones en vivo para realizar cambios manuales. Sin embargo, puedo guiarte para que tú o tu equipo técnico lo solucionen de inmediato siguiendo los protocolos de nuestra documentación:\n\n### 1. Acción inmediata para restaurar el servicio\nEl problema es que tu servidor web tiene el certificado viejo cargado en su memoria. Para \"forzar\" que el SSL funcione **ahora mismo**, debes reiniciar el servicio. Ejecuta el comando que corresponda a tu instalación:\n\n*   **Si usas Docker:**\n    `docker-compose restart nginx`\n*   **Si usas Linux (Nginx):**\n    `sudo systemctl restart nginx`\n*   **Si usas Linux (Apache):**\n    `sudo systemctl restart apache2`\n\n### 2. Si el reinicio no funciona (Error de ruta)\nEs posible que el sistema haya descargado el certificado nuevo en una carpeta, pero tu configuración siga apuntando a la vieja. Verifica tu archivo de configuración de producción:\n1. Revisa que la variable `HTTPS=True` esté activa.\n2. Asegúrate de que la ruta del certificado en la configuración de Nginx/Apache sea la correcta.\n\n### 3. Escalamiento Urgente\nDado que estás perdiendo ventas y es una situación crítica:\n\n*   **Si tienes Plan Enterprise:** Llama ahora mismo a tu **línea telefónica dedicada 24/7** o escribe por tu **canal de Slack privado**. El tiempo de respuesta para emergencias críticas en este plan es de **1 hora**.\n*   **Si tienes Plan Pro:** El tiempo de respuesta es de **4 horas**. Puedes abrir un ticket con prioridad \"Alta\" mencionando el impacto en ventas.\n*   **Si eres Admin:** Accede a **Panel de Control > Configuración > General** para verificar que no haya una alerta de sistema bloqueando la actualización.\n\n**¿Tienes acceso a la terminal de tu servidor en este momento?** Si me confirmas qué sistema operativo o método de instalación usas (Docker o pip), puedo darte el comando exacto de diagnóstico para verificar por qué el SSL no se ha actualizado en el disco.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:05:21.356068"
+}

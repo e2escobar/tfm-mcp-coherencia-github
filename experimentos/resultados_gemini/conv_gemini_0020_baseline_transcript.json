@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0020",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Paginación de resultados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "buenas tardes",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Buenas tardes. ¿En qué puedo ayudarte hoy? Soy tu asistente virtual de soporte técnico y atención al cliente.\n\nSi necesitas ayuda con la configuración del sistema, problemas técnicos, información sobre la API o detalles sobre el estado de algún ticket, estoy aquí para asistirte con la información disponible en nuestra documentación.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "estoy intentando sacar unos datos de la api pero no me salen todos",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que estés experimentando limitaciones debido a la **paginación** o a los **límites de frecuencia (rate limiting)** de nuestra API.\n\nAquí te detallo los puntos clave que debes revisar según nuestra documentación técnica:\n\n1.  **Paginación de Resultados:**\n    Los endpoints de la API (como `/tickets` o `/users`) utilizan paginación. Si no especificas parámetros, es probable que solo estés viendo la primera página. Puedes controlarlo usando:\n    *   `?page=N`: Para moverte entre páginas.\n    *   `?per_page=M`: Para definir cuántos registros quieres por respuesta.\n\n2.  **Límites de Frecuencia (Rate Limiting):**\n    Dependiendo de tu plan (Tier), tienes un límite de solicitudes por hora. Si excedes este límite, recibirás un **error 429**. Revisa los headers de tu respuesta para verificar tu estado actual:\n    *   `X-RateLimit-Remaining`: Cuántas solicitudes te quedan.\n    *   `X-RateLimit-Limit`: Tu límite total según el plan (Gratis: 100, Básico: 1,000, Pro: 10,000 req/hora).\n\n3.  **Filtros Aplicados:**\n    Si estás listando tickets, asegúrate de no tener filtros restrictivos en la URL, como `status`, `priority` o `date_range`, que podrían estar ocultando registros.\n\n4.  **Permisos de Usuario:**\n    Recuerda que para listar usuarios o acceder a ciertos detalles de tickets, se requieren permisos de **Admin** o **Manager**. Si tu token pertenece a un rol de **Agent** o **Viewer**, podrías tener acceso restringido a ciertos datos.\n\n¿Podrías decirme qué endpoint específico estás consultando o si recibes algún código de error (como el 429)?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "pues que solo me da los primeros 50 y tengo como 5000 en la base",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Efectivamente, lo que estás experimentando es el sistema de **paginación** de nuestra API. Por defecto, el sistema limita la cantidad de resultados por respuesta para garantizar el rendimiento.\n\nPara obtener los 5,000 registros, debes realizar múltiples solicitudes utilizando los parámetros de paginación en tu URL (por ejemplo, para el endpoint de tickets):\n\n1.  **Parámetros de control:**\n    *   `page`: Define el número de página que quieres consultar.\n    *   `per_page`: Define cuántos registros quieres por cada \"llamada\" (puedes intentar aumentar este número para reducir el total de peticiones).\n\n2.  **Ejemplo de consulta para avanzar:**\n    *   Para la primera página: `GET /tickets?page=1&per_page=100`\n    *   Para la segunda página: `GET /tickets?page=2&per_page=100`\n    *   Y así sucesivamente hasta completar tus registros.\n\n3.  **Consideraciones importantes:**\n    *   **Límites por Plan:** Ten en cuenta que si haces muchas peticiones seguidas para extraer los 5,000 registros, podrías alcanzar tu **Rate Limit** (1,000 req/hora para el tier Básico o 10,000 para el Pro). Revisa el header `X-RateLimit-Remaining` en cada respuesta.\n    *   **Filtros:** Si solo necesitas datos específicos, te recomiendo usar filtros como `date_range` o `status` para reducir el volumen de datos descargados.\n\nSi necesitas ayuda con la sintaxis exacta de algún endpoint específico (como usuarios o tickets), dímelo y te proporcionaré el detalle técnico.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "ya lo hice y me sigue saliendo lo mismo",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has intentado modificar los parámetros `page` y `per_page` en la URL y sigues recibiendo exactamente los mismos 50 resultados, es muy probable que el problema se deba a una de las siguientes causas técnicas detalladas en nuestra documentación:\n\n1. **Límites de Ráfaga (Burst Allowance):**\n   Independientemente de tu plan, el sistema tiene un **Burst allowance de 20 req/minuto**. Si estás realizando peticiones automatizadas muy rápidas para obtener los 5,000 registros, podrías estar siendo limitado temporalmente. Revisa si recibes un **Error 429**.\n\n2. **Configuración de Proxy o Caché:**\n   Si estás consultando la misma URL y los datos no cambian, es posible que un proxy inverso (Nginx/Apache) o tu propia red estén devolviendo una respuesta cacheada. \n   *   **Solución:** Intenta limpiar el caché del sistema desde **Configuración > Sistema > Limpiar Caché** o asegúrate de que tu cliente de API no esté guardando la respuesta.\n\n3. **Restricciones de Rol/Permisos:**\n   Si tu usuario tiene un rol de **Agent** o **Viewer**, es posible que solo tengas permiso para ver una fracción de los datos (por ejemplo, solo los tickets asignados a tu equipo). \n   *   **Verificación:** Asegúrate de estar usando un token de **Admin** para tener acceso a la base completa de 5,000 registros.\n\n4. **Sintaxis de la Query String:**\n   Verifica que los parámetros estén correctamente escritos después del signo `?` y separados por `&`.\n   *   *Ejemplo correcto:* `https://api.ejemplo.com/v1/tickets?page=2&per_page=100`\n\n5. **Problemas de Sincronización:**\n   Si los datos no se actualizan a pesar de cambiar de página, revisa el log de sincronización en `/var/log/producto/sync.log` para descartar conflictos de concurrencia o bloqueos (locks) en la base de datos.\n\n**¿Qué endpoint exacto estás consultando (ej. /tickets o /users) y qué código de respuesta HTTP recibes (200, 429, 500)?** Con esa información podré darte un diagnóstico más preciso.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "estoy metiendo el parametro de page pero parece que me ignora el sistema",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema parece ignorar el parámetro `page` y siempre te devuelve los mismos resultados iniciales, existen tres causas técnicas específicas según nuestra documentación que podrían estar provocando este comportamiento:\n\n1. **Versión de la API Deprecada:**\n   Si estás utilizando la **API v1**, ten en cuenta que según los cambios de la versión 3.0 del sistema, la **v1 está deprecada**. Es posible que los parámetros de consulta ya no se procesen correctamente en esa versión. Asegúrate de estar apuntando a la URL correcta:\n   *   URL Recomendada: `https://api.ejemplo.com/v1` (Verifica si tu organización ya requiere el uso de la v2 según tu versión de software).\n\n2. **Error en la Sintaxis de la URL:**\n   Asegúrate de que el parámetro `page` esté correctamente separado. Un error común es usar un signo de interrogación adicional o escribirlo mal.\n   *   **Correcto:** `/tickets?page=2&per_page=50`\n   *   **Incorrecto:** `/tickets/page=2` o `/tickets?page:2`\n\n3. **Configuración de Proxy Inverso (Nginx/Apache):**\n   Si el sistema está detrás de un proxy inverso mal configurado, los parámetros de consulta (query strings) como `?page=2` podrían estar siendo recortados antes de llegar al servidor de la aplicación.\n   *   **Diagnóstico:** Ejecuta el comando `curl -v` desde tu terminal para ver la respuesta completa del servidor y confirmar si la URL que llega al backend incluye los parámetros:\n     `curl -v \"https://api.ejemplo.com/v1/tickets?page=2&per_page=50\" -H \"Authorization: Bearer <tu_token>\"`\n\n4. **Caché del Servidor o Redis:**\n   Si tienes habilitado **Redis** para caché (recomendado en instalaciones Pro/Enterprise), es posible que estés recibiendo una respuesta estática cacheada del endpoint base.\n   *   **Solución:** Intenta limpiar el caché ejecutando el comando: `cache-clear` o desde el panel en **Configuración > Sistema > Limpiar Caché**.\n\n**Dato adicional para verificar:**\nRevisa los logs del servidor en `/var/log/producto/network.log`. Allí podrás ver la URL exacta que el sistema está procesando y confirmar si el parámetro `page` está siendo recibido por la aplicación o ignorado en la red.\n\n¿Qué herramienta estás usando para hacer la petición (Postman, cURL, o algún script en Python)?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "estoy usando limit 50 y page 2 pero me devuelve siempre el mismo json del principio",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "El problema es que estás utilizando un parámetro de consulta incorrecto para limitar los resultados. Según nuestra **Documentación Técnica de la API**, el parámetro correcto para definir la cantidad de registros por página no es `limit`, sino **`per_page`**.\n\nSi el sistema recibe un parámetro desconocido como `limit`, lo ignora y aplica la configuración por defecto (que en tu caso parece ser 50 registros), devolviéndote siempre la primera página.\n\n### Cómo corregir tu consulta:\n\nDebes sustituir `limit` por `per_page` en tu URL. La sintaxis correcta para obtener la segunda página con 50 registros es:\n\n*   **URL Correcta:** `GET /tickets?page=2&per_page=50`\n*   **Si usas cURL:** \n    ```bash\n    curl -H \"Authorization: Bearer <tu_token>\" \"https://api.ejemplo.com/v1/tickets?page=2&per_page=50\"\n    ```\n\n### Otros puntos a verificar:\n\n1.  **Paginación de Usuarios:** Si estás consultando `/users` en lugar de `/tickets`, los parámetros son los mismos (`page` y `per_page`).\n2.  **Ordenamiento:** Si quieres asegurarte de que los datos no se repitan por cambios en la base de datos mientras consultas, puedes añadir el ordenamiento: `?sort_by=created_at&order=desc`.\n3.  **Límites del Tier:** Recuerda que si intentas subir el `per_page` a un número muy alto (ej. 5000), el sistema podría limitarte por el **Burst allowance** (20 req/minuto) o el **Rate Limit** de tu plan (Gratis: 100/h, Básico: 1000/h).\n\nPrueba cambiando `limit` por `per_page` y confírmame si ahora sí recibes los datos de la segunda página.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "es que es un lio vuestra documentacion, no se si es offset o page lo que tengo que usar al final",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la confusión, a veces los términos técnicos se mezclan. Para que no tengas dudas, basándome estrictamente en nuestra **Documentación Técnica de la API (Sección: API Endpoints - Tickets)**, el sistema utiliza **Paginación por Número de Página**, no por Offset.\n\nLos parámetros oficiales que debes usar son:\n\n1.  **`page`**: Para indicar el número de la página (ej. `1`, `2`, `3`).\n2.  **`per_page`**: Para indicar cuántos registros quieres ver en esa página (ej. `50`, `100`).\n\n**No utilices `offset` ni `limit`**, ya que el sistema los ignorará y te devolverá siempre los mismos resultados por defecto (la página 1 con los primeros 50 registros).\n\n### Ejemplo práctico para tu caso:\nSi quieres ver los siguientes 50 registros (del 51 al 100), la URL debe ser:\n`GET /tickets?page=2&per_page=50`\n\n### Resumen de parámetros soportados (según el contexto):\n*   **Paginación:** `?page=N&per_page=M`\n*   **Ordenamiento:** `?sort_by=created_at&order=desc`\n*   **Filtros:** `status`, `priority`, `assignee`, `date_range`\n\n**Nota técnica:** Si estás intentando automatizar la descarga de los 5,000 registros, recuerda que en el **Plan Enterprise** las exportaciones programadas ya están disponibles vía API, lo cual podría facilitarte el trabajo si cuentas con ese nivel de suscripción.\n\n¿Te funciona ahora al cambiar a `page` y `per_page`?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "que no funciona te digo, decidme ya como pasar de pagina porque me urge",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Si los parámetros `page` y `per_page` no están funcionando a pesar de estar bien escritos, y considerando que te urge, debemos verificar una restricción técnica crítica que se menciona en nuestra documentación de **Solución de Problemas** y **Configuración de API**:\n\n### 1. Verifica los Headers de Respuesta\nEs muy probable que no sea un error de tu URL, sino un problema de **Caché desactualizado** o **Falta de Permisos**. \n*   **Caché:** Si el sistema tiene habilitado **Redis**, el servidor puede estar entregando una respuesta guardada. Ejecuta el comando `cache-clear` en tu servidor o ve a **Panel de Control > Configuración > Sistema > Limpiar Caché**.\n*   **Permisos:** Si tu rol es **Agent** o **Viewer**, el sistema puede restringir tu vista a un conjunto fijo de datos. Asegúrate de que el token que usas pertenece a un usuario con rol **Admin**.\n\n### 2. Prueba de Diagnóstico Rápido (cURL)\nPara descartar errores de tu herramienta de software, por favor ejecuta este comando exacto en tu terminal (sustituyendo tu token):\n\n```bash\ncurl -v \"https://api.ejemplo.com/v1/tickets?page=2&per_page=50\" -H \"Authorization: Bearer <TU_TOKEN>\"\n```\n\n**Fíjate en estos dos puntos en la respuesta:**\n*   **HTTP 429:** Si aparece este código, el sistema te está bloqueando por exceder el **Burst allowance** (20 peticiones por minuto). Debes esperar 60 segundos.\n*   **X-RateLimit-Remaining:** Si este valor es `0`, has agotado tu cuota horaria (ej. 1000 req/hora en Plan Básico).\n\n### 3. Alternativa de Emergencia: Exportación Directa\nSi la API te sigue dando problemas y necesitas los 5,000 registros **ya**, no uses la API. Usa la herramienta de exportación del Panel:\n1.  Ve a **Panel > Reportes > Exportar Datos**.\n2.  Selecciona el rango de fechas y el formato (**CSV** o **Excel**).\n3.  Haz clic en exportar. Esto te entregará todos los datos históricos (hasta 5 años según tu plan) de una sola vez sin lidiar con la paginación de la API.\n\nSi después de limpiar el caché y verificar el Rate Limit sigues bloqueado, por favor dime qué **código de error HTTP** te devuelve el comando `curl -v`.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:41:31.067987"
+}

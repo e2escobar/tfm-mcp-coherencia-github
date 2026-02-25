@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0080",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Webhooks para eventos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con las notificaciones.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que estás teniendo inconvenientes con las notificaciones del sistema. Para poder ayudarte mejor, ¿podrías decirme qué canal estás intentando configurar o dónde estás experimentando la falla?\n\nDe acuerdo con nuestra documentación técnica, el sistema permite configurar las notificaciones de forma granular por los siguientes canales:\n\n*   **Email:** Puedes elegir entre avisos inmediatos, resúmenes diarios o semanales.\n*   **SMS:** Reservado únicamente para alertas urgentes.\n*   **Push:** Disponible para navegadores y dispositivos móviles (requiere la app).\n*   **Slack/Teams:** Integraciones empresariales para eventos específicos.\n\nSi el problema es que no las estás recibiendo, te recomiendo revisar tu configuración siguiendo estos pasos:\n1. Ve a **Configuración > Perfil Personal > Preferencias de notificaciones**.\n2. Verifica si el tipo de evento (tickets asignados, menciones, updates) está activo para el canal que deseas.\n3. Si es una integración de terceros (Slack/Teams), asegúrate de que el canal correcto esté seleccionado en **Panel > Integraciones**.\n\n¿Hay algún error específico que te aparezca o algún canal en particular que no esté funcionando?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Los webhooks no están llegando a mi servidor.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si los webhooks no están llegando a tu servidor, el problema suele estar relacionado con la conectividad, la seguridad o la configuración de la URL. Aquí tienes los pasos para diagnosticar y solucionar este problema:\n\n### 1. Verificación de la Configuración\nAsegúrate de que el webhook esté correctamente configurado en el panel:\n*   Navega a **Panel > Integraciones > Webhooks**.\n*   Confirma que la **URL de destino** sea correcta y utilice el protocolo **HTTPS** (obligatorio).\n*   Verifica que los **eventos seleccionados** (ej. `ticket.created`, `ticket.updated`) coincidan con los que esperas recibir.\n\n### 2. Diagnóstico Técnico y Red\n*   **Logs de entregas:** Revisa los logs de \"deliveries\" en el panel de webhooks; estos están disponibles por 30 días y te indicarán si el sistema intentó realizar el envío y qué código de error devolvió tu servidor.\n*   **Firewall:** Comprueba que tu servidor permita tráfico en los puertos estándar (80, 443) y que no esté bloqueando las IPs del sistema.\n*   **Prueba manual:** Utiliza el botón **\"Enviar Evento de Prueba\"** en la configuración del webhook para descartar que el problema sea un evento específico.\n\n### 3. Seguridad y Firma\n*   Si configuraste un **Secret**, recuerda que el sistema envía un header `X-Webhook-Signature` (HMAC-SHA256). Si tu servidor rechaza la petición por firma inválida, el webhook fallará.\n*   Verifica otros headers importantes en la recepción: `X-Event-Type` y `X-Delivery-ID`.\n\n### 4. Política de Reintentos\nTen en cuenta que si tu servidor no responde correctamente, el sistema aplicará un **retry automático** 3 veces con un retroceso exponencial (*exponential backoff*) en intervalos de 1, 5 y 15 minutos.\n\nSi después de revisar esto sigues sin recibir datos, ¿podrías decirme si estás recibiendo algún código de error HTTP específico (como un 403 o 500) en los logs de tu servidor?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, la URL está bien configurada y es HTTPS.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si la URL es correcta y utiliza HTTPS, el siguiente paso es verificar los detalles técnicos de la conexión y la seguridad para identificar por qué las peticiones no están llegando o siendo procesadas.\n\nAquí tienes los puntos clave a revisar según nuestra documentación técnica:\n\n1.  **Verificación de Logs de Entrega:**\n    *   Ve a **Panel > Integraciones > Webhooks > Logs de deliveries**.\n    *   Busca el evento que falló. Los logs están disponibles por **30 días**.\n    *   Revisa el código de respuesta HTTP. Si aparece un error **429**, es posible que estés excediendo el *rate limit* (el sistema permite un *burst* de 20 req/minuto).\n\n2.  **Validación de Firma (HMAC-SHA256):**\n    *   Si configuraste un **Secret** en el panel, el sistema envía el header `X-Webhook-Signature`.\n    *   Asegúrate de que tu servidor esté validando correctamente esta firma. Si el hash no coincide, tu servidor podría estar rechazando la petición antes de registrarla.\n\n3.  **Diagnóstico de Red y Certificados:**\n    *   **Certificado SSL:** Verifica que el certificado de tu servidor no esté expirado y que la cadena de confianza sea completa. Puedes usar el comando `openssl s_client -connect tu-dominio.com:443` para validarlo.\n    *   **Firewall/Proxy:** Asegúrate de que los puertos **80 y 443** estén abiertos y que no haya una VPN o proxy bloqueando las peticiones entrantes desde nuestras IPs.\n\n4.  **Prueba de Conectividad Directa:**\n    *   Utiliza el botón **\"Enviar Evento de Prueba\"** en la configuración del webhook. Esto forzará un envío inmediato y te permitirá ver el resultado en tiempo real en los logs de tu servidor (`/var/log/producto/network.log` si usas nuestra infraestructura estándar).\n\nSi los logs de entrega en nuestro panel muestran que el evento se envió con éxito (código 200) pero no lo ves en tu base de datos, el problema podría ser un **conflicto de concurrencia** o un **caché desactualizado** en tu receptor.\n\n¿Qué código de error aparece en la sección de \"Logs de deliveries\" del panel de webhooks?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es para el evento de 'payment.succeeded', los otros parece que tampoco van.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Revisando la documentación técnica disponible sobre los **Webhooks y Eventos**, hay un detalle importante que podría ser la causa del problema:\n\n**1. El evento 'payment.succeeded' no está soportado:**\nDe acuerdo con nuestra lista de eventos oficiales en la sección de Integraciones, el sistema solo soporta y reconoce los siguientes eventos para webhooks:\n*   `ticket.created`\n*   `ticket.updated`\n*   `ticket.closed`\n*   `user.created`\n*   `comment.added`\n\nSi estás intentando configurar o recibir un evento llamado `payment.succeeded`, el sistema no lo enviará porque no forma parte de los eventos integrados en nuestra plataforma.\n\n**2. ¿Por qué no funcionan los otros eventos?**\nSi mencionas que los otros (como `ticket.created`) tampoco están llegando, es probable que haya un problema de configuración global en el webhook:\n\n*   **Verificación de Eventos:** Ve a **Panel > Integraciones > Webhooks**, selecciona tu webhook y asegúrate de que los eventos que sí soportamos (mencionados arriba) estén marcados en la lista de selección.\n*   **HMAC Signature:** Si configuraste un **Secret**, tu servidor **debe** validar el header `X-Webhook-Signature`. Si la validación falla en tu lado, tu servidor podría estar descartando todas las peticiones silenciosamente.\n*   **Retry Policy:** Recuerda que si tu servidor falló previamente, el sistema entra en un ciclo de reintentos (1, 5 y 15 minutos). Si el servidor estuvo caído, los eventos podrían estar en cola de espera.\n\n**Recomendación:**\nTe sugiero realizar una prueba específica:\n1. Cambia los eventos del webhook a solo `ticket.created`.\n2. Usa el botón **\"Enviar Evento de Prueba\"** en el panel.\n3. Revisa en **Panel > Integraciones > Webhooks > Logs de deliveries** el código HTTP exacto que devuelve tu servidor para esa prueba.\n\nSi necesitas gestionar pagos, lamentablemente esa funcionalidad o evento no se encuentra documentado en nuestro sistema actual. ¿Deseas que verifiquemos la configuración de alguno de los eventos de tickets que sí están disponibles?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No veo nada en mis logs, ¿ustedes están enviando algo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para confirmar si el sistema está enviando las peticiones, debes revisar la sección específica de **Logs de Deliveries** dentro de tu panel de administración. Yo no tengo acceso en tiempo real a tu servidor, pero la plataforma registra cada intento de envío.\n\nSigue estos pasos para verificarlo:\n\n1.  **Consulta el Historial de Envíos:**\n    *   Ve a **Panel > Integraciones > Webhooks**.\n    *   Selecciona el webhook que configuraste.\n    *   Busca la sección **\"Logs de Deliveries\"** (estos registros se guardan por **30 días**).\n\n2.  **Interpreta los Resultados:**\n    *   **Si la lista está vacía:** El sistema **no está enviando nada**. Esto ocurre si los eventos que seleccionaste no han sucedido (por ejemplo, si no se ha creado ningún ticket nuevo) o si seleccionaste eventos no soportados como `payment.succeeded`.\n    *   **Si ves registros con error (rojo):** El sistema **sí está enviando**, pero tu servidor rechaza la conexión. Revisa el código HTTP (403, 404, 500).\n    *   **Si ves registros exitosos (verde/200):** El sistema envió la información y tu servidor confirmó la recepción. Si aun así no ves nada en tus logs, el problema está en la capa de entrada de tu servidor (firewall o configuración de Nginx/Apache).\n\n3.  **Prueba de Conexión Forzada:**\n    *   En esa misma pantalla de configuración, haz clic en el botón **\"Enviar Evento de Prueba\"**.\n    *   Si el sistema intenta enviarlo, aparecerá inmediatamente un nuevo registro en el log de deliveries con el resultado del intento (éxito o fallo).\n\n**Posibles causas de que no haya envíos en absoluto:**\n*   **Eventos no soportados:** Como te mencioné antes, el evento `payment.succeeded` no existe en nuestro sistema. Solo se enviarán notificaciones para `ticket.created`, `ticket.updated`, `ticket.closed`, `user.created` y `comment.added`.\n*   **Filtros de Red:** Si tu servidor tiene un firewall estricto, es posible que la conexión se corte antes de que tu aplicación registre el log. Asegúrate de que los puertos **80 y 443** estén abiertos.\n\n¿Podrías confirmar si al presionar **\"Enviar Evento de Prueba\"** aparece algún registro en el historial de deliveries del panel?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me urge arreglar esto hoy mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. Para resolver esto hoy mismo, debemos centrarnos en lo que el sistema **sí puede procesar** y verificar la conexión inmediata.\n\nSigue estos **3 pasos críticos** ahora mismo para diagnosticar el problema:\n\n### 1. Corrige los Eventos Seleccionados\nEl evento `payment.succeeded` **no existe** en nuestra plataforma. Si es el único que tienes marcado, el sistema nunca enviará nada.\n*   Ve a **Panel > Integraciones > Webhooks**.\n*   Edita tu webhook y asegúrate de marcar eventos válidos: `ticket.created`, `ticket.updated`, o `comment.added`.\n*   Guarda los cambios.\n\n### 2. Ejecuta la Prueba de Conexión Forzada\nEsto confirmará si el sistema puede \"hablar\" con tu servidor:\n*   En la misma pantalla de configuración del Webhook, haz clic en el botón **\"Enviar Evento de Prueba\"**.\n*   Inmediatamente después, revisa la sección **\"Logs de Deliveries\"** (justo debajo de la configuración).\n*   **Si aparece un registro en VERDE (200):** El sistema está enviando correctamente y el problema está en cómo tu servidor procesa o guarda los logs.\n*   **Si aparece en ROJO:** Dime qué código de error muestra (ej. 403, 404, 500 o \"Connection Timeout\").\n\n### 3. Verifica los Bloqueos de Seguridad\nSi no ves nada en tus logs de servidor ni en nuestros logs de envío:\n*   **HTTPS/SSL:** Asegúrate de que tu certificado SSL sea válido. Si está vencido, el sistema cancelará el envío por seguridad.\n*   **Firewall:** Verifica que tu servidor acepte peticiones externas en el puerto **443**.\n*   **Firma HMAC:** Si tienes un **Secret** configurado, prueba a eliminarlo temporalmente para descartar errores de validación de firma en tu código.\n\n**¿Qué resultado obtienes al presionar el botón \"Enviar Evento de Prueba\"?** Con esa respuesta podré decirte exactamente dónde está el bloqueo.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:16:58.764518"
+}

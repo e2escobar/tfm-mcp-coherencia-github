@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0207",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Me acabo de crear la cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece que no pude encontrar información específica de onboarding en este momento. ¿Podrías indicarme qué tipo de ayuda necesitas para configurar tu cuenta? Por ejemplo:\n- Configuración inicial de perfil\n- Navegación por la plataforma\n- Configuración de notificaciones\n- Integración con otras herramientas\n\nEstoy aquí para ayudarte con los pasos específicos que necesites.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que estoy un poco perdido, ¿hay algún manual o algo?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece que no tenemos disponible un manual de onboarding en este momento. Sin embargo, te puedo ofrecer ayuda paso a paso para configurar tu cuenta. ¿Podrías indicarme qué tipo de dificultad estás experimentando? Por ejemplo:\n\n- No encuentras donde cambiar tu contraseña\n- No sabes cómo agregar un equipo o invitado\n- Tienes dudas sobre los permisos de usuario\n- Necesitas configurar notificaciones\n\nTambién te recomiendo revisar nuestra [documentación de configuración básica](https://docs.ejemplo.com/onboarding) que contiene guías ilustradas para los primeros pasos. ¿Te gustaría que te guíe por ella?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya, pero ¿dónde está el botón de configuración inicial?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que estás buscando el botón de configuración inicial. Aunque no pudimos encontrar información específica en este momento, te guiaré con pasos comunes para localizarlo:\n\n1. **Verifica el correo de bienvenida**: Revisa tu bandeja de entrada (incluido el carpeta de spam) por un mensaje de bienvenida que suele incluir un enlace para completar el onboarding.\n\n2. **En la plataforma**:\n   - Ve a tu **perfil de usuario** (generalmente en la esquina superior derecha).\n   - Busca una sección llamada **\"Configuración\"**, **\"Perfil\"** o **\"Onboarding\"**.\n   - Si ves un indicador como **\"Completar configuración\"** o **\"Paso 1 de 3\"**, ese es el botón que buscas.\n\n3. **Ayuda en vivo**: Si no lo encuentras, puedes contactar a soporte desde el chat en tiempo real (si está disponible).\n\n¿Te gustaría que te ayude a localizarlo en la plataforma específica que estás usando?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo vi. ¿Ahora qué pongo en el nombre de la organización?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "No encontré información específica sobre el nombre de la organización en la documentación de configuración. Sin embargo, te recomiendo usar el nombre oficial de tu empresa o equipo (por ejemplo: \"Acme Corp\", \"Equipo de Desarrollo 2024\", \"Innovatech Solutions\"). \n\n¿Te gustaría que te ayude con otro paso de configuración? Por ejemplo:\n- Configuración de idioma/zona horaria\n- Personalización de la interfaz\n- Configuración de permisos para usuarios",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, ya completaste el paso del nombre de la organización. ¿Te gustaría que te guíe con el siguiente paso del onboarding? Por ejemplo:\n\n- Configuración de integraciones (Slack, GitHub, etc.)\n- Configuración de roles y permisos para usuarios\n- Personalización de la interfaz\n- Configuración de notificaciones avanzadas\n\nTambién puedes revisar nuestra [documentación de configuración avanzada](https://docs.ejemplo.com/config) si prefieres explorar por tu cuenta. ¿En qué te gustaría profundizar?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me sale lo que dices, me sale una pantalla en blanco.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontramos información específica sobre \"pantalla en blanco durante onboarding\" en nuestras bases de conocimiento. Sin embargo, te propongo los siguientes pasos para resolverlo:\n\n1. **Verifica compatibilidad del navegador**: Asegúrate de usar un navegador actualizado (Chrome, Firefox, Edge). Algunas funcionalidades pueden no renderizarse correctamente en Safari o navegadores obsoletos.\n\n2. **Limpiar caché del navegador**:\n   - **Chrome**: `Ctrl + Shift + Delete` > Selecciona \"Todo el tiempo\" > \"Cookies y otros datos del sitio\" > \"Limpiar datos\".\n   - **Firefox**: `Ctrl + Shift + Delete` > \"Datos de sitios\" > \"Limpiar\".\n\n3. **Intenta en otro dispositivo**: Verifica si el problema persiste en otro equipo o móvil. Esto ayudará a identificar si es un problema local.\n\n4. **Reiniciar sesión**: Cierra completamente la aplicación o navegador, y vuelve a iniciar sesión.\n\n5. **Verifica conexión a internet**: Asegúrate de tener una conexión estable. Puedes probar con un hotspot o red alternativa.\n\nSi el problema persiste, te recomiendo:\n- **Crear un ticket de soporte** (si aún no lo has hecho) con los siguientes detalles:\n  - Pantalla exacta donde ocurre el error\n  - Navegador y versión (ej: Chrome 120)\n  - Dispositivo y sistema operativo (ej: Windows 11)\n  - Captura de pantalla del error (si es posible)\n\n¿Te gustaría que te ayude a crear un ticket o necesitas más opciones?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya cargó. ¿Cómo invito a mis compañeros ahora?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontramos información específica sobre \"invitar usuarios\" en la documentación de onboarding. Sin embargo, te propongo los siguientes pasos generales para invitar a compañeros:\n\n1. **Accede a la sección de \"Equipo\" o \"Usuarios\"**:\n   - Busca un menú lateral o superior con opciones como **\"Equipo\"**, **\"Usuarios\"** o **\"Invitaciones\"**.\n\n2. **Agrega correos electrónicos**:\n   - Introduce las direcciones de correo de tus compañeros.\n   - Selecciona roles (ej: \"Administrador\", \"Miembro\", \"Invitado\").\n\n3. **Enviar invitación**:\n   - Al hacer clic en \"Enviar\", se generará un enlace de invitación que los usuarios recibirán en su correo.\n\n4. **Verificar en el correo**:\n   - Asegúrate de que los invitados revisen su bandeja de entrada (incluido spam) para aceptar la invitación.\n\nSi no ves estas opciones, te recomiendo:\n- Revisar la sección **\"Configuración\"** > **\"Integraciones\"** (a veces las invitaciones están en submenús).\n- Buscar un botón como **\"Agregar miembro\"** o **\"Invitar equipo\"** en la interfaz principal.\n\n¿Te gustaría que te ayude a localizar esta sección en la plataforma específica que estás usando?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:05:37.116479"
+}

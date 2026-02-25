@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0125",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problema de performance lento",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, la aplicación me está funcionando fatal hoy.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés teniendo una mala experiencia con la aplicación el día de hoy. Para poder ayudarte a resolverlo lo antes posible, ¿podrías darme un poco más de detalle sobre lo que está ocurriendo?\n\nPor ejemplo:\n*   ¿La aplicación está lenta o se queda congelada?\n*   ¿Te aparece algún mensaje de error específico (como un Error 500 o problemas de conexión)?\n*   ¿El problema ocurre en una sección específica o en toda la plataforma?\n\nMientras me das más detalles, basándome en nuestra **documentación técnica de troubleshooting**, te sugiero intentar estos pasos iniciales que suelen resolver problemas generales de rendimiento:\n\n1.  **Limpiar caché y cookies:** A veces los datos almacenados en el navegador causan conflictos.\n2.  **Verificar la conexión:** Asegúrate de que no haya restricciones de firewall o VPN que puedan estar afectando la comunicación con nuestros servidores.\n3.  **Cerrar sesión y volver a entrar:** Esto ayuda a renovar los tokens de autenticación si han expirado o presentan errores.\n\nSi ya tienes un ticket de soporte abierto para este tema, por favor facilítame el número (ej. **TKT-123**) y con gusto revisaré el estado actual para ti.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que va lentísima, tarda una eternidad en cargar cualquier pantalla.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente lo frustrante que es trabajar con lentitud. He consultado nuestra documentación técnica de **troubleshooting de performance** y, aunque hay varias causas posibles, aquí tienes los pasos recomendados para diagnosticar y solucionar este problema:\n\n### Pasos recomendados (según documentación técnica):\n\n1.  **Verificación de Recursos Locales:**\n    *   Asegúrate de que tu equipo no esté saturado de procesos. Si es posible, revisa el uso de CPU y memoria.\n2.  **Configuración de Memoria (Si eres administrador):**\n    *   Nuestra guía técnica sugiere revisar el límite de memoria asignado. Si tienes acceso a la configuración, verifica que el parámetro `MEMORY_LIMIT` esté configurado en al menos **8G**.\n3.  **Optimización de Caché:**\n    *   Confirma si tienes habilitado el **caché Redis**, ya que esto reduce drásticamente los tiempos de carga de las pantallas.\n4.  **Escalado de Workers:**\n    *   Si el problema es generalizado para varios usuarios, es posible que necesites aumentar el número de workers en la configuración (`WORKERS=4` o superior).\n\n**¿Eres el administrador de la cuenta o un usuario final?** \nSi eres usuario final y esto te sucede solo a ti, podría ser un problema de red local o caché del navegador. Si le sucede a todo tu equipo, es probable que necesitemos revisar la configuración del servidor mencionada arriba.\n\nSi prefieres que lo revisemos nosotros directamente, ¿tienes algún ticket abierto (**TKT-XXX**) o te gustaría que te ayude a generar uno?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya reinicié el equipo y cerré todo, pero sigue igual de mal.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por confirmar que ya intentaste los pasos básicos de reinicio. Dado que el problema persiste, esto sugiere que la causa podría estar en la configuración del servidor o en la asignación de recursos de la aplicación.\n\nBasado en nuestra **documentación técnica de troubleshooting de performance**, aquí tienes las soluciones avanzadas que suelen resolver la lentitud persistente:\n\n### Soluciones Técnicas Recomendadas:\n\n1.  **Ajuste de Memoria:** Verifica si el límite de memoria asignado es suficiente. La recomendación técnica es que el parámetro `MEMORY_LIMIT` esté configurado en al menos **8G**.\n2.  **Escalado de Workers:** Si hay muchos usuarios activos, es posible que los procesos actuales estén saturados. Se recomienda ajustar la configuración a `WORKERS=4` (o superior según la carga).\n3.  **Uso de Caché Redis:** Confirma que el sistema de caché Redis esté habilitado y funcionando correctamente, ya que es vital para que las pantallas carguen en menos de 200ms (nuestro estándar de performance ideal).\n4.  **Revisión de Base de Datos:** Si la lentitud ocurre al cargar datos específicos, un administrador debería revisar el **\"slow query log\"** para identificar consultas a la base de datos que estén tardando demasiado.\n\n**¿Tienes acceso a la configuración del servidor o eres el administrador del sistema?**\n*   **Si eres administrador:** Te sugiero revisar el uso de recursos con el comando `htop` para ver si hay algún proceso bloqueando el sistema.\n*   **Si eres usuario final:** Te recomiendo contactar con tu equipo de IT y proporcionarles estos puntos técnicos para que puedan ajustar los recursos del servidor.\n\nSi deseas que escalemos esto a nuestro equipo de ingeniería, por favor indícame si prefieres abrir un nuevo ticket o si ya tienes uno de referencia (ej. **TKT-123**) para darle seguimiento prioritario.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me pasa sobre todo cuando intento abrir el módulo de facturación, se queda colgado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy frustrante que el sistema se cuelgue justo en un módulo tan crítico como el de facturación. He realizado una búsqueda exhaustiva en nuestra **documentación técnica de troubleshooting** y, aunque no hay un error específico reportado hoy para ese módulo, el comportamiento que describes (que se quede \"colgado\" al cargar) suele estar relacionado con los recursos del servidor o la base de datos.\n\nAquí tienes los pasos técnicos específicos para solucionar este problema en el módulo de facturación:\n\n1.  **Aumentar el Límite de Memoria:** El módulo de facturación suele procesar una gran cantidad de datos. Asegúrate de que el parámetro `MEMORY_LIMIT` en la configuración esté establecido en **8G**. Si es menor, es muy probable que el proceso se quede sin memoria y se detenga.\n2.  **Revisar el \"Slow Query Log\":** Si el módulo tarda en cargar, un administrador debe revisar el registro de consultas lentas de la base de datos. Es posible que haya una consulta pesada intentando obtener el historial de facturas que esté bloqueando el hilo principal.\n3.  **Verificar Workers:** Si hay varios usuarios intentando facturar al mismo tiempo, los procesos disponibles pueden saturarse. Se recomienda configurar al menos `WORKERS=4` para manejar la carga de manera fluida.\n4.  **Caché Redis:** Confirma que el sistema de caché **Redis** esté activo. Esto permite que las pantallas de facturación carguen en menos de 200ms al evitar consultas repetitivas a la base de datos.\n\n**¿Eres el administrador del sistema o tienes acceso a la configuración técnica?**\n*   **Si eres administrador:** Te sugiero aplicar los cambios en el archivo de configuración y reiniciar los servicios.\n*   **Si eres usuario final:** Te recomiendo reportar estos puntos específicos a tu equipo de IT, ya que el problema parece ser de capacidad del servidor y no de tu equipo local.\n\nSi el problema persiste después de revisar esto, por favor facilítame un número de ticket (**TKT-XXX**) si ya lo tienes, o dime si prefieres que te ayude a escalar este caso con nuestro equipo de ingeniería para una revisión profunda de la base de datos.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Y eso qué tiene que ver? Antes funcionaba bien con el mismo navegador.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu punto: si el navegador es el mismo y antes funcionaba bien, es lógico pensar que el problema no está ahí. Sin embargo, según nuestra **documentación técnica de performance**, la lentitud suele deberse a factores que cambian con el tiempo, aunque tu equipo sea el mismo:\n\n1.  **Volumen de Datos:** A medida que generas más facturas, las consultas a la base de datos se vuelven más pesadas. Lo que antes cargaba rápido con 100 registros, puede tardar mucho más con miles si no se han optimizado las consultas o el servidor se queda corto de memoria (por eso la recomendación de subir a **8G de RAM**).\n2.  **Caché Desactualizado:** Aunque uses el mismo navegador, tras una actualización del sistema, el caché antiguo puede entrar en conflicto con el código nuevo, causando bloqueos. Por eso, ejecutar un `cache-clear` o limpiar el caché del navegador suele ser el primer paso efectivo.\n3.  **Saturación de Procesos (Workers):** Si hay más usuarios activos en tu empresa o más procesos en segundo plano que antes, los \"workers\" (encargados de procesar cada clic) pueden estar haciendo cola, lo que se traduce en que la pantalla se quede \"colgada\".\n4.  **Fragmentación de Base de Datos:** Con el uso continuo, la base de datos puede requerir un mantenimiento (como revisar el *slow query log*) para identificar por qué el módulo de facturación específicamente está tardando tanto en responder.\n\n**¿Podrías confirmarme si esto le sucede a otros compañeros o solo a ti?**\n*   **Si es a todos:** El problema es definitivamente del servidor (memoria o workers).\n*   **Si es solo a ti:** Podría ser un conflicto específico de tu sesión o caché que se soluciona cerrando sesión y limpiando datos de navegación.\n\nSi prefieres que un técnico entre a revisar los logs de tu servidor directamente, por favor facilítame tu número de ticket (**TKT-XXX**) o indícame si quieres que abramos uno ahora mismo para investigar por qué el módulo de facturación está bloqueado.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Uso la última versión de Chrome en Windows 10.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por confirmar que usas la última versión de Chrome en Windows 10. Es un entorno totalmente compatible, por lo que el problema no debería ser tu navegador.\n\nSin embargo, el hecho de que el **módulo de facturación** específicamente se quede colgado refuerza la posibilidad de que el servidor esté llegando a su límite de capacidad al procesar esos datos. Según nuestra **documentación técnica de performance**, cuando una pantalla con mucha información (como facturación) no carga, suele deberse a:\n\n1.  **Agotamiento de Memoria en el Servidor:** El módulo de facturación requiere más recursos que otros. Si el servidor no tiene configurado al menos **8G de RAM** (`MEMORY_LIMIT=8G`), el proceso simplemente se detiene (\"se cuelga\") al intentar cargar todas las facturas.\n2.  **Tiempo de Espera (Timeout):** Si la base de datos tarda mucho en responder (por falta de optimización o falta de **caché Redis**), Chrome corta la conexión tras unos segundos de espera, lo que hace que la pantalla parezca congelada.\n3.  **Saturación de Workers:** Si hay otros procesos corriendo, los **4 workers** recomendados podrían estar ocupados, dejando tu solicitud de facturación en \"cola\" indefinidamente.\n\n### Una prueba rápida que puedes hacer:\nEn Chrome, presiona la tecla **F12** (abre las herramientas de desarrollador), ve a la pestaña **\"Console\"** e intenta cargar el módulo de facturación. \n*   Si ves errores en rojo como `504 Gateway Timeout` o `500 Internal Server Error`, el problema es 100% del servidor y no de tu equipo.\n\n**¿Tienes algún número de ticket abierto (ej. TKT-123) para que pueda revisar si nuestro equipo técnico ya está trabajando en ampliar los recursos de tu servidor?** \n\nSi no es así, puedo ayudarte a redactar la información técnica necesaria (mencionar los 8G de RAM y los 4 workers) para que tu equipo de IT o nuestro soporte lo solucione de inmediato.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya borré la caché y no cambió nada, ¿pueden darme una solución real de una vez?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si ya borraste la caché del navegador y el problema persiste, esto confirma que **la causa no está en tu equipo ni en tu navegador**, sino en la capacidad de procesamiento del servidor para manejar el volumen de datos del módulo de facturación.\n\nBasado en nuestra **documentación técnica de performance** y la **base de conocimientos**, aquí tienes la solución real que debe aplicarse a nivel de sistema para que el módulo deje de colgarse:\n\n### Solución Técnica Directa (Para el Administrador de IT):\n\n1.  **Aumento de Memoria (Crítico):** El módulo de facturación es el que más recursos consume. El servidor debe tener configurado un `MEMORY_LIMIT` de al menos **8G**. Si tiene menos, el proceso se \"mata\" automáticamente al intentar cargar las facturas, lo que causa que la pantalla se quede colgada.\n2.  **Escalado de Workers:** Se debe ajustar la configuración a `WORKERS=4` (o más). Esto permite que el sistema procese varias solicitudes en paralelo sin que tu sesión de facturación tenga que esperar turno.\n3.  **Limpieza de Caché del Sistema (No del navegador):** Existe una opción interna en **Configuración > Sistema > Limpiar Caché**. Esto regenera los índices de la base de datos y suele liberar los bloqueos en el módulo de facturación de forma inmediata.\n4.  **Habilitar Redis:** Si no está activo, es fundamental habilitar el caché **Redis**. Esto reduce el tiempo de carga de las pantallas de facturación a menos de 200ms.\n\n### ¿Cómo procedemos ahora?\n\n*   **Si tú eres el administrador:** Por favor, verifica que el servidor tenga asignados los **8GB de RAM** y los **4 workers** mencionados.\n*   **Si no eres el administrador:** Necesito que me proporciones un número de ticket (**TKT-XXX**) si ya tienes uno abierto. Si no lo tienes, **dime el nombre de tu empresa o cuenta** y yo mismo abriré un ticket de alta prioridad para que nuestro equipo de ingeniería entre al servidor y aplique estos ajustes de memoria y workers de inmediato.\n\n¿Prefieres que abra el ticket ahora mismo para que lo revisen?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, esto es desesperante porque tengo que entregar un reporte ahora.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; tener un reporte pendiente y que la herramienta no responda es una situación crítica.\n\nSi ya borraste la caché y el problema persiste solo en el módulo de facturación, la **documentación técnica de performance** indica que no es un problema de tu equipo, sino que el servidor se está quedando sin recursos para procesar ese volumen de datos.\n\n### Solución Inmediata y Real:\nPara que puedas entregar tu reporte hoy, necesitamos que un administrador realice estos ajustes en el servidor ahora mismo:\n\n1.  **Aumentar la Memoria:** El servidor debe subir el `MEMORY_LIMIT` a **8G**. Sin esto, el módulo de facturación se \"congela\" al intentar procesar el reporte.\n2.  **Escalar Workers:** Se debe configurar `WORKERS=4`. Esto evitará que tu solicitud se quede en cola y permitirá que el reporte se genere de inmediato.\n3.  **Revisar el \"Slow Query Log\":** Es probable que haya una consulta pesada bloqueando el acceso. Un técnico debe identificarla y optimizarla para liberar el módulo.\n\n### ¿Cómo te ayudo a resolverlo YA?\nComo asistente, puedo escalar esto directamente con nuestro equipo de ingeniería de guardia:\n\n*   **¿Tienes un número de ticket (ej. TKT-123)?** Si me lo das, entraré al sistema ahora mismo para marcarlo como **\"URGENTE: Bloqueo de Reporte\"** y pedir que aumenten los recursos de tu servidor de inmediato.\n*   **Si no tienes ticket:** Por favor, dime el **nombre de tu empresa o cuenta** y yo mismo abriré el reporte de incidencia técnica con prioridad alta, citando la necesidad de ajustar la memoria y los workers para desbloquear tu reporte.\n\n**Mientras tanto, una alternativa rápida:**\nSi tienes acceso a una exportación de datos general (fuera del módulo de facturación), podrías intentar descargar los datos en CSV para armar tu reporte manualmente en Excel mientras el equipo técnico estabiliza el módulo.\n\n¿Deseas que abra el ticket de urgencia ahora mismo?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:44:32.075816"
+}

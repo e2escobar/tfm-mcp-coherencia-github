@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0079",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas. Acabo de crear la cuenta y estoy un poco perdido.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Bienvenido. Es totalmente normal sentirse un poco perdido al principio, pero no te preocupes, el proceso de configuración inicial es bastante sencillo y te tomará menos de una hora completarlo.\n\nPara que puedas empezar con el pie derecho, te recomiendo seguir esta **Guía de Inicio Rápido**:\n\n1.  **Verifica tu cuenta (5 min):** Revisa tu bandeja de entrada y haz clic en el enlace de verificación que te enviamos (recuerda que expira en 24 horas).\n2.  **Configuración Básica (10 min):**\n    *   Ve a **Panel de Control > Configuración > General** para ajustar el idioma (soportamos 15 idiomas), tu zona horaria y el formato de fecha.\n    *   Invita a los miembros de tu equipo desde **Configuración > Usuarios**.\n    *   Te sugiero activar la **Autenticación de Dos Factores (2FA)** en el apartado de Seguridad para proteger tu cuenta.\n3.  **Personaliza tu espacio (15 min):** Define las categorías de tus tickets, los flujos de trabajo (workflows) y las prioridades según las necesidades de tu organización.\n4.  **Conecta tus herramientas (20 min):** Configura tu email para recibir tickets automáticamente e integra aplicaciones como Slack o Teams para recibir notificaciones.\n5.  **Haz una prueba (5 min):** Crea un ticket de prueba, asígnalo a alguien y muévelo entre estados para familiarizarte con la interfaz.\n\n**¿Hay algún paso específico en el que necesites ayuda ahora mismo?** Por ejemplo, si quieres que te explique cómo configurar los roles de tu equipo o cómo conectar una herramienta externa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya vi el correo, pero no me sale el panel principal.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya verificaste tu correo pero no visualizas el panel principal, es probable que se deba a un problema de sesión o de configuración del navegador. Te sugiero seguir estos pasos de diagnóstico:\n\n1.  **Verifica el Login:** Asegúrate de haber iniciado sesión con las credenciales correctas en la URL oficial: `https://app.ejemplo.com/login`.\n2.  **Limpia Cookies y Caché:** A veces el navegador almacena información antigua que impide la carga correcta de la interfaz. Intenta limpiar las cookies y el caché de tu navegador o prueba a acceder desde una **ventana de incógnito**.\n3.  **Revisa la Configuración de Red:**\n    *   Asegúrate de que tu **Firewall** no esté bloqueando los puertos necesarios (80, 443, 8000).\n    *   Si utilizas una **VPN o Proxy**, intenta desactivarlos temporalmente para descartar bloqueos de conexión.\n4.  **Verifica el Estado del Servidor:** Puedes intentar un comando rápido en tu terminal para ver si el servicio responde: `curl -v https://api.ejemplo.com/health`.\n5.  **Permisos de Usuario:** Si fuiste invitado por otra persona, verifica que tu rol no sea \"Viewer\" con restricciones específicas, aunque normalmente deberías ver el panel básico de lectura.\n\nSi después de intentar esto sigues viendo la pantalla en blanco o un error específico, por favor dime si te aparece algún código de error (como un Error 500 o 403) para darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde se supone que está el tutorial de inicio?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El tutorial de inicio está disponible principalmente a través de recursos externos y guías integradas en la plataforma. Aquí tienes dónde encontrar la información necesaria:\n\n1.  **Recursos en Vídeo:** Puedes acceder a los videos tutoriales directamente en la siguiente URL: `https://ejemplo.com/tutorials`.\n2.  **Guía de Inicio Rápido (Onboarding):** Aunque no hay un botón de \"reproducir tutorial\" dentro del panel, el sistema está diseñado para que sigas estos **5 pasos clave** en orden (tiempo estimado: 55 minutos):\n    *   **Paso 1:** Crear y verificar cuenta.\n    *   **Paso 2:** Configuración inicial (Idioma, zona horaria, invitar equipo).\n    *   **Paso 3:** Personalizar Workspace (Categorías, workflows, SLAs).\n    *   **Paso 4:** Integraciones (Email, Slack/Teams).\n    *   **Paso 5:** Crear tu primer ticket de prueba.\n3.  **Ayuda por sección:** Si necesitas ayuda específica sobre una función, puedes consultar la **Base de Conocimiento (FAQs)**. Por ejemplo, si tienes dudas sobre seguridad, busca el código `[kb_005]` para configurar el 2FA, o `[kb_008]` para webhooks.\n\nSi lo que buscas es una guía paso a paso para configurar tu **Perfil Personal**, te recomiendo ir a **Configuración > Perfil** y completar los 5 pasos de configuración detallada (foto, seguridad, notificaciones, privacidad e integraciones personales).\n\n¿Te gustaría que te detalle los pasos de alguna de estas secciones en particular?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No me aparece ningún botón azul.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas los botones o elementos de la interfaz correctamente (como el botón azul que mencionas, que suele ser el de \"Crear\" o \"Guardar\"), es probable que se trate de un problema de **personalización de la interfaz** o de **compatibilidad del navegador**.\n\nAquí tienes los pasos para solucionarlo:\n\n1.  **Revisa el Tema y Layout:**\n    *   Ve a **Configuración > Interfaz**.\n    *   Es posible que tengas activado el **Tema Oscuro** o el modo de **Alto Contraste**, lo que puede cambiar el color de los botones.\n    *   Comprueba el **Layout**: si está en modo \"Compacto\", algunos elementos visuales se reducen. Prueba a cambiarlo a **\"Espacioso\"**.\n    *   Verifica el **Panel Lateral**: si está en modo \"Fijo\", \"Colapsable\" u \"Oculto\", ya que esto reubica los menús de navegación.\n\n2.  **Problemas de Performance o Visualización:**\n    *   **Limpiar Caché:** Ve a **Configuración > Sistema > Limpiar Caché**. A veces los estilos CSS antiguos impiden que los botones se rendericen bien.\n    *   **Zoom del Navegador:** Asegúrate de que el zoom de tu navegador esté al 100% (Ctrl + 0). Un zoom muy alto puede ocultar elementos de la interfaz.\n\n3.  **Verificación de Roles y Permisos:**\n    *   Si tu rol es **Viewer (Solo lectura)**, no verás botones de acción (como \"Nuevo Ticket\" o \"Guardar Cambios\"), ya que no tienes permisos de edición.\n    *   Pide a un **Admin** que verifique tu rol en **Panel de Control > Configuración > Usuarios**.\n\n4.  **Diagnóstico Técnico Rápido:**\n    *   Prueba a abrir la plataforma en un navegador diferente (soportamos las últimas versiones de Chrome, Firefox, Edge).\n    *   Si sospechas de un error del sistema, activa el modo **DEBUG=True** (solo si estás en un entorno de desarrollo/local) para ver si hay errores de carga en la consola.\n\nSi después de esto sigues sin ver el botón, ¿podrías decirme en qué sección específica estás intentando realizar la acción (ej. creando un ticket, configurando el perfil o invitando a un usuario)?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ah vale, ya lo encontré.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Genial! Me alegra que ya lo hayas localizado. A veces la interfaz puede tardar un momento en cargar todos los elementos visuales o el layout puede despistar al principio.\n\nAhora que ya tienes acceso, te sugiero que aproveches para realizar estos tres pasos rápidos y dejar tu cuenta lista:\n\n1.  **Configura tu Perfil:** Sube tu foto (JPG/PNG, máx 2MB) y ajusta tu **Zona Horaria** personal en `Perfil > Información básica`.\n2.  **Activa Notificaciones:** Elige si prefieres recibir avisos inmediatos por **Email**, notificaciones **Push** o integraciones como **Slack/Teams**.\n3.  **Seguridad:** No olvides activar el **2FA** en `Configuración > Seguridad` para mantener tu cuenta protegida.\n\nSi te surge cualquier otra duda mientras exploras las opciones de configuración o si necesitas ayuda para crear tu primer ticket, ¡aquí estaré para ayudarte!",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya completé el perfil. ¿Qué sigue?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente trabajo! Con tu perfil personal listo, el siguiente paso lógico para dejar tu entorno operativo es la **Configuración de la Organización y el Equipo**.\n\nAquí tienes los **3 pasos clave** que te recomiendo seguir ahora:\n\n1.  **Invita a tu equipo (5-10 min):**\n    *   Ve a **Panel de Control > Configuración > Usuarios**.\n    *   Asigna roles según sus responsabilidades: **Admin** (acceso total), **Manager** (gestión de equipos), **Agent** (operación de tickets) o **Viewer** (solo lectura).\n\n2.  **Configura el Workspace (15 min):**\n    *   Navega a **Configuración > General** y asegúrate de que el idioma por defecto y la zona horaria de la organización sean los correctos.\n    *   Define tus **Categorías de Tickets** y **Workflows** (estados por los que pasará un ticket, como `open`, `in_progress`, `resolved`).\n\n3.  **Conecta tus canales de comunicación (20 min):**\n    *   **Email:** Configura la entrada automática de tickets vía correo.\n    *   **Slack/Teams:** Si tu empresa los usa, ve a **Panel > Integraciones** para recibir alertas en tiempo real.\n\n**Sugerencia proactiva:**\nSi quieres probar que todo funciona bien, intenta **crear tu primer ticket de prueba**. Asígnatelo a ti mismo o a un compañero para ver cómo fluyen las notificaciones.\n\n¿Te gustaría que te ayude a configurar alguna integración específica como **Slack** o **Jira** ahora mismo?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es que me pide vincular la tarjeta y no quiero todavía.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "No te preocupes, no es obligatorio vincular una tarjeta de crédito para comenzar a explorar y configurar el sistema. Puedes continuar con la configuración básica y familiarizarte con la plataforma utilizando las funciones incluidas en el **Plan Gratis**.\n\nAquí tienes lo que puedes hacer sin necesidad de ingresar datos de pago:\n\n1.  **Explora las Funciones Gratuitas:** El Plan Gratis te permite gestionar tickets, configurar tu perfil y utilizar integraciones básicas.\n2.  **Límites de Retención:** Ten en cuenta que en el Plan Básico/Gratis la exportación de datos históricos está limitada a **6 meses** (a diferencia de los 2 años del Plan Pro o ilimitado en Enterprise).\n3.  **Soporte Estándar:** Tendrás acceso a soporte vía email/tickets con un tiempo de respuesta de **24 horas** (Lunes-Viernes 9:00-18:00 GMT).\n4.  **Omite el paso de Facturación:** Simplemente salta la sección de \"Facturación y Plan\" en el Panel de Control y dirígete a **Configuración > General** o **Configuración > Usuarios** para seguir armando tu equipo.\n\nSi más adelante decides que necesitas funciones avanzadas (como el soporte 24/7, exportación de datos de hasta 5 años o integraciones Enterprise), podrás añadir el método de pago en **Panel de Control > Facturación**.\n\n¿Prefieres que te ayude a configurar ahora los **Webhooks** o la integración con **Slack**, que no requieren suscripción de pago para empezar?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:16:22.833253"
+}

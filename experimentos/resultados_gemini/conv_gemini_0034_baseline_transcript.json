@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0034",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con algo de mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo. Para poder asistirte de la mejor manera, ¿podrías indicarme qué necesitas hacer con tu cuenta?\n\nBasado en nuestra documentación de **Configuración de Cuenta**, puedo ayudarte con temas como:\n\n*   **Perfil Personal:** Cambiar foto, nombre o zona horaria.\n*   **Seguridad:** Actualizar tu contraseña o configurar la Autenticación de Dos Factores (2FA).\n*   **Notificaciones:** Configurar alertas por Email, Push o Slack/Teams.\n*   **Privacidad:** Gestionar la visibilidad de tu perfil o la retención de datos.\n*   **Integraciones:** Conectar tu calendario o servicios de almacenamiento.\n\nSi se trata de un problema técnico o de acceso, por favor dame más detalles para darte los pasos exactos.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me están llegando los correos de aviso cuando alguien me escribe.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, es importante que recibas esas alertas para no perder ninguna actualización. Según nuestra documentación de **Configuración de Cuenta**, esto se soluciona revisando tus preferencias de notificación.\n\nSigue estos pasos para verificar y activar tus avisos por correo:\n\n1.  **Accede a tus preferencias:** Ve a **Configuración > Perfil Personal > Preferencias de notificaciones**.\n2.  **Verifica el canal de Email:** Asegúrate de que el canal de **Email** no esté en \"desactivado\". Puedes elegir entre:\n    *   **Inmediato:** Para recibir avisos al instante (recomendado para comentarios y mensajes).\n    *   **Resumen diario o semanal:** Si prefieres agrupar las notificaciones.\n3.  **Revisa los tipos de eventos:** Confirma que tienes marcadas las casillas de **\"Menciones\"** y **\"Comentarios\"**, ya que estas controlan los avisos cuando alguien te escribe.\n4.  **Configuración de Seguridad:** Si todo lo anterior es correcto, ve a **Configuración > Seguridad** y asegúrate de que tu email esté correctamente verificado (el link de verificación expira en 24h tras el registro).\n\n**Otras comprobaciones rápidas:**\n*   Revisa tu carpeta de **Spam** o correo no deseado.\n*   Si estás en el **Plan Básico**, ten en cuenta que el tiempo de respuesta de soporte estándar es de 24h, pero las notificaciones del sistema deberían ser inmediatas si así lo configuraste.\n\n¿Te gustaría que revisemos algún otro canal como las notificaciones Push o la integración con Slack?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé la carpeta de spam y no hay nada ahí.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya revisaste la carpeta de spam y las notificaciones están correctamente configuradas en tu perfil como \"Inmediato\", es posible que el problema se deba a un error de autenticación o de configuración del sistema.\n\nBasado en nuestra **Documentación Técnica**, te sugiero realizar las siguientes comprobaciones de diagnóstico:\n\n1.  **Verificar el Estado de tu Usuario:**\n    *   Ve a **Configuración > Usuarios** (o pide a un Admin que lo haga).\n    *   Asegúrate de que tu usuario no esté **deshabilitado** o con permisos restringidos, ya que esto bloquea el envío de alertas.\n\n2.  **Validar el Email Registrado:**\n    *   Confirma en tu **Perfil Personal** que el email no tenga errores tipográficos.\n    *   Si el sistema requiere una re-verificación, es posible que los envíos estén pausados hasta que confirmes el enlace (recuerda que estos expiran en 24 horas).\n\n3.  **Diagnóstico Técnico (Si eres Administrador):**\n    *   **Variables de Entorno:** Verifica que las variables `EMAIL_HOST` y `EMAIL_PORT` estén correctamente configuradas en el servidor.\n    *   **Logs de Error:** Revisa el archivo `/var/log/producto/error.log` para ver si hay fallos en el servicio de correo (Error 500 o fallos de conexión).\n    *   **Tareas Asíncronas:** Si el sistema usa Celery para enviar correos, verifica que el servicio esté corriendo (`CELERY_BROKER_URL`).\n\n4.  **Limpieza de Caché:**\n    *   A veces los cambios de configuración no se aplican de inmediato. Intenta ir a **Configuración > Sistema > Limpiar Caché** para forzar la actualización de tus preferencias.\n\nSi después de esto sigues sin recibirlos, ¿podrías decirme si otros miembros de tu equipo sí están recibiendo sus notificaciones? Esto nos ayudará a saber si es un problema solo de tu cuenta o de la configuración general del servidor.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Quiero que me avise de todo, mensajes, menciones, todo eso.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para asegurarte de recibir **todas** las notificaciones sin perderte nada, debes realizar una configuración completa en dos niveles: tus preferencias personales y los canales de entrega.\n\nAquí tienes los pasos exactos según nuestra guía de **Configuración de Cuenta Detallada**:\n\n### 1. Configurar Eventos (Qué te notifica)\nVe a **Configuración > Perfil Personal > Preferencias de Notificaciones** y marca todas las opciones de eventos:\n*   **Tickets asignados:** Recibirás aviso cada vez que te den un nuevo ticket.\n*   **Menciones:** Indispensable para cuando alguien escribe tu nombre con `@`.\n*   **Updates:** Avisos sobre cambios de estado o prioridad.\n*   **Comentarios:** Para leer cada respuesta que alguien escriba en tus tickets.\n\n### 2. Configurar Canales (Cómo te avisa)\nPara máxima visibilidad, te recomiendo activar los tres canales principales:\n*   **Email:** Cámbialo a **\"Inmediato\"** (no uses resumen diario/semanal si quieres enterarte al momento).\n*   **Push:** Actívalo para **Navegador y Móvil**. Esto mostrará una burbuja de aviso en tu pantalla aunque no tengas el correo abierto.\n*   **Slack/Teams:** Si tu empresa tiene la integración activa (en **Panel > Integraciones**), selecciona la opción **\"Todos los eventos\"** en lugar de solo menciones.\n\n### 3. Verificación de Seguridad\nAsegúrate de que tu cuenta esté al día:\n*   Confirma que tu **Email** esté verificado (revisa si tienes un banner de aviso en tu perfil).\n*   Si usas la **App móvil**, verifica que tengas los permisos de notificaciones concedidos en los ajustes de tu teléfono.\n\n**Dato adicional:** Si eres **Admin**, recuerda que en **Panel de Control > Configuración > Notificaciones** puedes definir reglas granulares por tipo de evento para toda la organización, pero lo anterior asegura que *tu usuario* reciba todo.\n\n¿Te gustaría que te ayude a configurar la integración con **Slack** o **Teams** para que los avisos te lleguen directamente a tu chat de trabajo?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Pero ¿dónde está esa opción exactamente? No la veo en ajustes.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para encontrar la opción exacta, debes seguir esta ruta específica dependiendo de lo que busques configurar:\n\n### 1. Para tus notificaciones personales (Mensajes y Menciones):\nNo busques en \"Configuración\" del sistema, sino en tu perfil de usuario:\n1. Haz clic en tu nombre o foto de perfil (esquina superior derecha).\n2. Selecciona **Perfil Personal**.\n3. Busca la pestaña o sección llamada **Preferencias de notificaciones** (Paso 3 de la Guía Detallada).\n4. Allí verás la cuadrícula para marcar: **Email (Inmediato)**, **Push** y **Slack/Teams**.\n\n### 2. Para la configuración general (Si eres Administrador):\nSi lo que buscas es configurar el sistema de avisos para toda tu organización:\n1. Inicia sesión como **Admin**.\n2. Navega a **Panel de Control**.\n3. Ve a **Configuración > Notificaciones**.\n4. Aquí es donde verás la configuración granular por canal: **Email**, **SMS**, **Push**, y las integraciones empresariales (**Slack/Teams**).\n\n### 3. Si no ves estas opciones:\nSi después de ir a tu perfil no ves la pestaña de notificaciones, puede deberse a:\n*   **Tu Rol:** Si tienes un rol de **Viewer (Observador)**, podrías tener acceso restringido a ciertas configuraciones.\n*   **Caché del navegador:** Intenta limpiar la caché o usar una ventana de incógnito.\n*   **Interfaz:** Revisa si tu panel lateral está **colapsado u oculto**. Puedes cambiar el layout en **Panel de Control > Configuración > General > Personalización de Interfaz**.\n\n**¿Cuál de estas rutas estás intentando seguir ahora mismo?** Si me confirmas tu rol (Admin, Agent, etc.), puedo ser aún más preciso con lo que deberías estar viendo en pantalla.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo encontré. ¿Tengo que darle a guardar o se pone solo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para asegurar que tus cambios se apliquen correctamente, **debes hacer clic en el botón de Guardar**.\n\nSegún nuestra documentación de **Configuración de Cuenta Detallada** y los pasos de **Onboarding**, el proceso es el siguiente:\n\n1.  **Selecciona tus preferencias:** Marca las casillas de \"Inmediato\" para Email y activa los eventos de menciones/comentarios.\n2.  **Haz clic en \"Guardar\" o \"Actualizar Preferencias\":** Generalmente encontrarás este botón al final de la sección de notificaciones.\n3.  **Confirmación:** Deberías ver un mensaje de éxito en la interfaz confirmando que tus cambios han sido procesados.\n\n**Un detalle importante:**\nSi has activado las **notificaciones Push** por primera vez, tu navegador (Chrome, Firefox, etc.) te mostrará una ventana emergente pidiendo permiso para \"Mostrar notificaciones\". Asegúrate de darle a **\"Permitir\"**, de lo contrario, aunque lo guardes en el sistema, el navegador las bloqueará.\n\nSi después de guardar quieres estar totalmente seguro, puedes realizar una **prueba rápida**:\n*   Pide a un compañero que te mencione en un ticket (usando `@tu_nombre`).\n*   O crea un ticket de prueba (como sugiere nuestra **Guía de Inicio Rápido, Paso 5**) y asígnatelo a ti mismo para ver si te llega el aviso.\n\n¿Hay algo más en la configuración de tu perfil con lo que pueda ayudarte ahora?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:50:30.148586"
+}

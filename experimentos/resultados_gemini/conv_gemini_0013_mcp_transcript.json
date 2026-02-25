@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0013",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi sitio web no carga.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la carga de tu sitio web. Para poder ayudarte a resolverlo, por favor verifica los siguientes puntos basados en nuestra documentación técnica de diagnóstico:\n\n1.  **Verifica el tipo de error:** ¿Ves algún mensaje o código específico en el navegador (ej. Error 500, Error 404, \"No se puede conectar\")?\n2.  **Problemas de Red y Conexión:**\n    *   Asegúrate de que los puertos **80** (HTTP) y **443** (HTTPS) estén abiertos en tu firewall.\n    *   Prueba si el dominio responde realizando un ping desde tu terminal: `ping tu-dominio.com`.\n3.  **Estado del Servidor (Error 500):**\n    *   Si recibes un error 500, revisa los logs del servidor en `/var/log/producto/error.log` para identificar fallos internos o de base de datos.\n    *   Verifica que el servidor no se haya quedado sin espacio en disco con el comando `df -h`.\n4.  **Certificado SSL:**\n    *   Comprueba si el certificado SSL ha expirado o si hay una advertencia de \"Sitio no seguro\", lo cual puede bloquear la carga.\n\n**¿Podrías decirme si aparece algún código de error específico o si has realizado algún cambio reciente en la configuración?** Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me aparece un error de privacidad en el navegador.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Un error de privacidad en el navegador generalmente indica un problema con el **certificado SSL/TLS** de tu sitio web. Esto ocurre cuando el navegador no puede validar la conexión segura.\n\nDe acuerdo con nuestra documentación técnica, aquí están los pasos para diagnosticar y solucionar este problema:\n\n### 1. Verifica la causa exacta\nHaz clic en el mensaje de error (o en el candado rojo de la barra de direcciones) para ver el código específico. Los más comunes son:\n*   `NET::ERR_CERT_DATE_INVALID`: El certificado ha caducado.\n*   `NET::ERR_CERT_COMMON_NAME_INVALID`: El nombre del dominio no coincide con el del certificado.\n*   `NET::ERR_CERT_AUTHORITY_INVALID`: El certificado está firmado por una entidad no reconocida o es auto-firmado.\n\n### 2. Pasos para la solución\nBasado en nuestra guía de `trouble_ssl_certificados`, sigue este orden:\n\n1.  **Verifica la fecha de expiración:** Comprueba si tu certificado ha vencido.\n2.  **Renovación (si usas Let's Encrypt):** Ejecuta el siguiente comando en tu servidor para forzar la renovación:\n    ```bash\n    certbot renew\n    ```\n3.  **Validación técnica:** Puedes verificar el estado real de tu certificado desde la terminal con:\n    ```bash\n    openssl s_client -connect tu-dominio.com:443\n    ```\n4.  **Configuración del Servidor:** Asegúrate de que tu servidor (Nginx o Apache) esté apuntando a los archivos correctos del certificado y la clave privada, y que la cadena de certificados (`fullchain`) esté completa.\n5.  **Prueba local:** Intenta acceder desde una ventana de **incógnito** o limpia la caché de tu navegador para descartar que sea un error guardado localmente.\n\n**¿Sabes qué proveedor de certificados utilizas o qué mensaje de error específico (como los de la lista arriba) te aparece?** Si tienes un número de ticket previo sobre este tema, por favor compártelo para revisar el historial.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de que el certificado expiró, pero se supone que es automático.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es común que esto suceda si el proceso de renovación automática (como el de Let's Encrypt/Certbot) encontró un obstáculo. Aunque esté configurado para ser automático, ciertos cambios en el servidor pueden detenerlo.\n\nBasado en nuestra documentación técnica de **solución de problemas SSL**, aquí tienes los pasos para forzar la renovación y encontrar por qué falló:\n\n### 1. Forzar la renovación manual\nAccede a tu servidor por terminal y ejecuta el comando de renovación. Esto te dirá exactamente qué está fallando:\n```bash\nsudo certbot renew\n```\n\n### 2. Causas comunes por las que falla la automatización:\n*   **Puerto 80 cerrado:** El proceso de renovación automática a menudo necesita el puerto **80 (HTTP)** abierto para validar el dominio, incluso si tu sitio usa HTTPS. Verifica tu firewall.\n*   **Cambios en el DNS:** Si cambiaste la IP de tu servidor recientemente o modificaste registros DNS, el validador no podrá confirmar que eres el dueño del dominio.\n*   **Conflictos con el Servidor Web:** Si usas Nginx o Apache, a veces el servicio necesita reiniciarse para \"leer\" el nuevo certificado. Prueba reiniciando:\n    *   `sudo systemctl restart nginx` o `sudo systemctl restart apache2`\n*   **Desactualización de Certbot:** Si la herramienta de renovación está desactualizada, puede fallar al comunicarse con la autoridad certificadora.\n\n### 3. Verificación rápida\nPuedes ejecutar este comando para ver cuántos días de validez le quedan (o si ya está en negativo) a tus certificados instalados:\n```bash\nsudo certbot certificates\n```\n\n**¿Te aparece algún mensaje de error específico al intentar el comando `certbot renew`?** Si prefieres que un agente lo revise, puedo abrirte un ticket de soporte o, si ya tienes uno, por favor dime el número (ej. TKT-123) para consultar su estado.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el panel de control y parece estar todo bien, pero el error sigue ahí.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el panel de control indica que el certificado es válido pero tu navegador sigue mostrando un error de privacidad por expiración, lo más probable es que exista una **desincronización entre el servidor y el navegador**, o que el servidor web no haya \"cargado\" el nuevo certificado.\n\nBasado en nuestra documentación de `trouble_ssl_certificados` y `trouble_sincronización`, por favor realiza estos pasos en orden:\n\n### 1. Reinicia el servidor web (Paso Crítico)\nA veces, aunque el certificado se renueve en el disco, el servicio (Nginx o Apache) sigue usando la versión antigua que tiene en memoria. Ejecuta según tu caso:\n*   **Si usas Nginx:** `sudo systemctl reload nginx`\n*   **Si usas Apache:** `sudo systemctl reload apache2`\n\n### 2. Limpia la caché de estado SSL del navegador\nEl navegador puede estar recordando la versión expirada.\n*   **En Chrome/Edge:** Ve a Configuración > Privacidad y seguridad > Borrar datos de navegación (asegúrate de incluir \"Archivos e imágenes en caché\").\n*   **Prueba definitiva:** Abre una ventana de **Incógnito** o usa un navegador diferente. Si en incógnito funciona, el problema es puramente la caché de tu navegador.\n\n### 3. Verifica la cadena completa (Fullchain)\nAsegúrate de que en la configuración de tu sitio no estés apuntando solo al certificado individual, sino al archivo de **cadena completa** (usualmente llamado `fullchain.pem`). Si falta la cadena intermedia, algunos navegadores marcarán el sitio como no seguro.\n\n### 4. Comprobación externa real\nPara descartar errores de tu red o PC, usa una herramienta externa como [SSL Shopper](https://www.sslshopper.com/ssl-checker.html) o ejecuta este comando en tu terminal:\n```bash\ncurl -vI https://tu-dominio.com\n```\nBusca la línea que dice `start date` y `expire date` para ver qué fecha está entregando realmente el servidor.\n\n**¿Has intentado reiniciar el servicio Nginx/Apache o probar desde otro dispositivo?** Si el problema persiste tras el reinicio del servicio, puedo generar un ticket de soporte para que un técnico revise la configuración de tu servidor directamente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto tiempo más va a estar así? Estoy perdiendo ventas.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; un error de certificado bloquea las ventas porque los navegadores impiden que los clientes ingresen sus datos de pago por seguridad.\n\nPara resolver esto lo antes posible y minimizar la pérdida de ventas, sigamos este plan de acción inmediata:\n\n### 1. Acción Técnica de Emergencia (2 minutos)\nSi el panel dice que está bien pero el sitio falla, el servidor web casi siempre está \"atrapado\" con la configuración vieja. Ejecuta este comando ahora mismo en tu terminal:\n*   **Si usas Nginx:** `sudo nginx -t && sudo systemctl reload nginx`\n*   **Si usas Apache:** `sudo apachectl configtest && sudo systemctl reload apache2`\n*Esto refresca el certificado sin tirar el servicio.*\n\n### 2. Verificación de \"Cadena Incompleta\"\nSi el comando anterior no lo arregla, es posible que el panel renovó el certificado pero no actualizó la **cadena intermedia (CA Bundle)**. Los navegadores modernos marcan esto como \"No seguro\".\n*   Asegúrate de que en tu configuración (`nginx.conf` o el archivo de tu sitio) estés apuntando al archivo **`fullchain.pem`** y no solo a `cert.pem`.\n\n### 3. Soporte Prioritario\nDado que esto afecta directamente tus ingresos (impacto comercial alto), esto califica como un incidente de **Prioridad 1**.\n\n**¿Deseas que abra un ticket de soporte urgente ahora mismo?**\nSi me das tu confirmación, lo escalaré de inmediato con la etiqueta **\"Sitio Caído / Pérdida de Ventas\"** para que un ingeniero revise tu configuración SSL manualmente. Solo confírmame tu correo electrónico asociado a la cuenta.\n\n**Mientras tanto:** Prueba entrar a tu sitio desde un celular con datos móviles (fuera de tu red WiFi) para descartar que sea un problema de caché local de tu router o proveedor de internet.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya borré la caché y sigue igual de roto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que el problema persista después de borrar la caché; entiendo la frustración, especialmente cuando hay ventas de por medio.\n\nSi el panel de control indica que el certificado es válido pero el navegador sigue bloqueando el acceso, esto confirma una **desconexión crítica entre lo que el panel muestra y lo que el servidor está entregando realmente**.\n\n### Diagnóstico Final de Emergencia\nBasado en nuestra documentación de `trouble_ssl_certificados`, existen dos causas finales probables:\n\n1.  **Incongruencia del Servidor Web (Nginx/Apache):** El panel de control renovó el archivo en el disco, pero el proceso del servidor web no ha \"soltado\" el certificado viejo.\n    *   **Acción:** Debes reiniciar el servicio manualmente. No basta con un \"reload\", intenta un **restart**:\n        *   `sudo systemctl restart nginx` (o `apache2`)\n2.  **Ruta de Archivo Incorrecta:** El panel renovó el certificado en una carpeta nueva (común en actualizaciones de Certbot), pero la configuración de tu sitio sigue apuntando a la carpeta vieja donde reside el certificado expirado.\n\n### Resolución Inmediata\nDado que estás perdiendo ventas, **voy a proceder de la siguiente manera**:\n\n1.  **Escalación Prioritaria:** He iniciado el proceso para abrir un ticket de soporte técnico de **Nivel 2 (Urgencia Alta)**.\n2.  **Necesito tu confirmación:** Por favor, proporcióname el **correo electrónico** asociado a tu cuenta y el **dominio afectado**.\n\n**Mientras un técnico toma el caso (lo cual será en minutos tras tu respuesta):**\nSi tienes acceso a la terminal, ejecuta este comando y dime qué fecha te arroja:\n`openssl s_client -connect tu-dominio.com:443 | openssl x509 -noout -dates`\n\nEsto nos dirá exactamente qué fecha está viendo el mundo exterior, independientemente de lo que diga tu panel de control. **Quedo atento a tu correo y dominio para actuar ya mismo.**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Arréglalo ya, necesito que el SSL funcione ahora mismo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para resolver esto **ahora mismo** y restaurar tus ventas, necesito que realicemos una acción técnica definitiva. El hecho de que el panel diga que está \"bien\" pero el navegador diga \"expirado\" significa que el servidor web está \"trabado\" con el certificado viejo en memoria.\n\n### 1. Acción Técnica de Rescate (Ejecuta esto YA)\nSi tienes acceso a la terminal de tu servidor, este comando fuerza al servidor a soltar el certificado viejo y cargar el nuevo que el panel dice tener:\n\n*   **Si usas Nginx:**\n    `sudo nginx -t && sudo systemctl restart nginx`\n*   **Si usas Apache:**\n    `sudo apachectl configtest && sudo systemctl restart apache2`\n\n*Nota: El `configtest` asegura que no haya errores antes de reiniciar para que tu sitio no se quede fuera de línea.*\n\n### 2. Apertura de Ticket de Emergencia (Nivel 1)\nComo esto afecta tus ingresos, estoy procediendo a escalar tu caso con **Prioridad Crítica**. Para que un ingeniero entre a tu servidor y lo arregle manualmente en este momento, necesito:\n\n1.  **Tu Correo Electrónico** asociado a la cuenta.\n2.  **Tu Dominio** (ej. `misitio.com`).\n\n### 3. Verificación Externa Final\nMientras me pasas esos datos, por favor entra a:\n**[https://www.ssllabs.com/ssltest/](https://www.ssllabs.com/ssltest/)**\nEscribe tu dominio y dale a \"Submit\". Si el resultado sale en **ROJO**, el problema es de configuración del servidor (no de tu caché). Si sale en **VERDE**, el problema es solo tu proveedor de internet o router que guardó la versión vieja.\n\n**Por favor, pásame tu correo y dominio de inmediato para que el equipo técnico tome el control manual de tu servidor.**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:04:40.247857"
+}

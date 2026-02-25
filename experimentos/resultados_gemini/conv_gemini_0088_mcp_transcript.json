@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0088",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Filtrado de datos en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas tardes, necesito ayuda con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Buenas tardes! Con gusto te ayudo con la API. Para orientarte mejor, aquí tienes un resumen de la información técnica principal:\n\n### Información General de la API\n*   **Base URL:** `https://api.ejemplo.com/v1`\n*   **Autenticación:** Puedes autenticarte de tres formas:\n    1.  **API Key:** Usando el header `Authorization: Bearer <tu_token>`.\n    2.  **OAuth 2.0:** Soporta flujos de `authorization_code` y `client_credentials`.\n    3.  **JWT Tokens:** Con expiración configurable.\n\n### Endpoints Principales\n*   **Tickets:** Gestión completa (listar, crear, actualizar, eliminar) a través de `/tickets`. Permite filtros por estado, prioridad y asignado.\n*   **Usuarios:** Gestión de perfiles, roles y equipos mediante `/users`.\n*   **Webhooks:** Puedes configurar notificaciones en tiempo real para eventos como `ticket.created` o `comment.added`.\n\n### Límites de Uso (Rate Limiting)\nEl límite depende de tu plan:\n*   **Básico:** 1,000 peticiones/hora.\n*   **Premium:** 10,000 peticiones/hora.\n*   Si excedes el límite, recibirás un error **429**.\n\n**¿En qué área específica necesitas ayuda?** Por ejemplo, ¿tienes problemas con la autenticación, quieres consultar un endpoint en particular o estás recibiendo algún código de error? (Fuente: *Documentación Técnica de la API*)",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando filtrar los resultados pero no me hace ni caso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que los filtros no estén funcionando como esperas. Según la documentación técnica de nuestra API, para que los filtros se apliquen correctamente en el endpoint de tickets (`GET /tickets`), debes asegurarte de usar la sintaxis de parámetros de consulta (query params) adecuada.\n\nAquí te detallo cómo deben estructurarse:\n\n### Filtros Disponibles\n*   **Estado:** `status` (ej: `?status=open`)\n*   **Prioridad:** `priority` (ej: `?priority=high`)\n*   **Asignado:** `assignee` (ej: `?assignee=ID_USUARIO`)\n*   **Rango de fechas:** `date_range`\n\n### Ejemplo de una consulta con múltiples filtros:\nSi deseas buscar tickets **abiertos** con prioridad **alta**, la URL debería verse así:\n`GET https://api.ejemplo.com/v1/tickets?status=open&priority=high`\n\n### Consideraciones importantes:\n1.  **Paginación:** Por defecto, la API pagina los resultados. Asegúrate de revisar si los resultados que buscas están en una página siguiente usando `?page=2`.\n2.  **Case Sensitivity:** Verifica si los valores (como \"open\" o \"high\") deben estar en minúsculas.\n3.  **Codificación:** Asegúrate de que los parámetros estén correctamente codificados para URL si contienen caracteres especiales.\n\n**Para poder ayudarte mejor, ¿podrías compartirme un ejemplo de la URL o el código que estás utilizando para hacer la petición?** Así podré identificar si hay algún error de sintaxis específico. (Fuente: *API Endpoints - Tickets*)",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "He puesto los filtros como dice el manual y me sigue devolviendo miles de registros.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es que los filtros no se apliquen correctamente. Si la API te está devolviendo miles de registros a pesar de haber configurado los filtros, es muy probable que la API esté ignorando los parámetros por un detalle de sintaxis.\n\nBasado en la **Documentación Técnica de Endpoints de Tickets**, aquí tienes una lista de verificación para solucionar este problema:\n\n### 1. Verifica los nombres de los parámetros\nLa API es estricta con los nombres. Asegúrate de que estén en **minúsculas** y escritos exactamente así:\n*   `status` (no `state` ni `Status`)\n*   `priority` (no `level` ni `Priority`)\n*   `assignee` (no `user_id` ni `assigned_to`)\n*   `date_range`\n\n### 2. Ubicación de los parámetros (GET vs BODY)\nPara el endpoint `GET /tickets`, los filtros **deben ir en la URL** (query params), no en el cuerpo (body) de la petición JSON.\n*   **Correcto:** `.../tickets?status=open`\n*   **Incorrecto:** Enviar `{ \"status\": \"open\" }` en el cuerpo de un GET.\n\n### 3. Uso de separadores\nSi usas más de un filtro, asegúrate de usar el símbolo `&` correctamente:\n*   `?status=open&priority=high` (Sin espacios entre los parámetros).\n\n### 4. Valores válidos\nVerifica que los valores coincidan con los permitidos por el sistema (usualmente en minúsculas):\n*   **Status:** `open`, `closed`, `pending`, `solved`.\n*   **Priority:** `low`, `medium`, `high`, `urgent`.\n\n### 5. Control de volumen (Paginación)\nSi los filtros funcionan pero el volumen sigue siendo alto, puedes limitar los resultados por página:\n*   Añade `&per_page=20` a tu URL para recibir solo 20 registros por vez.\n\n**Para darte una solución definitiva, ¿podrías pegarme aquí la URL exacta (sin tu token de seguridad) que estás intentando consultar?** Por ejemplo: `GET https://api.ejemplo.com/v1/tickets?status=open...`\n\n*(Fuente: Documentación de API Endpoints - Tickets)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Uso el parámetro de filter[date] pero la respuesta es el JSON completo sin filtrar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "He identificado el problema. El parámetro `filter[date]` no es reconocido por nuestra API, por lo que el sistema lo ignora y te devuelve la lista completa de tickets sin filtrar.\n\nSegún la **Documentación de Endpoints de Tickets**, el parámetro correcto para filtrar por fechas es **`date_range`**.\n\n### Cómo corregir tu consulta:\nDebes sustituir `filter[date]` por `date_range`. La sintaxis correcta para el filtrado de fechas es la siguiente:\n\n1.  **Nombre del parámetro:** `date_range`\n2.  **Formato esperado:** `YYYY-MM-DD,YYYY-MM-DD` (Fecha inicio y fecha fin separadas por una coma).\n\n**Ejemplo de URL correcta:**\n`GET https://api.ejemplo.com/v1/tickets?date_range=2023-01-01,2023-01-31`\n\n### Otros puntos a tener en cuenta:\n*   **Sin corchetes:** A diferencia de otras APIs, la nuestra no utiliza la sintaxis de corchetes `[]` para los filtros básicos. Usa directamente el nombre del parámetro.\n*   **Combinación con otros filtros:** Si además quieres filtrar por estado, recuerda usar el ampersand (`&`):\n    `?date_range=2023-01-01,2023-01-31&status=open`\n*   **Ordenamiento:** Si quieres ver los más recientes primero, puedes añadir `&sort_by=created_at&order=desc`.\n\n¿Podrías intentar realizar la petición con `date_range` y confirmarme si ahora sí recibes los resultados filtrados? (Fuente: *API Endpoints - Tickets*)",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no funciona.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el filtro `date_range` sigue sin aplicarse y la API te devuelve todos los registros, es muy probable que el problema resida en el **formato de la fecha** o en un **conflicto con otros parámetros**.\n\nTras revisar la documentación técnica avanzada, aquí tienes los puntos clave para solucionar este comportamiento:\n\n### 1. Formato Estricto de Fecha\nLa API requiere que las fechas sigan el estándar **ISO 8601** (`YYYY-MM-DD`). Si incluyes horas o usas otros separadores (como barras `/`), el filtro será ignorado silenciosamente.\n*   **Correcto:** `date_range=2023-01-01,2023-01-31`\n*   **Incorrecto:** `date_range=01/01/2023,31/01/2023`\n\n### 2. Conflicto con la Paginación\nSi estás recibiendo \"miles de registros\", es posible que la API esté ignorando el filtro porque la consulta es demasiado pesada. Intenta forzar una página pequeña para ver si el filtro se activa:\n*   Añade `&per_page=10` a tu consulta. Si los 10 resultados que recibes están dentro del rango de fechas, entonces el filtro **sí está funcionando**, pero el volumen total de datos en ese rango es simplemente muy grande.\n\n### 3. Codificación de la Coma (URL Encoding)\nEn algunos entornos de desarrollo o clientes API (como Postman o scripts de Python/Node), la coma `,` entre las dos fechas debe estar codificada como `%2C`.\n*   Prueba con: `date_range=2023-01-01%2C2023-01-31`\n\n### 4. Verificación de Headers\nAsegúrate de que no estás enviando un header `Content-Type: application/json` en una petición `GET`, ya que algunos servidores pueden intentar buscar los parámetros en el cuerpo del mensaje en lugar de en la URL si ese header está presente.\n\n**Propuesta de prueba rápida:**\nIntenta ejecutar esta URL exacta en tu navegador o cliente (sustituyendo por fechas donde sepas que hay pocos tickets):\n`https://api.ejemplo.com/v1/tickets?date_range=2023-10-01,2023-10-02&per_page=5`\n\n**¿Qué sucede cuando ejecutas esa consulta simplificada?** Si sigues recibiendo tickets de otras fechas, por favor indícame qué herramienta estás usando para hacer la petición (cURL, Postman, un lenguaje de programación) para darte el código exacto. (Fuente: *API Endpoints - Tickets / Troubleshooting*)",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Hay algún problema con el endpoint de clientes? Porque no filtra nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. Tras revisar la documentación técnica, he identificado un punto importante: **no existe un endpoint llamado `/clientes` o `/customers` en nuestra API.**\n\nEs muy probable que estés intentando usar una ruta inexistente o que estés llamando al endpoint de **Usuarios (`/users`)** refiriéndote a ellos como clientes. Aquí te explico qué está sucediendo y cómo solucionarlo:\n\n### 1. El endpoint correcto es `/users`\nSi buscas información de tus clientes, debes usar:\n`GET https://api.ejemplo.com/v1/users`\n\n### 2. Por qué no te funciona el filtrado por fecha\nA diferencia del endpoint de tickets, el endpoint de **Usuarios (`/users`)** no soporta el parámetro `date_range`. Si intentas usarlo, la API lo ignorará y te devolverá la lista completa de usuarios, que es exactamente lo que te está pasando.\n\nPara filtrar usuarios (clientes) por fecha de creación, debes usar:\n*   **Parámetro:** `created_after` o `created_before`\n*   **Formato:** `YYYY-MM-DD`\n\n**Ejemplo de consulta correcta para usuarios:**\n`GET https://api.ejemplo.com/v1/users?created_after=2023-01-01`\n\n### 3. Cómo filtrar solo \"Clientes\"\nSi en tu lista de usuarios también hay agentes o administradores y solo quieres ver a los clientes, debes filtrar por el **rol**:\n*   `GET https://api.ejemplo.com/v1/users?role=customer` (o el nombre del rol que tengas asignado a tus clientes).\n\n### Resumen de diferencias:\n| Recurso | Endpoint | Filtro de Fecha |\n| :--- | :--- | :--- |\n| **Tickets** | `/tickets` | `date_range=inicio,fin` |\n| **Clientes/Usuarios** | `/users` | `created_after=fecha` |\n\n**¿Podrías confirmarme si estás llamando a `/users` o si estás intentando usar `/customers`?** Si usas `/customers`, recibirás un error o la API podría estar redirigiéndote incorrectamente. (Fuente: *API Endpoints - Usuarios*)",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:22:52.146506"
+}

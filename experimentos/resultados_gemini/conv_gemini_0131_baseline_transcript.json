@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0131",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Nuevo usuario configurando cuenta",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy tratando de crear mi cuenta pero no puedo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo dificultades para crear tu cuenta. Para ayudarte a completar el proceso, por favor sigue estos pasos iniciales:\n\n1.  **Accede a la URL de registro:** Asegúrate de estar ingresando en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n2.  **Verificación de Email:** Una vez que completes el formulario, recibirás un correo electrónico con un enlace de verificación. Ten en cuenta que este enlace **expira en 24 horas**. Si no lo ves, revisa tu carpeta de correo no deseado (spam).\n3.  **Información de la Organización:** Tras verificar tu email, deberás completar la información básica de tu organización para finalizar el registro.\n\n**Si el problema persiste, podrías intentar lo siguiente:**\n*   **Limpiar cookies y caché:** A veces los datos almacenados en el navegador causan conflictos en el formulario de registro.\n*   **Revisar la conexión:** Verifica que tu firewall no esté bloqueando los puertos estándar (80 o 443).\n*   **Navegador:** Intenta realizar el proceso desde una ventana de incógnito.\n\n¿Podrías decirme si te aparece algún mensaje de error específico o en qué paso exacto te has detenido?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me quedé trabado en la parte de la verificación.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si te has quedado trabado en el paso de la **verificación de email**, aquí tienes los puntos clave que debes revisar para solucionar el problema:\n\n1.  **Revisa la carpeta de Spam/Correo no deseado:** Es muy común que los correos de verificación automáticos sean filtrados por los proveedores de email.\n2.  **Validez del enlace:** Recuerda que el enlace de verificación tiene una **validez de 24 horas**. Si ha pasado más tiempo desde que solicitaste el registro, deberás iniciar el proceso nuevamente en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup) para recibir un nuevo código.\n3.  **Problemas de red o navegador:**\n    *   **Limpiar cookies y caché:** A veces el navegador guarda sesiones antiguas que interfieren con el enlace de verificación.\n    *   **Modo Incógnito:** Intenta abrir el enlace de verificación desde una ventana de incógnito en tu navegador.\n4.  **Configuración de Firewall:** Si estás en una red corporativa, asegúrate de que los puertos **80 y 443** estén abiertos y que no haya un proxy bloqueando el dominio `ejemplo.com`.\n\n**¿Qué sucede exactamente cuando intentas verificar?**\n*   ¿No recibes el correo electrónico?\n*   ¿El enlace te da un error al hacer clic?\n*   ¿La página se queda cargando (timeout)?\n\nDime cuál es el síntoma para darte una solución más específica.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No me llega ningún código al correo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no estás recibiendo el correo de verificación, te sugiero realizar las siguientes comprobaciones finales:\n\n1.  **Revisa la carpeta de Spam o Correo no deseado:** Es la causa más común por la que no se visualiza el mensaje en la bandeja de entrada principal.\n2.  **Verifica la dirección de correo:** Asegúrate de que no hubo errores tipográficos al ingresar tu email. Si tienes dudas, intenta registrarte nuevamente en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n3.  **Espera unos minutos:** A veces los servidores de correo pueden tener una ligera demora.\n4.  **Configuración de Red:** Si estás en una red de oficina, verifica con tu equipo técnico que no haya un **firewall o proxy** bloqueando los correos provenientes de `ejemplo.com`.\n5.  **Limpieza de Navegador:** Intenta realizar el proceso de registro nuevamente desde una **ventana de incógnito** o limpia las **cookies y el caché** de tu navegador actual.\n\n**¿Qué hacer si sigue sin llegar?**\nSi después de estos pasos continúas sin recibir el correo, es posible que necesites contactar a nuestro equipo de soporte. Ten en cuenta los tiempos de respuesta según el plan:\n*   **Plan Básico:** Respuesta en 24 horas (vía email/tickets).\n*   **Plan Pro:** Respuesta en 4 horas.\n*   **Plan Enterprise:** Respuesta en 1 hora.\n\n¿Deseas que te proporcione información sobre cómo contactar al soporte técnico una vez que logres acceder o prefieres intentar el registro con otro correo electrónico?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya miré en la carpeta de spam y no hay nada, sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es frustrante no recibir el correo de verificación después de haber revisado incluso la carpeta de spam. Dado que ya agotamos esa opción, te sugiero realizar estas comprobaciones técnicas finales:\n\n1.  **Reintenta el registro (Error tipográfico):** Es posible que hubiera un error al escribir el email. Intenta registrarte de nuevo en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup). Si el sistema te dice que el usuario ya existe, confirmaremos que el email anterior llegó al servidor.\n2.  **Prueba con otro navegador o Modo Incógnito:** A veces las extensiones del navegador o las cookies interfieren con el envío del formulario. Intenta el registro desde una ventana de incógnito.\n3.  **Restricciones de Red Corporativa:** Si estás en una red de empresa, es muy probable que el firewall o el servidor de correo de tu organización esté bloqueando los correos externos de nuestro dominio. \n    *   Verifica con tu equipo de IT si los puertos **80 y 443** están habilitados.\n    *   Consulta si existe un bloqueo para el dominio `ejemplo.com`.\n4.  **Espera de propagación:** Aunque suele ser inmediato, en algunos casos los servidores de correo pueden tardar hasta 15-20 minutos en procesar la entrada de correos automáticos.\n\n**Si después de intentar lo anterior sigues sin recibirlo:**\nLamentablemente, como asistente virtual no puedo enviarte el código manualmente ni acceder a tu bandeja de entrada. En este punto, la recomendación es contactar a nuestro soporte técnico. Ten en cuenta los tiempos de respuesta según el plan que vayas a contratar:\n*   **Plan Básico:** Respuesta en 24 horas (L-V 9:00-18:00 GMT).\n*   **Plan Pro:** Respuesta en 4 horas.\n*   **Plan Enterprise:** Respuesta en 1 hora.\n\n¿Te gustaría que te brinde información sobre cómo configurar tu perfil una vez que logres acceder al sistema?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Tarda mucho? Es que me urge configurar esto para empezar a trabajar.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia por comenzar. Una vez que logres superar el paso de la verificación de cuenta, el proceso de configuración es bastante ágil.\n\nEl **tiempo total estimado para la puesta en marcha es de 55 minutos**, desglosados de la siguiente manera:\n\n1.  **Crear tu cuenta (5 min):** Es el paso en el que te encuentras actualmente (registro y verificación).\n2.  **Configuración inicial (10 min):** Ajustar idioma, zona horaria y formato de fecha en *Configuración > General*, además de invitar a tu equipo.\n3.  **Personalizar Workspace (15 min):** Definir categorías de tickets, workflows, estados y SLAs.\n4.  **Integraciones (20 min):** Conectar tu email de soporte y herramientas como Slack, Teams, Jira o GitHub.\n5.  **Primer Ticket (5 min):** Realizar una prueba real para verificar que todo funcione correctamente.\n\n**Respecto a tu problema con el correo de verificación:**\nSi el correo sigue sin llegar tras 15-20 minutos y ya revisaste spam, es probable que haya un bloqueo a nivel de servidor de correo o firewall (puertos 80/443). \n\nSi necesitas contactar a soporte para que revisen tu caso manualmente, los tiempos de respuesta dependen del plan que elijas:\n*   **Plan Enterprise:** 1 hora (Soporte 24/7).\n*   **Plan Pro:** 4 horas (L-V 8:00-20:00 GMT).\n*   **Plan Básico:** 24 horas (L-V 9:00-18:00 GMT).\n\n¿Hay algún paso específico de la configuración inicial (como las integraciones o los roles de equipo) sobre el que quieras que te adelante información mientras esperas el correo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Hay alguna otra forma de activarla?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "De acuerdo con la documentación técnica disponible, **la verificación por correo electrónico es el único método estándar** para activar una cuenta nueva. El sistema no ofrece actualmente activación por SMS, teléfono o códigos manuales durante el registro inicial.\n\nSi el correo de verificación sigue sin llegar tras agotar las pruebas anteriores (spam, revisión de firewall/puertos 80 y 443, y espera de 20 minutos), las únicas alternativas son:\n\n1.  **Contactar al Soporte Técnico:** Un administrador del sistema podría intervenir manualmente. Los tiempos de respuesta dependen del plan que estés intentando registrar:\n    *   **Plan Enterprise:** Respuesta en **1 hora** (Soporte 24/7).\n    *   **Plan Pro:** Respuesta en **4 horas** (L-V 8:00-20:00 GMT).\n    *   **Plan Básico:** Respuesta en **24 horas** (L-V 9:00-18:00 GMT).\n\n2.  **Intentar con una dirección de correo diferente:** Si el problema es un bloqueo a nivel de servidor de correo de tu empresa (muy común en entornos corporativos), intentar el registro con una cuenta de otro dominio (como Gmail o Outlook) podría confirmar si el problema es la recepción de tu servidor actual.\n\n3.  **Verificación de Red:** Asegúrate de que no haya una VPN o Proxy interfiriendo. Puedes intentar completar el registro desde una red diferente (por ejemplo, datos móviles) para descartar bloqueos de red local.\n\nLamento no poder ofrecerte una vía de activación directa, ya que como asistente virtual no tengo acceso a las herramientas de administración de cuentas para forzar la activación manualmente. \n\n¿Te gustaría que te explique cómo configurar los **Roles de Equipo** o las **Integraciones** para que estés listo una vez que logres acceder?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Bueno, ya me llegó el link, ¿ahora qué hago?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente noticia! Una vez que hayas hecho clic en el enlace de verificación, tu cuenta estará activa. Ahora puedes proceder con la **Configuración Inicial**, que te tomará unos 10-15 minutos.\n\nAquí tienes los pasos recomendados para empezar:\n\n1.  **Completa la información de tu organización:**\n    Al ingresar por primera vez, el sistema te pedirá terminar de completar los datos básicos de tu empresa.\n\n2.  **Configuración General (Idioma y Horario):**\n    Navega a **Panel de Control > Configuración > General**.\n    *   **Idioma:** Soportamos 15 idiomas (Español, Inglés, Francés, etc.).\n    *   **Zona horaria:** Configura tu zona local para que los tickets y reportes tengan la hora correcta.\n    *   **Formato de fecha/hora:** Elige el que prefieras.\n\n3.  **Seguridad (Muy recomendado):**\n    Ve a **Configuración > Seguridad > Autenticación de Dos Factores (2FA)**.\n    *   Configura una app autenticadora (Google Authenticator o Authy) para proteger tu cuenta de administrador.\n\n4.  **Invita a tu equipo:**\n    Ve a **Configuración > Usuarios** y comienza a enviar invitaciones. Recuerda que puedes asignar roles predefinidos:\n    *   **Admin:** Acceso total.\n    *   **Manager:** Gestión de equipos y reportes.\n    *   **Agent:** Operación de tickets.\n    *   **Viewer:** Solo lectura.\n\n5.  **Personaliza tu Workspace:**\n    Define tus categorías de tickets, estados y prioridades para que el flujo de trabajo se adapte a tu necesidad.\n\n**¿Te gustaría que te ayude a configurar alguna integración específica ahora, como Slack o tu correo de soporte?**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:47:10.504313"
+}

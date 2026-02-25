@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0068",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, oye, no me deja entrar a la API, me sale error todo el rato.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a la API. Para poder ayudarte a identificar la causa exacta, por favor verifica los siguientes puntos basados en nuestra documentación técnica:\n\n1.  **Tipo de Error HTTP**:\n    *   Si recibes un **Error 429**, has excedido el límite de solicitudes (Rate Limiting). Los límites varían según tu plan (ej. 1000 req/hora para el tier básico).\n    *   Si recibes un **Error 401 o 403**, hay un problema con tus credenciales o permisos.\n    *   Si recibes un **Error 500**, es un fallo interno del servidor y te recomiendo revisar los logs en `/var/log/producto/error.log`.\n\n2.  **Verificación de Autenticación**:\n    *   Asegúrate de estar enviando el header correctamente: `Authorization: Bearer <tu_token>`.\n    *   Si usas **JWT**, verifica que el token no haya expirado.\n    *   Si usas **API Keys**, confirma que la llave esté activa en tu panel de configuración.\n\n3.  **Diagnóstico de Red**:\n    *   Verifica que el endpoint sea el correcto: `https://api.ejemplo.com/v1`.\n    *   Comprueba tu conexión ejecutando este comando en tu terminal:\n        `curl -v https://api.ejemplo.com/health`\n    *   Asegúrate de que los puertos **80, 443 o 8000** no estén bloqueados por un firewall.\n\n4.  **Configuración del Servidor (si eres administrador)**:\n    *   Revisa que las variables de entorno `ALLOWED_HOSTS` y `SECRET_KEY` estén correctamente configuradas.\n    *   Si es un error de CORS, verifica la configuración de dominios permitidos para requests cross-origin.\n\n¿Podrías decirme qué código de error específico te aparece o qué mensaje recibes al intentar la conexión?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que ya puse la clave esa que me dieron pero me dice 'Unauthorized' y me urge terminar esto hoy.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. El error **\"Unauthorized\" (401)** indica específicamente un fallo en la validación de tus credenciales. Para solucionarlo hoy mismo, por favor sigue estos pasos de verificación en orden:\n\n1.  **Formato del Header**:\n    Asegúrate de que estás enviando la clave en el encabezado HTTP correcto. El formato debe ser:\n    `Authorization: Bearer <TU_API_KEY>`\n    *(Asegúrate de incluir la palabra \"Bearer\" seguida de un espacio antes de la clave).*\n\n2.  **Estado de la API Key**:\n    *   Ve a **Panel de Control > Configuración > Seguridad > API keys personales**.\n    *   Verifica que la clave que estás usando aparezca como **\"Activa\"**.\n    *   Si tienes dudas, genera una nueva clave y reemplázala en tu código.\n\n3.  **Permisos del Usuario/Rol**:\n    El sistema utiliza **RBAC (Role-Based Access Control)**. Verifica que tu usuario tenga asignado uno de los roles que permiten acceso a la API (Admin, Manager o Agent). Si tu usuario está deshabilitado o tiene el rol de **Viewer**, podrías enfrentar restricciones de acceso.\n\n4.  **Expiración de Token**:\n    Si estás utilizando **JWT tokens**, recuerda que tienen una expiración configurable. Si el token ha caducado, deberás solicitar uno nuevo mediante el flujo de autenticación (OAuth 2.0 o Login).\n\n5.  **Caché y Cookies**:\n    Si estás probando desde un navegador o herramienta visual, intenta limpiar las cookies y el caché, o verifica la configuración **CORS** si la petición es cross-origin.\n\n**Prueba rápida de diagnóstico:**\nEjecuta el siguiente comando en tu terminal reemplazando `<TU_API_KEY>` para ver si el servidor responde:\n`curl -v -H \"Authorization: Bearer <TU_API_KEY>\" https://api.ejemplo.com/v1/users/me`\n\nSi después de revisar esto el error persiste, ¿podrías confirmarme qué herramienta estás usando para la petición (Postman, cURL, código Python, etc.)?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya la copié bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si has verificado que la clave está correctamente copiada y el formato del header es el adecuado (`Authorization: Bearer <tu_token>`), pero el error **401 Unauthorized** persiste, es probable que el problema esté en uno de estos tres puntos específicos de nuestra configuración técnica:\n\n1.  **Expiración del Token (JWT):**\n    Si no estás usando una API Key estática sino un **JWT token**, estos tienen una **expiración configurable**. Por favor, intenta generar un nuevo token, ya que el que tienes podría haber caducado.\n\n2.  **Estado del Usuario:**\n    Verifica en **Panel de Control > Usuarios** que tu cuenta no esté marcada como **deshabilitada**. Un usuario inactivo no puede autenticarse aunque la clave sea correcta.\n\n3.  **Configuración de `ALLOWED_HOSTS`:**\n    Si eres el administrador del sistema y estás configurando el servidor, revisa el archivo de configuración o las variables de entorno. Si el dominio desde el que haces la petición no está incluido en la variable `ALLOWED_HOSTS`, el servidor rechazará la conexión por seguridad.\n\n**Acción recomendada para avanzar rápido:**\nIntenta realizar una llamada al endpoint de diagnóstico de salud para descartar problemas de red:\n`curl -v https://api.ejemplo.com/health`\n\nSi el comando anterior funciona pero el de autenticación no, te sugiero **generar una nueva API Key** desde tu perfil personal (`Configuración > Seguridad > API keys personales`) y probar con esa nueva clave para descartar que la anterior haya sido revocada o esté mal vinculada a tu rol.\n\n¿Estás intentando acceder a algún endpoint en particular (como `/tickets` o `/users`)? Algunos requieren permisos de **Admin** específicamente.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "La neta su documentación está bien enredada, no entiendo ni papa de dónde va el header ese.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración, a veces los términos técnicos complican más de lo que ayudan. Vamos a hacerlo de forma muy sencilla y directa, dependiendo de cómo estés intentando conectarte:\n\n### 1. Si estás usando **cURL** (desde una terminal o consola):\nEl \"header\" es simplemente una instrucción adicional que se pone con `-H`. Copia y pega esto, cambiando solo la parte de tu clave:\n\n```bash\ncurl -X GET https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer TU_CLAVE_AQUÍ\"\n```\n\n### 2. Si estás usando **Postman** o una herramienta similar:\n1. Busca una pestaña que dice **\"Headers\"** (no la de \"Auth\" o \"Body\").\n2. En la columna **Key**, escribe: `Authorization`\n3. En la columna **Value**, escribe: `Bearer` seguido de un espacio y luego tu clave.\n   * *Ejemplo:* `Bearer 12345abcde...`\n\n### 3. Si estás programando en **Python** (usando la librería `requests`):\nEl header se define como un diccionario así:\n\n```python\nheaders = {\n    'Authorization': 'Bearer TU_CLAVE_AQUÍ'\n}\nresponse = requests.get('https://api.ejemplo.com/v1/tickets', headers=headers)\n```\n\n**Puntos clave para que no falle:**\n*   **Espacio obligatorio:** Debe haber un espacio entre la palabra `Bearer` y tu clave.\n*   **Sin comillas extra:** Asegúrate de no haber copiado comillas accidentales al inicio o final de tu clave.\n*   **Endpoint correcto:** Prueba con `https://api.ejemplo.com/v1/tickets` para ver si te deja listar los tickets.\n\nSi me dices qué programa o lenguaje estás usando para entrar a la API, puedo darte el código exacto para que solo tengas que copiar y pegar.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "La puse en el cuerpo del JSON, ¿no era ahí? Qué relajo con esto.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "No te preocupes, es un error muy común al empezar, pero efectivamente **no va en el cuerpo (JSON)**.\n\nEn las APIs REST, la seguridad se maneja en los **Headers (encabezados)**, que son como la \"etiqueta de envío\" del paquete, mientras que el JSON es el \"contenido\" del paquete. Si pones la clave dentro del JSON, el servidor ni siquiera abre el paquete porque no ve la autorización por fuera.\n\nPara solucionarlo hoy mismo, debes mover tu clave de donde la tienes:\n\n1.  **Saca la clave del JSON:** El cuerpo de tu petición (body) debe quedar limpio o solo con los datos que quieras enviar (por ejemplo, para crear un ticket).\n2.  **Ponla en los Headers:** Configura un encabezado con estos datos exactos:\n    *   **Key (Clave):** `Authorization`\n    *   **Value (Valor):** `Bearer TU_CLAVE_AQUÍ` (recuerda el espacio entre Bearer y la clave).\n\n**¿Por qué te urge terminar hoy?**\nSi lo que necesitas es avanzar con los tickets, recuerda que también puedes gestionarlos desde el **Panel de Control** en la interfaz web mientras ajustas la API. \n\nSi me dices qué herramienta estás usando (Postman, Insomnia, o código en Python/JavaScript), te puedo decir exactamente en qué botón o línea de código debes ponerlo para que funcione a la primera.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me sigue botando el mismo error de antes.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error sigue siendo **401 Unauthorized** a pesar de haber movido la clave al header, vamos a descartar los últimos puntos críticos que indica nuestra documentación técnica:\n\n1. **Revisa el prefijo \"Bearer\":**\n   Es vital que el valor del header incluya la palabra `Bearer` seguida de un **espacio** y luego tu clave. \n   *   **Correcto:** `Authorization: Bearer abc123xyz`\n   *   **Incorrecto:** `Authorization: abc123xyz` (Dará error 401)\n   *   **Incorrecto:** `Authorization: Bearerabc123xyz` (Sin espacio, dará error 401)\n\n2. **Verifica el estado de tu API Key:**\n   Entra al panel web: **Configuración > Seguridad > API keys personales**. \n   *   ¿Aparece tu clave como **\"Activa\"**? \n   *   Si no estás seguro, haz clic en **\"Generar nueva clave\"**, cópiala inmediatamente y prueba con esa. A veces las claves se revocan por seguridad si se detectan múltiples fallos.\n\n3. **Confirma tu Rol de Usuario:**\n   Pide a un administrador que revise tu perfil en **Panel de Control > Usuarios**.\n   *   Si tienes el rol de **Viewer**, podrías tener restringido el acceso a ciertos endpoints de escritura (POST/PATCH).\n   *   Si tu usuario fue **deshabilitado** recientemente, cualquier clave asociada dejará de funcionar automáticamente.\n\n4. **Prueba un endpoint básico:**\n   Para descartar que el problema sea el recurso al que intentas entrar, prueba este endpoint que solo devuelve tu información de usuario:\n   `GET https://api.ejemplo.com/v1/users/me`\n\n**¿Qué herramienta estás usando exactamente para conectarte?** (¿Postman, cURL, Python, JavaScript?). Si me lo dices, puedo darte el ejemplo exacto de cómo debe verse el encabezado en esa herramienta para que termines esto hoy mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿entonces va en el Authorization header con lo de Bearer? ¿Por qué no lo dicen más claro?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes toda la razón, puede ser confuso si no se explica de forma directa. En nuestra documentación técnica, bajo la sección **\"AUTENTICACIÓN API\"**, se especifica que el método estándar es mediante un header de autorización.\n\nPara que no pierdas más tiempo y puedas terminar hoy mismo, aquí tienes el resumen claro de cómo debe quedar:\n\n1.  **Nombre del Header (Key):** `Authorization`\n2.  **Valor del Header (Value):** `Bearer TU_CLAVE_AQUÍ`\n\n**Un error muy común es olvidar el espacio entre la palabra `Bearer` y la clave.** Debe verse exactamente así:\n`Bearer 12345abcde...`\n\n### ¿Por qué se hace así?\nEl sistema utiliza este estándar para identificar rápidamente que estás enviando una credencial válida sin tener que \"abrir\" el contenido (JSON) de tu petición. Esto permite que el servidor valide tu identidad antes de procesar cualquier dato.\n\n**Si después de ponerlo así sigues con problemas, verifica esto rápido:**\n*   **Copia fiel:** Asegúrate de que no se haya colado un espacio en blanco al final de la clave al copiarla.\n*   **Rol de usuario:** Si tu clave es correcta pero tu rol es **Viewer**, podrías tener problemas al intentar usar métodos como `POST` o `DELETE`.\n\n¿En qué herramienta estás configurando el header? Si me dices cuál es, te guío paso a paso por sus menús.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:09:55.150533"
+}

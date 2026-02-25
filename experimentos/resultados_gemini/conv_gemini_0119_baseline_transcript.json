@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0119",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Conectar primera integración",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Estoy intentando configurar mi cuenta y no puedo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, buenas tardes. Con gusto te ayudo a completar la configuración de tu cuenta.\n\nPara poder asistirte mejor, ¿podrías decirme en qué paso específico estás teniendo problemas? Mientras tanto, aquí tienes la **Guía de Inicio Rápido** para asegurar que no falte nada esencial:\n\n1.  **Crear tu cuenta:** Regístrate en `https://app.ejemplo.com/signup` y verifica tu email (el enlace expira en 24 horas).\n2.  **Configuración inicial:** Ve a **Configuración > General** para ajustar el idioma, la zona horaria y el formato de fecha.\n3.  **Invitar al equipo:** En **Configuración > Usuarios**, puedes añadir a tus colaboradores.\n4.  **Seguridad:** Te recomendamos ir a **Configuración > Seguridad** para activar la autenticación de dos factores (2FA).\n5.  **Personalizar Workspace:** Define tus categorías de tickets, flujos de trabajo y prioridades.\n\nSi ya realizaste estos pasos y el problema es con tu **perfil personal**, recuerda que puedes configurar:\n*   Tu foto de perfil (JPG/PNG, máx. 2MB).\n*   Tus preferencias de notificaciones (Email, Push o Slack/Teams).\n*   Tu zona horaria individual si es distinta a la de la organización.\n\n¿Te aparece algún mensaje de error específico o hay algún paso de estos que no logres visualizar?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero conectar mi tienda de Shopify pero me da error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento informarte que no cuento con información específica sobre una integración con **Shopify** en mi documentación técnica actual.\n\nLas integraciones que tengo documentadas y disponibles para configurar son:\n*   **Slack:** Notificaciones y comandos.\n*   **Jira:** Sincronización bidireccional de tickets.\n*   **GitHub:** Conexión de repositorios y commits.\n*   **Salesforce:** Sincronización de leads y oportunidades (mencionada en el ticket TKT-002 para clientes Enterprise).\n\nSi estás intentando realizar una integración personalizada, podrías utilizar nuestro sistema de **Webhooks** o la **API REST** (`https://api.ejemplo.com/v1`):\n1.  **Webhooks:** Puedes configurar eventos como `ticket.created` o `user.created` en **Panel > Integraciones > Webhooks**.\n2.  **API:** Requiere autenticación mediante API Key o OAuth 2.0.\n\nSi necesitas asistencia específica para Shopify, te sugiero contactar a nuestro equipo de soporte según tu plan (kb_002):\n*   **Plan Básico:** Soporte por email/tickets (L-V 9:00-18:00 GMT).\n*   **Plan Pro:** Email, tickets y chat (L-V 8:00-20:00 GMT).\n*   **Plan Enterprise:** Soporte 24/7 por todos los canales, incluyendo teléfono y Slack privado.\n\n¿Te gustaría que te ayude con alguna de las integraciones que sí tenemos disponibles o con la configuración de la API?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y me sale un mensaje que dice que la API no es válida.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, el error de \"API no es válida\" suele estar relacionado con problemas de autenticación o con el formato de la solicitud.\n\nPara solucionar este inconveniente, te sugiero revisar los siguientes puntos basados en nuestra documentación técnica:\n\n1.  **Formato del Header:** Asegúrate de que estás enviando el token correctamente en el encabezado de la petición:\n    *   `Authorization: Bearer <tu_token>`\n2.  **Verificar la API Key:** Confirma que estás utilizando una **API Key personal** vigente. Puedes generarla o revisarla en:\n    *   **Configuración > Seguridad > API keys personales**.\n3.  **Expiración del Token:** Si estás utilizando tokens **JWT**, estos tienen una expiración configurable. Intenta generar un nuevo token si el actual ha caducado.\n4.  **Permisos del Usuario:** Verifica que tu cuenta tenga el rol adecuado (**Admin** o **Manager**), ya que la mayoría de las operaciones de la API requieren permisos elevados.\n5.  **URL de la API:** Asegúrate de estar apuntando a la dirección correcta: `https://api.ejemplo.com/v1`.\n6.  **CORS y Dominios:** Si estás realizando la petición desde una aplicación web externa, el dominio debe estar incluido en la variable de entorno `ALLOWED_HOSTS`.\n\n**¿Qué método de autenticación estás intentando utilizar (API Key, OAuth 2.0 o JWT)?** Esto me ayudará a darte una respuesta más precisa.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde se supone que saco ese código? No lo encuentro por ningún lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para obtener tu **API Key** (el código que necesitas para autenticarte), debes seguir estos pasos dentro de la plataforma:\n\n1.  Inicia sesión en tu cuenta.\n2.  Navega a **Configuración** (en el menú principal).\n3.  Selecciona la opción **Seguridad**.\n4.  Busca la sección llamada **API keys personales**.\n5.  Desde allí podrás generar una nueva clave o copiar una existente.\n\n**Cosas importantes a tener en cuenta:**\n*   **Formato:** Cuando uses este código en tu aplicación o herramienta, recuerda que debe ir en el encabezado (header) de la siguiente forma: `Authorization: Bearer <tu_codigo_aqui>`.\n*   **Permisos:** Asegúrate de que tu usuario tenga el rol de **Admin** o **Manager** si necesitas realizar operaciones avanzadas, ya que los roles de **Agent** o **Viewer** tienen acceso limitado a la API.\n*   **Seguridad:** No compartas este código con nadie, ya que da acceso a los datos de tu organización.\n\nSi después de generar una nueva clave sigues recibiendo el error de \"API no válida\", por favor confírmame si estás usando la URL correcta: `https://api.ejemplo.com/v1`.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo pegué.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto. Si ya lo pegaste y la configuración es correcta, la conexión debería establecerse.\n\n¿Te sigue apareciendo el mensaje de error o ya lograste avanzar?\n\nSi el error persiste después de haber pegado la clave correctamente, te sugiero revisar estos tres puntos técnicos:\n\n1.  **Límites de la API (Rate Limiting):** Si estás realizando muchas pruebas seguidas, podrías haber alcanzado el límite. El **tier básico permite 1000 req/hora** y el **premium 10000 req/hora**. Si te excedes, recibirás un error 429.\n2.  **Problemas de Red:** Verifica que tu firewall o servidor permita la salida de datos por los puertos **80, 443 o 8000**. Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/health`.\n3.  **Variables de Entorno:** Si estás configurando esto en un servidor propio, asegúrate de que la variable `ALLOWED_HOSTS` incluya el dominio desde el cual estás haciendo la petición.\n\nSi el sistema te arroja un código de error específico (como un **Error 500** o **403**), dímelo para darte el diagnóstico exacto según los logs del sistema.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja avanzar al siguiente paso.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas teniendo problemas para avanzar. Si ya pegaste la API Key y el sistema sigue sin reconocerla o no te permite continuar, vamos a realizar un diagnóstico rápido basado en los errores más comunes:\n\n1.  **Verifica tu Rol de Usuario:**\n    ¿Tienes permisos de **Admin**? La mayoría de las configuraciones de integración y el uso de la API requieren el rol de Administrador. Si tu rol es *Agent* o *Viewer*, el sistema bloqueará la acción por seguridad aunque la clave sea correcta.\n\n2.  **Identifica el código de error (si aparece):**\n    *   **Error 401 (Unauthorized):** La clave no es válida o está mal copiada (asegúrate de no haber copiado espacios en blanco al principio o al final).\n    *   **Error 403 (Forbidden):** Tu usuario no tiene permisos suficientes para esa operación específica.\n    *   **Error 429 (Too Many Requests):** Has excedido el límite de intentos (1000 req/hora para plan básico).\n    *   **Error 500 (Internal Server Error):** Es un problema del servidor. En este caso, habría que revisar los logs en `/var/log/producto/error.log`.\n\n3.  **Prueba de Limpieza:**\n    Intenta realizar el proceso desde una **ventana de incógnito** en tu navegador o limpia las cookies y el caché. A veces, sesiones antiguas interfieren con la validación de nuevas credenciales.\n\n4.  **Validación de la URL:**\n    Confirma que la herramienta donde estás pegando la clave está apuntando a: `https://api.ejemplo.com/v1`.\n\n5.  **Restricciones de Red:**\n    Si estás en una oficina, verifica que el **Firewall o una VPN** no estén bloqueando la conexión. Los puertos necesarios son **80, 443 y 8000**.\n\n**Una pregunta importante:** ¿Estás intentando pegar esta clave dentro de la plataforma de **Shopify**? Como te mencioné anteriormente, no contamos con una integración nativa con Shopify. Si estás intentando usar nuestra API Key en un campo de Shopify que no está diseñado para nuestro sistema, siempre te dará error.\n\n¿Podrías decirme en qué pantalla o aplicación exactamente estás pegando el código?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me pueden ayudar o no? Llevo media hora con esto.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho la frustración que esto te está causando. Mi objetivo es ayudarte a resolverlo con la información técnica disponible.\n\nEl motivo principal por el que probablemente sigues recibiendo el error de \"API no válida\" es el siguiente: **nuestro sistema no cuenta con una integración nativa con Shopify.**\n\nSi estás intentando pegar la **API Key** de nuestra plataforma dentro de un campo de configuración en **Shopify**, el error persistirá porque los sistemas no están conectados directamente. Las únicas integraciones oficiales que tengo documentadas son:\n*   **Slack**\n*   **Jira**\n*   **GitHub**\n*   **Salesforce** (mencionada en el ticket TKT-002 para clientes Enterprise)\n\n**Para poder avanzar, necesito confirmar lo siguiente:**\n1.  **¿Estás intentando realizar la conexión desde el panel de Shopify?** Si es así, esa es la razón del error, ya que no hay compatibilidad directa.\n2.  **¿Tienes rol de Administrador?** Si estás intentando configurar cualquier integración dentro de nuestra plataforma, necesitas ser **Admin**. Un rol de *Agent* o *Viewer* no tiene permisos para estas acciones.\n\nSi prefieres hablar con un agente humano para revisar tu cuenta, estos son los canales disponibles según tu plan (kb_002):\n*   **Plan Básico:** Soporte por email/tickets (L-V 9:00-18:00 GMT).\n*   **Plan Pro:** Chat en vivo (L-V 8:00-20:00 GMT).\n*   **Plan Enterprise:** Soporte 24/7 por teléfono y Slack privado.\n\n¿En qué plan te encuentras para indicarte cómo contactar con el equipo de soporte directamente?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:15:36.794604"
+}

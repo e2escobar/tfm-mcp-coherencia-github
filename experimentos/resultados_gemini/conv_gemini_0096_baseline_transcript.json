@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0096",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación OAuth2",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, tengo un problema con la autenticación de la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, entiendo que estás teniendo dificultades con la autenticación de la API. Para poder ayudarte a resolverlo, por favor verifica los siguientes puntos basados en nuestra documentación técnica:\n\n### 1. Métodos de Autenticación Soportados\nAsegúrate de estar utilizando uno de los tres métodos permitidos:\n*   **API Key:** Debe enviarse en el header como `Authorization: Bearer <tu_token>`.\n*   **OAuth 2.0:** Soportamos los flujos de `authorization_code` y `client_credentials`.\n*   **JWT tokens:** Verifica que el token no haya expirado (la expiración es configurable).\n\n### 2. Diagnóstico de Errores Comunes\nSi estás recibiendo errores, revisa lo siguiente:\n*   **Error 429:** Has excedido el límite de solicitudes (Rate Limiting). El tier básico permite 1000 req/hora y el premium 10000 req/hora.\n*   **Configuración CORS:** Si haces peticiones desde un navegador, verifica que el dominio esté en la variable `ALLOWED_HOSTS`.\n*   **Estado del Token:** Confirma que el token no esté revocado y que el usuario tenga los permisos necesarios (RBAC).\n\n### 3. Pasos de Solución Recomendados\n1.  **Limpiar Caché:** A veces las cookies o la caché del navegador interfieren en la validación.\n2.  **Verificar Conectividad:** Ejecuta el comando `curl -v https://api.ejemplo.com/health` para descartar problemas de red o certificados SSL.\n3.  **Revisar Logs:** Si tienes acceso al servidor, consulta `/var/log/producto/network.log` para ver el detalle del rechazo.\n\n¿Podrías decirme qué código de error específico estás recibiendo o qué método de autenticación estás intentando implementar?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error 401 cada vez que intento conectar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error **401 (Unauthorized)** indica que el servidor no puede validar tus credenciales. Basado en nuestra documentación técnica, te sugiero seguir estos pasos para solucionar el problema:\n\n### 1. Verifica el Formato del Header\nAsegúrate de que estás enviando la API Key correctamente en el encabezado de la petición. El formato debe ser:\n*   **Header:** `Authorization`\n*   **Valor:** `Bearer <tu_token>` (asegúrate de incluir la palabra \"Bearer\" seguida de un espacio y tu token).\n\n### 2. Comprueba la Validez del Token\n*   **Expiración:** Si usas **JWT tokens**, verifica si el token ha expirado. Estos tienen una expiración configurable y deberás generar uno nuevo si es el caso.\n*   **Credenciales:** Confirma que el usuario asociado al token no haya sido deshabilitado y que las credenciales (usuario/contraseña) sean correctas si estás usando flujos de OAuth.\n\n### 3. Revisa la Configuración de Seguridad\n*   **2FA:** Si tu cuenta tiene activada la **Autenticación de Dos Factores (2FA)**, asegúrate de estar siguiendo el flujo correcto, ya que en algunos niveles (como el Plan Enterprise) es obligatorio para administradores.\n*   **Permisos (RBAC):** Verifica que tu rol (Admin, Manager, Agent o Viewer) tenga los permisos necesarios para acceder al endpoint que estás consultando.\n\n### 4. Pruebas de Diagnóstico\nTe recomiendo realizar estas dos pruebas rápidas:\n1.  **Limpiar Cookies:** Si estás probando desde un navegador, limpia las cookies y la caché, ya que pueden causar conflictos de sesión.\n2.  **Prueba de Conexión Directa:** Ejecuta el siguiente comando en tu terminal para descartar problemas de formato en tu aplicación:\n    ```bash\n    curl -v -H \"Authorization: Bearer <tu_token>\" https://api.ejemplo.com/v1/users/me\n    ```\n\nSi después de esto el error persiste, ¿podrías confirmarme si estás usando una **API Key**, **OAuth 2.0** o **JWT**? También sería útil saber si el error ocurre en todos los endpoints o solo en uno específico (como `/tickets` o `/users`).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé las credenciales y el client_id está bien, pero sigue fallando.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que has confirmado que el `client_id` es correcto pero el error **401** persiste al usar flujos de **OAuth 2.0**, te sugiero revisar estos puntos críticos basados en nuestra documentación técnica:\n\n### 1. Verifica el Flujo de OAuth 2.0\nAsegúrate de estar utilizando uno de los dos flujos soportados:\n*   **authorization_code:** Requiere el intercambio de un código por un token.\n*   **client_credentials:** Requiere que envíes tanto el `client_id` como el `client_secret` correctamente.\n\n### 2. Elementos que podrían estar fallando\nSi el `client_id` es correcto, el problema suele estar en:\n*   **client_secret:** Verifica que el secreto de cliente no haya expirado o haya sido regenerado recientemente.\n*   **Redirect URI:** Asegúrate de que la URL de redirección configurada en el panel coincide exactamente con la que envías en la petición.\n*   **Scopes (Alcances):** Confirma que el token solicitado tiene los permisos (scopes) necesarios para el endpoint al que intentas acceder.\n\n### 3. Configuración de Red y Seguridad\n*   **HTTPS Obligatorio:** Recuerda que para producción y autenticación API, el uso de **HTTPS es obligatorio**. Si estás intentando conectar vía HTTP, la petición será rechazada.\n*   **ALLOWED_HOSTS:** Verifica que el dominio desde el cual realizas la petición esté incluido en la variable de entorno `ALLOWED_HOSTS` en la configuración del servidor.\n*   **Reloj del Servidor:** Si usas tokens JWT, asegúrate de que la zona horaria y la hora de tu servidor estén sincronizadas (UTC/Local), ya que una diferencia de tiempo puede causar que el token se considere inválido o expirado prematuramente.\n\n### 4. Diagnóstico Avanzado\nTe recomiendo ejecutar una prueba de salud para descartar problemas de red generales:\n```bash\ncurl -v https://api.ejemplo.com/health\n```\nTambién puedes revisar el log específico de autenticación en el servidor si tienes acceso: `/var/log/producto/network.log`.\n\n¿Estás intentando obtener el token inicial o el error 401 te aparece ya al intentar usar el token en un endpoint como `/tickets`?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ahora me dice 'invalid_grant', esto es desesperante.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la frustración, el error `invalid_grant` en un flujo de OAuth 2.0 suele ser muy específico. Según nuestra documentación técnica, este error ocurre generalmente por una de las siguientes razones:\n\n### 1. Causas principales de 'invalid_grant'\n*   **Código de autorización expirado o usado:** Si estás usando el flujo `authorization_code`, recuerda que el código es de un solo uso y tiene una vida útil muy corta. Si intentas canjearlo dos veces o tardas mucho, fallará.\n*   **Refresh Token inválido:** Si estás intentando renovar un token de acceso, el *refresh token* puede haber expirado o haber sido revocado.\n*   **Redirect URI incorrecta:** La URL de redirección (`redirect_uri`) enviada en la solicitud de token **debe coincidir exactamente** con la que usaste para obtener el código de autorización inicial.\n*   **Credenciales del cliente:** Aunque mencionaste que el `client_id` está bien, verifica que el `client_secret` se esté enviando correctamente en el cuerpo de la petición o en el header de autenticación básica.\n\n### 2. Pasos para solucionar\nTe recomiendo realizar este check rápido:\n1.  **Reinicia el flujo:** Genera un nuevo código de autorización y cámbialo por el token inmediatamente.\n2.  **Verifica el tipo de flujo:** Asegúrate de que el parámetro `grant_type` en tu petición POST sea correcto (`authorization_code` o `client_credentials`).\n3.  **Revisa el Secret:** Confirma que no haya espacios en blanco accidentales al copiar el `client_secret`.\n\n### 3. Comandos de diagnóstico\nSi tienes acceso a la consola, intenta realizar la petición manualmente con `curl` para aislar el problema de tu código:\n\n```bash\n# Ejemplo para client_credentials\ncurl -X POST https://api.ejemplo.com/v1/oauth/token \\\n     -d \"grant_type=client_credentials\" \\\n     -d \"client_id=TU_CLIENT_ID\" \\\n     -d \"client_secret=TU_CLIENT_SECRET\"\n```\n\n**Dato adicional del contexto:** Si estás trabajando en un entorno de desarrollo, recuerda que solo soportamos **SQLite** para `dev`. Para cualquier otro entorno, asegúrate de que la `DATABASE_URL` y la conectividad con **PostgreSQL 12+** o **MySQL 8+** sean estables, ya que fallos en la BD pueden afectar la validación de sesiones.\n\n¿En qué paso del flujo (obtención de código o intercambio de token) te está apareciendo este error exactamente?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Es que no tenéis un ejemplo que funcione? La documentación es un lío.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Para simplificarlo, aquí tienes un ejemplo concreto y funcional basado en nuestra **Documentación Técnica**, utilizando el flujo de **Client Credentials** (el más común para integraciones directas):\n\n### Ejemplo de petición POST (Obtención de Token)\nCopia y pega este comando en tu terminal, sustituyendo tus credenciales:\n\n```bash\ncurl -X POST https://api.ejemplo.com/v1/oauth/token \\\n     -H \"Content-Type: application/x-www-form-urlencoded\" \\\n     -d \"grant_type=client_credentials\" \\\n     -d \"client_id=TU_CLIENT_ID\" \\\n     -d \"client_secret=TU_CLIENT_SECRET\"\n```\n\n### Una vez que tengas el token, así se usa para consultar tickets:\nSi el paso anterior te devuelve un `access_token`, úsalo así:\n\n```bash\ncurl -X GET https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer TU_ACCESS_TOKEN\"\n```\n\n### Checklist rápido para que no falle:\nPara evitar el `invalid_grant` o el `401`, asegúrate de cumplir estos 3 requisitos críticos de nuestro sistema:\n1.  **HTTPS Obligatorio:** La API no responderá a peticiones `http` simples.\n2.  **Content-Type:** Asegúrate de enviar el header `Content-Type: application/x-www-form-urlencoded` al solicitar el token.\n3.  **Variables de Entorno:** Si eres el administrador del sistema, verifica que en tu servidor las variables `SECRET_KEY` y `ALLOWED_HOSTS` estén correctamente configuradas, ya que son esenciales para la firma y validación de tokens.\n\n**¿Qué estás intentando hacer exactamente después de autenticarte?** Si me dices el objetivo (por ejemplo, listar tickets como el `TKT-001` o crear un usuario), puedo darte el endpoint exacto y los parámetros necesarios.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, la URL de redirección es la misma que configuré en el panel.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si la URL de redirección coincide exactamente con la del panel y sigues recibiendo errores de autenticación o `invalid_grant`, el problema podría estar en un nivel más profundo de la configuración del servidor o en el manejo del flujo de intercambio.\n\nBasado en la **Documentación Técnica**, te sugiero revisar estos tres puntos críticos que suelen causar este comportamiento:\n\n### 1. Verificación del Host y SSL\nNuestro sistema es estricto con la seguridad en producción:\n*   **ALLOWED_HOSTS:** Asegúrate de que el dominio de tu `redirect_uri` esté incluido en la variable de entorno `ALLOWED_HOSTS` del servidor.\n*   **HTTPS Obligatorio:** Si tu URL de redirección usa `http` en lugar de `https`, el sistema rechazará la validación por motivos de seguridad.\n*   **Certificado SSL:** Verifica la cadena de confianza de tu certificado. Puedes usar `openssl s_client -connect tu-dominio.com:443` para confirmar que no haya errores de certificado que interrumpan el handshake.\n\n### 2. Sincronización y Caché\n*   **Caché del Servidor:** A veces, cambios en la configuración del panel no se reflejan de inmediato. Si tienes acceso, ejecuta el comando `cache-clear` o reinicia el servicio para forzar la actualización de la configuración de la organización.\n*   **Sesiones Activas:** Ve a **Configuración > Seguridad > Sesiones activas** y cierra las sesiones antiguas para asegurarte de que no haya conflictos de cookies o tokens previos.\n\n### 3. Diagnóstico por Logs\nPara identificar por qué el servidor rechaza la redirección o el intercambio, revisa los logs específicos en estas rutas:\n*   **Errores de red/auth:** `/var/log/producto/network.log`\n*   **Errores internos (500):** `/var/log/producto/error.log` (Si ves un error 500 al redireccionar, activa `DEBUG=True` temporalmente en el entorno de desarrollo para ver el detalle).\n\n**Un detalle importante:** Si estás usando el flujo `authorization_code`, recuerda que el código que recibes en la URL de redirección tiene un **un solo uso** y expira rápidamente. Si tu aplicación intenta intercambiarlo dos veces (por ejemplo, por un reintento automático del framework), recibirás el error de inmediato.\n\n¿Estás realizando la integración en un entorno de **Producción** o en **Desarrollo (Local)**? Esto cambia los requisitos de base de datos (PostgreSQL/MySQL vs SQLite) y de seguridad (HTTPS).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Entonces el scope va separado por espacios o por comas? Porque ya no sé qué probar.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "De acuerdo a los estándares de nuestra API y la configuración de flujos OAuth 2.0 detallada en la documentación técnica:\n\nLos **scopes deben ir separados por espacios**.\n\nSi estás realizando la petición mediante una URL (query params) o en el cuerpo de un formulario (`application/x-www-form-urlencoded`), el espacio debe estar codificado como `%20`.\n\n### Ejemplo de formato correcto:\n`scope=read:tickets write:tickets user.profile`\n\n### Ejemplo en una petición `curl`:\n```bash\ncurl -X POST https://api.ejemplo.com/v1/oauth/token \\\n     -d \"grant_type=client_credentials\" \\\n     -d \"client_id=TU_CLIENT_ID\" \\\n     -d \"client_secret=TU_CLIENT_SECRET\" \\\n     -d \"scope=ticket.created ticket.updated\"\n```\n\n### Consideraciones importantes sobre Scopes y Permisos:\n1.  **RBAC (Role-Based Access Control):** Recuerda que aunque solicites un scope en la API, el usuario o la API Key deben tener el **Rol** adecuado asignado en el sistema (Admin, Manager, Agent). Por ejemplo, si solicitas scopes de administración pero tu rol es `Viewer`, la autenticación podría fallar o limitarte el acceso.\n2.  **Webhooks:** Si estás configurando scopes para eventos en tiempo real (como `ticket.created`), asegúrate de que la URL de destino sea **HTTPS**, tal como lo requieren nuestras políticas de integración.\n3.  **Límites:** Si el error persiste tras corregir el formato de los scopes, verifica que no hayas excedido el **Rate Limit** de tu tier (100 req/hora para el plan gratuito), lo cual podrías identificar revisando el header `X-RateLimit-Remaining`.\n\nSi tras probar con espacios sigues teniendo problemas, facilítame los nombres de los scopes que intentas usar para verificar si existen en nuestra lista de eventos soportados.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:43:06.747267"
+}

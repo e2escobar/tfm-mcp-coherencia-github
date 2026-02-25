@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0066",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo un problema con las notificaciones por email.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con las notificaciones por correo electrónico. Para poder ayudarte a resolverlo, he consultado nuestra documentación técnica y base de conocimientos.\n\nPor favor, realiza las siguientes comprobaciones iniciales:\n\n### 1. Verifica tus preferencias personales\nAsegúrate de que las notificaciones estén activadas para tu cuenta:\n1. Ve a tu **Perfil** o **Configuración de Cuenta**.\n2. Busca la sección de **Preferencias de Notificaciones**.\n3. Comprueba que el canal de **Email** esté configurado como \"Inmediato\" o según tu preferencia (resumen diario/semanal).\n4. Verifica que los **Tipos de eventos** (tickets asignados, menciones, actualizaciones) que te interesan estén marcados.\n\n### 2. Comprobaciones básicas de red y seguridad\n*   **Carpeta de Spam:** Revisa si los correos están llegando a la carpeta de correo no deseado o spam.\n*   **Lista de permitidos:** Asegúrate de que el dominio de nuestra plataforma no esté bloqueado por el filtro de seguridad de tu empresa.\n\n### 3. Configuración del sistema (Solo si eres Administrador)\nSi eres administrador y el problema es generalizado para varios usuarios:\n1. Dirígete al **Panel de Control > Configuración > General**.\n2. Revisa la sección de **Notificaciones** para asegurar que el canal de Email esté habilitado a nivel global.\n\n---\n\n**Para profundizar en el diagnóstico, ¿podrías darme más detalles?**\n*   ¿Eres el administrador del sistema o un usuario final?\n*   ¿Has dejado de recibir *todos* los correos o solo algunos específicos (ej. solo de tickets nuevos)?\n*   ¿Algún otro compañero está experimentando el mismo problema?\n*   ¿Tienes algún número de ticket abierto relacionado con esto? (Si es así, por favor facilítame el ID tipo `TKT-XXX`).\n\n*Fuente: Configuración de Notificaciones (config_general_notificaciones) y Guía de Configuración de Cuenta.*",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no recibo ningún correo cuando hay cambios en mis pedidos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, es frustrante no recibir las actualizaciones de tus pedidos. He revisado nuestra documentación técnica y guías de configuración para ayudarte a solucionar esto.\n\nBasado en la **Guía de Configuración de Cuenta (PASO 3)** y la documentación de **Configuración de Notificaciones**, es muy probable que el canal de email o el tipo de evento específico para los cambios no esté activo en tu perfil.\n\nPor favor, sigue estos pasos para verificarlo:\n\n1.  **Accede a tu Perfil:** Haz clic en tu foto o nombre en la esquina superior derecha y selecciona **Configuración de Cuenta**.\n2.  **Ve a Preferencias de Notificaciones:** Busca la pestaña o sección llamada **Notificaciones**.\n3.  **Revisa el Canal de Email:**\n    *   Asegúrate de que el **Email** no esté en \"desactivado\".\n    *   Para recibir avisos al momento, selecciona la opción **\"Inmediato\"**. (Otras opciones son resumen diario o semanal).\n4.  **Activa los Eventos de Actualización:**\n    *   En la lista de \"Tipos de eventos\", asegúrate de que la casilla de **\"Updates\"** (Actualizaciones) o **\"Cambios de estado\"** esté marcada para el canal de Email. Si tus pedidos se gestionan como tickets, verifica que **\"Tickets asignados\"** y **\"Menciones\"** también estén activos.\n5.  **Guarda los cambios:** No olvides hacer clic en el botón de \"Guardar\" al final de la página.\n\n### Otras comprobaciones importantes:\n*   **Filtros de Spam:** Revisa si los correos están llegando a la carpeta de \"Correo no deseado\".\n*   **Dirección de Email:** Confirma en el **PASO 1 (Perfil Personal)** que tu dirección de correo electrónico esté escrita correctamente y sin espacios adicionales.\n\n**¿Podrías confirmarme si al revisar tu configuración la opción de \"Updates\" o \"Email\" aparecía desactivada?** Si todo parece estar correcto allí y sigues sin recibirlos, por favor facilítame un número de pedido o de ticket (ej. `TKT-123`) para que pueda investigar si hay algún error de entrega en el sistema.\n\n*Fuentes: Guía de Onboarding (account_setup) y Documentación de Configuración de Notificaciones (doc_id: config_general_notificaciones).*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en la carpeta de correo no deseado y no aparece nada ahí.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has revisado la carpeta de spam y no hay rastro de los correos, es probable que el problema esté en la configuración de tu perfil o en un bloqueo a nivel de servidor.\n\nBasado en la **Guía de Configuración de Cuenta (PASO 3)** y la documentación de **Configuración de Notificaciones**, te sugiero realizar estas verificaciones técnicas:\n\n### 1. Verifica la configuración de eventos\nEs posible que tengas activado el canal de email, pero no el evento específico de \"cambios\" o \"actualizaciones\".\n1. Ve a **Configuración de Cuenta > Preferencias de Notificaciones**.\n2. En la sección de **Email**, asegúrate de que la opción esté en **\"Inmediato\"**.\n3. Busca la lista de **Tipos de eventos** y confirma que la casilla de **\"Updates\"** (Actualizaciones) o **\"Cambios de estado\"** esté marcada. Si no está marcada, el sistema no enviará correos aunque el canal de email esté activo.\n\n### 2. Confirma tu dirección de correo (PASO 1)\nParece obvio, pero a veces hay errores tipográficos o espacios al final del correo.\n*   Revisa en tu **Perfil Personal** que el email registrado sea exactamente el que estás consultando.\n\n### 3. Lista de permitidos (Whitelist)\nSi estás en una red corporativa, es posible que el servidor de correo de tu empresa esté bloqueando nuestros mensajes antes de que lleguen a tu bandeja (por eso no aparecen ni en spam).\n*   Contacta a tu equipo de TI y solicita que añadan nuestro dominio a la **lista de remitentes seguros**.\n\n### 4. ¿Tienes un ticket de soporte?\nSi después de verificar esto sigues sin recibirlos, necesito revisar los logs de envío de nuestro sistema.\n*   **¿Tienes algún número de ticket abierto (ej. TKT-12345)?** Si me lo proporcionas, puedo consultar su estado actual y ver si los técnicos han detectado algún error de entrega (Bounce) en tu dirección.\n\n**¿Podrías confirmarme si al entrar en \"Preferencias de Notificaciones\" la casilla de \"Updates\" estaba marcada o desmarcada?**\n\n*Fuentes: Configuración de Notificaciones (doc_id: config_general_notificaciones) y Guía de Onboarding (account_setup).*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, en el panel de control aparece el interruptor en verde.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el interruptor general está en verde pero sigues sin recibir los correos, el problema suele deberse a la **configuración granular** o a un bloqueo externo. Según la documentación técnica (`config_general_notificaciones`) y la guía de configuración (`account_setup`), debemos descartar lo siguiente:\n\n### 1. Verifica la configuración por tipo de evento\nEs posible que el canal de Email esté activo, pero no el evento específico de tus pedidos.\n1. Entra en **Configuración de Cuenta > Preferencias de Notificaciones**.\n2. Asegúrate de que, además del interruptor general, la casilla de **\"Updates\"** (Actualizaciones) o **\"Cambios de estado\"** esté marcada específicamente para el canal de Email.\n3. Comprueba que la frecuencia esté configurada como **\"Inmediato\"**. Si está en \"Resumen diario\", no recibirás el correo en el momento del cambio.\n\n### 2. Posible \"Lista de Supresión\" (Bounce)\nSi en algún momento tu servidor de correo rechazó un mensaje nuestro (por ejemplo, si tu bandeja estaba llena), nuestro sistema podría haber puesto tu dirección en una \"lista de supresión\" automática para proteger la reputación del dominio.\n*   **¿Tienes algún número de ticket abierto (ej. TKT-12345)?** Si me lo proporcionas, puedo verificar en el sistema si tu email aparece con errores de entrega (bounces).\n\n### 3. Bloqueo a nivel de Servidor (IT)\nSi estás en una red de empresa, es común que el firewall o el filtro de spam corporativo bloquee los correos antes de que lleguen a tu cuenta.\n*   **Prueba esto:** Pide a un compañero de tu mismo equipo que realice un cambio de prueba en un pedido para ver si él sí recibe la notificación. Si nadie en tu empresa las recibe, es un bloqueo de vuestro departamento de TI.\n\n**¿Podrías confirmarme si otros compañeros de tu equipo sí están recibiendo estas notificaciones?** Esto nos ayudará a saber si es un problema solo de tu cuenta o de toda la organización.\n\n*Fuentes: Configuración de Notificaciones (config_general_notificaciones) y Guía de Onboarding (account_setup).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Mi correo es j.perez@empresa.com, es el corporativo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Al tratarse de un correo corporativo (`j.perez@empresa.com`), es muy probable que el problema no sea de tu configuración personal, sino de un filtro de seguridad de tu empresa o de un bloqueo automático en nuestro sistema de envíos.\n\nBasado en la **Guía de Configuración de Cuenta (PASO 3)** y la documentación técnica (`config_general_notificaciones`), por favor realiza estas tres comprobaciones finales:\n\n### 1. Verifica la configuración granular (Muy importante)\nAunque el interruptor general esté en verde, cada tipo de aviso tiene su propia casilla.\n1. Ve a **Configuración de Cuenta > Preferencias de Notificaciones**.\n2. En la sección de **Email**, asegúrate de que la casilla de **\"Updates\"** (Actualizaciones) o **\"Cambios de estado\"** esté marcada.\n3. Confirma que la frecuencia esté en **\"Inmediato\"**. Si está en \"Resumen diario\", no recibirás el correo hasta el final del día.\n\n### 2. Contacta a tu departamento de TI (Whitelist)\nLos correos corporativos suelen tener firewalls que bloquean mensajes automáticos antes de que lleguen siquiera a la carpeta de Spam.\n*   Solicita a tu equipo de sistemas que añadan nuestro dominio a la **lista de remitentes seguros (whitelist)**. Esto es común cuando se usan correos de empresa para recibir notificaciones de plataformas externas.\n\n### 3. Comprobación de \"Lista de Supresión\"\nSi en el pasado un correo nuestro fue rechazado por tu servidor (por ejemplo, si tu buzón estaba lleno), nuestro sistema deja de enviarte correos automáticamente para evitar ser marcado como spam.\n*   **¿Tienes algún número de ticket abierto (ej. TKT-12345)?** Si me lo proporcionas, puedo verificar en nuestros logs si tu dirección `j.perez@empresa.com` aparece con errores de entrega (\"bounces\") y reactivarla manualmente.\n\n**¿Has podido confirmar si la casilla específica de \"Updates\" está marcada en tu panel?** Si lo está y TI confirma que no hay bloqueos, necesitaré un ID de ticket para escalar tu caso al equipo técnico.\n\n*Fuentes: Configuración de Notificaciones (doc_id: config_general_notificaciones) y Guía de Onboarding (account_setup).*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No, no me ha llegado nada todavía.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista. Al tratarse de un correo corporativo (`j.perez@empresa.com`), es muy probable que el problema no sea de tu configuración personal, sino de un filtro de seguridad de tu empresa o de un bloqueo automático en nuestro sistema de envíos.\n\nBasado en la **Guía de Configuración de Cuenta (PASO 3)** y la documentación técnica (`config_general_notificaciones`), por favor realiza estas tres comprobaciones finales:\n\n### 1. Verifica la configuración granular (Muy importante)\nAunque el interruptor general esté en verde, cada tipo de aviso tiene su propia casilla.\n1. Ve a **Configuración de Cuenta > Preferencias de Notificaciones**.\n2. En la sección de **Email**, asegúrate de que la casilla de **\"Updates\"** (Actualizaciones) o **\"Cambios de estado\"** esté marcada.\n3. Confirma que la frecuencia esté en **\"Inmediato\"**. Si está en \"Resumen diario\", no recibirás el correo hasta el final del día.\n\n### 2. Contacta a tu departamento de TI (Whitelist)\nLos correos corporativos suelen tener firewalls que bloquean mensajes automáticos antes de que lleguen siquiera a la carpeta de Spam.\n*   Solicita a tu equipo de sistemas que añadan nuestro dominio a la **lista de remitentes seguros (whitelist)**. Esto es común cuando se usan correos de empresa para recibir notificaciones de plataformas externas.\n\n### 3. Comprobación de \"Lista de Supresión\"\nSi en el pasado un correo nuestro fue rechazado por tu servidor (por ejemplo, si tu buzón estaba lleno), nuestro sistema deja de enviarte correos automáticamente para evitar ser marcado como spam.\n*   **¿Tienes algún número de ticket abierto (ej. TKT-12345)?** Si me lo proporcionas, puedo verificar en nuestros logs si tu dirección `j.perez@empresa.com` aparece con errores de entrega (\"bounces\") y reactivarla manualmente.\n\n**¿Has podido confirmar si la casilla específica de \"Updates\" está marcada en tu panel?** Si lo está y TI confirma que no hay bloqueos, necesitaré un ID de ticket para escalar tu caso al equipo técnico.\n\n*Fuentes: Configuración de Notificaciones (doc_id: config_general_notificaciones) y Guía de Onboarding (account_setup).*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ya intenté refrescar la página y nada.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si el interruptor general está en verde y ya has refrescado la página, el problema suele estar en un nivel más específico de la configuración o en un bloqueo externo.\n\nBasado en la **Guía de Configuración de Cuenta (PASO 3)** y la documentación técnica (`config_general_notificaciones`), vamos a realizar una comprobación final y determinante:\n\n### 1. Verifica la configuración \"Granular\" (Paso Crítico)\nEs muy común que el interruptor de \"Email\" esté encendido, pero que no estén seleccionados los **eventos específicos**.\n1. Ve a **Configuración de Cuenta > Preferencias de Notificaciones**.\n2. Busca la sección de **Email**.\n3. Debajo del interruptor general, verás una lista de \"Tipos de eventos\". Asegúrate de que la casilla de **\"Updates\"** (Actualizaciones) o **\"Cambios de estado\"** esté marcada. Si esta casilla está vacía, el sistema no enviará nada aunque el email esté \"activo\".\n4. Confirma que la frecuencia esté en **\"Inmediato\"**.\n\n### 2. El factor del correo corporativo (`j.perez@empresa.com`)\nAl ser un correo de empresa, existen dos posibilidades técnicas que tú no puedes ver desde el panel:\n*   **Lista de Supresión (Bounce):** Si en el pasado tu buzón estuvo lleno o hubo un error de red, nuestro sistema marca tu email como \"no entregable\" y deja de enviar correos para proteger la reputación del dominio.\n*   **Filtro IT (Whitelist):** El firewall de tu empresa puede estar bloqueando los correos antes de que lleguen a tu bandeja de entrada (por eso no aparecen ni en Spam).\n\n### ¿Cómo procedemos ahora?\nPara resolver esto definitivamente, necesito que me confirmes:\n1.  **¿La casilla de \"Updates\" o \"Actualizaciones\" está marcada en tu panel?**\n2.  **¿Tienes algún número de ticket abierto (ej. TKT-12345)?** Si me lo das, puedo usar mis herramientas para ver si tu email está en la \"lista de supresión\" y reactivarlo ahora mismo.\n\nSi no tienes un ticket, te recomiendo contactar con tu equipo de TI para que añadan nuestro dominio a la **lista de remitentes seguros**.\n\n*Fuentes: Configuración de Notificaciones (doc_id: config_general_notificaciones) y Guía de Onboarding (account_setup).*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T14:59:20.977187"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0002",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con la configuración de tu cuenta.\n\nPara poder asistirte mejor, ¿podrías indicarme qué necesitas hacer exactamente? Aquí tienes los pasos principales para una configuración completa:\n\n1.  **Perfil Personal:** Actualizar tu foto, información básica y zona horaria.\n2.  **Seguridad:** Configurar tu contraseña, activar la autenticación de dos factores (2FA) y gestionar tus API keys.\n3.  **Notificaciones:** Elegir cómo quieres recibir avisos (email, push, Slack/Teams) y con qué frecuencia.\n4.  **Privacidad:** Gestionar la visibilidad de tu perfil y la retención de datos.\n5.  **Integraciones:** Conectar tu calendario (Google/Outlook) o servicios de almacenamiento.\n\nSi tienes algún problema técnico específico o un error al intentar configurar algo, por favor dímelo para buscar la solución técnica exacta. ¿En cuál de estos puntos necesitas ayuda?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me llegan los correos de aviso cuando alguien me escribe.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que no estés recibiendo las notificaciones por correo. Es un problema común que generalmente se debe a la configuración de las preferencias o a filtros externos.\n\nBasado en nuestra documentación técnica y guías de configuración, te recomiendo seguir estos pasos para solucionarlo:\n\n### 1. Verifica la configuración de notificaciones\nEs posible que las notificaciones estén desactivadas o configuradas como un \"resumen\" en lugar de ser inmediatas.\n*   Ve a **Panel de Control > Configuración > Notificaciones**.\n*   Asegúrate de que el canal **Email** esté activo.\n*   Verifica la frecuencia: si está en \"Resumen diario\" o \"Semanal\", cámbialo a **Inmediato**.\n*   Confirma que el evento \"Mensajes recibidos\" o \"Menciones\" esté marcado para enviar correos.\n\n### 2. Revisa tu Perfil Personal\n*   Entra en tu **Perfil Personal** y confirma que tu dirección de correo electrónico sea la correcta y no tenga errores tipográficos.\n*   Asegúrate de que tu zona horaria sea la correcta, ya que a veces el sistema pausa notificaciones en horarios nocturnos según tu configuración.\n\n### 3. Comprobaciones externas\n*   **Carpeta de Spam/Correo no deseado:** Revisa si los correos están llegando allí. Si es así, marca el remitente como \"Seguro\" o \"No es Spam\".\n*   **Filtros de correo:** Verifica que no tengas una regla en tu gestor de correos (Outlook, Gmail, etc.) que esté archivando o eliminando automáticamente los correos de nuestra plataforma.\n\n**¿Has intentado revisar estos ajustes en tu panel?** Si después de verificar esto sigues sin recibirlos, puedo ayudarte a abrir un ticket de soporte técnico para que revisen los logs de envío de tu cuenta.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya miré en spam y no hay nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya revisaste la carpeta de spam y no hay nada, vamos a profundizar en la configuración técnica de tu cuenta. Según nuestra documentación de **Configuración de Notificaciones**, es posible que el canal de email esté activo pero no para el evento específico que necesitas.\n\nSigue estos pasos detallados para resolverlo:\n\n### 1. Verifica la configuración granular de eventos\nA veces el email está activado de forma general, pero desactivado para \"Mensajes\" o \"Menciones\".\n*   Dirígete a **Configuración > Notificaciones**.\n*   Busca la sección **\"Tipos de eventos\"**.\n*   Asegúrate de que las casillas de **\"Mensajes directos\"** y **\"Menciones\"** tengan el icono de sobre (email) marcado en color activo.\n*   *Fuente: [Configuración de Notificaciones (doc_id: config_general_notificaciones)]*\n\n### 2. Comprueba la frecuencia de envío\nSi tu cuenta está configurada en modo \"Resumen\", no recibirás un correo cada vez que alguien te escriba, sino uno solo al final del día o la semana.\n*   En la misma pantalla de Notificaciones, busca la opción **\"Frecuencia de Email\"**.\n*   Cambia el ajuste de \"Resumen diario\" o \"Semanal\" a **\"Inmediato\"**.\n*   *Fuente: [Configuración de Cuenta Detallada (Paso 3)]*\n\n### 3. Estado de verificación del correo\nSi tu dirección de correo no ha sido verificada, el sistema bloquea el envío de notificaciones por seguridad.\n*   Ve a tu **Perfil Personal (Paso 1 del Setup)**.\n*   Revisa si aparece un mensaje que diga *\"Correo pendiente de verificación\"* o un botón de *\"Reenviar email de verificación\"*. Si es así, haz clic y sigue las instrucciones en el correo que recibirás.\n\n### 4. Prueba de conectividad (Solo si lo anterior falla)\nSi todo lo anterior es correcto, podría haber un problema de sincronización.\n1.  Cambia tu correo por uno alternativo temporalmente (ej. una cuenta de Gmail personal).\n2.  Pide a alguien que te escriba.\n3.  Si llega al nuevo correo, el problema está en los filtros de seguridad de tu servidor de correo original (posible bloqueo a nivel de dominio/IT).\n\n**¿Aparece tu correo como \"Verificado\" en tu perfil?** Si después de estos pasos sigues sin recibirlos, facilítame tu dirección de correo o un número de ticket previo si ya habías contactado con nosotros para escalar este caso al equipo técnico.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "En la configuración no veo dónde se activa eso, está todo muy liado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, a veces hay muchas opciones y es fácil perderse. Vamos a hacerlo paso a paso de la manera más sencilla posible para que no haya pérdida:\n\n### Guía rápida para activar tus avisos por email:\n\n1.  **Entra en tu Perfil:** Haz clic en tu nombre o foto de perfil que aparece en la **esquina superior derecha** de la pantalla.\n2.  **Abre la Configuración:** En el menú que se despliega, selecciona la opción **\"Configuración\"** (o \"Settings\").\n3.  **Busca la pestaña de Notificaciones:** En la columna de la izquierda o en las pestañas superiores, haz clic donde dice **\"Notificaciones\"**.\n4.  **Configura el Email:**\n    *   Verás una lista de eventos (como \"Mensajes\", \"Menciones\", \"Nuevos tickets\").\n    *   Busca la columna que dice **\"Email\"**.\n    *   Asegúrate de que el interruptor o la casilla para **\"Mensajes\"** esté activada (debe verse en color verde o con un check).\n5.  **Cambia a \"Inmediato\":** Justo al lado o debajo, verás una opción de frecuencia. Asegúrate de que esté seleccionada la opción **\"Inmediato\"** (si dice \"Resumen diario\", no te llegará el aviso al momento).\n\n**Un detalle importante:** \nSegún nuestra guía de *Configuración de Cuenta (Paso 1)*, comprueba también que tu dirección de correo no tenga un aviso de **\"Pendiente de verificación\"**. Si ves un botón que dice \"Verificar email\", púlsalo para que el sistema tenga permiso para enviarte correos.\n\n¿Has conseguido llegar a esa pantalla de \"Notificaciones\"? Si te aparece algún mensaje de error o sigue sin funcionarte, dímelo y buscaremos otra solución.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dime paso a paso qué tengo que pulsar porque no lo encuentro.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "No te preocupes, vamos a hacerlo paso a paso. Sigue estos clics exactamente:\n\n1.  **Haz clic en tu nombre o foto:** Está en la esquina superior derecha de la pantalla.\n2.  **Selecciona \"Configuración\":** Es la opción que suele tener un icono de engranaje (⚙️).\n3.  **Busca la pestaña \"Notificaciones\":** Una vez dentro de Configuración, mira en la columna de la izquierda. Haz clic donde dice **\"Notificaciones\"**.\n4.  **Localiza la fila de \"Mensajes\":** Verás una lista de diferentes avisos. Busca el que dice **\"Mensajes directos\"** o **\"Nuevos mensajes\"**.\n5.  **Activa el sobre de Email:** En esa misma fila de \"Mensajes\", verás varias columnas (Email, Push, Slack). Haz clic en el icono del **sobre (Email)** para que se ponga en color azul o verde (activo).\n6.  **Cambia la frecuencia:** Justo debajo de esa tabla, busca un desplegable que dice **\"Frecuencia de Email\"**. Cámbialo de \"Resumen diario\" a **\"Inmediato\"**.\n7.  **Guarda los cambios:** Si aparece un botón de **\"Guardar\"** al final de la página, asegúrate de pulsarlo.\n\n**¿Ves ahora los interruptores para activar el email?** \n\n*Si al llegar al paso 3 no ves la opción de \"Notificaciones\", dímelo, porque podría ser que tu usuario no tenga los permisos necesarios y necesitemos que un administrador te los active.* (Ref: *Sistema de Permisos y Roles, doc_id: config_general_permisos*)",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya estoy en notificaciones. ¿Y ahora?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Ya estamos en el lugar correcto. Ahora sigue estos últimos pasos para activar los avisos:\n\n1.  **Busca la fila de \"Mensajes\":** En la lista que tienes delante, localiza donde dice **\"Mensajes directos\"** o **\"Nuevos mensajes\"**.\n2.  **Activa el icono del sobre:** En esa misma fila, verás varias columnas (Email, Push, Escritorio). Haz clic en el **icono del sobre (Email)** para que cambie de gris a color (azul o verde). Esto le dice al sistema: \"Envíame un correo cuando reciba un mensaje\".\n3.  **Configura la Frecuencia:** Un poco más abajo verás un desplegable que dice **\"Frecuencia de notificaciones por email\"**. Asegúrate de que esté seleccionada la opción **\"Inmediato\"**. \n    *   *Nota: Si dice \"Resumen diario\", el sistema esperará hasta el final del día para avisarte de todos los mensajes juntos.*\n4.  **Guarda los cambios:** Si ves un botón de **\"Guardar\"** o **\"Aplicar cambios\"** al final de la página, pulsa sobre él. Si no aparece, es que los cambios se guardan automáticamente.\n\n**¿Te ha dejado activar el icono del sobre o te aparece algún mensaje de error?** Si ya lo has activado, pide a un compañero que te envíe un mensaje de prueba para confirmar que te llega el aviso al correo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue sin dejarme marcar la casilla de Email.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no tengo respuesta en este momento.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T01:44:57.800684"
+}

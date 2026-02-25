@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0047",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Acabo de crear mi cuenta y no entiendo qué tengo que hacer ahora.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! Es un placer tenerte con nosotros. Para que puedas empezar a utilizar tu cuenta de inmediato, aquí tienes una guía de inicio rápido con los pasos esenciales:\n\n1.  **Configuración Inicial (10 min):**\n    *   Ve a **Configuración > General** para ajustar tu idioma, zona horaria y formato de fecha.\n    *   En **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Te recomendamos activar la autenticación de dos factores (2FA) en **Configuración > Seguridad**.\n\n2.  **Personaliza tu Workspace (15 min):**\n    *   Crea categorías personalizadas para tus tickets.\n    *   Define tus flujos de trabajo (workflows), estados y prioridades (SLAs).\n    *   Añade campos personalizados si necesitas capturar información específica.\n\n3.  **Configura Integraciones (20 min):**\n    *   Conecta tu correo electrónico para recibir tickets automáticamente.\n    *   Integra herramientas como Slack o Teams para recibir notificaciones en tiempo real.\n\n4.  **Prueba el sistema (5 min):**\n    *   Crea un ticket de prueba, asígnalo a alguien y experimenta con los comentarios antes de cerrarlo.\n\n**Tiempo total estimado:** 55 minutos.\n\nSi necesitas ayuda específica con alguno de estos puntos (por ejemplo, cómo configurar las integraciones), no dudes en preguntarme. También puedes consultar nuestros videos tutoriales en la sección de recursos de nuestra web. ¿Por dónde te gustaría empezar?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Se supone que hay una guía de inicio pero no la encuentro por ningún lado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "¡Entiendo perfectamente! No te preocupes, aquí tienes la información oficial de nuestra **Guía de Inicio Rápido (Primeros Pasos)** para que puedas configurar todo correctamente:\n\n### 1. Configuración Inicial (10 min)\n*   **Ajustes Generales:** Ve a `Configuración > General` para establecer tu idioma, zona horaria y formato de fecha.\n*   **Invita a tu equipo:** En `Configuración > Usuarios`, puedes añadir a los miembros de tu equipo.\n*   **Seguridad:** Te recomendamos activar la autenticación de dos factores (2FA) en `Configuración > Seguridad`.\n\n### 2. Personaliza tu Workspace (15 min)\n*   Crea **categorías de tickets** personalizadas según tus necesidades.\n*   Define tus **flujos de trabajo (workflows)** y estados.\n*   Configura las **prioridades y SLAs** (Acuerdos de Nivel de Servicio).\n\n### 3. Integraciones (20 min)\n*   **Email:** Conecta tu cuenta de correo para que los mensajes se conviertan en tickets automáticamente.\n*   **Notificaciones:** Integra Slack o Teams para recibir alertas en tiempo real.\n*   **Otras herramientas:** También puedes conectar Jira o GitHub si lo necesitas.\n\n### 4. Tu primer Ticket (5 min)\n*   Te sugerimos crear un **ticket de prueba**, asignarlo a un compañero y probar las funciones de comentarios y actualizaciones antes de cerrarlo.\n\n**Recursos adicionales:**\nSi prefieres ver el proceso en video, puedes acceder a nuestros tutoriales en: `https://ejemplo.com/tutorials`\n\n¿Te gustaría que te ayude con alguno de estos pasos específicos, como la configuración del correo o la creación de categorías?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No me sale nada de eso en el menú lateral.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no veas esas opciones por un par de razones comunes al configurar una cuenta nueva. Por favor, verifica lo siguiente:\n\n1.  **Verificación de Correo Electrónico:**\n    ¿Has confirmado tu cuenta a través del correo que te enviamos? Según nuestra guía de **Primeros Pasos**, algunas funciones de administración permanecen ocultas hasta que el email es verificado (el enlace de verificación expira en 24 horas).\n\n2.  **Rol de Administrador:**\n    Las opciones de \"Configuración\" y \"Usuarios\" solo son visibles para usuarios con el rol de **Admin**. Si alguien más creó la organización y te invitó, es posible que tengas un rol de \"Agente\" o \"Viewer\", los cuales tienen acceso restringido (según el documento `config_general_permisos`).\n\n3.  **Menú Colapsado o Vista de Usuario:**\n    *   Asegúrate de que el menú lateral no esté colapsado (busca un icono de tres líneas o una flecha en la parte superior izquierda).\n    *   Verifica si estás en el **Panel de Control** principal. Algunas opciones de configuración general se encuentran específicamente en `Panel de Control > Configuración`.\n\n**¿Qué puedes intentar ahora?**\n*   Revisa tu bandeja de entrada (y la carpeta de spam) para buscar el correo de verificación.\n*   Si tú eres el creador de la cuenta y aun así no lo ves, intenta refrescar la página o limpiar la caché de tu navegador (como se sugiere en nuestra guía de `trouble_autenticacion`).\n\nSi después de verificar tu correo sigues sin ver el menú de configuración, por favor confírmame si tú fuiste quien registró la organización para investigar más a fondo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas teniendo este inconveniente. Si ya verificaste tu correo y eres el creador de la cuenta (lo que te otorga el rol de **Admin** por defecto), es muy probable que se trate de un problema de visualización o de un paso pendiente en el asistente de configuración inicial.\n\nPor favor, intenta lo siguiente en este orden:\n\n1.  **Verifica si el menú está oculto o colapsado:**\n    *   Busca un icono de **tres líneas horizontales (hamburguesa)** o una **flecha pequeña** en la esquina superior izquierda de la pantalla.\n    *   Según nuestra guía de `config_general_personalizacion`, el panel lateral puede estar en modo \"oculto\" o \"colapsado\". Haz clic en ese icono para expandirlo.\n\n2.  **Prueba el \"Hard Refresh\" o Modo Incógnito:**\n    *   A veces el navegador guarda una versión antigua de la interfaz (caché). Presiona `Ctrl + F5` (Windows) o `Cmd + Shift + R` (Mac).\n    *   Si esto no funciona, intenta abrir la plataforma en una **ventana de incógnito**. Si allí aparece el menú, el problema son las cookies de tu navegador principal (puedes borrarlas en la configuración de tu navegador).\n\n3.  **Completa el \"Asistente de Bienvenida\" (Setup Wizard):**\n    *   ¿Ves alguna pantalla que te pida el \"Nombre de la Organización\" o \"Tamaño del Equipo\"?\n    *   De acuerdo con la guía de `primeros_pasos`, el menú completo no se activa hasta que completas la **información básica de la organización**. Si hay un botón de \"Siguiente\" o \"Continuar\" en el centro de la pantalla, asegúrate de completar esos campos.\n\n4.  **Cambio de Contexto (Perfil vs. Organización):**\n    *   Haz clic en tu nombre o foto de perfil (esquina superior derecha o inferior izquierda).\n    *   Asegúrate de que estás dentro del espacio de trabajo de tu organización y no en tu \"Perfil Personal\", ya que el perfil personal tiene opciones muy limitadas (según `account_setup`).\n\n**Si después de esto sigues sin ver las opciones:**\n¿Podrías decirme qué es lo que ves exactamente en pantalla? (Por ejemplo: \"¿Está la pantalla totalmente en blanco?\" o \"¿Solo ves tu nombre?\"). Esto me ayudará a identificar si es un error de carga o un problema de permisos.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿No me pueden mandar un video o algo? Esto es muy confuso.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Entiendo perfectamente! A veces una guía visual es mucho más clara que una lista de pasos.\n\nContamos con una biblioteca de **videos tutoriales** diseñados específicamente para nuevos usuarios. Puedes encontrarlos todos en el siguiente enlace:\n\n🔗 **[Centro de Videos Tutoriales](https://ejemplo.com/tutorials)**\n\nTe recomiendo empezar por el video titulado **\"Configuración Inicial en 5 Minutos\"**, que muestra exactamente dónde encontrar cada opción en el menú lateral.\n\n### ¿Por qué podrías no estar viendo el menú?\nSi después de ver el video sigues sin encontrar las opciones, es muy probable que se deba a uno de estos tres motivos (según nuestra documentación de `primeros_pasos` y `configuracion_cuenta`):\n\n1.  **Falta la Verificación de Email:** Revisa tu bandeja de entrada (y spam). Si no has hecho clic en el enlace de confirmación, el sistema mantiene ocultas las funciones de administración por seguridad.\n2.  **Asistente de Configuración Pendiente:** Si ves una pantalla que te pregunta el nombre de tu empresa o equipo, debes completarla primero. El menú lateral completo solo se activa al terminar este breve cuestionario inicial.\n3.  **Rol de Usuario:** Si no fuiste tú quien creó la cuenta original, es posible que te hayan asignado un rol de \"Agente\" o \"Lector\", los cuales no tienen acceso al menú de \"Configuración\".\n\n**¿Qué ves actualmente en tu pantalla?** Si me describes lo que aparece (o si ves algún mensaje de error), puedo decirte exactamente qué paso te falta para desbloquear el menú completo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya apareció el botón, ¿ahora qué sigue?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Qué bueno que ya lo encontraste. Ahora que tienes acceso al panel de configuración, estos son los **4 pasos esenciales** para dejar tu cuenta lista para trabajar (según nuestra guía oficial de *Primeros Pasos*):\n\n### 1. Configuración Básica (10 min)\n*   **Idioma y Horario:** Ve a `Configuración > General`. Es vital que ajustes tu **zona horaria** y el **formato de fecha** para que los tiempos de respuesta de tus tickets sean precisos.\n*   **Seguridad:** Te recomendamos activar la **Autenticación de dos factores (2FA)** en `Configuración > Seguridad` para proteger tu cuenta desde el primer día.\n\n### 2. Invita a tu Equipo (5 min)\n*   Ve a `Configuración > Usuarios`.\n*   Haz clic en **\"Invitar Usuario\"** y añade los correos de tus compañeros. Recuerda que puedes asignarles roles como *Admin* (acceso total) o *Agente* (operación diaria).\n\n### 3. Personaliza tu Flujo de Trabajo (15 min)\n*   **Categorías:** Define qué tipos de problemas atenderás (ej: Soporte Técnico, Facturación, Ventas).\n*   **Estados:** Configura cómo se moverá un ticket (ej: Nuevo → En Progreso → Esperando Cliente → Resuelto).\n*   **SLAs:** Establece tiempos máximos de respuesta para que nada se quede sin atender.\n\n### 4. Conecta tu Correo (20 min)\n*   En la sección de **Integraciones**, vincula tu cuenta de correo de soporte. Esto permitirá que cada email que recibas se convierta automáticamente en un ticket dentro de la plataforma.\n\n**Mi recomendación para hoy:**\nEmpieza por el **Paso 1 (General)** y el **Paso 2 (Usuarios)**. Una vez que tu equipo esté dentro, podrán ayudarte a definir las categorías y flujos de trabajo.\n\n¿Te gustaría que te explique detalladamente cómo invitar a los usuarios o cómo configurar el correo electrónico?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:21:33.226371"
+}

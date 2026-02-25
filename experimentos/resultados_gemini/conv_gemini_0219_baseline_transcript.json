@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0219",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! ¿En qué puedo ayudarte hoy? Estoy aquí para resolver cualquier duda o problema que tengas con el sistema.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me acabo de registrar y me piden que haga un ticket de prueba.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Para crear un ticket de prueba, sigue estos pasos:\n\n1. **Accede al Panel de Tickets**  \n   Navega a **Panel de Control > Tickets** (o usa el menú lateral si está disponible).\n\n2. **Crea el Ticket**  \n   - **Título**: Ejemplo: \"Prueba de ticket de bienvenida\"  \n   - **Descripción**: Ejemplo: \"Este es un ticket de prueba para verificar el proceso de creación y asignación.\"  \n   - **Asignado a**: Selecciona un miembro de tu equipo (por ejemplo, \"Ana García\" si ya está en tu organización).  \n   - **Prioridad**: Elige \"Baja\" o \"Media\" para este caso.  \n   - **Tags**: Añade etiquetas como `prueba`, `onboarding`, `soporte`.\n\n3. **Guarda y Verifica**  \n   - Haz clic en **\"Crear Ticket\"**.  \n   - El ticket aparecerá en tu lista con estado **\"Abierto\"**.  \n\n4. **Prueba Funcionalidades**  \n   - Comenta en el ticket para simular una actualización.  \n   - Asigna el ticket a otro usuario si deseas probar la reasignación.  \n   - Cierra el ticket cuando termines la prueba.  \n\n**Nota**: Si no ves la opción de crear tickets, revisa la sección **\"Primer ticket\"** en el tutorial de onboarding ([enlace a tutoriales](https://ejemplo.com/tutorials)).  \n\n¿Necesitas ayuda con algún paso en específico?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo se supone que hago eso? No veo ningún botón claro.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, es común que al principio no se vea claro. Sigue estos pasos detallados para crear un ticket:\n\n---\n\n### **Paso 1: Accede a la sección de tickets**\n1. **Desde el menú principal**, busca la opción **\"Tickets\"** (puede estar en el menú lateral o en el encabezado).  \n   - Si no ves el menú lateral, haz clic en el ícono de **\"Menú\"** (tres líneas horizontales) en la esquina superior izquierda.  \n   - Si estás en la vista principal, busca un botón con el icono de **\"Ticket\"** (un cuadrado con un signo de admiración).\n\n2. **Si no ves la opción**, verifica que estés en el **rol correcto** (como Admin, Manager o Agent). Si eres Viewer, no podrás crear tickets.  \n   - Para verificar tu rol: Ve a **Perfil > Configuración > Permisos**.\n\n---\n\n### **Paso 2: Crea el ticket**\n1. **En la vista de tickets**, busca un botón con el texto **\"Nuevo Ticket\"** o **\"Crear Ticket\"** (puede estar en la parte superior derecha).  \n   - Si no lo ves, haz clic en **\"...\"** (menú de acciones) en la parte superior y selecciona **\"Crear Ticket\"**.\n\n2. **Completa los campos**:\n   - **Título**: Ejemplo: \"Prueba de ticket de bienvenida\".\n   - **Descripción**: Ejemplo: \"Este es un ticket de prueba para verificar el proceso de creación y asignación.\"\n   - **Asignado a**: Selecciona un miembro de tu equipo (por ejemplo, \"Ana García\").\n   - **Prioridad**: Elige \"Baja\" o \"Media\".\n   - **Tags**: Añade etiquetas como `prueba`, `onboarding`, `soporte`.\n\n3. **Guarda el ticket**:\n   - Haz clic en **\"Crear\"** o **\"Guardar\"** (el botón puede estar en la parte inferior del formulario).\n\n---\n\n### **Paso 3: Verifica el ticket**\n1. **Después de crearlo**, el ticket aparecerá en la lista con estado **\"Abierto\"**.  \n2. **Comenta en el ticket** para simular una actualización:\n   - Haz clic en el ticket para abrirlo.\n   - En la sección de comentarios, escribe un mensaje (ej: \"Este es un comentario de prueba\").\n   - Haz clic en **\"Enviar\"**.\n\n---\n\n### **Si aún no ves el botón:**\n- **Revisa el tutorial de onboarding**: [Enlace a tutoriales](https://ejemplo.com/tutorials).\n- **Verifica tu rol y permisos**: Ve a **Perfil > Configuración > Permisos**.\n- **Contacta al administrador**: Si crees que tienes permisos pero no ves la opción, avisa a tu administrador de sistema.\n\n¿Te ayuda esto? Si no, ¡avísame y seguimos juntos!",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale. ¿Y qué le pongo de título?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Aquí tienes algunas opciones de títulos para tu ticket de prueba. Puedes elegir cualquiera o adaptarlo según tus necesidades:\n\n### **Opciones de título:**\n- **\"Prueba de creación de ticket\"**  \n- **\"Ticket de bienvenida para onboarding\"**  \n- **\"Verificación del proceso de tickets\"**  \n- **\"Prueba de asignación de ticket a Ana García\"**  \n\n### **Recomendación:**\nUsa un título claro y descriptivo, como:  \n**\"Prueba de ticket: Verificación del proceso de creación\"**  \n\n### **Adicional:**\n- **Agrega etiquetas** como `prueba`, `onboarding`, `soporte` para facilitar la búsqueda futura.  \n- Si prefieres, también puedes incluir una descripción breve en el cuerpo del ticket (ej: \"Este ticket se creó para probar la funcionalidad de creación y asignación de tickets en el sistema\").  \n\n¿Quieres que te ayude a elegir uno específico? 😊",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es solo para el onboarding, para probar que todo funcione.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Entendido! Para un ticket de prueba durante el onboarding, un título claro y directo sería ideal. Aquí tienes una sugerencia:\n\n### **Título recomendado:**\n**\"Prueba de onboarding: Verificación del sistema\"**\n\n### **Descripción sugerida:**\n**\"Ticket de prueba para confirmar que el proceso de creación, asignación y cierre de tickets funciona correctamente durante el onboarding.\"**\n\n### **Acciones adicionales:**\n1. **Asigna el ticket** a un miembro de tu equipo (ej: \"Ana García\" o \"Carlos López\").  \n2. **Agrega etiquetas** como `onboarding`, `prueba`, `soporte`.  \n3. **Verifica en el panel de tickets** que el ticket aparezca con estado **\"Abierto\"**.  \n4. **Cierra el ticket** después de confirmar que todo funciona (haz clic en **\"Cerrar\"** en la sección de acciones del ticket).  \n\n¿Quieres que te ayude a crearlo directamente? 😊",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! 😊 Si tienes cualquier duda o necesitas ayuda con algo más, no dudes en decírmelo. ¡Estoy aquí para ayudarte!  \n\n¿Quieres revisar algún otro paso del onboarding o necesitas orientación sobre algo específico?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Ahora tengo que esperar a que alguien responda o qué sigue?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Si el ticket fue creado como parte del **onboarding** (para probar el sistema), **no es necesario esperar una respuesta** de nadie, ya que no está asignado a un equipo real. Puedes cerrarlo tú mismo si ya verificaste que todo funciona correctamente.  \n\n### **¿Qué sigue?**\n1. **Cierra el ticket**:  \n   - Ve al ticket que creaste.  \n   - En la sección de acciones (generalmente un botón con \"...\" o \"Cerrar\"), selecciona **\"Cerrar\"**.  \n   - Confirma el cierre (ej: \"Este ticket se cerró como parte del onboarding\").  \n\n2. **Verifica el proceso**:  \n   - Asegúrate de que el ticket aparezca en tu lista con estado **\"Cerrado\"**.  \n   - Si deseas, puedes crear otro ticket para probar otras funcionalidades (ej: comentarios, asignación a otro usuario).  \n\n3. **Continúa con el onboarding**:  \n   - Si ya completaste el primer ticket, puedes avanzar a otros pasos del onboarding, como:  \n     - Configurar integraciones (Slack, Jira, etc.).  \n     - Personalizar el workspace (temas, widgets, etc.).  \n     - Explorar reportes y métricas.  \n\n¿Quieres ayuda para cerrar el ticket o continuar con otro paso del onboarding? 😊",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:54:24.520719"
+}

@@ -1,0 +1,75 @@
+{
+  "conversation_id": "conv_gemini_0061",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Datos no sincronizando entre sistemas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema serio con la integración de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la integración de datos. Para poder ayudarte a resolverlo lo antes posible, ¿podrías darme más detalles sobre lo que está ocurriendo?\n\nBasado en nuestra documentación técnica, los problemas de integración suelen deberse a estas causas comunes. Por favor, verifica si alguna de estas coincide con tu situación:\n\n1.  **Fallo en la sincronización:** ¿Los datos no aparecen o están desactualizados? Esto puede deberse a:\n    *   Permisos de usuario insuficientes.\n    *   Caché desactualizado (puedes intentar ejecutar un `cache-clear`).\n    *   Conflictos de concurrencia (bloqueos en la base de datos).\n2.  **Problemas de Conexión:** ¿Recibes algún error de red?\n    *   Verifica que los puertos necesarios (80, 443, 8000) no estén bloqueados por un firewall.\n    *   Si usas una API, intenta un `curl -v` al endpoint para descartar problemas de DNS o certificados SSL.\n3.  **Errores de Autenticación:** ¿Ha expirado algún token o las credenciales han cambiado recientemente?\n\n**Para darte una solución exacta, ¿podrías indicarme:**\n*   ¿Qué herramienta o plataforma estás intentando integrar?\n*   ¿Aparece algún código de error específico (ej. Error 500, 403, etc.)?\n*   ¿Tienes algún número de ticket abierto (**TKT-XXX**) sobre este tema para revisar su estado?\n\nQuedo atento a tus comentarios para profundizar en la solución.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Los contactos que subo al CRM no están apareciendo en la plataforma de facturación.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, este es un problema crítico de sincronización entre el CRM y tu plataforma de facturación. Basado en la documentación técnica de resolución de problemas, este fallo suele estar relacionado con la comunicación entre ambas plataformas o con los permisos de la cuenta.\n\nPor favor, sigue estos pasos para diagnosticar y resolver el problema:\n\n1.  **Verifica la Autenticación de la Integración:**\n    *   Asegúrate de que el **token de conexión** entre el CRM y la plataforma de facturación no haya expirado.\n    *   Confirma que el usuario que configuró la integración aún tiene los permisos necesarios (roles de Administrador o Facturación).\n\n2.  **Revisa los Requisitos de los Contactos:**\n    *   Algunos sistemas de facturación requieren campos obligatorios para importar un contacto (como el **RFC/NIT/Tax ID** o un **correo electrónico** válido). Si el contacto en el CRM no tiene estos datos, la sincronización fallará automáticamente.\n\n3.  **Ejecuta una Limpieza de Caché:**\n    *   En ocasiones, los datos están procesados pero no se visualizan por caché desactualizado. Intenta ejecutar el comando de limpieza de caché si tienes acceso a la consola, o simplemente refresca la sesión en la plataforma de facturación.\n\n4.  **Consulta los Logs de Sincronización:**\n    *   Si tienes acceso al servidor, revisa el archivo de registro en: `/var/log/producto/sync.log`. Allí aparecerá el motivo exacto por el cual los contactos están siendo rechazados.\n\n**¿Podrías confirmarme lo siguiente para asistirte mejor?**\n*   ¿Te aparece algún mensaje de error específico en el CRM al momento de guardar el contacto?\n*   ¿Has intentado forzar una sincronización manual desde el panel de integraciones?\n*   Si ya tienes un ticket abierto para este caso, por favor facilítame el número (**TKT-XXX**) para revisar los logs internos por ti.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya verifiqué que la cuenta está vinculada, pero no se mueve nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si la cuenta ya está vinculada pero los contactos siguen sin aparecer, el problema suele estar en el **flujo de datos de fondo** o en **restricciones de validación**.\n\nHe consultado nuestra documentación técnica y, dado que la vinculación es correcta, debemos enfocarnos en estos puntos específicos de resolución de problemas:\n\n### 1. Requisitos de Datos (Validación)\nLa plataforma de facturación a menudo rechaza contactos que no cumplen con criterios fiscales mínimos. Verifica que los contactos en el CRM tengan:\n*   **Identificador Fiscal:** (RFC, NIT, NIF, etc.) sin espacios ni guiones.\n*   **Correo Electrónico:** Debe ser un formato válido y único.\n*   **Dirección completa:** Algunos sistemas requieren calle, ciudad y código postal para habilitar la sincronización.\n\n### 2. Estado de la Sincronización (Backend)\nEs posible que el servicio de sincronización esté \"atascado\" o enfrentando un conflicto de concurrencia.\n*   **Acción recomendada:** Ejecuta una limpieza de caché del sistema para forzar la actualización de la vista. Si tienes acceso a la consola, utiliza el comando `cache-clear`.\n*   **Revisión de Logs:** Si puedes acceder a los registros del servidor, busca errores en `/var/log/producto/sync.log`. Esto nos dirá exactamente qué registro está bloqueando la cola.\n\n### 3. Permisos de Escritura\nAunque la cuenta esté vinculada, el usuario que realizó la conexión debe tener **permisos de escritura** activos en el módulo de facturación. Si el perfil cambió a \"Solo lectura\", la vinculación parecerá activa pero no enviará datos.\n\n---\n\n**¿Podemos intentar lo siguiente?**\n1. Crea un contacto de prueba en el CRM con **todos los campos llenos** (incluyendo dirección y tax ID) y dime si ese sí aparece.\n2. Si el problema persiste, ¿tienes algún número de ticket (**TKT-XXX**) abierto? Con el ID del ticket puedo revisar los logs de errores de tu cuenta específica para ver si hay un bloqueo de base de datos o un fallo de API (Error 500).",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no ha cambiado nada después de refrescar la página.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "[ERROR: No se pudo obtener respuesta del servidor]",
+      "turn_number": 4,
+      "error": true
+    },
+    {
+      "role": "user",
+      "content": "Desde ayer a mediodía, y necesito emitir esas facturas hoy mismo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "[ERROR: No se pudo obtener respuesta del servidor]",
+      "turn_number": 5,
+      "error": true
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice mil veces y no funciona, esto me está haciendo perder tiempo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "[ERROR: No se pudo obtener respuesta del servidor]",
+      "turn_number": 6,
+      "error": true
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 3,
+  "timestamp": "2026-02-24T09:13:17.963890"
+}

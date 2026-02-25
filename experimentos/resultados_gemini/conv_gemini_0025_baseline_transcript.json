@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0025",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Timeout en API requests",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la plataforma.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, lamento que estés teniendo inconvenientes con la plataforma. Para poder ayudarte de la mejor manera, ¿podrías darme más detalles sobre lo que sucede?\n\nPor ejemplo, ¿se trata de alguno de estos temas?:\n*   **Problemas técnicos:** Errores de conexión, lentitud del sistema o errores 500.\n*   **Configuración:** Problemas con tu cuenta, permisos, roles o notificaciones.\n*   **Instalación:** Dudas sobre el despliegue con Docker, variables de entorno o requisitos del sistema.\n*   **API:** Errores de autenticación con tokens o límites de cuota.\n\nSi tienes un número de ticket de referencia o un mensaje de error específico, por favor compártelo conmigo para revisar la documentación técnica.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está dando errores al intentar conectar con la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte a solucionar los errores de conexión con la API, es importante identificar la causa raíz. Basado en nuestra documentación técnica, te recomiendo revisar los siguientes puntos:\n\n### 1. Verifica la Autenticación\nAsegúrate de estar utilizando uno de los tres métodos soportados:\n*   **API Key:** Debe enviarse en el header como `Authorization: Bearer <tu_token>`.\n*   **OAuth 2.0:** Verifica que el flujo (authorization_code o client_credentials) sea el correcto.\n*   **JWT tokens:** Comprueba si el token ha expirado.\n\n### 2. Diagnóstico de Red\nSi el error es de conectividad general, realiza estas pruebas:\n1.  **Firewall:** Verifica que los puertos 80, 443 o 8000 no estén bloqueados.\n2.  **DNS:** Ejecuta un `ping api.ejemplo.com` para asegurar que el dominio resuelve correctamente.\n3.  **Certificado SSL:** Valida que el certificado no esté expirado. Puedes usar el comando:\n    `curl -v https://api.ejemplo.com/health`\n\n### 3. Límites de Cuota (Rate Limiting)\nSi recibes un **Error 429**, has excedido tu límite. Revisa los headers de respuesta para confirmar:\n*   `X-RateLimit-Remaining`: Cuántas solicitudes te quedan.\n*   `X-RateLimit-Reset`: Cuándo se reinicia tu contador.\n*   *Nota:* El plan básico permite 1,000 req/hora, mientras que el Pro permite 10,000.\n\n### 4. Configuración de CORS\nSi estás haciendo peticiones desde un navegador (cross-origin), verifica que el dominio esté incluido en la variable de entorno `ALLOWED_HOSTS`.\n\n**¿Recibes algún código de error específico (como 401, 403, 429 o 500) o algún mensaje en los logs?** Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje de timeout constantemente cuando intento subir los datos.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El mensaje de **timeout** al subir datos suele estar relacionado con el tamaño de la carga, la conexión de red o la capacidad de procesamiento del servidor. Basado en la documentación técnica, te sugiero seguir estos pasos para diagnosticar y solucionar el problema:\n\n### 1. Diagnóstico de Red y Conexión\n*   **Verificar Firewall y Proxy:** Asegúrate de que no haya un firewall o VPN interfiriendo con la subida. Puedes probar la conectividad básica con:\n    `curl -v https://api.ejemplo.com/health`\n*   **Logs de Red:** Revisa el archivo de registro específico en tu servidor: `/var/log/producto/network.log`.\n\n### 2. Optimización si el volumen de datos es grande\nSi estás intentando subir una gran cantidad de registros (como en el caso del ticket **TKT-015** que menciona migraciones masivas):\n*   **Aumentar Memoria:** Si el sistema se queda sin recursos procesando la subida, edita la configuración para incrementar el límite: `MEMORY_LIMIT=8G`.\n*   **Escalar Workers:** Incrementa el número de procesos que manejan las peticiones editando la configuración: `WORKERS=4`.\n*   **Uso de Redis:** Asegúrate de tener habilitado Redis para mejorar el rendimiento de las tareas asíncronas.\n\n### 3. Revisión de la Base de Datos\nLos timeouts a veces ocurren porque la base de datos no responde a tiempo:\n*   **Slow Query Log:** Revisa si hay consultas lentas bloqueando la subida.\n*   **Connection Pool:** Verifica que no se haya agotado el pool de conexiones a la base de datos (PostgreSQL o MySQL).\n\n### 4. Límites de la API (Burst Allowance)\nRecuerda que la API tiene un **Burst allowance de 20 req/minuto**. Si estás realizando muchas peticiones de subida simultáneas muy rápido, podrías estar experimentando una retención por parte del servidor.\n\n**¿Qué tipo de datos estás intentando subir?** Si es una migración de un sistema legacy o una exportación masiva (como Excel), te sugiero verificar si el error persiste usando un formato más ligero como **CSV**, ya que el sistema tiene un bug conocido de memoria con archivos Excel grandes (reportado en el ticket **TKT-003**).",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé mi internet y todo está bien, otras aplicaciones cargan sin problemas.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si tu conexión a internet funciona correctamente con otras aplicaciones, el problema de **timeout** probablemente se encuentre en la configuración del servidor o en cómo el sistema procesa la solicitud.\n\nBasado en la documentación de **Solución de Problemas**, te sugiero realizar estas comprobaciones técnicas:\n\n### 1. Revisión de Logs del Servidor\nDado que la red externa está descartada, el error debe estar registrado internamente. Por favor, revisa los siguientes archivos:\n*   **Errores de procesamiento:** `/var/log/producto/error.log` (aquí verás si hay un Error 500 oculto tras el timeout).\n*   **Problemas de sincronización:** `/var/log/producto/sync.log` (útil si los datos no llegan a la base de datos).\n\n### 2. Configuración de Performance (Lado Servidor)\nSi tienes acceso a la configuración del servidor, realiza estos ajustes para evitar que la conexión se corte por falta de recursos:\n1.  **Incrementa la memoria:** Asegúrate de tener al menos **8GB de RAM** (requisito recomendado). Puedes editar el archivo de configuración: `MEMORY_LIMIT=8G`.\n2.  **Optimiza los Workers:** Si estás usando un servidor WSGI (Gunicorn/uWSGI), aumenta el número de workers: `WORKERS=4`.\n3.  **Habilita Caché:** Verifica que **Redis** esté funcionando correctamente para aliviar la carga de la base de datos.\n\n### 3. Límites de la Base de Datos\nSi estás subiendo un volumen alto de datos (similar al caso del ticket **TKT-015** de migración de datos), la base de datos podría estar causando el timeout:\n*   Verifica que la base de datos esté accesible y no haya alcanzado el límite de conexiones.\n*   Si usas SQLite para algo más que desarrollo, recuerda que no es recomendable; para producción debes usar **PostgreSQL 12+** o **MySQL 8+**.\n\n### 4. Variables de Entorno\nAsegúrate de que las variables de entorno críticas estén bien configuradas, especialmente si los datos pasan por un proxy inverso como Nginx:\n*   Verifica que `ALLOWED_HOSTS` incluya el dominio correcto.\n*   Si estás en desarrollo, activa temporalmente `DEBUG=True` para obtener un detalle exacto de dónde se interrumpe la subida.\n\n**Una pregunta adicional:** ¿La subida falla inmediatamente o tarda un tiempo antes de mostrar el error? Si tarda, es muy probable que sea un límite de tiempo en el proxy (Nginx) o en la base de datos que debemos ajustar.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el endpoint de facturación y simplemente no responde a tiempo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo el problema. Sin embargo, revisando la **Documentación Técnica Completa** y los **Endpoints de la API** disponibles en mi contexto, no cuento con información específica sobre un endpoint de **\"facturación\"** (billing).\n\nLos endpoints documentados actualmente son:\n*   **/tickets**: Gestión de tickets (listar, crear, actualizar, eliminar).\n*   **/users**: Gestión de perfiles, roles y equipos.\n*   **Webhooks**: Notificaciones en tiempo real.\n\nSi el sistema no responde a tiempo específicamente en ese apartado, podría deberse a una de estas tres causas documentadas para procesos pesados:\n\n1.  **Sincronización de Datos (Sync Issues):** Si ese endpoint intenta jalar datos de un sistema externo (como Salesforce o Jira), podría haber un bloqueo. Revisa el log en `/var/log/producto/sync.log`.\n2.  **Lentitud por Consultas a la BD:** Si el endpoint de facturación maneja reportes históricos, recuerda que el sistema puede volverse lento con grandes volúmenes. Como solución inmediata, intenta **Limpiar la Caché** en `Panel > Configuración > Sistema > Limpiar Caché`.\n3.  **Restricciones de Tier:** Si estás en un **Plan Básico**, las exportaciones de datos están limitadas a 6 meses. Si el endpoint intenta procesar más tiempo, podría causar un timeout.\n\n**Sugerencia:**\nSi este problema está relacionado con una integración (como el ticket **TKT-002** de Salesforce), verifica si el token de esa integración sigue vigente en `Panel > Integraciones`.\n\n¿Hay algún otro endpoint de los documentados (Tickets o Usuarios) que también te esté dando problemas, o el fallo es exclusivo de la parte de facturación?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ya borré caché y nada cambia.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el problema persiste después de limpiar la caché, es probable que estemos ante un fallo de infraestructura o de configuración profunda del servidor. Dado que el endpoint de facturación no responde, te sugiero realizar estas tres acciones críticas basadas en la **Documentación Técnica**:\n\n### 1. Revisión de Recursos del Servidor (Performance)\nEs posible que el proceso de facturación esté agotando la memoria asignada. Realiza lo siguiente:\n*   **Incrementa la Memoria:** Edita tu archivo de configuración y asegúrate de tener `MEMORY_LIMIT=8G`. El sistema requiere un mínimo de 4GB, pero se recomiendan 8GB para procesos pesados.\n*   **Monitoreo en tiempo real:** Ejecuta el comando `htop` en tu servidor para verificar si el uso de CPU o RAM llega al 100% cuando intentas acceder al endpoint.\n*   **Escalar Workers:** Si usas Gunicorn o uWSGI, aumenta el número de workers en la configuración: `WORKERS=4`.\n\n### 2. Diagnóstico de Logs de Error\nComo el sistema \"no responde a tiempo\", el error exacto debe estar quedando registrado en el servidor. Por favor, revisa el archivo:\n*   `/var/log/producto/error.log`\n*   Si ves un **Error 500** o un mensaje de **\"Connection Pool Exhausted\"**, significa que la base de datos (PostgreSQL/MySQL) ha llegado a su límite de conexiones simultáneas.\n\n### 3. Verificación de la Base de Datos\nSi la base de datos está lenta o bloqueada, el endpoint de facturación (que suele consultar tablas grandes) fallará:\n*   Verifica que no estés usando **SQLite** en producción, ya que solo se soporta para desarrollo (`dev only`).\n*   Asegúrate de que la variable `DATABASE_URL` sea correcta y que el servicio de la base de datos esté activo.\n\n### 4. Prueba de Salud (Health Check)\nEjecuta este comando desde tu terminal para ver si el servicio básico responde:\n`curl -v https://api.ejemplo.com/health`\n\n**Nota Importante:** Si este problema está relacionado con una migración masiva de datos (como el ticket **TKT-015** que está actualmente `in_progress`), es posible que el sistema esté saturado procesando esos registros históricos, lo que causa el timeout en otros endpoints.\n\n¿Tienes acceso a los logs del servidor para confirmarme si aparece algún mensaje de **\"Internal Server Error\"** o **\"Timeout\"** específico en el archivo `error.log`?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Pueden ver si es algo de sus servidores? Me urge terminar este proceso.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Como asistente virtual, **no tengo acceso directo a los servidores ni a la infraestructura en tiempo real**, ya que opero basándome exclusivamente en la documentación técnica proporcionada.\n\nSin embargo, para resolver tu urgencia, puedo confirmarte que si el sistema no responde y ya descartaste tu conexión y la caché, lo más probable es que se trate de un problema de **capacidad o configuración en el servidor donde está instalada la instancia**.\n\nSi eres el administrador del sistema, te sugiero realizar estas tres comprobaciones de emergencia:\n\n1.  **Verifica el estado del servicio:** Ejecuta `curl -I https://api.ejemplo.com/health`. Si no recibes un `200 OK`, el servicio está caído o bloqueado.\n2.  **Revisa el espacio en disco:** Ejecuta `df -h`. Si el disco está al 100%, el sistema dejará de responder (especialmente durante procesos de facturación o exportación).\n3.  **Consulta los Logs Críticos:** Busca errores específicos en `/var/log/producto/error.log`. Si ves mensajes de \"Memory Error\", necesitas subir la RAM a **8GB** como indica la recomendación técnica.\n\n**Si no eres el administrador:**\nTe recomiendo contactar a tu equipo técnico interno o al soporte según tu plan:\n*   **Plan Pro:** Tienes soporte vía chat de 8:00 a 20:00 GMT.\n*   **Plan Enterprise:** Tienes una **línea directa 24/7** y un canal de Slack privado para emergencias críticas.\n\nSi el proceso que te urge es una exportación masiva, recuerda que el sistema tiene un fallo conocido con archivos **Excel** grandes (Ticket **TKT-003**); intenta realizar el proceso en formato **CSV** para evitar el timeout por falta de memoria.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:44:53.094613"
+}

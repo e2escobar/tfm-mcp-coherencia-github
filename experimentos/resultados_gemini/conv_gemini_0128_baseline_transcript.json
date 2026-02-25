@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0128",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación OAuth2",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la autenticación de la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Lamento que estés teniendo problemas con la autenticación de la API. Para poder asistirte mejor, ¿podrías indicarme qué método estás intentando utilizar o si recibes algún código de error específico?\n\nNuestra API (disponible en `https://api.ejemplo.com/v1`) admite tres métodos de autenticación:\n\n1.  **API Key:** Debe enviarse en el encabezado de la siguiente forma: `Authorization: Bearer <token>`.\n2.  **OAuth 2.0:** Soporta los flujos `authorization_code` y `client_credentials`.\n3.  **JWT tokens:** Con tiempos de expiración configurables.\n\nPara solucionar problemas de autenticación, te sugiero seguir estos pasos de diagnóstico:\n\n*   **Verificar credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n*   **Revisar la expiración del token:** Comprueba si el token ha caducado y renuévalo si es necesario.\n*   **Comprobar permisos:** Verifica que el usuario tenga los roles adecuados y no esté deshabilitado en el sistema.\n*   **Configuración CORS:** Si estás realizando peticiones desde un navegador (cross-origin), revisa la configuración de CORS.\n*   **Limpiar caché:** En caso de usar la interfaz web para pruebas, intenta limpiar las cookies y el caché del navegador.\n\nSi el problema persiste, por favor confírmame qué flujo estás siguiendo para darte una respuesta más detallada.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de 'invalid_client' cuando intento pedir el token.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error `invalid_client` es común en los flujos de **OAuth 2.0** (como `authorization_code` o `client_credentials`) y generalmente indica que el servidor de autorización no pudo autenticar al cliente que solicita el token.\n\nPara solucionar este error, te recomiendo verificar los siguientes puntos:\n\n1.  **Credenciales del Cliente:** Asegúrate de que el `client_id` y el `client_secret` que estás enviando sean exactamente los mismos que se generaron en tu panel de configuración. Un espacio adicional o un carácter incorrecto invalidará la petición.\n2.  **Método de Envío:** Confirma si estás enviando las credenciales en el cuerpo de la solicitud (POST body) o mediante el encabezado de autorización (`Authorization: Basic <credenciales_codificadas>`).\n3.  **Estado del Cliente/Usuario:** Verifica en el sistema que el usuario o la aplicación asociada no estén deshabilitados. Puedes revisarlo en **Panel de Control > Configuración > Usuarios**.\n4.  **URL del Endpoint:** Asegúrate de estar apuntando a la URL correcta de la API: `https://api.ejemplo.com/v1`.\n5.  **Permisos y Roles:** Comprueba que el cliente tenga asignado un rol con permisos suficientes (Admin, Manager o Agent) para realizar la solicitud de tokens.\n\nSi estás utilizando el flujo de **API Key** en lugar de OAuth, recuerda que el formato del encabezado debe ser: `Authorization: Bearer <token>`.\n\n¿Estás intentando realizar la conexión desde un entorno de desarrollo o producción? Esto podría ayudar a determinar si hay alguna variable de entorno (como `ALLOWED_HOSTS` o `SECRET_KEY`) afectando la validación.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé el Client ID y está bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entendido. Si el `client_id` es correcto, el siguiente paso lógico es verificar el **`client_secret`**. Asegúrate de que no haya espacios en blanco al copiarlo y que sea el secreto vigente (si ha sido regenerado recientemente, el anterior dejará de funcionar).\n\nSi el secreto también es correcto, te sugiero revisar los siguientes puntos técnicos basados en nuestra documentación:\n\n1.  **Variables de Entorno:** Si estás administrando tu propia instancia, verifica que la variable `SECRET_KEY` esté correctamente configurada en tu entorno. Esta llave es fundamental para los procesos de cifrado y validación de tokens.\n2.  **Dominios Permitidos:** Revisa la variable `ALLOWED_HOSTS`. Si la petición proviene de un dominio que no está explícitamente listado, el servidor podría rechazar la conexión por seguridad.\n3.  **Logs del Servidor:** Si tienes acceso al servidor, consulta el archivo de registro en `/var/log/producto/error.log`. Allí suele aparecer el motivo exacto por el cual el cliente fue invalidado (por ejemplo, un desajuste en la firma o un cliente deshabilitado).\n4.  **Tipo de Grant (Grant Type):** Asegúrate de que el `grant_type` que estás enviando en la petición coincida con el flujo configurado para ese cliente (`client_credentials` o `authorization_code`).\n5.  **Estado del Usuario/Aplicación:** Confirma en el panel de administración que el usuario o la aplicación asociada al `client_id` no esté en estado \"deshabilitado\".\n\n¿Estás realizando la petición mediante un comando `curl` o desde alguna librería específica? Si usas `curl`, recuerda que puedes usar el flag `-v` para ver más detalles de la transacción:\n`curl -v https://api.ejemplo.com/v1/token ...`",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el flujo de Authorization Code, pero no sé por qué me rechaza el secreto.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "En el flujo de **Authorization Code**, la validación del secreto es más estricta porque ocurre en el intercambio del código por el token (lado del servidor). Si el sistema rechaza el secreto a pesar de que parece correcto, revisa estos puntos específicos:\n\n1.  **Coincidencia de Redirect URI:**\n    En este flujo, la `redirect_uri` que enviaste en el primer paso (para obtener el código) **debe ser exactamente igual** a la que envías en el segundo paso (donde incluyes el secreto para obtener el token). Si hay una mínima diferencia (como un `/` al final o `http` vs `https`), el servidor puede devolver un error de cliente inválido.\n\n2.  **Formato del Encabezado de Autorización:**\n    Verifica cómo estás enviando el secreto. El estándar suele requerir un encabezado **Basic Auth**:\n    *   Debes concatenar `client_id:client_secret`.\n    *   Codificar esa cadena en **Base64**.\n    *   Enviarlo como: `Authorization: Basic <cadena_base64>`.\n    *   Si lo envías en el cuerpo del POST, asegúrate de que el `Content-Type` sea `application/x-www-form-urlencoded`.\n\n3.  **Uso único del Código (Authorization Code):**\n    Recuerda que el código de autorización es de **un solo uso**. Si la petición falló una vez y estás reintentando con el mismo código, el servidor rechazará la solicitud. Debes generar un nuevo código iniciando el flujo desde el principio.\n\n4.  **Configuración del Servidor (SECRET_KEY):**\n    Si eres el administrador del sistema, verifica que la variable de entorno `SECRET_KEY` en el servidor no haya sido cambiada recientemente. Esta variable es la que valida la integridad de las credenciales. Si cambió, los secretos antiguos o generados con la llave anterior podrían fallar.\n\n5.  **Logs de Error Detallados:**\n    Para descartar si es un problema de red o de configuración interna, revisa el log:\n    *   Ruta: `/var/log/producto/error.log`\n    *   Busca entradas relacionadas con el endpoint `/v1/token`.\n\n**¿Estás enviando el secreto en el cuerpo del POST o en el encabezado Authorization?** Esto nos ayudará a identificar si el problema es de formato.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Lo acabo de regenerar y sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si has regenerado el secreto y el error `invalid_client` persiste, es probable que el problema no sea el valor del secreto en sí, sino un desajuste en la configuración del servidor o en la forma en que se envía la petición.\n\nTe sugiero realizar las siguientes comprobaciones técnicas basadas en nuestra documentación:\n\n1.  **Limpiar el Caché del Sistema:**\n    A veces, el servidor mantiene en caché las credenciales antiguas. Intenta lo siguiente:\n    *   Desde la interfaz: Ve a **Configuración > Sistema > Limpiar Caché**.\n    *   Desde la terminal (si tienes acceso al servidor): Ejecuta el comando `cache-clear`.\n\n2.  **Verificar la Variable `SECRET_KEY` del Servidor:**\n    Si eres el administrador de la instancia, asegúrate de que la variable de entorno `SECRET_KEY` en el archivo de configuración del servidor no haya sido modificada recientemente. Si esta llave cambia, todos los secretos de cliente generados previamente (o incluso los nuevos si hay un error de persistencia) podrían fallar al ser validados.\n\n3.  **Coincidencia Exacta de la `redirect_uri`:**\n    En el flujo de **Authorization Code**, el servidor valida que la URL de redirección sea **idéntica** en la solicitud del código y en la solicitud del token.\n    *   Revisa mayúsculas/minúsculas.\n    *   Verifica si falta o sobra una barra diagonal (`/`) al final.\n    *   Asegúrate de que el protocolo (`http` vs `https`) coincida.\n\n4.  **Encabezado `Content-Type`:**\n    Al solicitar el token mediante un método POST, es obligatorio que el encabezado `Content-Type` sea:\n    `Content-Type: application/x-www-form-urlencoded`\n    Si estás enviando un JSON (`application/json`), el servidor podría no procesar correctamente el secreto y devolver el error de cliente inválido.\n\n5.  **Revisar Logs de Error Detallados:**\n    Para obtener la causa exacta del rechazo, consulta el log del servidor en la siguiente ruta:\n    `/var/log/producto/error.log`\n    Busca el timestamp exacto de tu intento fallido; allí se especificará si el error es por firma inválida, cliente no encontrado o desajuste de URI.\n\n6.  **Estado del Usuario/Cliente:**\n    Confirma en **Panel de Control > Configuración > Usuarios** que la cuenta asociada a esas credenciales no esté bloqueada o deshabilitada, ya que esto invalida automáticamente cualquier intento de autenticación.\n\n¿Estás realizando la petición desde un servidor propio o utilizando una herramienta como Postman? Si usas Postman, asegúrate de que no haya espacios ocultos en el campo del `client_secret`.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es urgente, necesito que esto funcione para producción hoy mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia por tratarse de un entorno de producción. Para resolver esto lo antes posible, sigamos estos pasos críticos de diagnóstico y, si no se soluciona, te indico cómo contactar con soporte prioritario según tu plan.\n\n### 1. Verificación Crítica (Causa más probable)\nEn el flujo de **Authorization Code**, el error `invalid_client` tras regenerar el secreto suele deberse a una de estas tres razones técnicas:\n\n*   **Desajuste de `redirect_uri`:** Es la causa número uno. La URL de redirección que usaste para obtener el `code` debe ser **exactamente idéntica** (carácter por carácter) a la que envías ahora para obtener el token. Revisa si una tiene `https` y la otra `http`, o si falta una barra diagonal `/` al final.\n*   **Codificación del Secreto:** Si envías las credenciales en el encabezado `Authorization: Basic`, asegúrate de que la cadena `client_id:client_secret` esté codificada correctamente en **Base64** y no contenga saltos de línea o espacios.\n*   **Variables de Entorno en Producción:** Verifica que en tu servidor de producción las variables `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS` estén correctamente cargadas. Si la `SECRET_KEY` cambió en el servidor pero no se reinició el servicio, habrá inconsistencias.\n\n### 2. Diagnóstico en el Servidor\nSi tienes acceso al servidor de producción, revisa el log de errores inmediatamente para ver el motivo exacto del rechazo:\n*   **Comando:** `tail -f /var/log/producto/error.log`\n*   Busca el error HTTP 400 o 401 relacionado con el endpoint `/v1/token`. El log detallará si es un \"mismatch\" de secreto o un problema de base de datos.\n\n### 3. Soporte Técnico Inmediato\nSi los pasos anteriores no funcionan, contacta con nuestro equipo según tu plan de soporte:\n\n*   **Plan Enterprise:** Tienes soporte **24/7** con un tiempo de respuesta de **1 hora**. Utiliza tu **línea telefónica dedicada** o el **canal de Slack privado** que configuramos durante tu onboarding para atención inmediata.\n*   **Plan Pro:** El horario es de **8:00 a 20:00 GMT**. Puedes abrir un **chat en vivo** desde el panel de control para una respuesta en menos de 4 horas.\n*   **Plan Básico:** El soporte es vía tickets/email con respuesta en 24h (9:00-18:00 GMT).\n\n**¿Qué plan tienes actualmente?** Si eres Enterprise, te sugiero llamar al número directo ahora mismo para que un ingeniero revise tus logs en tiempo real. Si no estás seguro, facilítame tu tipo de plan para darte el canal de contacto exacto.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:44:10.479631"
+}

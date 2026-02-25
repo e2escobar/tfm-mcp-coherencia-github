@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0008",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Uso de endpoints de tickets",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API de tickets.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que estás teniendo inconvenientes con la API de tickets. Para poder asistirte mejor, ¿podrías indicarme qué tipo de error estás recibiendo o qué acción estás intentando realizar?\n\nBasado en la documentación técnica, aquí tienes los puntos clave para verificar si estás teniendo problemas de conexión o configuración:\n\n1.  **Autenticación**: Asegúrate de estar enviando el header correctamente: `Authorization: Bearer <tu_token>`.\n2.  **Endpoints disponibles**:\n    *   `GET /tickets` (Listar)\n    *   `POST /tickets` (Crear)\n    *   `PATCH /tickets/{id}` (Actualizar)\n    *   `DELETE /tickets/{id}` (Eliminar)\n3.  **Límites (Rate Limiting)**: Si recibes un error **429**, es porque has excedido el límite de tu plan (el tier básico permite 1000 req/hora).\n4.  **Diagnóstico de red**: Puedes probar la conexión con el comando:\n    `curl -v https://api.ejemplo.com/health`\n\nSi me proporcionas más detalles (como el código de error HTTP o el endpoint específico), podré darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando crear un ticket pero me da error todo el tiempo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver el error al crear un ticket a través de la API, por favor verifica los siguientes puntos técnicos basados en nuestra documentación:\n\n### 1. Verificación del Endpoint y Método\nAsegúrate de estar utilizando el método y la URL correctos:\n*   **Método:** `POST`\n*   **URL:** `https://api.ejemplo.com/v1/tickets`\n\n### 2. Autenticación\nEl error más común es una falla en las credenciales. Revisa que el Header incluya el token correctamente:\n*   `Authorization: Bearer <tu_token>`\n\n### 3. Variables de Entorno y Configuración\nSi estás operando el servidor por tu cuenta, verifica que las siguientes variables estén correctamente configuradas, ya que son esenciales para el funcionamiento del sistema:\n*   `DATABASE_URL`: Conexión a la base de datos.\n*   `ALLOWED_HOSTS`: Que el dominio desde donde haces la petición esté permitido.\n\n### 4. Límites de la API (Rate Limiting)\nSi el error es un **HTTP 429**, has excedido tu cuota. Los límites por minuto son:\n*   **Burst allowance:** 20 req/minuto.\n*   **Tier Básico:** 1000 req/hora.\n\n### 5. Diagnóstico de Errores Comunes\n*   **Error 500 (Internal Server Error):** Revisa los logs en `/var/log/producto/error.log` y verifica que la base de datos sea accesible.\n*   **Error de Conexión:** Prueba la conectividad básica con:\n    `curl -v https://api.ejemplo.com/v1/tickets`\n*   **Validación de Datos:** Asegúrate de que el cuerpo del JSON contenga los campos requeridos (como título y descripción).\n\n**¿Podrías decirme qué código de error HTTP estás recibiendo (por ejemplo: 401, 403, 429 o 500)?** Con ese dato podré darte la solución exacta.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un 400 Bad Request cuando mando el JSON.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **400 Bad Request** indica que el servidor no puede procesar la solicitud debido a que el formato del JSON es incorrecto o faltan campos obligatorios.\n\nPara solucionar este problema al crear un ticket (`POST /tickets`), por favor verifica lo siguiente:\n\n### 1. Campos Obligatorios\nAsegúrate de que tu JSON incluya al menos los campos básicos que definen un ticket en nuestro sistema:\n*   **Título** (Title)\n*   **Descripción** (Description)\n\n### 2. Formato del JSON\n*   Verifica que el JSON esté bien formado (comas en su lugar, comillas dobles, llaves cerradas).\n*   Asegúrate de enviar el header `Content-Type: application/json` en tu petición.\n\n### 3. Validación de Valores\nSi estás incluyendo campos adicionales, asegúrate de que sigan las reglas del sistema:\n*   **Prioridad:** Debe ser uno de los valores permitidos (ej. `high`, `medium`, `low`).\n*   **Estado:** Al crear un ticket nuevo, usualmente el sistema lo asigna como `open` por defecto.\n*   **Tags:** Deben enviarse en el formato correcto (generalmente una lista de strings).\n\n### 4. Ejemplo de Estructura Correcta\nBasado en los datos de nuestro sistema (como el `TKT-001`), una estructura válida debería verse similar a esta:\n\n```json\n{\n  \"titulo\": \"Resumen del problema\",\n  \"descripcion\": \"Detalle completo del error o solicitud\",\n  \"prioridad\": \"high\",\n  \"tags\": [\"api\", \"soporte\"]\n}\n```\n\n### 5. Límites de Validación\n*   Si estás intentando asignar el ticket a un usuario, verifica que el ID del usuario sea válido.\n*   Si usas campos personalizados (disponibles en planes Pro+), asegúrate de que el mapeo de campos sea el correcto.\n\n**Sugerencia de diagnóstico:**\nSi el error persiste, intenta enviar un JSON mínimo (solo con título y descripción) para descartar problemas con campos opcionales o mal formateados. ¿Estás intentando incluir algún campo específico como asignación de usuario o tags?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé la documentación y parece que está bien.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has verificado que el JSON y los campos obligatorios están correctos pero sigues recibiendo un **400 Bad Request**, es posible que el error esté relacionado con algún detalle técnico específico de la configuración o del entorno.\n\nAquí tienes 3 puntos adicionales que podrías revisar según nuestra documentación técnica:\n\n1.  **Header de Autenticación:**\n    Asegúrate de que el token JWT no haya expirado. Si el token es inválido o ha caducado, la API podría rechazar la petición. Puedes verificar la expiración configurada en tu sistema.\n\n2.  **Configuración de CORS:**\n    Si estás realizando la petición desde un navegador o una aplicación web externa, verifica que el dominio esté incluido en la variable de entorno `ALLOWED_HOSTS`. Un error en la configuración CORS para requests *cross-origin* puede causar fallos en la recepción del JSON.\n\n3.  **Logs del Servidor (Si tienes acceso al backend):**\n    Para obtener el detalle exacto de por qué el servidor rechaza el JSON, revisa el archivo de logs:\n    *   Ruta: `/var/log/producto/error.log`\n    *   Si estás en un entorno de desarrollo, puedes activar temporalmente `DEBUG=True` en tus variables de entorno para ver el error detallado en la respuesta.\n\n**Como última prueba de descarte:**\nIntenta realizar la petición usando una herramienta de línea de comandos como `curl` para aislar el problema de tu código actual:\n\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer TU_TOKEN\" \\\n     -H \"Content-Type: application/json\" \\\n     -d '{\"titulo\": \"Prueba de conexión\", \"descripcion\": \"Validando error 400\"}'\n```\n\nSi con `curl` funciona, el problema podría estar en cómo tu aplicación está serializando el objeto JSON o en los headers que está enviando. ¿Estás utilizando alguna librería específica o lenguaje de programación para hacer la petición?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Uso el endpoint /v1/tickets.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El endpoint `/v1/tickets` es el correcto según nuestra documentación técnica. Si sigues recibiendo un **400 Bad Request** a pesar de que el JSON parece estar bien, el problema podría estar en un detalle de validación de datos que el sistema rechaza antes de procesar.\n\nPor favor, verifica estos 3 puntos específicos que suelen causar el error 400 en este endpoint:\n\n1.  **Tipos de Datos en los Campos:**\n    *   **Prioridad:** Asegúrate de que el valor sea exactamente uno de los permitidos: `high`, `medium` o `low`. (Por ejemplo, enviar \"Alta\" en lugar de \"high\" causará un error 400).\n    *   **Tags:** Deben enviarse como una lista (ejemplo: `[\"api\", \"error\"]`). Si envías un solo string sin los corchetes, la validación fallará.\n\n2.  **Campos de Usuario (Asignación):**\n    Si estás intentando asignar el ticket en el `POST` (como en el caso del `TKT-001` asignado a \"Ana García\"):\n    *   Verifica que el ID del usuario exista.\n    *   Asegúrate de tener los permisos necesarios (rol **Admin** o **Manager**) para asignar tickets a otros usuarios. Un usuario con rol **Agent** podría tener restricciones para auto-asignarse o asignar a terceros.\n\n3.  **Encabezados (Headers) Adicionales:**\n    Además del `Authorization`, el sistema requiere estrictamente:\n    *   `Content-Type: application/json`\n    *   Si usas la API desde un entorno web, verifica que no haya conflictos con la configuración **CORS** definida en la variable `ALLOWED_HOSTS`.\n\n**¿Podrías compartirme un ejemplo del JSON exacto que estás enviando (sin incluir tu token real)?** Así podré decirte exactamente qué campo está causando el conflicto de validación.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿podéis mirar si falta algún campo obligatorio que no esté en la guía?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Revisando detalladamente la **Documentación Técnica Completa** y la **Guía de Inicio Rápido**, no hay campos ocultos, pero hay tres puntos críticos de validación que el sistema requiere para que el `POST /v1/tickets` sea aceptado:\n\n### 1. Campos Mínimos Obligatorios\nPara que el sistema no devuelva un **400 Bad Request**, el JSON debe contener al menos:\n*   `titulo`: (String) Breve descripción del problema.\n*   `descripcion`: (String) Detalle extenso del ticket.\n\n### 2. Validación de Enumerados (Muy común en el error 400)\nSi estás enviando campos opcionales, el sistema es estricto con los valores permitidos:\n*   **Prioridad:** Debe ser exactamente `low`, `medium` o `high` (en minúsculas).\n*   **Estado:** Aunque por defecto es `open`, si envías uno manual debe ser `open`, `in_progress` o `resolved`.\n*   **Tags:** Debe ser un array de strings, por ejemplo: `[\"tag1\", \"tag2\"]`. Enviar un solo string (`\"tag1\"`) sin corchetes romperá la validación.\n\n### 3. Roles y Permisos (RBAC)\nSi tu JSON incluye una **asignación de usuario** (como `assignee`), verifica lo siguiente:\n*   Si tu rol es **Agent**, es posible que no tengas permisos para asignar tickets a otros (solo para gestionarlos).\n*   Si intentas asignar el ticket a un equipo (como \"Soporte\" o \"Ventas\"), asegúrate de que el equipo esté creado en el sistema.\n\n### 4. Configuración del Servidor (Si eres Admin)\nSi estás administrando la instancia, revisa las **Variables de Entorno**:\n*   Asegúrate de que la `DATABASE_URL` esté correctamente configurada. Si el sistema no puede escribir en la base de datos (PostgreSQL/MySQL) debido a un error de conexión, podría devolver un error de solicitud mal formada antes de intentar la persistencia.\n*   Verifica los logs en `/var/log/producto/error.log` para ver el mensaje exacto de la excepción de Python.\n\n**¿Estás intentando incluir algún campo personalizado (Custom Fields)?** Estos solo están disponibles en el **Plan Pro+** y requieren una configuración previa en el Panel de Control > Workflows. Si envías un campo que no ha sido definido, el sistema lanzará un error 400.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ahora parece que funciona, pero ¿cómo consulto el estado del ticket que acabo de crear?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Me alegra que hayas podido solucionar el problema con la creación del ticket.\n\nPara consultar el estado del ticket que acabas de crear, tienes dos opciones principales utilizando la API:\n\n### 1. Consultar un ticket específico (Recomendado)\nSi tienes el ID que te devolvió la API al crear el ticket (por ejemplo, `TKT-001`), utiliza el endpoint de detalle:\n*   **Método:** `GET`\n*   **URL:** `https://api.ejemplo.com/v1/tickets/{id}`\n*   **Header requerido:** `Authorization: Bearer <tu_token>`\n\nEste endpoint te devolverá toda la información, incluyendo el campo `estado` (que inicialmente debería ser `open`).\n\n### 2. Listar todos tus tickets con filtros\nSi no tienes el ID a mano, puedes listar los tickets y filtrar para encontrar el tuyo:\n*   **Método:** `GET`\n*   **URL:** `https://api.ejemplo.com/v1/tickets?sort_by=created_at&order=desc`\n*   **Filtros útiles:** Puedes añadir parámetros como `?status=open` o `?assignee=tu_usuario_id`.\n\n---\n\n### Estados posibles que podrías ver:\nDependiendo de en qué etapa de atención se encuentre el ticket, el campo `estado` mostrará uno de los siguientes valores definidos en el sistema:\n*   `open`: Recién creado y pendiente de atención.\n*   `in_progress`: Un agente (como Ana García o Carlos López) ya está trabajando en él.\n*   `resolved`: El problema ha sido solucionado (como el caso del `TKT-003`).\n\n### Información adicional:\nSi el ticket es crítico y necesitas seguimiento en tiempo real, recuerda que puedes configurar **Webhooks** (en `Panel > Integraciones > Webhooks`) para recibir una notificación automática cada vez que el evento `ticket.updated` ocurra.\n\n**¿Pudiste anotar el ID del ticket que generaste o necesitas ayuda para buscarlo en la lista general?**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T04:43:59.171260"
+}

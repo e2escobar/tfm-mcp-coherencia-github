@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0062",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar tema oscuro en interfaz",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico.\n\n¿En qué puedo ayudarte hoy? Si lo deseas, puedo asistirte con:\n*   Configuración inicial y onboarding.\n*   Información sobre el estado de tickets (como el TKT-001 o TKT-042).\n*   Dudas sobre la API e integraciones (Slack, Jira, GitHub).\n*   Solución de problemas técnicos o de rendimiento.\n\nQuedo atento a tu consulta.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "¿Me pueden decir cómo se cambia el color de la interfaz?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para cambiar el aspecto visual de la interfaz, puedes acceder a las opciones de **Personalización de Interfaz**. El sistema permite elegir entre diferentes temas y disposiciones según tu preferencia.\n\nSigue estos pasos:\n\n1.  Inicia sesión en tu cuenta.\n2.  Navega a la sección de **Configuración**.\n3.  Busca el apartado de **Interfaz** o **Temas**.\n4.  Allí podrás seleccionar entre las siguientes opciones de **Temas**:\n    *   **Claro**\n    *   **Oscuro**\n    *   **Alto contraste**\n\nAdemás de los colores, también puedes ajustar el **layout** (compacto, cómodo o espacioso) y el comportamiento del **panel lateral** (fijo, colapsable u oculto). Ten en cuenta que estas configuraciones pueden aplicarse tanto a nivel de usuario individual como para toda la organización.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que me arden los ojos con tanto blanco, quiero poner el tema oscuro.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, el modo oscuro es mucho más cómodo para trabajar durante periodos prolongados.\n\nPara activar el **Tema Oscuro** y reducir la fatiga visual, debes seguir estos pasos:\n\n1.  Inicia sesión en tu cuenta.\n2.  Dirígete a la sección de **Personalización de Interfaz** (dentro de Configuración).\n3.  En el apartado de **Temas**, selecciona la opción **Oscuro**.\n4.  Opcionalmente, puedes cambiar el **Layout** a \"Compacto\" o \"Cómodo\" para ajustar mejor la densidad de la información.\n\nSi además de esto sientes que el sistema carga lento o te causa fatiga por parpadeos, te recomiendo:\n*   Limpiar la caché en **Configuración > Sistema > Limpiar Caché**.\n*   Cerrar sesiones inactivas para mejorar el rendimiento.\n\n¿Necesitas ayuda con alguna otra configuración de tu perfil o seguridad?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en configuración y no me sale la opción.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no visualices la opción debido al **rol** asignado a tu usuario o a la ubicación específica en el menú.\n\nPara asegurarnos de que estás en el lugar correcto, verifica lo siguiente:\n\n1.  **Ubicación exacta:** La personalización de la interfaz se gestiona desde **Configuración > Personalización de Interfaz**. Asegúrate de no estar en \"Configuración General\", ya que allí solo verás idioma y zona horaria.\n2.  **Verificación de Rol:**\n    *   Si eres **Admin**, deberías tener acceso total a la configuración de la organización y de usuario.\n    *   Si eres **Agent** o **Viewer**, tus permisos podrían estar limitados. Sin embargo, la configuración de temas suele estar disponible por usuario en el apartado de **Perfil**.\n3.  **Pasos alternativos (Perfil Personal):**\n    *   Haz clic en tu nombre o foto de perfil.\n    *   Ve a **Perfil > Preferencias**.\n    *   Busca la sección de **Temas** y selecciona **Oscuro**.\n\nSi después de revisar tu perfil sigues sin ver la opción, es probable que tu organización tenga bloqueada la personalización por política global. En ese caso, deberías contactar con un **Admin** para que habilite los permisos de personalización de interfaz.\n\n¿Te gustaría que verifiquemos algún otro detalle técnico o el estado de algún ticket relacionado con tu cuenta?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy desde la computadora, no en el celular.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entendido, al estar en la computadora (versión de escritorio), la interfaz te permite una gestión más detallada del **layout**. \n\nSi sigues sin visualizar la opción de tema oscuro en el menú de configuración, te sugiero verificar estos puntos específicos para la versión de escritorio:\n\n1.  **Panel Lateral:** El panel lateral en la computadora puede estar en modo **fijo, colapsable u oculto**. Si está oculto, es posible que no veas el acceso directo a todas las secciones de configuración. Asegúrate de desplegarlo completamente.\n2.  **Ruta para Administradores:** Si tienes rol de **Admin**, la ruta exacta en el escritorio es: **Panel de Control > Configuración > Personalización de Interfaz**.\n3.  **Widgets Configurables:** En la versión de escritorio, puedes tener **widgets configurables**. Revisa si tienes un widget de \"Ajustes Rápidos\" en tu dashboard principal que te permita cambiar el tema (Claro/Oscuro) sin entrar a la configuración profunda.\n\n**Nota técnica:** Si el problema persiste y la pantalla se queda en blanco o no carga las opciones, podrías estar experimentando un problema de caché del navegador. Te recomiendo:\n*   Limpiar la caché del navegador.\n*   Verificar que no tengas un bloqueador de elementos que oculte menús flotantes.\n*   Si eres desarrollador, puedes verificar los logs en `/var/log/producto/network.log` para descartar errores de carga de la interfaz.\n\n¿Lograste encontrar el apartado de **Temas** siguiendo esta ruta en el Panel de Control?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me aparece ese botón que dices.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas el botón de **Personalización de Interfaz** en el menú lateral ni en el Panel de Control, es muy probable que se deba a una de estas dos situaciones basadas en nuestro sistema de permisos:\n\n1.  **Restricción por Rol de Usuario:**\n    Si tu usuario tiene un rol de **Agent** (Agente) o **Viewer** (Observador), es posible que no tengas permisos para modificar la configuración del sistema. Los permisos para \"configuración de sistema\" y \"personalización\" suelen estar reservados para los roles de **Admin** o **Manager**.\n\n2.  **Configuración de la Organización:**\n    En algunas organizaciones, el **Admin** bloquea la personalización para que todos los usuarios mantengan una interfaz corporativa uniforme.\n\n**¿Qué puedes intentar ahora mismo?**\n\n*   **Verifica tu Rol:** Ve a **Configuración > Usuarios** y busca tu nombre para ver qué rol tienes asignado (Admin, Manager, Agent o Viewer).\n*   **Acceso por Perfil Personal:** En lugar de buscar en la configuración global de la organización, intenta hacer clic directamente en tu nombre o foto de perfil (generalmente en la esquina superior o inferior del panel lateral) y busca **\"Mi Perfil\"** o **\"Preferencias\"**. A veces, el cambio de tema para un usuario individual se encuentra allí y no en el Panel de Control general.\n*   **Contacta a tu Administrador:** Si confirmas que no eres Admin, deberás solicitarle que cambie el tema a nivel de organización o que te otorgue permisos de personalización.\n\n¿Sabes qué rol tiene tu usuario actualmente? Si no lo sabes, puedo explicarte cómo verificarlo si tienes acceso a la lista de usuarios.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya lo vi, estaba dentro de Apariencia. Gracias.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Me alegra que hayas podido encontrarlo bajo el menú de **Apariencia**. A veces, dependiendo de la versión o la configuración del layout, los nombres de las secciones pueden variar ligeramente, pero el objetivo es el mismo.\n\nAhora que ya tienes activado el **tema oscuro**, tus ojos te lo agradecerán. \n\nSi necesitas configurar algo más para personalizar tu espacio de trabajo en la computadora, recuerda que también puedes:\n*   Ajustar el **layout** (compacto, cómodo o espacioso).\n*   Configurar el **panel lateral** como fijo, colapsable u oculto.\n*   Organizar tus **widgets configurables** en el dashboard.\n\n¿Hay algo más en lo que pueda ayudarte hoy? ¿Alguna duda con tus tickets o integraciones?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:05:57.126886"
+}

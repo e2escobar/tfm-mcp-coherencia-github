@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0145",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Timeout en API requests",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API. Para poder ayudarte de manera más precisa, ¿podrías indicarme qué error estás recibiendo o qué endpoint estás intentando utilizar?\n\nMientras tanto, aquí tienes algunos de los problemas más comunes y sus soluciones según nuestra documentación técnica:\n\n### 1. Errores de Autenticación (401 / 403)\n*   **Verifica tu Token:** Asegúrate de que estás enviando el header correcto: `Authorization: Bearer <tu_token>`.\n*   **Expiración:** Si usas JWT u OAuth 2.0, comprueba si el token ha expirado.\n*   **Permisos:** Algunos endpoints (como la gestión de usuarios) requieren permisos de administrador.\n\n### 2. Límite de Peticiones (Error 429)\n*   Si recibes un error **429 Too Many Requests**, has excedido el límite de tu plan:\n    *   **Gratis:** 100 req/hora.\n    *   **Básico:** 1,000 req/hora.\n    *   **Pro:** 10,000 req/hora.\n*   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 3. Error Interno (Error 500)\nSi recibes un error 500, te recomiendo:\n1.  Verificar si la base de datos está accesible.\n2.  Comprobar si hay espacio suficiente en disco.\n3.  Revisar los logs del servidor en `/var/log/producto/error.log`.\n\n### 4. Problemas de Conexión\n*   Asegúrate de que el firewall permite tráfico en los puertos **80** y **443**.\n*   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/v1/health`.\n\n**¿Te aparece algún código de error específico o un mensaje en el cuerpo de la respuesta?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está dando error de tiempo de espera todo el rato.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error de tiempo de espera (Timeout) suele indicar que la solicitud no pudo completarse en el tiempo permitido, ya sea por un problema de red o porque el servidor está tardando demasiado en procesar la petición.\n\nBasado en nuestra documentación técnica de **Troubleshooting**, te sugiero seguir estos pasos para identificar la causa:\n\n### 1. Diagnóstico de Red y Conectividad\nEs posible que la solicitud no esté llegando al servidor. Realiza estas comprobaciones:\n*   **Verifica el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos.\n*   **Prueba de Conexión:** Ejecuta el siguiente comando en tu terminal para ver el detalle de la conexión:\n    `curl -v https://api.ejemplo.com/health`\n*   **DNS:** Comprueba si el dominio resuelve correctamente usando `ping api.ejemplo.com`.\n*   **Proxy/VPN:** Si estás tras un proxy o VPN, intenta desactivarlos temporalmente para descartar bloqueos.\n\n### 2. Revisión del Servidor (Si tienes acceso)\nSi la red está bien, el servidor podría estar saturado o bloqueado:\n*   **Logs de Red:** Revisa `/var/log/producto/network.log` para ver si hay peticiones rechazadas.\n*   **Logs de Error:** Consulta `/var/log/producto/error.log` para buscar errores internos que ocurran justo antes del timeout.\n*   **Recursos:** Ejecuta `df -h` para verificar que haya espacio en disco y comprueba que la base de datos esté accesible.\n\n### 3. Configuración de la Petición\n*   **Aumenta el Timeout:** Si estás enviando una carga de datos muy pesada, intenta aumentar el tiempo de espera en tu cliente HTTP (ej. en Python `requests.get(url, timeout=30)`).\n*   **CORS:** Si el error ocurre desde un navegador, verifica que la configuración de CORS sea correcta.\n\n**¿Este error te ocurre con todos los endpoints o con uno en específico (ej. una búsqueda o reporte pesado)?** Si el problema persiste, puedo ayudarte a abrir un ticket de soporte.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No sé, simplemente no carga. Ayer funcionaba bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es que algo deje de funcionar de un día para otro sin cambios aparentes de tu lado. Según nuestra documentación técnica de **Troubleshooting** y las últimas **Actualizaciones**, aquí tienes los pasos específicos para diagnosticar por qué la API no está cargando hoy:\n\n### 1. Verifica la Versión de la API (Cambio Crítico)\nRecientemente hubo una actualización importante (**v3.0**). Si estás usando la **API v1**, esta ha sido **deprecada** y podría ser la razón del fallo.\n*   **Solución:** Asegúrate de estar apuntando a los endpoints de la **v2** o **v3**.\n*   **Nota:** La v3 ahora requiere **MFA (Autenticación de Múltiple Factor)** para ciertos accesos.\n\n### 2. Diagnóstico Rápido de Conexión\nEjecuta este comando en tu terminal para ver si el servidor responde o dónde se corta la comunicación:\n```bash\ncurl -v https://api.ejemplo.com/health\n```\n*   Si el comando se queda \"colgado\", el problema es de **red/firewall**.\n*   Si recibes un error **500**, el problema es interno del servidor.\n\n### 3. Revisión de Logs (Si tienes acceso al servidor)\nSi el problema es un timeout interno, los logs te dirán exactamente qué está fallando:\n*   **Errores de red:** Revisa `/var/log/producto/network.log`.\n*   **Errores de aplicación:** Revisa `/var/log/producto/error.log`.\n*   **Espacio en disco:** Ejecuta `df -h`. Si el disco está al 100%, la API dejará de responder.\n\n### 4. Posible Mantenimiento o Caída\nAunque no hay un reporte global en este momento, te sugiero:\n*   Verificar si tu **base de datos** está accesible y no ha alcanzado el límite de conexiones.\n*   Comprobar si hubo alguna actualización automática de **Python** (la v3.0 ahora requiere **Python 3.10+**).\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto para este caso?** Si no es así, puedo ayudarte a recopilar la información necesaria para escalar esto con el equipo de infraestructura.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando hacer un GET a /v1/orders y se queda colgado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por la información. El hecho de que el endpoint `GET /v1/orders` se quede colgado (timeout) cuando ayer funcionaba correctamente, sugiere un cambio reciente en el entorno o en la versión de la API.\n\nBasado en la documentación técnica de **Breaking Changes** y **API Endpoints**, aquí están las causas más probables y los pasos a seguir:\n\n### 1. Deprecación de la API v1\nNuestra documentación indica que con el lanzamiento de la **v3.0**, la **API v1 ha sido oficialmente deprecada** y se recomienda encarecidamente migrar a la **v2**. Es posible que se hayan aplicado restricciones de rendimiento o cambios en la infraestructura de la v1.\n*   **Acción:** Intenta realizar la misma petición cambiando la versión en la URL: `GET /v2/orders`.\n\n### 2. Requisitos de la Versión 3.0\nSi tu servidor o entorno se actualizó recientemente a la v3.0, ten en cuenta lo siguiente:\n*   **Python:** Ahora se requiere **Python 3.10+**.\n*   **MFA:** La autenticación ahora requiere **MFA (Multi-Factor Authentication)**. Si tu token no incluye la validación MFA, la petición podría quedar en espera o ser rechazada silenciosamente.\n\n### 3. Problemas de Infraestructura (Redis y Base de Datos)\nDesde la v2.0, el sistema utiliza una arquitectura de microservicios que **requiere Redis**.\n*   **Verificación:** Si gestionas el servidor, asegúrate de que el servicio de **Redis** esté corriendo.\n*   **Migraciones:** Si hubo una actualización a la v2.5 recientemente, es obligatorio ejecutar una **migración especial de la base de datos** debido a cambios en el schema. Sin esto, las consultas a tablas grandes (como órdenes) pueden bloquearse.\n\n### 4. Paginación y Carga de Datos\nSi tienes muchas órdenes, el endpoint podría estar intentando cargar demasiados datos a la vez.\n*   **Prueba esto:** Intenta limitar la respuesta usando parámetros de paginación para ver si responde:\n    `GET /v1/orders?page=1&per_page=10`\n\n**¿Has intentado probar con `/v2/orders` o recibes algún código de estado después de un tiempo largo (ej. 504 Gateway Timeout)?** Si prefieres, puedo abrir un ticket de soporte para que un ingeniero revise los logs de tu cuenta. Solo confírmame si deseas proceder con el ticket.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el cambio de versión no haya solucionado el problema. Dado que ayer funcionaba y hoy no, es muy probable que se deba a una actualización reciente en el servidor o a un bloqueo en la base de datos.\n\nBasado en nuestra documentación técnica de **Breaking Changes (v2.5 y v3.0)**, existen tres causas críticas que suelen provocar que el endpoint `/orders` se quede colgado:\n\n### 1. Migración de Base de Datos Pendiente (v2.5)\nSi tu sistema se actualizó recientemente a la versión 2.5, se introdujeron cambios en el schema de la tabla de órdenes. Si no se ejecutó la migración especial, las consultas a `/orders` pueden causar un **timeout** o un **bloqueo (lock)**.\n*   **Acción:** Ejecuta el comando de migración en tu servidor:\n    ```bash\n    producto migrate orders --special-v25\n    ```\n\n### 2. Dependencia de Redis (v2.0+)\nDesde la versión 2.0, la arquitectura de microservicios **requiere Redis** para gestionar la caché y las colas de las órdenes. Si Redis se detuvo o no está configurado, la petición se quedará esperando indefinidamente.\n*   **Acción:** Verifica que el servicio de Redis esté corriendo:\n    ```bash\n    systemctl status redis\n    ```\n\n### 3. Verificación del Estado de Salud (`/health`)\nPara descartar fallos en los servicios internos, por favor accede al endpoint de salud. Este te dirá exactamente qué componente (DB, Redis, API) está fallando:\n*   **URL:** `GET https://api.ejemplo.com/health`\n*   **Qué buscar:** Revisa si `database` o `redis` aparecen como `\"status\": \"unhealthy\"`.\n\n### 4. Revisión de Logs de Sincronización\nSi hay un conflicto de concurrencia o un bloqueo en las tablas, quedará registrado aquí:\n*   **Archivo:** `/var/log/producto/sync.log` o `/var/log/producto/error.log`\n\n**¿Tienes acceso a los logs del servidor para ver si aparece algún error de \"Database Lock\" o \"Connection Pool\"?**\n\nSi no tienes acceso al servidor o prefieres que lo revisemos nosotros, por favor facilítame tu **ID de cliente** o confirma si deseas que abra un **ticket de soporte técnico (TKT)** para escalar este caso de inmediato al equipo de infraestructura.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es urgente, mi sistema está parado por esto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia de la situación. Si tu sistema está detenido y el endpoint `/orders` se queda colgado en ambas versiones (v1 y v2), lo más probable es que haya un **bloqueo en la base de datos** o un **servicio dependiente caído** tras una actualización reciente.\n\nPara resolver esto de inmediato, por favor sigue estos pasos críticos en este orden:\n\n### 1. Ejecuta la Migración Especial (Causa más probable)\nSi tu entorno se actualizó recientemente a la **v2.5 o superior**, el endpoint de órdenes requiere una migración de base de datos específica que no se ejecuta de forma automática. Sin ella, las consultas a órdenes causan un timeout.\n*   **Comando:** `producto migrate orders --special-v25`\n*   **Efecto:** Esto desbloquea las tablas de órdenes y optimiza los índices para las nuevas versiones.\n\n### 2. Verifica el Estado de Redis\nDesde la **v2.0**, el sistema utiliza Redis para gestionar las peticiones de órdenes. Si Redis no está respondiendo, la API se quedará \"colgada\" esperando una respuesta del bus de datos.\n*   **Comando:** `systemctl status redis` (o verifica que tu instancia de Redis esté accesible).\n*   **Acción:** Si está detenido, reinícialo: `systemctl restart redis`.\n\n### 3. Consulta el Endpoint de Salud (`/health`)\nEste endpoint es independiente de las órdenes y te dirá exactamente qué componente está fallando.\n*   **Ejecuta:** `curl -I https://api.ejemplo.com/health`\n*   **Qué revisar:** Si recibes un error o si en el cuerpo del JSON ves `\"database\": \"unhealthy\"` o `\"redis\": \"unhealthy\"`.\n\n### 4. Revisa Bloqueos en Logs\nSi los pasos anteriores no funcionan, busca errores de \"Lock\" o \"Connection Pool\" en:\n*   `/var/log/producto/error.log`\n*   `/var/log/producto/sync.log`\n\n---\n\n**¿Deseas que abra un ticket de soporte de ALTA PRIORIDAD ahora mismo?**\nPara hacerlo, por favor facilítame:\n1.  Tu **ID de Cliente** o el correo asociado a la cuenta.\n2.  El resultado del comando `curl -v https://api.ejemplo.com/health`.\n\nCon esto, puedo escalar el caso directamente al equipo de infraestructura para que intervengan en tu instancia de inmediato. Cita la fuente: *Documentación Técnica - Breaking Changes v2.5/v3.0*.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Hay algún problema con sus servidores ahora mismo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "No hay reportes de caídas globales en nuestros servidores en este momento. Sin embargo, según nuestra documentación técnica de **Actualizaciones**, hay dos factores críticos que podrían estar causando este comportamiento si tu entorno se actualizó automáticamente entre ayer y hoy:\n\n### 1. Actualización en curso (Downtime de 5-10 min)\nCuando se aplica una nueva versión, el sistema puede experimentar un tiempo de inactividad de **5 a 10 minutos** mientras se completan las migraciones y el reinicio de servicios. Si el problema persiste por más tiempo, es probable que la actualización haya quedado incompleta.\n\n### 2. Cambios Críticos (Breaking Changes) Recientes\nSi tu sistema pasó a la **v3.0** o **v2.5** recientemente, el endpoint `/orders` fallará o se quedará colgado por las siguientes razones documentadas:\n*   **API v1 Deprecada:** La v1 ya no es compatible con la v3.0. Debes usar `/v2/orders`.\n*   **Migración de BD (v2.5):** Se requiere ejecutar una migración manual específica para la tabla de órdenes: `producto migrate orders --special-v25`. Sin esto, las consultas a órdenes causan un bloqueo (lock) y timeout.\n*   **Dependencia de Redis (v2.0+):** Si Redis no está activo, las peticiones a órdenes no se procesan.\n\n### ¿Cómo saber si es un problema de nuestros servidores o de tu instancia?\nPor favor, realiza esta prueba rápida:\n1.  Accede a: `GET https://api.ejemplo.com/health`\n2.  **Si el `/health` responde rápido** pero `/orders` no: El problema es un **bloqueo en tu base de datos** o falta de **Redis** (causado por la actualización v2.5).\n3.  **Si el `/health` NO responde:** Entonces sí podría haber un problema de conectividad o infraestructura.\n\n**Dado que tu sistema está parado, voy a proceder a abrir un ticket de soporte de ALTA PRIORIDAD (Nivel 1) ahora mismo.**\n\nPara que el equipo de infraestructura pueda intervenir de inmediato, por favor confírmame:\n1.  ¿Qué versión de Python estás usando? (La v3.0 requiere **Python 3.10+**).\n2.  ¿Tienes acceso para ejecutar el comando de migración `producto migrate orders --special-v25`?\n\n*Fuente: Documentación Técnica - Proceso de Actualización (update_proceso) y Breaking Changes (update_breaking_changes).*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:16:06.598687"
+}

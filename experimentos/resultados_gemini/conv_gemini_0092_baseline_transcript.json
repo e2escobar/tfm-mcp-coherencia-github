@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0092",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Manejo de errores en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que estás teniendo inconvenientes con la API. Para poder ayudarte mejor, ¿podrías indicarme qué tipo de problema estás experimentando?\n\nBasado en la documentación técnica, aquí tienes algunos puntos clave que podrían ser relevantes para tu caso:\n\n*   **Autenticación:** ¿Estás utilizando API Key (Bearer token), OAuth 2.0 o JWT tokens?\n*   **Límites (Rate Limiting):** Dependiendo de tu plan, los límites varían desde 100 req/hora (Gratis) hasta 10,000 req/hora (Premium). Si excedes el límite, recibirás un error **429**.\n*   **Conexión:** Si el error es de red, puedes verificar el estado con el comando: `curl -v https://api.ejemplo.com/health`.\n*   **Endpoints:** Recuerda que la URL base es `https://api.ejemplo.com/v1`.\n\nSi me proporcionas el código de error HTTP o el endpoint que estás intentando utilizar, podré darte una solución más específica.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error 403 todo el tiempo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error **403 (Forbidden)** generalmente indica que el servidor entiende tu solicitud, pero se niega a autorizarla. Basado en la documentación técnica, esto suele estar relacionado con un problema de permisos o de configuración de seguridad.\n\nPara solucionar este error, te recomiendo verificar los siguientes puntos:\n\n1.  **Permisos del Rol:** Verifica que el usuario o la API Key que estás utilizando tenga el rol adecuado.\n    *   **Admin:** Acceso completo.\n    *   **Manager/Agent:** Tienen restricciones en la configuración del sistema.\n    *   **Viewer:** Solo lectura (dará 403 si intentas un POST, PATCH o DELETE).\n    *   *Nota:* La mayoría de las operaciones en `/users` requieren permisos de administrador.\n\n2.  **Autenticación API:**\n    *   Asegúrate de que el header de autorización esté correctamente formateado: `Authorization: Bearer <tu_token>`.\n    *   Si usas **JWT**, verifica que el token no haya expirado.\n    *   Si estás realizando una petición desde un navegador, comprueba la configuración de **CORS** para solicitudes *cross-origin*.\n\n3.  **Métodos de Autenticación:** Confirma que estás usando uno de los tres métodos soportados:\n    *   API Key.\n    *   OAuth 2.0 (authorization_code o client_credentials).\n    *   JWT tokens.\n\n4.  **IPs o Dominios:** Revisa la variable de entorno `ALLOWED_HOSTS` en la configuración del servidor para asegurar que el dominio desde el que haces la petición está permitido.\n\n¿En qué endpoint específico estás recibiendo este error? (Por ejemplo: `/tickets`, `/users`, `/webhooks`). Esto me ayudaría a ser más preciso.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé la API key y parece estar bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si la API Key está correctamente configurada en el header (`Authorization: Bearer <token>`), el error **403** persistente suele indicar un problema de **Nivel de Acceso** o de **Configuración de Red/Servidor**.\n\nBasado en la documentación técnica, te sugiero revisar estos tres puntos específicos:\n\n1.  **Restricciones de Rol (RBAC):**\n    *   Verifica qué rol tiene asignado el usuario dueño de esa API Key. Si estás intentando acceder a endpoints de `/users` o realizar cambios en la configuración del sistema, necesitas un rol de **Admin**.\n    *   Si el rol es **Viewer**, cualquier intento de creación (`POST`) o modificación (`PATCH/DELETE`) devolverá un 403.\n\n2.  **Configuración de Seguridad y Dominios:**\n    *   Revisa la variable de entorno **`ALLOWED_HOSTS`**. Si el dominio desde el que realizas la petición no está en esta lista, la solicitud será rechazada por seguridad.\n    *   Si estás desarrollando una integración web, verifica la configuración de **CORS** para permitir peticiones *cross-origin*.\n\n3.  **Diagnóstico con logs:**\n    *   Si tienes acceso al servidor, revisa el log de errores en `/var/log/producto/error.log`.\n    *   Si es un problema de red o certificado, el comando `curl -v https://api.ejemplo.com/v1/tickets` te dará detalles sobre si la conexión se corta antes de llegar a la aplicación.\n\n**¿Qué endpoint estás intentando consultar?** (Por ejemplo, si es `GET /users`, recuerda que requiere permisos de administrador para la mayoría de las operaciones).",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el endpoint de /v1/orders y me rebota el token de portador.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Revisando la **DOCUMENTACIÓN TÉCNICA COMPLETA** disponible, identifico dos puntos críticos que podrían estar causando el error 403 al intentar acceder a `/v1/orders`:\n\n1.  **Endpoint no documentado:** En el contexto estático proporcionado, los endpoints oficiales de la API v1 son:\n    *   `GET /tickets`, `POST /tickets`, `PATCH /tickets/{id}`, etc.\n    *   `GET /users`, `POST /users`, `GET /users/me`, etc.\n    *   `POST /webhooks`\n    **No existe información sobre un endpoint `/v1/orders`** en la documentación actual. Si este endpoint es parte de una funcionalidad nueva o externa, no tengo registro de sus requisitos de acceso.\n\n2.  **Versión de la API (Breaking Changes):** \n    Según la sección de **ACTUALIZACIONES Y MIGRACIONES**, hubo un cambio importante en la versión **v3.0**:\n    *   **La API v1 está deprecada.** Se recomienda usar la **v2**.\n    *   Si tu sistema se actualizó a la v3.0, es posible que las peticiones a `/v1/` estén siendo rechazadas o requieran una configuración de compatibilidad específica que no está detallada.\n\n**Acciones recomendadas:**\n*   **Verifica el Endpoint:** Confirma si el recurso es `/tickets` en lugar de `/orders`, ya que `/tickets` es el recurso principal documentado.\n*   **Prueba un Endpoint de Diagnóstico:** Intenta realizar un `GET` a `https://api.ejemplo.com/v1/users/me` con el mismo token. Si este funciona, el problema es específicamente los permisos sobre el recurso de \"orders\".\n*   **Revisa el Plan:** Si `/orders` fuera un recurso premium, recuerda que el **Plan Básico** tiene limitaciones de acceso comparado con el **Plan Pro** o **Enterprise**.\n\nSi confirmas que el endpoint es correcto y no es un error de escritura, lamentablemente no cuento con la documentación técnica de `/orders` en mi base de datos actual para darte los requisitos exactos de ese recurso.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es que esto funcionaba ayer, ¿cambiaron algo en producción sin avisar?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Basado en la **DOCUMENTACIÓN TÉCNICA COMPLETA**, hay varios cambios recientes y configuraciones de producción que podrían explicar por qué algo que funcionaba ayer hoy devuelve un error 403:\n\n1.  **Actualización de Versión (v3.0):**\n    Si el sistema se actualizó recientemente a la **v3.0**, existen dos cambios críticos que \"rompen\" la compatibilidad:\n    *   **API v1 Deprecada:** La documentación indica explícitamente que en la v3.0 la **API v1 está deprecada** y se debe usar la **v2**. Si tu integración apunta a `/v1/`, esto podría ser la causa del rechazo.\n    *   **MFA Requerido:** La v3.0 ahora requiere **autenticación de dos factores (MFA)** para la autenticación, lo cual podría estar invalidando tokens que no cumplan con este requisito de seguridad.\n\n2.  **Expiración de Tokens JWT:**\n    Si utilizas **JWT tokens**, estos tienen una **expiración configurable**. Si el token expiró ayer, las peticiones de hoy serán rechazadas. Deberías intentar renovar el token.\n\n3.  **Configuración de Producción (Security):**\n    En el entorno de producción, el sistema tiene configuraciones estrictas:\n    *   **HTTPS Obligatorio:** Si ayer hacías peticiones por HTTP y hoy el servidor forzó HTTPS, podrías recibir errores de seguridad.\n    *   **ALLOWED_HOSTS:** Si hubo un cambio en los dominios permitidos o en tu IP de origen, el servidor bloqueará la petición.\n\n4.  **Límites de Rate Limiting:**\n    Si excediste tu cuota (ej. 1000 req/hora en Tier Básico), el sistema empezará a rechazar peticiones. Revisa los headers de respuesta:\n    *   `X-RateLimit-Remaining`\n    *   `X-RateLimit-Reset`\n\n**Recomendación inmediata:**\nTe sugiero intentar una petición al endpoint de usuario actual: `GET /v1/users/me`. \n*   Si este **funciona**, el problema es específico del recurso `/orders` (que no figura en mi documentación técnica actual).\n*   Si este **falla con 403**, es muy probable que tu token haya expirado o que la actualización a la **v3.0** haya invalidado el acceso vía API v1.\n\n¿Podrías confirmar si tu organización ha migrado recientemente a la versión 3.0?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que el error persiste y has confirmado que la API Key parece estar bien, pero el acceso sigue siendo denegado (403), basándome en la **DOCUMENTACIÓN TÉCNICA COMPLETA**, estas son las causas finales que debemos descartar:\n\n1.  **Incompatibilidad de Versión (v3.0):**\n    Si tu sistema se actualizó recientemente, la documentación indica que en la **v3.0 la API v1 está deprecada**. Si estás llamando a `/v1/orders`, el servidor podría estar rechazando la petición por ser una versión antigua. Te sugiero intentar cambiar el prefijo de la URL a `/v2/` si tu entorno ya fue migrado.\n\n2.  **Permisos de Rol (RBAC):**\n    El error 403 es específico de **autorización**. Por favor, verifica en el Panel de Control:\n    *   Navega a **Panel de Control > Usuarios**.\n    *   Asegúrate de que tu usuario no haya sido cambiado al rol **Viewer** (Solo lectura), ya que este rol no tiene permisos para realizar acciones de escritura o acceder a ciertos módulos.\n    *   Si el recurso `/orders` es parte de un equipo específico, verifica que tu usuario esté asignado a ese **Equipo** (Soporte, Ventas, Técnico).\n\n3.  **Bloqueo por Seguridad (2FA):**\n    En la versión 3.0, la **autenticación ahora requiere MFA (2FA)**. Si tu API Key está vinculada a una cuenta que no tiene activado el Segundo Factor de Autenticación, el sistema podría estar bloqueando las peticiones por política de seguridad.\n\n4.  **Configuración de Producción (ALLOWED_HOSTS):**\n    Si estás realizando las peticiones desde un nuevo servidor o una nueva IP, verifica la variable de entorno `ALLOWED_HOSTS`. Si tu IP no está en la lista blanca de dominios permitidos, el servidor de producción rechazará la conexión.\n\n**Prueba de diagnóstico final:**\nEjecuta el siguiente comando para descartar problemas de red o certificados:\n`curl -v https://api.ejemplo.com/v1/users/me -H \"Authorization: Bearer <tu_token>\"`\n\n*   Si este comando **también devuelve 403**, el problema es definitivamente tu **Token/Rol** o la **Deprecación de la v1**.\n*   Si este comando **funciona**, el problema es específico del recurso `/orders`, el cual no está detallado en mi documentación técnica actual y podría requerir permisos especiales de **Plan Enterprise**.\n\nSi nada de esto funciona, te recomiendo contactar al administrador para revisar los logs en `/var/log/producto/error.log`, donde aparecerá la razón exacta del rechazo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Necesito que alguien lo mire ya, estamos perdiendo ventas.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia de la situación, especialmente tratándose de un problema que afecta a las ventas. Basado en el **Sistema de Soporte y Horarios** documentado, aquí tienes las opciones para escalar este problema de inmediato según tu plan:\n\n1.  **Si tienes el Plan Enterprise:**\n    *   Tienes acceso a una **línea telefónica dedicada 24/7** y un **canal de Slack privado** para emergencias críticas.\n    *   El tiempo de respuesta garantizado para casos críticos es de **1 hora**.\n    *   Te sugiero contactar directamente por esos canales para que un ingeniero revise los logs de producción en tiempo real.\n\n2.  **Si tienes el Plan Pro:**\n    *   El horario de atención es de **Lunes a Viernes, 8:00-20:00 GMT**.\n    *   Puedes usar el **Chat en vivo** para una respuesta rápida (tiempo estimado de 4h).\n\n3.  **Si tienes el Plan Básico:**\n    *   El soporte es vía email/tickets con un tiempo de respuesta de **24h** (L-V 9:00-18:00 GMT).\n\n**Acciones técnicas que un Administrador puede realizar \"YA\" para intentar mitigar el error 403:**\n\n*   **Revisar Logs de Error:** Pide a tu equipo técnico que revise `/var/log/producto/error.log`. Allí aparecerá la razón exacta del \"Forbidden\" (ej. \"Token expired\", \"Insufficient permissions\" o \"IP not allowed\").\n*   **Verificar Versión:** Si actualizaron a la **v3.0** ayer, la API v1 está deprecada. Intenten cambiar la URL de la petición a `/v2/orders` para ver si el error persiste.\n*   **Limpiar Caché:** Ejecuten el comando `cache-clear` o desde **Configuración > Sistema > Limpiar Caché** para descartar que sea un problema de sesiones antiguas o permisos cacheados.\n*   **Variables de Entorno:** Asegúrense de que `ALLOWED_HOSTS` incluya el dominio o IP desde donde se están procesando las ventas.\n\nSi no tienes acceso a estos canales de soporte directo, por favor indícame tu número de ticket o el nombre de tu organización para intentar localizar más información en los datos de ejemplo (aunque actualmente solo tengo registro de los tickets **TKT-001, TKT-002, TKT-003, TKT-015 y TKT-042**).",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:40:09.307034"
+}

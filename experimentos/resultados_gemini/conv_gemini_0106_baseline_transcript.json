@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0106",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar integración con Slack",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Quiero conectar mi cuenta con Slack.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Con gusto te ayudo a configurar la integración con Slack.\n\nPara conectar tu cuenta, debes seguir estos pasos:\n\n1.  **Crear la App en Slack:** Ve al sitio [api.slack.com](https://api.slack.com) y crea una nueva aplicación para tu espacio de trabajo.\n2.  **Obtener el Token:** Una vez creada, obtén el **OAuth token** de la aplicación.\n3.  **Configurar en el Panel:** Inicia sesión en nuestra plataforma y navega a **Panel > Integraciones > Slack**.\n4.  **Vincular:** Ingresa el token obtenido y selecciona los canales donde deseas recibir las notificaciones.\n\n**¿Qué podrás hacer con esta integración?**\n*   **Recibir notificaciones automáticas:** Por nuevos tickets, actualizaciones o menciones.\n*   **Usar comandos de Slack:** Puedes interactuar directamente desde Slack usando:\n    *   `/ticket` (para crear o ver tickets)\n    *   `/status` (para revisar estados)\n    *   `/assign` (para asignar tareas)\n\nSi necesitas ayuda con algún paso específico del proceso, no dudes en decirme.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo empiezo el proceso?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para comenzar el proceso, depende de si te refieres a la integración específica de Slack o a tu configuración inicial en nuestra plataforma. Aquí tienes los primeros pasos para ambos casos:\n\n### 1. Si quieres empezar con la integración de Slack:\nEl primer paso técnico es fuera de nuestra plataforma:\n1.  Ingresa a **[api.slack.com](https://api.slack.com)**.\n2.  Haz clic en **\"Create an App\"** (Crear una aplicación).\n3.  Una vez creada, busca la sección de credenciales para obtener tu **OAuth token**. Este token es el que necesitarás pegar más adelante en nuestro Panel de Control (Panel > Integraciones > Slack).\n\n### 2. Si aún no has configurado tu cuenta principal (Onboarding):\nSi eres un usuario nuevo, lo ideal es seguir la **Guía de Inicio Rápido**:\n1.  **Registra tu organización:** Ve a [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n2.  **Verifica tu email:** Recibirás un enlace que expira en 24 horas.\n3.  **Completa la información básica:** Configura el nombre de tu organización, idioma y zona horaria en **Panel de Control > Configuración > General**.\n\n**Recomendación:**\nPara que la integración con Slack funcione correctamente, te sugiero tener al menos un equipo creado en nuestra plataforma, ya que así podrás mapear mejor las notificaciones de los tickets a los canales de Slack.\n\n¿En cuál de estos dos puntos te encuentras actualmente?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No me aparece el botón de 'Autorizar' que mencionas.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, lamento la confusión. Si no visualizas el botón o la opción para avanzar en la integración dentro de nuestro panel, puede deberse a una de las siguientes razones según nuestra documentación técnica:\n\n1.  **Permisos de Usuario (Rol):**\n    Para gestionar integraciones y webhooks, es obligatorio tener el rol de **Admin (Administrador)**. \n    *   Si tu rol es **Manager**, **Agent** o **Viewer**, no tendrás acceso a la configuración global ni a la sección de integraciones. \n    *   *Solución:* Contacta al administrador de tu organización para que verifique tu nivel de acceso en **Configuración > Usuarios**.\n\n2.  **Diferencia entre Integraciones:**\n    Es importante notar que el paso de \"Autorizar\" es específico para la integración con **GitHub**. Para **Slack**, el proceso es distinto:\n    *   No hay un botón de \"Autorizar\" directo inicialmente; lo que necesitas es generar un **OAuth token** en el portal de desarrolladores de Slack ([api.slack.com](https://api.slack.com)).\n    *   Una vez que tengas ese token, debes pegarlo en el campo correspondiente en **Panel > Integraciones > Slack**.\n\n3.  **Ubicación en el Panel:**\n    Asegúrate de estar en la ruta correcta: **Panel de Control > Integraciones > Slack**. Si la pestaña de \"Integraciones\" no te aparece en el menú lateral, confirma nuevamente tu rol de Administrador.\n\n**¿Podrías confirmarme si tienes permisos de Administrador o si estás intentando realizar la configuración desde el portal de Slack?** Así podré guiarte con mayor precisión.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no carga la página de permisos.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si la página de permisos o integraciones no carga correctamente, es probable que estemos ante un problema técnico de conectividad o de recursos del sistema.\n\nTe sugiero seguir estos pasos de diagnóstico y solución basados en nuestra documentación técnica:\n\n### 1. Acciones inmediatas (Navegador)\n*   **Limpiar Caché:** Ve a **Configuración > Sistema > Limpiar Caché** (si logras acceder a esa sección) o limpia las cookies y la caché de tu navegador.\n*   **Sesiones:** Cierra sesiones inactivas y vuelve a iniciar sesión.\n*   **Modo Incógnito:** Intenta acceder desde una ventana de incógnito para descartar conflictos con extensiones del navegador.\n\n### 2. Verificación de Red y Conexión\nSi la página se queda en blanco o da error de carga:\n*   **Firewall/Proxy:** Verifica que los puertos **80, 443 y 8000** estén abiertos en tu red.\n*   **VPN:** Si estás usando una VPN, intenta desactivarla temporalmente.\n*   **Comando de diagnóstico:** Si tienes acceso a una terminal, ejecuta:\n    `curl -v https://api.ejemplo.com/health`\n    Esto confirmará si el servicio está respondiendo correctamente.\n\n### 3. Verificación del Servidor (Si eres el administrador del sistema)\nSi el problema persiste, podría ser un error interno (HTTP 500) o falta de recursos:\n*   **Revisar Logs:** Consulta el archivo de errores en `/var/log/producto/error.log` para ver si hay un fallo específico al cargar el módulo de integraciones.\n*   **Espacio en Disco:** Ejecuta el comando `df -h` para asegurar que el servidor no se haya quedado sin espacio.\n*   **Memoria:** Si el sistema está lento o no carga módulos pesados, considera incrementar la memoria asignada (mínimo recomendado 8GB para un rendimiento óptimo).\n\n### 4. Confirmación de Rol\nRecuerda que solo el rol de **Admin** tiene permiso para cargar y modificar la sección de **Integraciones**. Si tu usuario fue creado recientemente, asegúrate de que se le haya asignado el rol correcto en el sistema RBAC (Role-Based Access Control).\n\n**¿Te aparece algún código de error específico (como un Error 500 o 403) o la pantalla se queda totalmente en blanco?** Esto me ayudaría a darte una solución más exacta.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Es obligatorio ser administrador del espacio de trabajo para esto?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "**Sí, es obligatorio tener el rol de Administrador (Admin)** para realizar la integración con Slack.\n\nDe acuerdo con nuestro **Sistema de Permisos y Roles (RBAC)**, las facultades están distribuidas de la siguiente manera:\n\n*   **Admin (Administrador):** Es el único rol con **acceso completo a la configuración**, lo que incluye la gestión de **Integraciones y Webhooks**. Solo un Admin puede entrar a la ruta `Panel > Integraciones > Slack` para vincular el token.\n*   **Manager (Gerente):** Puede gestionar equipos y ver reportes, pero **no puede modificar la configuración global** ni añadir integraciones.\n*   **Agent (Agente) y Viewer (Observador):** No tienen acceso a ningún apartado de configuración del sistema.\n\n### ¿Qué puedes hacer si no eres Administrador?\n1.  **Solicitar el cambio de rol:** Pide a la persona que creó la organización que vaya a **Configuración > Usuarios** y actualice tu perfil al rol de **Admin**.\n2.  **Pedir al Administrador que realice la vinculación:** Un Admin puede realizar los pasos técnicos (pegar el OAuth token de Slack) y, una vez configurado, los Agentes y Managers podrán recibir las notificaciones y usar los comandos de Slack (`/ticket`, `/status`, etc.) sin necesidad de ser administradores.\n\n**Nota adicional:** Si te refieres a ser administrador dentro de **Slack**, también es probable que necesites permisos en esa plataforma para crear la App en `api.slack.com` y generar el token, dependiendo de las políticas de seguridad de tu empresa en Slack.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ok, ya me dieron los permisos. ¿Ahora qué?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que ya tienes los permisos de **Admin**, ya deberías poder ver todas las opciones de configuración.\n\nAquí tienes los pasos definitivos para completar la integración con Slack:\n\n1.  **En el portal de Slack (api.slack.com):**\n    *   Crea tu aplicación si aún no lo has hecho.\n    *   En la sección de **OAuth & Permissions**, copia el **OAuth Token** (suele empezar con `xoxb-` o `xoxp-`).\n\n2.  **En nuestra plataforma:**\n    *   Navega a **Panel de Control > Integraciones > Slack**.\n    *   Pega el **OAuth Token** en el campo correspondiente.\n    *   Haz clic en **Guardar/Conectar**.\n\n3.  **Configuración de Notificaciones:**\n    *   Una vez conectado, selecciona los **canales** de Slack donde quieres que lleguen las alertas.\n    *   Elige qué **eventos** quieres notificar (por ejemplo: `nuevo ticket`, `actualizaciones` o `menciones`).\n\n4.  **Prueba de funcionamiento:**\n    *   Ve a cualquier canal de Slack que hayas vinculado y escribe el comando `/status` para verificar que la aplicación responde.\n    *   También puedes crear un ticket de prueba para confirmar que la notificación llega al canal seleccionado.\n\n**¿Qué puedes hacer ahora que eres Admin?**\nAdemás de la integración, te recomiendo revisar en **Configuración > General** que la **zona horaria** y el **idioma** de la organización sean los correctos, para que las notificaciones de Slack muestren las horas exactas de los tickets.\n\n¿Lograste ver la pestaña de **Integraciones** ahora que tienes los permisos?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de 'token inválido' al final.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "El error de **\"token inválido\"** suele ocurrir por pequeños detalles en la configuración entre Slack y nuestra plataforma. Aquí tienes los puntos clave para solucionar este problema:\n\n1.  **Verifica el tipo de Token:**\n    *   Asegúrate de estar copiando el **Bot User OAuth Token** (que generalmente comienza con `xoxb-`). Este es el token estándar para integraciones de aplicaciones.\n    *   Lo encuentras en el panel de tu App en Slack ([api.slack.com](https://api.slack.com)) bajo la sección **\"OAuth & Permissions\"**.\n\n2.  **Revisa espacios en blanco:**\n    *   Al copiar y pegar el token en **Panel > Integraciones > Slack**, asegúrate de que no se haya incluido un espacio en blanco al principio o al final de la cadena de texto.\n\n3.  **Permisos (Scopes) en Slack:**\n    *   Para que el token sea válido, la App de Slack debe tener permisos mínimos asignados (Scopes). Asegúrate de haber agregado permisos como `chat:write`, `commands` y `incoming-webhook` en la sección de **Scopes** antes de instalar la app en tu espacio de trabajo de Slack.\n    *   **Importante:** Si agregaste permisos después de generar el token, debes hacer clic en **\"Reinstall to Workspace\"** en Slack para que el token se actualice con los nuevos permisos.\n\n4.  **Limpieza de Sesión:**\n    *   Según nuestra guía de solución de problemas de autenticación, intenta **limpiar las cookies y la caché de tu navegador**, o realiza el proceso en una ventana de incógnito para asegurar que no haya datos antiguos interfiriendo.\n\n5.  **Prueba de Conexión:**\n    *   Si el error persiste, puedes intentar regenerar el token en el portal de Slack (botón **\"Regenerate Token\"**) y volver a intentarlo en nuestro panel.\n\n**¿Ya habías instalado la App en tu espacio de trabajo de Slack (botón \"Install to Workspace\") antes de copiar el token?** Si no se instala primero, el token no se activa correctamente.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Sigue fallando, ¿puedes revisarlo?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Como asistente virtual, **no tengo acceso directo a tu cuenta, servidores o tokens** para realizar una revisión técnica en tiempo real. Mi capacidad se limita a proporcionarte información basada en la documentación técnica disponible.\n\nSi el error de \"token inválido\" persiste después de verificar que el token es el correcto (`xoxb-`) y que la App está instalada en Slack, te sugiero realizar estas comprobaciones avanzadas que figuran en nuestro manual de soporte:\n\n### 1. Revisa los Logs del Sistema\nPara saber exactamente por qué el sistema rechaza el token, debes consultar los registros internos de tu servidor. Busca errores específicos en estas rutas:\n*   **Errores generales:** `/var/log/producto/error.log`\n*   **Errores de red/comunicación:** `/var/log/producto/network.log`\n\n### 2. Verificación de Conectividad y SSL\nSlack requiere una conexión segura y estable. Verifica lo siguiente:\n*   **Salida a Internet:** Asegúrate de que tu servidor puede comunicarse con Slack ejecutando:\n    `curl -v https://api.slack.com`\n*   **Certificado SSL:** Si tu instancia utiliza HTTPS, verifica que el certificado no esté expirado, ya que esto invalidaría el intercambio de tokens.\n*   **Firewall:** Confirma que los puertos **80, 443 y 8000** están abiertos.\n\n### 3. Reinstalación Limpia en Slack\nA veces el token queda \"huérfano\" si hubo un error durante la instalación inicial:\n1.  En el panel de Slack ([api.slack.com](https://api.slack.com)), ve a **\"Settings > Install App\"**.\n2.  Haz clic en **\"Uninstall App\"**.\n3.  Vuelve a hacer clic en **\"Install to Workspace\"**.\n4.  Copia el **nuevo token** generado y pégalo en nuestro panel.\n\n### 4. Contacto con Soporte Humano\nSi después de revisar los logs el problema continúa, te recomiendo contactar con nuestro equipo técnico según tu plan de suscripción:\n\n*   **Plan Básico:** Envía un ticket de soporte (atención Lunes-Viernes 9:00-18:00 GMT). Tiempo de respuesta: 24h.\n*   **Plan Pro:** Usa el chat en vivo en el panel (atención Lunes-Viernes 8:00-20:00 GMT). Tiempo de respuesta: 4h.\n*   **Plan Enterprise:** Tienes soporte 24/7 disponible. Puedes usar la línea telefónica dedicada o el canal de Slack privado que se te asignó al contratar.\n\n**¿Tienes acceso a los archivos de logs para decirme si aparece algún código de error específico (como un Error 401 o 403)?** Con esa información podría darte un diagnóstico más preciso.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:01:05.839405"
+}

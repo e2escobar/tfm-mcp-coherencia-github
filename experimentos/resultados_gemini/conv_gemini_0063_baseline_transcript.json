@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0063",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Entender estructura de permisos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, acabo de entrar y no entiendo nada de los permisos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! No te preocupes, el sistema de permisos está diseñado para organizar a tu equipo de forma eficiente mediante roles predefinidos (RBAC).\n\nAquí tienes un resumen de los niveles de acceso disponibles para que puedas configurar a tu equipo:\n\n### Roles Predefinidos\n*   **Admin (Administrador):** Tiene acceso total a la configuración del sistema, gestión de usuarios, facturación, planes, integraciones y webhooks.\n*   **Manager (Gerente):** Se encarga de la gestión de equipos y asignaciones. Puede ver reportes y analíticas y configurar workflows, pero no puede modificar la configuración global.\n*   **Agent (Agente):** Es el rol operativo. Puede gestionar, comentar y actualizar los tickets que tiene asignados y ver los de su equipo, pero no tiene acceso a la configuración.\n*   **Viewer (Observador):** Solo tiene acceso de lectura. Puede ver tickets y reportes básicos, pero no puede realizar modificaciones. Es ideal para partes interesadas (stakeholders).\n\n### Gestión por Equipos\nAdemás de los roles, puedes agrupar a los usuarios en **Equipos** (por ejemplo: Soporte, Ventas, Técnico). Esto permite:\n*   Asignación automática de tickets.\n*   Distribución de carga de trabajo (Round-robin).\n*   Obtener métricas específicas por departamento.\n\n### ¿Cómo configurarlos?\nSi eres **Administrador**, puedes gestionar esto desde:\n1.  **Panel de Control > Configuración > Usuarios** (para invitar y asignar roles).\n2.  Si tienes el **Plan Pro o superior**, puedes incluso crear **Permisos Personalizados** para tener un control granular por módulo.\n\n¿Te gustaría que te ayude a asignar un rol específico a alguien o necesitas saber cómo crear tu primer equipo?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me deja ver los proyectos de mi equipo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver esto, es importante identificar qué rol tienes asignado actualmente en el sistema, ya que el acceso a los proyectos y tickets depende directamente de los permisos de tu usuario.\n\nBasado en la documentación técnica, aquí hay algunas razones por las cuales podrías no estar viendo los proyectos de tu equipo y cómo solucionarlo:\n\n### 1. Verifica tu Rol de Usuario\n*   **Si eres Agent:** Solo puedes ver los tickets asignados a ti o los tickets que pertenecen específicamente a tu **Equipo**. Si no has sido añadido al equipo correspondiente, no verás su actividad.\n*   **Si eres Viewer:** Tienes acceso de solo lectura a los reportes y tickets, pero podrías tener restricciones según la configuración de la organización.\n*   **Si eres Manager o Admin:** Deberías tener visibilidad. Si no es así, es posible que haya un error de configuración en los permisos granulares (disponible en planes Pro+).\n\n### 2. Pasos de Diagnóstico (Troubleshooting)\nSi confirmas que deberías tener acceso, intenta lo siguiente:\n1.  **Verifica tu pertenencia al equipo:** Pide a un **Admin** que revise en *Panel de Control > Configuración > Usuarios* si estás correctamente asignado al equipo (ej. Soporte, Técnico).\n2.  **Limpia la Caché:** A veces la interfaz no se actualiza inmediatamente. Ve a **Configuración > Sistema > Limpiar Caché** (o usa el botón en el Panel de Métricas).\n3.  **Revisa los Filtros:** Asegúrate de que no tienes filtros activos en la lista de tickets (como rango de fechas, status o prioridad) que estén ocultando la información.\n4.  **Sesión:** Intenta cerrar sesión y volver a entrar para refrescar tus permisos de **RBAC (Role-Based Control Access)**.\n\n### 3. Posibles Errores de Conexión o Sincronización\nSi el problema persiste, podría ser un fallo de sincronización:\n*   **Causas:** Conflictos de concurrencia o caché desactualizado.\n*   **Log de referencia:** Si tienes acceso al servidor, el archivo `/var/log/producto/sync.log` puede dar más detalles.\n\n**¿Sabes qué rol tienes asignado o eres el administrador de la cuenta?** Si eres admin, puedo indicarte cómo revisar la configuración de visibilidad del equipo.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me dice que 'no tengo nivel de acceso suficiente' pero soy nuevo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es normal que te aparezca ese mensaje si acabas de entrar, ya que por defecto el sistema asigna roles con permisos limitados para mantener la seguridad.\n\nComo eres **nuevo**, lo más probable es que se te haya asignado el rol de **Viewer (Observador)** o **Agent (Agente)**, los cuales tienen restricciones importantes:\n\n*   **Viewer:** No puede modificar nada, solo leer tickets y reportes básicos.\n*   **Agent:** Solo puede ver y editar tickets que tiene **asignados directamente** o que pertenecen a su equipo específico. Si aún no te han asignado a un equipo o no tienes tickets a tu nombre, verás la plataforma vacía o con errores de acceso.\n\n### Cómo solucionarlo (Pasos para tu Administrador)\nDebes contactar a la persona que creó la cuenta (el **Admin**) para que realice lo siguiente:\n\n1.  **Subir tu nivel de acceso:**\n    *   Ir a **Panel de Control > Configuración > Usuarios**.\n    *   Seleccionar tu perfil y cambiar tu rol (por ejemplo, a **Manager** si necesitas gestionar equipos, o asegurar que seas **Agent** con permisos activos).\n2.  **Asignarte a un Equipo:**\n    *   Incluso como Agente, si no estás en el equipo de \"Soporte\" o \"Técnico\", no verás los proyectos de esos departamentos. El Admin debe añadirte al equipo correspondiente.\n3.  **Verificar Permisos Personalizados (Si están en Plan Pro+):**\n    *   Revisar si hay una restricción granular que te impida ver módulos específicos.\n\n### Si tú deberías ser el Administrador:\nSi tú registraste la organización y aun así no tienes acceso:\n*   Verifica que hayas completado el **Paso 1 del Onboarding**: Confirmar tu cuenta mediante el email de verificación (el link expira en 24h).\n*   Asegúrate de haber iniciado sesión con la cuenta principal de registro en `https://app.ejemplo.com/login`.\n\n**¿Sabes quién es el administrador de tu organización para que le pida que revise tu rol?**",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Qué tipos de roles hay? Porque necesito editar cosas.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si necesitas **editar cosas** (como tickets, configuraciones o usuarios), el rol de **Viewer** no te servirá, ya que es de solo lectura. Dependiendo de *qué* necesites editar exactamente, deberías tener uno de los siguientes tres roles:\n\n### 1. AGENT (Agente) - Edición Operativa\nEste es el rol ideal si tu trabajo es el día a día con los casos.\n*   **Qué puedes editar:** Comentarios en tickets, estados de tickets (abrir/cerrar) y actualizaciones de información en los tickets que tienes asignados o que pertenecen a tu equipo.\n*   **Limitación:** No puedes cambiar la configuración del sistema ni gestionar a otros usuarios.\n\n### 2. MANAGER (Gerente) - Edición de Gestión\nIdeal si necesitas organizar el trabajo de otros.\n*   **Qué puedes editar:** Todo lo que hace un agente, además de **asignaciones de tickets**, flujos de trabajo (workflows), estados personalizados y acceso a reportes y analíticas.\n*   **Limitación:** No puedes modificar la configuración global del sistema (como el idioma de la empresa o la facturación).\n\n### 3. ADMIN (Administrador) - Edición Total\nEs el nivel más alto de acceso (RBAC).\n*   **Qué puedes editar:** **Todo**. Desde la configuración general (idioma, zona horaria), gestión de todos los usuarios y sus permisos, hasta integraciones, webhooks y datos de facturación.\n\n---\n\n### Resumen para tu caso:\n*   Si solo quieres editar **tus tickets**: Pide ser **Agent**.\n*   Si quieres editar **quién hace qué** en tu equipo: Pide ser **Manager**.\n*   Si quieres editar **la configuración de la plataforma**: Necesitas ser **Admin**.\n\n**Nota importante:** Si tu organización está en el **Plan Pro o superior**, un Administrador puede incluso crearte un **Rol Personalizado** con permisos granulares (por ejemplo, permitirte editar tickets pero no ver reportes). \n\n¿Cuál de estas funciones es la que necesitas realizar ahora mismo?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, pero sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya te han asignado un nuevo rol o has realizado cambios y el sistema sigue mostrándote el mensaje de \"acceso insuficiente\", lo más probable es que se trate de un problema de **sincronización de caché** o de **sesión desactualizada**.\n\nAquí tienes los pasos técnicos para forzar la actualización de tus permisos:\n\n### 1. Refrescar la Sesión (Paso Crítico)\nEl sistema utiliza tokens (JWT) para la autenticación que tienen una expiración configurable. Si tus permisos cambiaron mientras estabas conectado, tu sesión actual aún tiene los permisos \"viejos\".\n*   **Cierra sesión completamente** en `https://app.ejemplo.com/logout`.\n*   **Limpia las cookies y la caché** de tu navegador.\n*   **Inicia sesión nuevamente**. Esto generará un nuevo token con tus permisos actualizados.\n\n### 2. Limpiar la Caché del Sistema\nSi eres el administrador o tienes acceso a la configuración, los datos pueden estar persistidos en el servidor:\n*   Ve a **Configuración > Sistema > Limpiar Caché**.\n*   Si tienes acceso a la consola, puedes ejecutar el comando: `cache-clear`.\n\n### 3. Verificar la Configuración de Red/Firewall\nA veces, los problemas de permisos persistentes se deben a que el navegador no puede comunicarse correctamente con el servidor de autenticación:\n*   Asegúrate de que no haya un **Proxy o VPN** interfiriendo.\n*   Verifica que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n*   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/health`.\n\n### 4. Revisar Logs de Sincronización\nSi nada de lo anterior funciona, es posible que haya un conflicto de concurrencia en la base de datos que impidió que el cambio se guardara correctamente. Un administrador debería revisar el archivo de log:\n*   Ruta: `/var/log/producto/sync.log`\n*   Busca errores de **\"locks\"** o **\"connection pool\"**.\n\n**¿Qué acción específica estás intentando realizar (por ejemplo, crear un ticket, ver un reporte o cambiar un ajuste)?** Sabiendo exactamente qué intentas hacer, puedo decirte qué permiso específico requiere esa acción en la base de datos.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Entonces, ¿quién me tiene que autorizar eso?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "La autorización debe ser gestionada por un usuario que ya tenga el rol de **ADMIN (Administrador)** dentro de tu organización.\n\nAquí te detallo quiénes suelen tener ese acceso y qué deben hacer exactamente:\n\n### 1. ¿Quién es el Responsable?\n*   **El Creador de la Cuenta:** La persona que registró inicialmente la organización en `https://app.ejemplo.com/signup` es el Administrador principal por defecto.\n*   **Personal de IT o Soporte Interno:** En empresas más grandes, suele ser alguien del equipo técnico que gestiona la plataforma.\n*   **Tu Gerente Directo:** Si él tiene el rol de Admin, puede cambiar el tuyo. Si solo es Manager, él mismo tendrá que pedirle al Admin que te suba de nivel.\n\n### 2. ¿Qué tiene que hacer esa persona por ti?\nDile a tu Administrador que siga estos pasos (le tomará menos de 2 minutos):\n1.  Iniciar sesión como **Admin**.\n2.  Navegar a **Panel de Control > Configuración > Usuarios**.\n3.  Buscar tu nombre o email en la lista.\n4.  Cambiar tu rol de `Viewer` o `Agent` a **Manager** o **Admin** (según lo que necesites editar).\n5.  **Importante:** Si el problema es que no ves los proyectos de tu equipo, debe asegurarse de añadirte al **Equipo** correspondiente (Soporte, Técnico, etc.) en esa misma sección.\n\n### 3. Si tú eres el único usuario y no puedes entrar:\nSi tú creaste la cuenta y aun así te da error de acceso, verifica lo siguiente:\n*   **Confirmación de Email:** Revisa tu bandeja de entrada; si no hiciste clic en el link de verificación (que expira en 24h), tu cuenta podría estar restringida.\n*   **Variables de Entorno (Si es instalación propia):** Si instalaste el sistema tú mismo, verifica que la variable `DATABASE_URL` y la `SECRET_KEY` en tu archivo de configuración sean correctas, ya que errores aquí pueden causar fallos en la validación de permisos.\n\n**¿Sabes quién creó la cuenta en tu empresa?** Esa es la persona que tiene la \"llave\" para autorizarte.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ¿dónde encuentro la lista de administradores?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Dentro del sistema, la visibilidad de la lista de administradores depende de tu nivel de acceso actual. Aquí tienes cómo puedes localizar esa información:\n\n### 1. Si tienes acceso al Panel de Control\nSi tu nivel actual te permite navegar por la configuración, puedes ver la lista completa siguiendo estos pasos:\n1.  Navega a **Panel de Control**.\n2.  Entra en **Configuración > Usuarios**.\n3.  En la lista de usuarios, busca la columna **\"Rol\"**.\n4.  Filtra o busca a aquellos que tengan la etiqueta **Admin**. Ellos son los únicos que pueden cambiar tus permisos.\n\n### 2. Si no tienes acceso al Panel (Tu caso actual)\nDebido a que el sistema te indica que \"no tienes nivel de acceso suficiente\", es probable que la sección de Usuarios esté bloqueada para ti. En este caso, tienes estas alternativas:\n\n*   **Consulta el Onboarding:** Revisa quién te envió la invitación por correo electrónico para unirte a la plataforma. Generalmente, el remitente de la invitación inicial es un Administrador o Manager.\n*   **Jerarquía de la Empresa:** Contacta con el responsable de IT o el jefe de departamento que solicitó la implementación de la herramienta. El \"dueño\" de la organización (quien registró la cuenta en `app.ejemplo.com/signup`) es siempre el Admin principal.\n*   **Integración con Slack/Teams:** Si tienen activada la integración, puedes intentar usar el comando `/status` en el canal de soporte para ver quiénes están asignados como responsables del sistema.\n\n### 3. Información para el Administrador\nUna vez que identifiques quién es, esa persona podrá encontrarte en la ruta **Configuración > Usuarios** para elevar tu rango. Recuerda que después de que te autoricen, deberás **cerrar sesión y volver a entrar** para que los cambios surtan efecto.\n\n**Nota:** Por motivos de seguridad y privacidad (cumplimiento de GDPR), si no tienes permisos de lectura de usuarios, el sistema no te mostrará una lista pública de administradores para evitar la exposición de datos internos.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:06:37.942003"
+}

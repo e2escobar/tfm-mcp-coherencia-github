@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0037",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error CORS en integraciones frontend",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con una integración que no me está funcionando.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, con gusto te ayudo a revisar el inconveniente con tu integración. Para poder darte la solución exacta, ¿podrías indicarme con qué herramienta estás intentando conectar?\n\nBasado en nuestra documentación técnica, disponemos de guías específicas para:\n\n*   **Slack:** Notificaciones de tickets y comandos como `/ticket` o `/status`.\n*   **Jira:** Sincronización bidireccional de tickets, comentarios y estados.\n*   **GitHub:** Vinculación de commits a tickets y automatización de PRs.\n*   **Webhooks:** Para eventos en tiempo real (como `ticket.created` o `user.created`).\n*   **Salesforce:** Sincronización de leads (actualmente en proceso según el ticket TKT-002).\n\nSi se trata de un error técnico, por favor confíame si estás recibiendo algún código de error específico (como un **429** por límite de rate limit o un **500**) para indicarte los pasos de diagnóstico adecuados.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está saltando un error de política de CORS al hacer un fetch desde el navegador.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Este error ocurre cuando intentas realizar peticiones cross-origin desde el navegador hacia nuestra API sin la configuración adecuada.\n\nDe acuerdo con nuestra documentación técnica de **Solución de Problemas (Errores de Autenticación)**, para resolver problemas de CORS debes seguir estos pasos:\n\n1.  **Verificar la configuración de dominios:** Asegúrate de que el dominio desde el cual realizas la petición esté incluido en la variable de entorno `ALLOWED_HOSTS`.\n2.  **Configurar el Proxy Inverso:** Si estás en un entorno de producción, verifica la configuración de tu proxy inverso (Nginx o Apache), ya que estos suelen gestionar las cabeceras de CORS.\n3.  **Autenticación:** Recuerda que las peticiones al navegador deben incluir las cabeceras correctas. Si usas API Keys, el header debe ser `Authorization: Bearer <token>`.\n4.  **Limpieza de caché:** En algunos casos, el navegador puede cachear respuestas de error antiguas. Intenta limpiar las cookies y el caché del navegador antes de probar de nuevo.\n\n**Nota técnica adicional:**\nSi estás desarrollando una integración personalizada, recuerda que el **Rate Limiting** para el tier básico es de 1000 req/hora y el **Burst allowance** es de 20 req/minuto. Si excedes estos límites, podrías recibir errores adicionales (como el 429), aunque el error de CORS es específicamente un problema de permisos de origen.\n\n¿Estás intentando conectar con algún endpoint específico de tickets o usuarios?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya configuré los headers en el servidor pero sigue bloqueando la petición, es desesperante.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente lo frustrante que puede ser cuando el navegador bloquea las peticiones a pesar de los cambios en el servidor. Vamos a realizar un diagnóstico más profundo basado en nuestra documentación técnica de **Solución de Problemas (Conexión a Red y Autenticación)**:\n\nPara identificar la causa exacta del bloqueo, te sugiero seguir estos pasos técnicos:\n\n1.  **Verificación de Logs:**\n    *   Revisa el log de errores del servidor en `/var/log/producto/error.log`. Si el servidor está rechazando la petición antes de procesarla, aparecerá allí.\n    *   Si tienes acceso al entorno de desarrollo, activa temporalmente `DEBUG=True` para obtener detalles específicos sobre por qué la petición no está siendo aceptada.\n\n2.  **Diagnóstico de Red con Curl:**\n    Ejecuta el siguiente comando desde tu terminal para descartar que sea un problema exclusivo del navegador:\n    ```bash\n    curl -v https://api.ejemplo.com/health\n    ```\n    Esto te permitirá ver si el servidor responde correctamente sin las restricciones de seguridad del navegador.\n\n3.  **Certificado SSL:**\n    Verifica que tu certificado SSL sea válido y que la cadena de confianza esté completa. Un error en el certificado SSL a menudo se manifiesta como un error de conexión o bloqueo en peticiones fetch. Puedes usar:\n    ```bash\n    openssl s_client -connect tu-dominio.com:443\n    ```\n\n4.  **Variables de Entorno Críticas:**\n    Asegúrate de que la variable `ALLOWED_HOSTS` en tu configuración contenga el dominio exacto desde el cual estás haciendo el fetch. Si el dominio no coincide exactamente, el sistema de seguridad lo bloqueará por defecto.\n\n5.  **Configuración del Proxy Inverso:**\n    Si utilizas **Nginx** o **Apache** como proxy inverso frente a Gunicorn/uWSGI, asegúrate de que el proxy no esté filtrando las cabeceras `Access-Control-Allow-Origin`.\n\nSi después de revisar los logs de `/var/log/producto/error.log` ves un código de error específico (como un 500 o un 403), dímelo y podré darte una solución más puntual.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me dice que el valor del header Access-Control-Allow-Origin no coincide.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el navegador indica que el valor del header `Access-Control-Allow-Origin` **no coincide**, significa que el servidor está enviando un origen que no es exactamente el mismo desde el cual estás realizando la petición (incluyendo protocolo, dominio y puerto).\n\nBasado en la **Configuración de Variables de Entorno** y la sección de **Errores de Autenticación** de nuestra documentación, te sugiero realizar las siguientes verificaciones específicas:\n\n1.  **Verificar la variable `ALLOWED_HOSTS`**: \n    Asegúrate de que el dominio desde el cual haces el `fetch` esté listado exactamente igual en tu archivo de configuración. Si tu aplicación corre en `https://mi-app.com`, esa URL debe estar presente en `ALLOWED_HOSTS`.\n\n2.  **Revisar el Proxy Inverso (Nginx/Apache)**:\n    Si estás en producción, es muy probable que tu servidor web (Nginx o Apache) esté sobrescribiendo o añadiendo un header `Access-Control-Allow-Origin` duplicado o incorrecto. \n    *   Verifica que no tengas una configuración en el proxy que fuerce un valor distinto al que espera tu aplicación.\n    *   Asegúrate de que el header `X-Forwarded-Host` se esté pasando correctamente desde el proxy al servidor de la aplicación.\n\n3.  **Coincidencia de Protocolo (HTTPS)**:\n    Nuestra documentación de **Despliegue en Producción** indica que el uso de **HTTPS es obligatorio**. Si tu aplicación intenta hacer un fetch desde `http` a una API en `https`, o viceversa, el navegador bloqueará la petición por falta de coincidencia de origen.\n\n4.  **Prueba de Diagnóstico con Logs**:\n    Para confirmar qué valor está enviando realmente el servidor, revisa el log de red:\n    *   Ejecuta: `tail -f /var/log/producto/network.log`\n    *   Realiza la petición y observa qué valor de `Origin` registra el sistema.\n\n**Dato importante:** Si estás en un entorno de desarrollo local, recuerda que `localhost` y `127.0.0.1` se consideran orígenes distintos. Asegúrate de que coincidan en ambos lados de la configuración.\n\n¿Estás realizando esta prueba en un entorno de desarrollo (con SQLite) o ya estás en producción con una base de datos externa como PostgreSQL?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando React para el front y Node con Express para el backend.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo. Basado en la **Documentación Técnica**, hay un detalle importante que debemos alinear: nuestro sistema está diseñado sobre una arquitectura específica (Python 3.10+, Gunicorn/uWSGI, Nginx) y no sobre Node.js/Express directamente.\n\nSin embargo, el error de coincidencia en el header `Access-Control-Allow-Origin` que mencionas es un problema de configuración de red que nuestra documentación aborda en la sección de **Despliegue en Producción** y **Solución de Problemas de Conexión**.\n\nPara resolverlo en tu arquitectura actual, asegúrate de cumplir con estos requisitos de nuestro sistema:\n\n1.  **Coincidencia de Puerto y Protocolo:**\n    Si tu React corre en `http://localhost:3000` y tu Node en `http://localhost:5000`, el header debe ser exactamente `http://localhost:3000`. No puede ser un comodín `*` si estás enviando credenciales (cookies o tokens JWT), ya que nuestra política de **Autenticación API** requiere precisión.\n\n2.  **Configuración del Proxy Inverso (Nginx):**\n    Si estás usando Nginx (como recomienda nuestra guía de producción), verifica que no esté duplicando el header. Nuestra documentación sugiere:\n    *   Verificar logs en `/var/log/producto/network.log`.\n    *   Asegurarte de que el proxy pase el header `Host` correctamente.\n\n3.  **Variables de Entorno:**\n    Aunque uses Node, debes definir una variable equivalente a nuestro `ALLOWED_HOSTS` para validar los orígenes permitidos en tu middleware de CORS.\n\n4.  **Uso de HTTPS:**\n    Nuestra documentación de **Seguridad** especifica que el **HTTPS es obligatorio** en producción. Si tu frontend es HTTPS y tu backend es HTTP, el navegador bloqueará la petición por \"Mixed Content\" o desajuste de origen.\n\n**Sugerencia de diagnóstico:**\nEjecuta el comando de nuestra guía: `curl -v -H \"Origin: http://localhost:3000\" https://tu-api.com/v1/health`.\nRevisa en la respuesta si el header `Access-Control-Allow-Origin` que devuelve el servidor coincide exactamente con el que enviaste en el comando.\n\n¿Estás intentando conectar este backend con alguno de nuestros servicios (como la **API de Tickets** en `https://api.ejemplo.com/v1`) o es una comunicación interna de tu propia app?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya instalé el paquete de cors y lo puse como middleware, pero en producción falla.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el middleware de `cors` funciona en desarrollo pero falla en **producción**, el problema no está en tu código de Node/Express, sino en la capa de infraestructura que nuestra documentación de **Despliegue en Producción** detalla.\n\nEn producción, nuestro sistema utiliza un **proxy inverso (Nginx/Apache)** y **HTTPS obligatorio**. Aquí es donde suele ocurrir el conflicto de coincidencia de headers:\n\n1.  **Conflicto de Doble Header (Nginx):**\n    Es muy común que el middleware de Node añada el header `Access-Control-Allow-Origin`, pero que tu servidor **Nginx** también lo esté intentando añadir en su configuración de sitio. El navegador verá dos valores y bloqueará la petición por \"no coincidencia\".\n    *   **Solución:** Revisa tu configuración de Nginx y asegúrate de que no haya líneas como `add_header 'Access-Control-Allow-Origin' '*'`.\n\n2.  **Protocolo HTTPS Obligatorio:**\n    Nuestra documentación de **Seguridad** especifica que en producción el **HTTPS es obligatorio**. Si tu frontend en React está en `https://` y tu backend de Node no tiene el certificado SSL correctamente configurado (o viceversa), el origen no coincidirá.\n    *   **Acción:** Verifica la fecha y cadena de confianza de tu certificado SSL usando: `openssl s_client -connect tu-dominio.com:443`.\n\n3.  **Variable `ALLOWED_HOSTS` en Producción:**\n    Asegúrate de que en tu entorno de producción la variable de entorno que maneja los orígenes permitidos (el equivalente a nuestro `ALLOWED_HOSTS`) tenga la URL de producción de tu React y no la de `localhost`.\n\n4.  **Diagnóstico de Logs en Producción:**\n    Revisa los logs específicos del servidor de producción para ver qué está pasando realmente con la petición:\n    *   Log de errores: `/var/log/producto/error.log`\n    *   Log de red: `/var/log/producto/network.log`\n\n**Prueba definitiva:**\nDesde tu terminal de producción, simula la petición que hace el navegador con este comando de nuestra guía de diagnóstico:\n`curl -I -X OPTIONS -H \"Origin: https://tu-frontend.com\" -H \"Access-Control-Request-Method: GET\" https://tu-api.com/v1/tickets`\n\nSi en la respuesta ves que el header `Access-Control-Allow-Origin` aparece dos veces o tiene un valor distinto a `https://tu-frontend.com`, habrás confirmado que el proxy inverso (Nginx) está interfiriendo.\n\n¿Estás utilizando Nginx como proxy inverso en tu servidor de producción?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Y qué se supone que debo poner en el origin si tengo varios subdominios?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para manejar múltiples subdominios, nuestra documentación sobre **Configuración de Variables de Entorno** y **Seguridad** establece que no se debe utilizar el comodín (`*`) si se requiere autenticación (como JWT o API Keys), ya que esto invalidaría la seguridad de la sesión.\n\nTienes dos formas de gestionar esto según los estándares de nuestro sistema:\n\n### 1. Configuración Dinámica basada en `ALLOWED_HOSTS`\nEn lugar de un valor estático, tu servidor debe validar si el `Origin` de la petición entrante está incluido en tu lista de dominios permitidos.\n*   Debes definir todos tus subdominios en la variable de entorno `ALLOWED_HOSTS` (ejemplo: `app.ejemplo.com, soporte.ejemplo.com, admin.ejemplo.com`).\n*   Tu middleware debe verificar si `req.headers.origin` existe en esa lista y, de ser así, devolver ese valor exacto en el header `Access-Control-Allow-Origin`.\n\n### 2. Configuración en el Proxy Inverso (Nginx)\nSi utilizas **Nginx** (recomendado en nuestra guía de **Despliegue en Producción**), puedes gestionar los subdominios mediante un mapa de orígenes:\n\n```nginx\nmap $http_origin $cors_origin {\n    default \"\";\n    \"~^https?://(app|soporte|admin)\\.ejemplo\\.com$\" \"$http_origin\";\n}\n\nserver {\n    ...\n    add_header 'Access-Control-Allow-Origin' $cors_origin;\n}\n```\n\n### Consideraciones importantes según la documentación:\n*   **HTTPS Obligatorio:** Todos los subdominios deben utilizar HTTPS. Si uno usa HTTP y otro HTTPS, el navegador los tratará como orígenes distintos y la política fallará.\n*   **Rate Limiting:** Recuerda que los límites de la API (1000 req/hora en tier básico) se aplican de forma global a tu organización, independientemente de desde qué subdominio se realicen las peticiones.\n*   **Webhooks:** Si tus subdominios necesitan reaccionar a eventos en tiempo real (como `ticket.updated`), asegúrate de configurar los webhooks correspondientes en el **Panel > Integraciones > Webhooks** para cada URL de destino.\n\nSi estás usando el **Plan Enterprise**, recuerda que tienes acceso a la configuración de dominios personalizados y soporte para múltiples orígenes de forma nativa en el panel de administración.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:52:25.218292"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0048",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Webhooks para eventos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con los webhooks.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con los webhooks. Para poder ayudarte mejor, ¿podrías decirme qué error específico estás recibiendo o qué comportamiento observas? (Por ejemplo: ¿no llegan los eventos?, ¿recibes un error 4xx o 5xx?, ¿falla la validación de la firma?).\n\nMientras tanto, basándome en nuestra documentación técnica y base de conocimientos, aquí tienes una lista de verificaciones rápidas para solucionar los problemas más comunes:\n\n### 1. Requisitos de la URL\n*   **HTTPS Obligatorio:** La URL de destino debe usar el protocolo **HTTPS**.\n*   **Accesibilidad:** Asegúrate de que tu servidor sea accesible desde internet y que el firewall permita tráfico en los puertos **80** y **443**.\n\n### 2. Validación y Seguridad\n*   **Firma HMAC:** Si estás validando la autenticidad, revisa el header `X-Webhook-Signature`. Asegúrate de usar el \"Secret\" correcto proporcionado en el panel de configuración.\n*   **Certificado SSL:** Verifica que tu certificado SSL sea válido y no haya expirado. Puedes probarlo con el comando:\n    `openssl s_client -connect tu-dominio.com:443`\n\n### 3. Pruebas y Diagnóstico\n*   **Evento de Prueba:** En el panel (**Integraciones > Webhooks**), utiliza el botón **\"Enviar Evento de Prueba\"** para descartar problemas de configuración básica.\n*   **Reintentos:** Recuerda que el sistema tiene un reintento automático (exponential backoff) a los **1, 5 y 15 minutos** si la entrega inicial falla.\n*   **Logs:** Los registros de entrega (deliveries) están disponibles en el panel por **30 días**.\n\nSi ya revisaste esto y el problema persiste, por favor compárteme más detalles o, si tienes un ticket abierto (ej. **TKT-12345**), facilítame el número para consultar su estado.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me están llegando las notificaciones de suscripción a mi servidor.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que no estás recibiendo las notificaciones en tu servidor. Para resolver esto, es importante primero aclarar a qué tipo de \"suscripción\" te refieres, ya que nuestra API maneja eventos específicos.\n\nSegún nuestra **documentación técnica (api_webhooks)**, los eventos disponibles actualmente para webhooks son:\n*   `ticket.created` (Creación de ticket)\n*   `ticket.updated` (Actualización de ticket)\n*   `ticket.closed` (Cierre de ticket)\n*   `user.created` (Nuevo usuario)\n*   `comment.added` (Nuevo comentario)\n\nSi te refieres a notificaciones de **suscripciones de facturación** o a **seguimiento de tickets**, por favor confírmamelo, ya que podrían no estar configuradas como eventos de webhook estándar.\n\n### Pasos para diagnosticar el problema:\n\n1.  **Verifica los Eventos Seleccionados:**\n    Ve a **Panel > Integraciones > Webhooks**, selecciona tu webhook y asegúrate de que los eventos que necesitas (ej. `ticket.updated`) estén marcados. Si el evento no está en la lista anterior, es posible que no sea compatible con webhooks actualmente.\n\n2.  **Revisa los Logs de Entrega:**\n    En la misma sección de configuración del webhook, puedes ver el historial de envíos de los últimos **30 días**. Busca si hay intentos fallidos y qué código de error devuelve tu servidor (ej. 404, 500).\n\n3.  **Validación de Seguridad:**\n    Si tu servidor rechaza las peticiones, verifica que estés procesando correctamente el header `X-Webhook-Signature` usando tu **Secret** (HMAC-SHA256). También puedes identificar el tipo de evento revisando el header `X-Event-Type`.\n\n4.  **Prueba de Conectividad:**\n    *   Asegúrate de que tu URL sea **HTTPS**.\n    *   Usa el botón **\"Enviar Evento de Prueba\"** en el panel para ver si llega una carga útil (payload) básica a tu servidor.\n\n**¿Podrías confirmarme qué evento esperas recibir exactamente o si tienes un ID de ticket (TKT-XXX) donde ya estés tratando este tema con soporte?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, la URL es correcta.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por confirmar que la URL es correcta. He revisado nuestra documentación técnica (`api_webhooks`) y la base de conocimientos (`kb_008`), y es importante aclarar un punto clave sobre los eventos disponibles.\n\nActualmente, nuestro sistema de webhooks soporta exclusivamente los siguientes eventos:\n*   `ticket.created` (Creación de ticket)\n*   `ticket.updated` (Actualización de ticket)\n*   `ticket.closed` (Cierre de ticket)\n*   `user.created` (Nuevo usuario)\n*   `comment.added` (Nuevo comentario)\n\n**¿A qué te refieres exactamente con \"notificaciones de suscripción\"?**\n\n1.  **Si te refieres a suscripciones de facturación o planes:** Actualmente, estos eventos **no están disponibles** a través de nuestro sistema de webhooks estándar.\n2.  **Si te refieres a cuando un usuario se \"suscribe\" (sigue) a un ticket:** Este evento no genera un webhook por sí solo, pero las acciones posteriores (como un nuevo comentario) deberían disparar `comment.added` o `ticket.updated`.\n3.  **Si te refieres a la creación de un nuevo usuario (suscripción al servicio):** El evento que debes tener activo es `user.created`.\n\n### Pasos recomendados para diagnosticar:\n\n1.  **Verifica los eventos activos:** Entra en **Panel > Integraciones > Webhooks**, selecciona tu webhook y asegúrate de que los eventos mencionados arriba estén marcados.\n2.  **Revisa los Logs de Entrega:** En la misma sección, consulta el historial de los últimos 30 días. Si el sistema intentó enviar algo y falló, verás el código de error (ej. 403 Forbidden, 500 Internal Server Error).\n3.  **Prueba de fuego:** Haz clic en el botón **\"Enviar Evento de Prueba\"**.\n    *   **Si llega:** El problema está en que la acción que esperas (la \"suscripción\") no está mapeada a uno de nuestros eventos soportados.\n    *   **Si NO llega:** Hay un problema de red, SSL o firewall en tu servidor que bloquea nuestras IPs.\n\nSi crees que esto debería estar funcionando y no es así, ¿tienes algún número de ticket (**TKT-XXX**) para que pueda revisar los detalles técnicos de tu cuenta?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, el endpoint devuelve un 200 OK cuando lo pruebo manualmente.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es una excelente señal que tu endpoint responda con un `200 OK` en las pruebas manuales, ya que esto descarta problemas de red o de tu servidor.\n\nSin embargo, revisando la documentación técnica de nuestra API (`api_webhooks`), he identificado que **no existe un evento llamado \"suscripción\"** en nuestro sistema de webhooks. Es muy probable que esta sea la razón por la cual no estás recibiendo las notificaciones automáticas.\n\nLos únicos eventos que disparan un webhook actualmente son:\n*   `ticket.created` (Creación de un ticket)\n*   `ticket.updated` (Cualquier cambio en un ticket existente)\n*   `ticket.closed` (Cierre de un ticket)\n*   `user.created` (Creación de un nuevo usuario/cuenta)\n*   `comment.added` (Nuevo comentario en un ticket)\n\n### ¿Qué podrías estar necesitando?\n\n1.  **Si te refieres a nuevos usuarios (Suscripción al servicio):** Debes asegurarte de tener activo el evento `user.created`.\n2.  **Si te refieres a cuando alguien se suscribe a un ticket (Seguimiento):** Este evento no existe como webhook independiente. Se recomienda monitorear `ticket.updated` para detectar cambios en los seguidores.\n3.  **Si te refieres a suscripciones de facturación (Planes):** Actualmente, nuestra API de webhooks no soporta eventos de facturación.\n\n### Pasos para solucionar:\n\n1.  **Verifica los eventos configurados:** Ve a **Panel > Integraciones > Webhooks** y asegúrate de que los eventos que realmente necesitas (de la lista anterior) estén marcados.\n2.  **Prueba de disparo real:** En lugar de una prueba manual (Postman/Curl), realiza la acción real en la plataforma (ej. crea un nuevo usuario o un ticket) y verifica si el webhook se dispara.\n3.  **Revisa los Logs de Entrega:** En la configuración del webhook, consulta la sección de historial. Si el sistema intentó enviar algo y falló, verás el error allí. Si el historial está vacío tras realizar una acción, es que el evento no está configurado o no es soportado.\n\n**¿Podrías confirmarme cuál de los eventos de la lista anterior es el que esperas recibir?** Si ya tienes un ticket de soporte abierto para esto, por favor facilítame el número (ej. **TKT-12345**) para revisar los logs internos de tu cuenta.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no llega nada.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que la situación es frustrante, especialmente si tu endpoint ya responde correctamente en las pruebas manuales. Sin embargo, tras revisar la documentación técnica (`api_webhooks`) y nuestra base de conocimientos (`kb_008`), hay un detalle técnico crucial que podría ser la causa:\n\n**El sistema no cuenta con un evento llamado \"suscripción\".**\n\nSi estás esperando una notificación cuando alguien se suscribe a un plan o a un boletín, es muy probable que no llegue nada porque ese evento no existe en nuestra plataforma de webhooks.\n\n### 1. Verifica los eventos soportados\nPara que recibas una notificación, la acción debe coincidir exactamente con uno de estos eventos:\n*   `user.created`: Se dispara cuando se crea un **nuevo usuario** (esto es lo más parecido a una \"suscripción\" de cuenta).\n*   `ticket.created`: Cuando se abre un nuevo ticket.\n*   `ticket.updated`: Cuando hay cualquier cambio en un ticket.\n*   `ticket.closed`: Cuando se cierra un caso.\n*   `comment.added`: Cuando se añade un comentario.\n\n### 2. Prueba de fuego (Acción Real)\nEn lugar de una prueba manual desde tu servidor, por favor intenta lo siguiente:\n1.  Ve a tu panel y **crea un nuevo usuario de prueba** o **un ticket de prueba**.\n2.  Inmediatamente después, ve a **Configuración > Integraciones > Webhooks**.\n3.  Busca la sección **\"Logs de entregas\"** (disponibles por 30 días).\n\n**¿Aparece algún registro en los logs después de crear el usuario o el ticket?**\n*   **Si el log está vacío:** El evento no se está disparando (posiblemente porque el evento seleccionado no es el correcto).\n*   **Si el log muestra un error (ej. 4xx o 5xx):** Nuestro sistema intentó enviarlo pero tu servidor lo rechazó (revisa el firewall o la validación de la firma HMAC).\n\n### 3. ¿Tienes un ticket de soporte?\nSi ya has verificado que estás usando uno de los eventos de la lista y los logs siguen vacíos, necesito revisar tu configuración interna. Si tienes un número de ticket (ej. **TKT-12345**), por favor dímelo para consultar su estado y los detalles técnicos con el equipo de ingeniería.\n\n**¿Cuál es el evento exacto que tienes marcado en tu configuración de webhook?**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "He configurado el evento customer.subscription.created pero nada de nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "He identificado el problema. Tras revisar nuestra documentación técnica (`api_webhooks`), he confirmado que el evento **`customer.subscription.created` no existe en nuestro sistema.**\n\nEs muy probable que estés intentando usar un nombre de evento de otra plataforma (como Stripe). En nuestro sistema, los únicos eventos que disparan notificaciones vía webhook son:\n\n*   **`user.created`**: Se dispara cuando se crea un nuevo usuario (este es el evento que debes usar si quieres detectar nuevas \"suscripciones\" o registros de cuenta).\n*   **`ticket.created`**: Cuando se abre un nuevo ticket.\n*   **`ticket.updated`**: Cuando hay cualquier cambio en un ticket.\n*   **`ticket.closed`**: Cuando se cierra un caso.\n*   **`comment.added`**: Cuando se añade un comentario.\n\n### ¿Cómo solucionarlo?\n\n1.  **Cambia el evento:** Ve a **Panel > Integraciones > Webhooks**, edita tu configuración y selecciona **`user.created`** en lugar de escribir manualmente uno personalizado.\n2.  **Verifica el Payload:** Una vez que cambies al evento correcto, recibirás un JSON con la información del nuevo usuario. Puedes ver la estructura exacta en la sección de \"Webhooks y Eventos\" de nuestra documentación.\n3.  **Prueba de nuevo:** Crea un usuario de prueba desde el panel y revisa la sección **\"Logs de entregas\"** en la configuración del webhook. Allí verás si el envío fue exitoso (200 OK).\n\n**Nota importante:** Si necesitas específicamente eventos de facturación o pagos (como suscripciones de planes), actualmente **no están disponibles** a través de nuestra API de webhooks estándar.\n\nSi ya tienes un ticket abierto sobre este tema, por favor facilítame el número (ej. **TKT-12345**) para que pueda escalar esta limitación técnica con el equipo de producto.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Necesito que revisen si mi cuenta tiene algún problema de entrega, esto es crítico.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia de tu situación. Para determinar si hay un problema crítico de entrega en tu cuenta, es fundamental realizar una verificación técnica en dos niveles.\n\nComo asistente virtual, no tengo acceso directo para \"entrar\" en tu panel de administración, pero puedo guiarte para que obtengas la prueba definitiva de lo que está ocurriendo o consultar un ticket si ya lo has escalado.\n\n### 1. Verificación de Suspensión de Webhooks\nSegún nuestra documentación técnica (`kb_008`), el sistema de webhooks tiene un mecanismo de protección:\n*   **Reintentos:** Si tu servidor falla, el sistema reintenta a los **1, 5 y 15 minutos**.\n*   **Suspensión Automática:** Si un webhook falla consistentemente durante un periodo prolongado (varias horas de errores 5xx o timeouts), el sistema puede **desactivar temporalmente** ese webhook específico para proteger la infraestructura.\n\n**Acción:** Ve a **Panel > Integraciones > Webhooks** y verifica si el interruptor de tu webhook está en **\"Activo\"**. Si aparece como \"Desactivado\" o con un aviso en rojo, es que el sistema lo pausó por fallos previos.\n\n### 2. El problema del Evento (Causa más probable)\nHe confirmado en la documentación de la API (`api_webhooks`) que el evento **`customer.subscription.created` NO es un evento válido** en nuestra plataforma. \n*   Si el sistema intenta disparar un evento que no reconoce o que no está mapeado, **no generará ningún log de entrega**, porque técnicamente el evento \"no existe\" para nosotros.\n*   Esto explica por qué tus pruebas manuales funcionan (tu servidor está bien), pero las automáticas no (nuestro sistema no sabe que debe enviar nada bajo ese nombre).\n\n### 3. ¿Cómo podemos escalar esto ahora mismo?\nPara que el equipo de ingeniería revise los logs internos de tu cuenta y confirme si hay un bloqueo a nivel de IP o de cuenta:\n\n1.  **¿Tienes un número de ticket abierto?** (ej. **TKT-12345**). Si me lo proporcionas, puedo usar la herramienta `check_ticket_status` para ver en qué estado está la investigación y qué ha detectado el equipo técnico.\n2.  **Si no tienes un ticket:** Te recomiendo abrir uno inmediatamente indicando que:\n    *   Tu endpoint responde `200 OK`.\n    *   Has intentado configurar el evento `customer.subscription.created` (que no aparece en la lista oficial).\n    *   Necesitas confirmar si tu IP ha sido bloqueada por el firewall de salida de nuestra plataforma.\n\n**¿Deseas que verifique el estado de algún ticket específico o prefieres que te indique cómo generar un log de error que puedas enviar a soporte?**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:23:44.442797"
+}

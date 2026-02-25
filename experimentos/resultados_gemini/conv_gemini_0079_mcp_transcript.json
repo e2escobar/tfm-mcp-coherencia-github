@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0079",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas. Acabo de crear la cuenta y estoy un poco perdido.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! Es normal sentirse un poco perdido al principio, pero no te preocupes, estoy aquí para ayudarte a dar tus primeros pasos.\n\nSegún nuestra **Guía de Inicio Rápido**, aquí tienes una ruta recomendada para configurar todo en aproximadamente una hora:\n\n1.  **Verificación de Cuenta (5 min):** Asegúrate de haber verificado tu email (el enlace expira en 24h) y completa la información básica de tu organización.\n2.  **Configuración Inicial (10 min):** Ve a `Configuración > General` para ajustar el idioma, zona horaria y formato de fecha. También te recomiendo activar la autenticación de dos factores (2FA) en `Seguridad`.\n3.  **Invita a tu Equipo (10 min):** En `Configuración > Usuarios`, puedes empezar a añadir a tus colaboradores.\n4.  **Personaliza tu Workspace (15 min):** Define tus categorías de tickets, estados y prioridades para que se ajusten a tu flujo de trabajo.\n5.  **Conecta tus Herramientas (20 min):** Configura integraciones como Slack, Teams o tu correo electrónico para centralizar el soporte.\n6.  **Prueba el Sistema (5 min):** Crea un ticket de prueba, asígnalo y ciérralo para familiarizarte con la interfaz.\n\n**Recursos adicionales:**\n*   Puedes ver videos tutoriales detallados en: `https://ejemplo.com/tutorials`\n\n¿Te gustaría que te ayude con algún paso específico de esta lista o tienes alguna duda sobre cómo configurar algo en particular?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya vi el correo, pero no me sale el panel principal.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, es frustrante no poder acceder al panel principal después de registrarte. Esto suele ocurrir por un par de razones comunes en cuentas nuevas.\n\nPara ayudarte a solucionarlo, por favor intenta lo siguiente:\n\n1.  **Completa el Perfil Inicial:** A veces, el sistema bloquea el acceso al panel principal hasta que se completan los pasos básicos de configuración. Según nuestra guía de **Configuración de Cuenta**, asegúrate de haber:\n    *   Confirmado tu zona horaria.\n    *   Establecido tus preferencias de notificación.\n    *   Subido una foto de perfil (opcional, pero a veces el asistente de inicio lo solicita).\n\n2.  **Limpieza de Navegador:** En ocasiones, las cookies del proceso de registro pueden causar un conflicto visual.\n    *   Intenta recargar la página presionando `Ctrl + F5` (o `Cmd + Shift + R` en Mac).\n    *   Prueba a abrir la cuenta en una **ventana de incógnito** para descartar problemas de caché.\n\n3.  **Verificación de Rol:** Si fuiste invitado por otra persona, es posible que tu usuario aún no tenga asignado un **Rol** (como Agente o Administrador). Sin un rol asignado, el panel aparecerá vacío o no cargará.\n\n**¿Qué ves exactamente en la pantalla?**\n*   ¿Está totalmente en blanco?\n*   ¿Ves algún mensaje de error (como un Error 500)?\n*   ¿Te aparece un mensaje pidiéndote completar algún paso adicional?\n\nSi ves algún código de error o un mensaje específico, dímelo para buscar la solución técnica exacta en nuestra documentación.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde se supone que está el tutorial de inicio?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El tutorial de inicio y los recursos para dar tus primeros pasos se encuentran en dos lugares principales:\n\n1.  **Centro de Video Tutoriales:** Puedes acceder a guías visuales detalladas en la siguiente dirección: [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials).\n2.  **Guía de Inicio Rápido (Onboarding):** El sistema está diseñado para guiarte a través de 5 etapas clave. Si no ves el panel principal, es probable que necesites completar los primeros pasos de esta guía:\n\n### Ruta de Inicio Rápido:\n*   **Paso 1: Verificación (Completado):** Ya confirmaste tu email.\n*   **Paso 2: Configuración Inicial (10 min):** Ve a la sección de **Configuración > General**. Aquí debes establecer tu idioma, zona horaria y formato de fecha. *Nota: A veces el panel no carga hasta que se guarda esta configuración básica.*\n*   **Paso 3: Personalizar Workspace (15 min):** Define tus categorías de tickets y estados iniciales.\n*   **Paso 4: Integraciones (20 min):** Conecta tu correo electrónico o herramientas como Slack para empezar a recibir tickets.\n*   **Paso 5: Primer Ticket (5 min):** Crea un ticket de prueba para verificar que todo funcione.\n\n**¿Por qué no ves el panel?**\nSi al entrar ves una pantalla vacía o un mensaje de \"Configuración pendiente\", busca un botón o pestaña que diga **\"Configuración\"** o **\"Ajustes\"** en la barra lateral o en el menú superior. Una vez que completes la información del **Paso 2**, el panel principal (Dashboard) debería activarse automáticamente.\n\nSi sigues sin ver ninguna opción, prueba a limpiar la caché de tu navegador (`Ctrl + F5`) o intenta acceder desde una ventana de incógnito, ya que a veces las cookies del registro inicial pueden causar este bloqueo visual.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No me aparece ningún botón azul.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Es posible que el \"botón azul\" al que te refieres sea el de **\"Finalizar Configuración\"** o **\"Guardar Cambios\"**, que suele aparecer al completar los datos iniciales.\n\nSi no ves ningún botón azul ni el panel principal, lo más probable es que falte un paso técnico o haya un problema de visualización. Por favor, intenta estos pasos en orden:\n\n1.  **Forzar la recarga del panel:** A veces la interfaz se queda \"atrapada\" en el estado de registro. Presiona `Ctrl + F5` (Windows) o `Cmd + Shift + R` (Mac) para limpiar la caché de esa página específica.\n2.  **Revisa la barra lateral izquierda:** El acceso al panel principal suele estar en el icono de la \"casa\" o \"Dashboard\" en la parte superior de la barra lateral. Si la barra está colapsada, busca un icono de tres líneas (hamburguesa) para expandirla.\n3.  **Verifica la Configuración General:** Según nuestra guía de **Primeros Pasos**, el panel principal a veces no se activa hasta que guardas la configuración básica. Ve a:\n    *   **Panel de Control > Configuración > General**.\n    *   Asegúrate de que los campos de **Idioma** y **Zona Horaria** estén llenos.\n    *   Si ves un botón azul de **\"Guardar\"** o **\"Actualizar\"** allí, púlsalo.\n4.  **Ventana de Incógnito:** Abre una ventana de incógnito en tu navegador e inicia sesión desde ahí (`https://app.ejemplo.com/login`). Si ahí sí aparece el botón azul, el problema son las cookies de tu navegador habitual.\n\n**¿Qué es lo último que ves en pantalla?**\nSi ves un mensaje que dice \"Configuración pendiente\" o \"Esperando verificación\", es posible que el sistema aún no haya procesado tu confirmación de correo. \n\nSi después de esto sigues sin ver el panel, dime si te aparece algún mensaje de error o si la pantalla está totalmente vacía para darte una solución más específica.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ah vale, ya lo encontré.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Me alegra mucho que ya lo hayas localizado.\n\nAhora que ya tienes acceso al panel principal, estás listo para empezar con la configuración real. Según nuestra **Guía de Inicio**, estos son los siguientes pasos recomendados para que dejes todo a punto:\n\n1.  **Invitar a tu equipo:** Ve a `Configuración > Usuarios` para añadir a tus colaboradores.\n2.  **Configurar el correo de soporte:** En `Configuración > Canales`, puedes conectar tu cuenta de email para que los correos de tus clientes se conviertan automáticamente en tickets.\n3.  **Personalizar estados:** Define si necesitas estados personalizados además de los clásicos (Abierto, Pendiente, Resuelto).\n\n**¿En qué te gustaría enfocarte primero?** Si necesitas ayuda con alguna configuración técnica o integración específica (como Slack o Jira), solo dímelo y buscaré los pasos exactos en la documentación para ti.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya completé el perfil. ¿Qué sigue?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que ya tienes tu perfil listo, el siguiente paso es poner a punto tu entorno de trabajo. Según nuestra **Guía de Inicio Rápido**, tienes tres caminos principales para continuar:\n\n### 1. Configuración del Equipo (10 min)\nEs el momento de traer a tus colaboradores:\n*   Ve a **Configuración > Usuarios** e invita a tu equipo.\n*   Aprovecha para configurar la **Seguridad (2FA)** en la misma sección para proteger las cuentas.\n\n### 2. Personalización del Workspace (15 min)\nHaz que la herramienta hable tu mismo idioma:\n*   **Categorías:** Define los tipos de problemas que atiendes (ej: Soporte Técnico, Facturación).\n*   **Estados:** Configura el flujo de tus tickets (ej: \"En espera de cliente\", \"Escalado a desarrollo\").\n*   **Prioridades y SLAs:** Establece los tiempos de respuesta esperados.\n\n### 3. Conectar tus Canales (20 min)\nPara que los tickets empiecen a llegar automáticamente:\n*   **Email:** Configura tu dirección de soporte (ej: `soporte@tuempresa.com`) en **Configuración > Canales**.\n*   **Chat/Notificaciones:** Conecta Slack o Microsoft Teams para recibir alertas en tiempo real.\n\n**¿Por cuál de estos te gustaría empezar?** Si eliges uno, puedo darte los pasos detallados para configurarlo ahora mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es que me pide vincular la tarjeta y no quiero todavía.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "No te preocupes, es una duda muy común. Según nuestra **Guía de Inicio Rápido (Primeros Pasos)**, vincular una tarjeta de crédito **no es un paso obligatorio** para comenzar a explorar la plataforma ni para completar la configuración inicial.\n\nAquí te explico cómo proceder:\n\n1.  **Busca la opción de \"Saltar\" o \"Configurar más tarde\":** Normalmente, en la pantalla donde te pide los datos de facturación, debería haber un botón o un enlace pequeño (a veces en la esquina superior derecha o al final de la página) que te permita omitir ese paso por ahora.\n2.  **Periodo de Prueba:** La mayoría de nuestras funciones están disponibles durante el periodo de prueba sin necesidad de ingresar métodos de pago. La tarjeta solo se solicita si decides activar un plan de pago al finalizar la prueba o si quieres desbloquear funciones premium específicas desde el inicio.\n3.  **Sigue con los pasos esenciales:** Según el flujo de onboarding, puedes saltar a:\n    *   **Configuración > General** (para idioma y zona horaria).\n    *   **Configuración > Usuarios** (para invitar a tu equipo).\n\n**¿Ves algún botón que diga \"Omitir\", \"Skip\" o \"Lo haré más tarde\"?** Si te encuentras bloqueado en esa pantalla sin ninguna opción para avanzar, dímelo y buscaremos si hay algún error específico con tu tipo de cuenta.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:56:48.854101"
+}

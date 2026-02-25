@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0204",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito soporte con mi cuenta de desarrollador.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Aquí tienes información relevante para soporte de cuenta de desarrollador:\n\n1. **Horarios de soporte** (kb_002):\n   - Plan Básico: Lunes-Viernes 9:00-18:00 GMT (email/tickets)\n   - Plan Pro: Lunes-Viernes 8:00-20:00 GMT (email/tickets/chat)\n   - Plan Enterprise: 24/7 (todos los canales + teléfono dedicado + Slack privado)\n   - Tiempo de primera respuesta: Básico (24h), Pro (4h), Enterprise (1h)\n\n2. **Configuración de 2FA** (kb_005):\n   - Activación en: Configuración > Seguridad > Autenticación de Dos Factores\n   - Métodos soportados: App autenticadora (Google Authenticator/Authy), SMS, Hardware key\n   - Obligatorio para admins en Plan Enterprise\n\n3. **Actualización de versión** (kb_003):\n   - Proceso: Backup → Revisar CHANGELOG → Instalación con `pip install --upgrade` → Migraciones → Pruebas\n   - Actualizaciones automáticas solo en Plan Enterprise\n\n4. **Recuperación de contraseña** (kb_001):\n   - Proceso: Página de login → \"¿Olvidaste tu contraseña?\" → Email de reseteo (válido 24h)\n   - Requisitos: Mínimo 8 caracteres, mayúsculas, números y símbolos\n\n¿Necesitas ayuda con algún proceso específico o tienes un problema técnico que no está cubierto aquí?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está bloqueando las peticiones la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Aquí tienes pasos para diagnosticar por qué las peticiones a la API están bloqueadas:\n\n### 1. **Verificar problemas de conexión**\n   - **Firewall/Proxy**: Asegúrate de que los puertos **80, 443 y 8000** estén abiertos (documentación: [trouble_conexion_red](#trouble_conexion_red)).\n   - **DNS**: Ejecuta `ping api.ejemplo.com` para confirmar resolución de dominio.\n   - **SSL**: Verifica que el certificado no esté expirado y tenga una cadena de confianza válida.\n   - **Comando de diagnóstico**: \n     ```bash\n     curl -v https://api.ejemplo.com/health\n     ```\n     Revisa la salida para errores de conexión o redirección inesperada.\n\n### 2. **Revisar autenticación**\n   - **Credenciales**: Confirma que el usuario y contraseña sean correctos (documentación: [trouble_autenticacion](#trouble_autenticacion)).\n   - **Token expirado**: Si usas OAuth, asegúrate de que el token no esté vencido (renovarlo si es necesario).\n   - **Permisos**: Verifica que el usuario tenga permisos para realizar peticiones a la API.\n   - **CORS**: Si el error ocurre desde un frontend, revisa la configuración de CORS en el backend.\n\n### 3. **Logs de diagnóstico**\n   - Revisa el archivo `/var/log/producto/network.log` para errores detallados relacionados con la conexión.\n\n¿Has intentado estos pasos? Si el problema persiste, necesitaré más detalles sobre el tipo de error o el entorno donde ocurre (ej: local, cloud, etc.).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sale el error 429, pero no estoy haciendo casi nada de tráfico.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **429 (Too Many Requests)** indica que estás excediendo los límites de tasa (rate limits) de la API, incluso si crees que el tráfico es bajo. Aquí te explico posibles causas y soluciones:\n\n---\n\n### 🔍 **Posibles causas y soluciones**\n1. **Límites de tasa por plan** (ver [kb_004](#kb_004)):\n   - **Plan Básico**: 100 solicitudes por minuto (con 1000 de burst).\n   - **Plan Pro**: 1000 solicitudes por minuto (con 10,000 de burst).\n   - **Plan Enterprise**: 10,000 solicitudes por minuto (sin burst).\n   - **Acción**: Verifica en la consola de métricas de tu cuenta si has alcanzado el límite. Si estás en el Plan Básico, incluso 100 solicitudes en 1 minuto activarían el bloqueo.\n\n2. **IP compartida o proxy**:\n   - Si usas una red compartida (ej: ISP o cloud provider), otra cuenta en la misma IP podría haber excedido los límites.\n   - **Acción**: Prueba desde una IP diferente o contacta a tu proveedor de red para confirmar.\n\n3. **Solicitudes \"pesadas\"**:\n   - Aunque seas pocos, si envías solicitudes con grandes payloads o en bucle (ej: `GET /resource?param=...` repetido), el sistema podría bloquearte por \"abuso\".\n   - **Acción**: Revisa logs de tu aplicación para detectar solicitudes repetidas o mal formadas.\n\n4. **API Key con límites personalizados**:\n   - Si tu API Key fue configurada con límites específicos (ej: 50 solicitudes por hora), incluso un tráfico bajo podría activar el bloqueo.\n   - **Acción**: Verifica en la sección de \"API Keys\" de tu cuenta si hay restricciones adicionales.\n\n---\n\n### 🛠️ **Pasos para resolverlo**\n1. **Verifica tu plan y límites**:\n   - Ingresa a la [consola de métricas](https://console.ejemplo.com/metrics) y revisa:\n     - `Rate Limit Status` (en la sección de API).\n     - `Current Plan Tier`.\n\n2. **Usa el endpoint de estado de la API**:\n   ```bash\n   curl -X GET \"https://api.ejemplo.com/status\" -H \"Authorization: Bearer <tu_token>\"\n   ```\n   Esto mostrará:\n   - `rate_limit_remaining` (cuántas solicitudes te quedan).\n   - `rate_limit_reset` (cuándo se reinicia el contador).\n\n3. **Si estás en el Plan Básico**:\n   - Considera migrar a **Plan Pro** para mayor capacidad (ver [kb_006](#kb_006)).\n\n4. **Contacta soporte técnico**:\n   - Si el problema persiste, abre un ticket con:\n     - Tu **API Key** (ocultando caracteres sensibles).\n     - Un extracto de los **logs de tu aplicación** (ej: `curl -v \"https://api.ejemplo.com/...\"`).\n     - El **plan actual** que estás usando.\n\n¿Quieres que te ayude a revisar los logs o a generar un ticket?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, no es un bucle en mi código.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si no hay bucle en tu código, exploraremos otras causas comunes del error **429** en tu caso:\n\n---\n\n### 🔍 **Causas alternativas y soluciones**\n\n#### 1. **Límites de tasa por IP o región**\n   - **Posible causa**: Si estás usando una **IP compartida** (ej: en un entorno de nube o ISP), otras aplicaciones en la misma IP podrían estar consumiendo el límite.\n   - **Solución**:\n     - Verifica en la consola de métricas si el límite se alcanza desde tu **IP específica**.\n     - Si es así, considera usar una **IP dedicada** o contactar a tu proveedor de red para revisar si hay tráfico no autorizado.\n\n#### 2. **API Key con límites personalizados**\n   - **Posible causa**: Tu **API Key** podría tener restricciones de tasa personalizadas (ej: 50 solicitudes por hora), incluso si estás en un plan Pro o Enterprise.\n   - **Solución**:\n     - Ve a la sección **\"API Keys\"** en tu cuenta y revisa si hay límites específicos configurados para esa clave.\n     - Si es así, contacta al equipo de soporte para ajustarlos o crear una nueva clave con límites adecuados.\n\n#### 3. **Solicitudes \"pesadas\" o ineficientes**\n   - **Posible causa**: Aunque no sea un bucle, si estás haciendo solicitudes con:\n     - **Payloads grandes** (ej: subida de archivos).\n     - **Endpoints de alto costo** (ej: `/analyze` o `/process`).\n     - **Frecuencia alta** (ej: 100 solicitudes en 1 minuto).\n   - **Solución**:\n     - Revisa el tamaño de las solicitudes y optimiza los datos enviados.\n     - Usa endpoints de baja prioridad para tareas no críticas.\n\n#### 4. **Problemas con el proveedor de la API**\n   - **Posible causa**: El sistema de la API podría estar **bloqueando incorrectamente** solicitudes legítimas debido a un **bug en el servidor**.\n   - **Solución**:\n     - Revisa los **headers de la respuesta** para ver si incluyen detalles del límite (ej: `X-RateLimit-Remaining`, `X-RateLimit-Reset`).\n     - Ejemplo de comando:\n       ```bash\n       curl -I \"https://api.ejemplo.com/endpoint\" -H \"Authorization: Bearer <tu_token>\"\n       ```\n     - Si ves valores como `X-RateLimit-Remaining: 0`, confirma si es un límite global o por IP.\n\n---\n\n### 🛠️ **Pasos adicionales**\n1. **Verifica los headers de la API**:\n   - Usa `curl -I` para ver los headers de la respuesta. Esto te mostrará:\n     - `X-RateLimit-Limit`: Límite total.\n     - `X-RateLimit-Remaining`: Cuántas solicitudes te quedan.\n     - `X-RateLimit-Reset`: Cuándo se reinicia el contador (en segundos).\n\n2. **Revisa el plan de facturación**:\n   - Ingresa a la [consola de métricas](https://console.ejemplo.com/metrics) y verifica:\n     - Tu **plan actual** (Básico/Pro/Enterprise).\n     - El **uso real** de solicitudes por minuto.\n\n3. **Si nada funciona**:\n   - Abre un **ticket de soporte** con:\n     - El **API Key** (ocultando caracteres sensibles).\n     - Un extracto de los **logs de tu aplicación** (ej: `curl -v \"https://api.ejemplo.com/...\"`).\n     - El **plan actual** que estás usando.\n   - Ejemplo de mensaje:\n     ```\n     Hola, estoy experimentando el error 429 incluso cuando el tráfico es bajo. No hay bucles en mi código. Adjunto los logs de una solicitud y mi plan actual. ¿Podrían revisar si hay límites personalizados o problemas en el servidor?\n     ```\n\n¿Quieres que te ayude a revisar los logs o a generar un ticket?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Mi ID de cliente es el de siempre, el que termina en 99.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que has mencionado tu **ID de cliente (termina en 99)**, revisé la documentación técnica y no encontré información específica sobre límites de tasa asociados a IDs de cliente. Sin embargo, aquí tienes acciones adicionales que puedes tomar:\n\n---\n\n### 🔍 **Verifica límites de tasa por cliente**\n1. **Consola de métricas**:\n   - Ingresa a la [consola de métricas](https://console.ejemplo.com/metrics) y busca:\n     - **\"Rate Limits por Cliente\"** → Filtra por tu ID de cliente (termina en 99).\n     - Revisa si hay límites personalizados configurados para este ID.\n\n2. **Headers de la API**:\n   - Ejecuta este comando para ver detalles del límite:\n     ```bash\n     curl -I \"https://api.ejemplo.com/endpoint\" -H \"Authorization: Bearer <tu_token>\"\n     ```\n   - Busca headers como:\n     - `X-RateLimit-Client-ID`: Tu ID de cliente.\n     - `X-RateLimit-Remaining`: Cuántas solicitudes te quedan.\n     - `X-RateLimit-Reset`: Cuándo se reinicia el contador.\n\n---\n\n### 🛠️ **Si el problema persiste**\n1. **Contacta soporte técnico**:\n   - Abre un ticket con:\n     - **Tu ID de cliente** (termina en 99).\n     - Un extracto de los **logs de tu aplicación** (ej: `curl -v \"https://api.ejemplo.com/...\"`).\n     - El **plan actual** que estás usando (Básico/Pro/Enterprise).\n   - Ejemplo de mensaje:\n     ```\n     Hola, estoy experimentando el error 429 con mi ID de cliente (termina en 99). No hay bucles en mi código. Adjunto los logs de una solicitud y mi plan actual. ¿Podrían revisar si hay límites personalizados para este ID?\n     ```\n\n2. **Considera migrar a un plan superior**:\n   - Si estás en el **Plan Básico**, incluso 100 solicitudes por minuto activarían el bloqueo. El **Plan Pro** ofrece 1000 solicitudes por minuto.\n\n¿Quieres que te ayude a generar un ticket o revisar los logs?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue fallando. Necesito que revisen si mi cuota mensual se reseteó mal.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para revisar si tu **cuota mensual se reseteó incorrectamente**, necesito que me proporciones los siguientes detalles:\n\n---\n\n### ✅ **Pasos para verificar el reseteo de cuota**\n1. **Verifica la fecha de reseteo**:\n   - Ingresa a la [consola de métricas](https://console.ejemplo.com/metrics) y busca:\n     - **\"Monthly Quota Status\"** → Revisa si la fecha de reseteo coincide con el día 1 de tu mes actual (ej: 1 de octubre para octubre).\n     - Si la fecha no coincide, podría haber un error en el sistema.\n\n2. **Revisa logs de la API**:\n   - Ejecuta este comando para ver si hay errores relacionados con la cuota:\n     ```bash\n     curl -I \"https://api.ejemplo.com/endpoint\" -H \"Authorization: Bearer <tu_token>\"\n     ```\n   - Busca headers como:\n     - `X-Quota-Remaining`: Cuánto de tu cuota mensual te queda.\n     - `X-Quota-Reset`: Fecha esperada para el reseteo (en formato `YYYY-MM-DD`).\n\n3. **Si la cuota no se reseteó**:\n   - Contacta al soporte técnico con:\n     - **Tu ID de cliente** (termina en 99).\n     - **Fecha esperada de reseteo** (ej: 1 de octubre).\n     - **Captura de pantalla** de la consola de métricas mostrando la cuota sin reseteo.\n     - **Error 429** que estás recibiendo (incluye headers de la respuesta).\n\n---\n\n### 📌 **Si no tienes un ticket abierto**\nAbre un nuevo ticket con los siguientes detalles:\n- **Asunto**: \"Error en reseteo de cuota mensual (ID cliente: XXXX99)\".\n- **Descripción**:\n  ```\n  Hola, estoy experimentando el error 429 incluso cuando el tráfico es bajo. Mi cuota mensual no se reseteó correctamente. Adjunto:\n  1. Captura de pantalla de la consola de métricas mostrando la cuota sin reseteo.\n  2. Headers de la respuesta de la API (ej: `curl -I \"https://api.ejemplo.com/...\"`).\n  3. Mi ID de cliente: [tu ID, ej: XXXX99].\n  4. Fecha esperada de reseteo: [ej: 1 de octubre].\n  ```\n- **Adjunta**:\n  - Captura de pantalla de la consola de métricas.\n  - Output de `curl -I` con el error 429.\n\n---\n\n¿Quieres que te ayude a generar un ticket o revisar los logs?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto tiempo va a tardar esto?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "El tiempo de resolución depende del **plan de soporte** al que estés suscrito:\n\n### ⏱️ **Tiempo estimado según tu plan**\n1. **Plan Básico**:\n   - **Primer contacto**: Hasta 24 horas.\n   - **Resolución técnica**: 1-3 días hábiles (dependiendo de la complejidad).\n\n2. **Plan Pro**:\n   - **Primer contacto**: Máximo 4 horas.\n   - **Resolución técnica**: 1 día hábil.\n\n3. **Plan Enterprise**:\n   - **Primer contacto**: Máximo 1 hora.\n   - **Resolución técnica**: 4-8 horas (con soporte 24/7).\n\n---\n\n### 📌 **¿Qué afecta el tiempo de resolución?**\n- **Complejidad del error**: Si el problema está relacionado con un **bug en el servidor** o una **configuración personalizada**, podría requerir más tiempo.\n- **Disponibilidad del equipo**: En horarios fuera de los de soporte (ej: fin de semana para Plan Básico), el tiempo podría prolongarse.\n- **Acceso a información**: Si no se proporcionan logs o detalles claros, el proceso se ralentizará.\n\n---\n\n### ✅ **Recomendación**\n- **Abre un ticket** con los detalles solicitados (capturas de pantalla, logs, ID de cliente).\n- **Mantén comunicación activa** con el soporte técnico para acelerar el proceso.\n- **Si estás en Plan Básico**, considera migrar a **Plan Pro/Enterprise** para tiempos de respuesta más rápidos.\n\n¿Quieres que te ayude a generar el ticket ahora?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:28:25.218495"
+}

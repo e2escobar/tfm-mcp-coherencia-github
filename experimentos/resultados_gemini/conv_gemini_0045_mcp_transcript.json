@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0045",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problema de performance lento",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, oye, esto va lentísimo hoy.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés experimentando lentitud en el sistema. Para ayudarte a resolverlo lo antes posible, he consultado nuestra documentación técnica y base de conocimientos.\n\nAquí tienes los pasos recomendados para mejorar el rendimiento de inmediato:\n\n### Acciones Rápidas\n1.  **Limpiar la caché:** Ve a **Configuración > Sistema > Limpiar Caché**. Esto suele resolver problemas de carga temporal.\n2.  **Cerrar sesiones inactivas:** Asegúrate de no tener múltiples pestañas o sesiones abiertas que puedan estar consumiendo recursos.\n3.  **Reducir widgets:** Si utilizas un panel personalizado, intenta reducir el número de widgets activos.\n\n### Ajustes de Configuración (Si tienes permisos de administrador)\nSi el problema persiste, la documentación técnica sugiere las siguientes optimizaciones:\n*   **Incrementar memoria:** Editar el archivo de configuración para establecer `MEMORY_LIMIT=8G` (se recomiendan al menos 8GB).\n*   **Habilitar Redis:** Configurar Redis para la gestión de caché.\n*   **Escalar Workers:** Aumentar el número de workers en la configuración (`WORKERS=4`).\n*   **Optimizar Base de Datos:** Revisar el *slow query log* para identificar consultas pesadas y aplicar índices donde sea necesario.\n\n**Monitoreo:**\nPuedes revisar el uso de recursos en tiempo real desde el apartado **Panel > Métricas** para identificar si hay un pico inusual de CPU o memoria.\n\n¿Te gustaría que profundicemos en alguno de estos puntos o prefieres que revisemos si hay algún ticket abierto relacionado con esto?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No sé qué pasa pero la app tarda una eternidad en abrir cualquier menú.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que la lentitud persista al navegar por los menús. He consultado la documentación técnica de soporte para identificar las causas y soluciones específicas para este problema de rendimiento.\n\nDe acuerdo con nuestra guía de **Troubleshooting de Performance**, aquí tienes los pasos técnicos para solucionar la lentitud en la carga de menús:\n\n### Soluciones Técnicas Recomendadas\n1.  **Ajuste de Memoria:** Se recomienda incrementar el límite de memoria asignada en el archivo de configuración. Asegúrate de que el parámetro `MEMORY_LIMIT` esté configurado al menos en `8G`.\n2.  **Habilitar Caché Redis:** Si aún no lo has hecho, configurar Redis para la gestión de caché reduce drásticamente el tiempo de respuesta de la interfaz.\n3.  **Escalado de Workers:** Aumenta el número de procesos simultáneos configurando `WORKERS=4` en tu archivo de configuración.\n4.  **Optimización de Base de Datos:** Revisa el *slow query log* para detectar si hay consultas pesadas bloqueando la interfaz y aplica los índices necesarios.\n\n### Verificación de Estado\nPara descartar problemas de infraestructura, te sugiero:\n*   Revisar el uso de CPU y memoria del servidor (puedes usar el comando `htop`). El rendimiento ideal debe ser inferior a **200ms por solicitud**.\n\n¿Tienes acceso a los archivos de configuración para aplicar estos cambios o prefieres que verifiquemos si hay algún ticket de soporte (TKT) abierto sobre este tema para tu cuenta?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es desesperante, ayer funcionaba de lujo y hoy es imposible trabajar así.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración; que el sistema pase de funcionar bien a ser casi inutilizable de un día para otro es un problema crítico para tu trabajo.\n\nHe revisado la documentación técnica y la base de conocimientos buscando incidencias reportadas hoy, y aunque no hay un aviso global de caída, la guía de **Troubleshooting de Performance** indica que cuando hay un cambio repentino de rendimiento, los puntos clave a revisar son:\n\n1.  **Procesos en Segundo Plano:** Si ayer funcionaba bien, es posible que hoy se haya iniciado una tarea pesada (como una indexación o backup). Revisa el uso de recursos con el comando `htop` en el servidor; si el uso de CPU es constante, identifica el proceso que lo consume.\n2.  **Límite de Memoria:** Verifica que el archivo de configuración no haya sido modificado o que el consumo actual no haya superado el límite. La recomendación oficial es `MEMORY_LIMIT=8G`.\n3.  **Conexiones a la Base de Datos:** Un aumento repentino en el tiempo de respuesta de los menús suele estar ligado a bloqueos en la base de datos. Revisa el *slow query log* para ver si hay consultas que hoy están tardando más de lo habitual.\n4.  **Caché Redis:** Si utilizas Redis, asegúrate de que el servicio esté corriendo. Si el servicio de caché se detuvo, el sistema intentará cargar todo directamente de la DB, lo que explica la lentitud extrema.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto para este problema?** Si es así, dímelo y puedo consultar el estado actual y las notas del técnico asignado para darte una actualización precisa. \n\nSi no tienes un ticket, te recomiendo abrir uno adjuntando una captura de las métricas de CPU/Memoria para que el equipo de infraestructura pueda intervenir de inmediato.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya reinicié el router y el PC, no me digas lo de siempre porque ya lo hice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente que reiniciar el router y el PC no ha servido, ya que el problema parece estar del lado de la aplicación o el servidor. He consultado nuestra base de conocimientos técnica (KB-004) para darte soluciones específicas que van más allá de lo básico.\n\nSi ayer funcionaba bien y hoy no, te sugiero realizar estas acciones directamente en la plataforma:\n\n### 1. Acciones Inmediatas en la App\n*   **Limpiar la Caché Interna:** Ve a **Configuración > Sistema > Limpiar Caché**. Esto fuerza a la aplicación a recargar los recursos del servidor que podrían estar corruptos o bloqueados.\n*   **Cerrar Sesiones Inactivas:** Si tienes otras pestañas o dispositivos conectados, ciérralos. A veces las sesiones concurrentes generan bloqueos en la base de datos.\n*   **Reducir Widgets:** Si tu panel principal tiene muchos widgets activos, intenta desactivar los que no necesites ahora mismo para aligerar la carga de los menús.\n\n### 2. Verificación de Recursos (Si tienes acceso técnico)\nSi el problema persiste, la documentación recomienda revisar estos puntos que suelen causar lentitud repentina:\n*   **Métricas en Tiempo Real:** Entra en **Panel > Métricas** para ver si hay un pico inusual de CPU o memoria en el servidor.\n*   **Memoria del Servidor:** Se recomienda un mínimo de **8GB** de RAM. Si hoy hay más carga de trabajo que ayer, podrías estar llegando al límite.\n*   **Estado de Redis:** Si utilizas Redis para la caché, verifica que el servicio esté activo. Si se cae, la app se vuelve extremadamente lenta al consultar todo directamente a la base de datos.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto para este caso?** Si me lo proporcionas, puedo consultar el estado exacto y ver si los técnicos de infraestructura ya han identificado una incidencia en tu servidor específico.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Solo me pasa con vuestra plataforma, el resto de webs me cargan bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el resto de las webs te funcionan correctamente, queda confirmado que el problema no es tu conexión a internet, sino que está localizado en la comunicación con nuestra plataforma o en la configuración del servidor.\n\nHe consultado la documentación técnica de **Troubleshooting de Performance** y, para un caso como el tuyo donde ayer funcionaba bien y hoy no, estas son las causas técnicas más probables y sus soluciones:\n\n### 1. Saturación de Recursos del Servidor\nEs posible que el servidor esté experimentando un pico de carga inusual. Si tienes acceso, te recomiendo:\n*   **Revisar el uso de CPU y Memoria:** Utiliza el comando `htop` en el servidor. El rendimiento ideal debe ser inferior a **200ms por solicitud**.\n*   **Ajustar el Límite de Memoria:** Verifica que en el archivo de configuración el parámetro `MEMORY_LIMIT` esté establecido en al menos **8G**.\n\n### 2. Configuración de la Aplicación\nSi el servidor tiene recursos pero la app sigue lenta:\n*   **Escalado de Workers:** Aumenta el número de procesos simultáneos configurando `WORKERS=4` en tu archivo de configuración.\n*   **Caché Redis:** Asegúrate de que el servicio Redis esté activo. Si se ha detenido, la plataforma intentará cargar todo directamente desde la base de datos, lo que ralentiza drásticamente la navegación por los menús.\n\n### 3. Bloqueos en la Base de Datos\n*   **Slow Query Log:** Revisa si hay consultas pesadas que estén bloqueando las tablas. Esto suele ocurrir si se ha acumulado mucha información nueva desde ayer sin los índices adecuados.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto para este problema?** Si me lo proporcionas, puedo consultar el estado actual y ver si nuestro equipo de infraestructura ya está trabajando en una solución específica para tu instancia.\n\nSi no tienes un ticket, te sugiero abrir uno indicando que el problema es exclusivo de nuestra plataforma para que el equipo técnico pueda revisar los logs de tu servidor de inmediato.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no ha cambiado nada con lo que me has dicho.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que las soluciones anteriores no hayan surtido efecto. He realizado una búsqueda exhaustiva en nuestra base de conocimientos y documentación técnica avanzada para encontrar causas menos comunes que podrían estar afectando tu rendimiento hoy:\n\n### 1. Verificación de Versión y Migraciones Pendientes\nSi ayer funcionaba bien y hoy no, es posible que se haya aplicado una actualización automática. Según nuestra documentación de **Updates**:\n*   **Migración de Base de Datos:** Si tu instancia se actualizó recientemente a la **v2.5**, es obligatorio ejecutar una migración especial de la base de datos (`producto migrate`). Sin esto, las consultas a los menús se vuelven extremadamente lentas.\n*   **Versión de Python:** La **v3.0** ahora requiere **Python 3.10+**. Si tu servidor está usando una versión anterior (como 3.8), el rendimiento caerá drásticamente debido a incompatibilidades en el manejo de procesos.\n\n### 2. Conflictos de Interfaz (Lado del Cliente)\nAunque otras webs te funcionen bien, nuestra plataforma utiliza scripts específicos que pueden entrar en conflicto con:\n*   **Extensiones del Navegador:** Prueba a abrir la plataforma en una **ventana de incógnito**. Algunos bloqueadores de anuncios o extensiones de gestión de contraseñas pueden ralentizar la renderización de nuestros menús dinámicos.\n*   **Aceleración por Hardware:** En la configuración de tu navegador, intenta desactivar la \"Aceleración por hardware\" y reinicia el navegador.\n\n### 3. Diagnóstico de Red Específico\nA veces, el problema no es el ancho de banda (por eso otras webs cargan bien), sino la **latencia hacia nuestros servidores específicos**:\n*   Si tienes acceso a la consola, realiza un `ping` o `traceroute` a la dirección de tu instancia. Si ves saltos con más de **150ms**, el problema está en la ruta de red entre tu ubicación y nuestro centro de datos.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto?**\nSi ya has contactado con soporte anteriormente, por favor facilítame el ID del ticket. Así podré consultar las notas técnicas del equipo de infraestructura y ver si hay una incidencia específica en tu clúster que no sea pública todavía.\n\nSi no tienes un ticket, te recomiendo abrir uno de **Prioridad Alta** adjuntando:\n1.  Tu versión actual del sistema.\n2.  Si has realizado cambios en la configuración recientemente.\n3.  Un pantallazo de la consola del navegador (F12 > pestaña Network) para ver qué proceso exacto está tardando en cargar.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me vais a dar una solución real o voy a estar toda la mañana perdiendo el tiempo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si las soluciones estándar no han funcionado y ayer todo iba bien, necesitamos ir directamente a la raíz del problema técnico.\n\nBasado en la documentación técnica avanzada y los procedimientos de escalado, aquí tienes la **solución real** para desbloquear esta situación:\n\n### 1. ¿Hubo una actualización anoche?\nSi el sistema se actualizó automáticamente, es muy probable que falte ejecutar las migraciones de la base de datos. Esto causa que los menús carguen con una lentitud extrema.\n*   **Acción:** Si tienes acceso a la consola del servidor, ejecuta: `producto migrate`.\n*   **Por qué:** Sin esto, la estructura de la base de datos no coincide con el código nuevo, generando consultas infinitas.\n\n### 2. Verificación de Ticket (Escalado Inmediato)\nSi no puedes realizar cambios técnicos, necesito que me des tu **número de ticket (TKT-XXX)**. \n*   **Si ya tienes uno:** Pásamelo ahora mismo. Consultaré el estado en tiempo real y veré qué notas ha dejado el equipo de infraestructura.\n*   **Si NO tienes uno:** Necesito que abras uno con el asunto **\"CRÍTICO: Lentitud extrema - Bloqueo de operativa\"**. Adjunta una captura de la pestaña \"Network\" de tu navegador (F12) para que los técnicos vean exactamente qué archivo está tardando en cargar.\n\n### 3. Comprobación de Versión de Python\nNuestra última versión requiere **Python 3.10+**. Si tu servidor sigue en la 3.8, hoy podrías estar experimentando \"memory leaks\" que ayer no eran críticos pero hoy han saturado el sistema.\n\n**Dime, ¿tienes un número de ticket a mano o prefieres que te guíe para abrir uno que llegue directamente al equipo de guardia de infraestructura?** No quiero que pierdas más tiempo con pasos básicos que ya has descartado.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:18:28.802064"
+}

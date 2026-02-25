@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0011",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿me pueden ayudar con algo de la configuración?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con la configuración. Como asistente técnico, tengo acceso a la documentación sobre diversos apartados del sistema.\n\nPara poder darte la información exacta, ¿podrías indicarme qué necesitas configurar? Aquí te presento las áreas principales en las que puedo asistirte:\n\n*   **Configuración General:** Idioma, zona horaria y formato de fecha/hora.\n*   **Notificaciones:** Configuración de canales (Email, SMS, Push, Slack/Teams).\n*   **Seguridad:** Activación de Autenticación de Dos Factores (2FA) o gestión de permisos y roles (RBAC).\n*   **Interfaz:** Personalización de temas (claro/oscuro), layouts y widgets.\n*   **Instalación y Setup:** Variables de entorno, base de datos o despliegue con Docker.\n*   **Integraciones:** Conexión con Slack, Jira, GitHub o Salesforce.\n\nDime qué objetivo tienes en mente y te guiaré paso a paso.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que quiero meter a mi equipo pero no veo por donde.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para gestionar a tu equipo e invitarlos al sistema, debes seguir estos pasos según la documentación de **Gestión de Equipos y Roles**:\n\n1.  **Acceso a la invitación:**\n    *   Inicia sesión con un rol de **Admin** (es el único con permisos para gestión de usuarios).\n    *   Navega a **Panel de Control > Configuración > Usuarios**.\n    *   Desde allí podrás enviar las invitaciones a los correos electrónicos de tu equipo.\n\n2.  **Asignación de Roles:**\n    Al invitarlos, deberás elegir uno de los roles predefinidos según lo que necesites que hagan:\n    *   **Manager:** Si necesitan gestionar equipos, ver reportes y asignar tickets.\n    *   **Agent:** Para la operación básica (responder y actualizar tickets asignados).\n    *   **Viewer:** Si solo necesitan ver la información y reportes sin editar nada (ideal para stakeholders).\n\n3.  **Organización por Equipos:**\n    Una vez dentro, puedes agruparlos por departamentos (Soporte, Ventas, Técnico). Esto te permitirá:\n    *   Asignar tickets automáticamente.\n    *   Configurar métodos de asignación como *Round-robin* o carga balanceada.\n    *   Ver métricas específicas por cada equipo.\n\n**Nota:** Si tienes el **Plan Pro o superior**, puedes incluso crear permisos personalizados de forma granular si los roles predefinidos no se ajustan exactamente a lo que buscas.\n\n¿Te gustaría que te ayude a configurar los permisos de algún rol en específico?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya entré a Ajustes pero no me sale nada de usuarios.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no visualices la opción de **Usuarios** por una de las siguientes dos razones según la documentación técnica:\n\n1.  **Falta de Permisos (Rol):** La gestión de usuarios y equipos está restringida únicamente al rol de **Admin** (Administrador). Si tu cuenta tiene un rol de *Manager*, *Agent* o *Viewer*, no tendrás acceso a la pestaña de gestión de usuarios ni a la configuración global.\n2.  **Ruta de Navegación:** Asegúrate de estar siguiendo la ruta exacta en el menú lateral:\n    *   **Panel de Control** > **Configuración** > **Usuarios**.\n\n**¿Cómo verificarlo?**\n*   Revisa tu perfil para confirmar qué rol tienes asignado.\n*   Si eres el creador de la organización, deberías tener acceso total. Si no lo eres, solicita a un Administrador que eleve tus permisos o que realice las invitaciones por ti.\n\nSi confirmas que eres **Admin** y aun así no aparece, ¿podrías decirme qué opciones sí alcanzas a ver en el menú de Configuración? Así podré orientarte mejor.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ah vale, ya lo vi. ¿Y cómo les pongo que solo puedan ver y no editar?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para que los miembros de tu equipo solo puedan ver la información sin realizar cambios, debes asignarles el rol de **Viewer (Observador)**.\n\nSegún el **Sistema de Permisos y Roles**, estas son las características de ese rol:\n\n*   **Capacidades:** Solo lectura de tickets y acceso a reportes básicos.\n*   **Restricciones:** No puede modificar tickets, ni realizar actualizaciones, ni cambiar la configuración del sistema.\n*   **Ideal para:** Stakeholders o personas que solo necesitan supervisar el progreso.\n\n**Pasos para asignarlo:**\n1.  Ve a **Panel de Control > Configuración > Usuarios**.\n2.  Al invitar a un nuevo miembro o editar uno existente, selecciona **Viewer** en el menú desplegable de \"Roles\".\n3.  Guarda los cambios.\n\nSi en algún momento necesitas que alguien gestione tickets pero sin tocar la configuración global, el rol de **Agent** sería el adecuado. ¿Te gustaría saber más sobre las diferencias entre estos roles?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Pero es que a mi diseñador le quiero dar permiso total, ¿cuál rol elijo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para darle **permiso total** a tu diseñador, debes asignarle el rol de **ADMIN (Administrador)**.\n\nSegún el sistema de **Gestión de Equipos y Roles**, el rol de **Admin** es el único que cuenta con:\n\n*   **Acceso completo a la configuración:** Puede modificar cualquier ajuste del sistema.\n*   **Gestión de usuarios:** Puede invitar a otros miembros y cambiar sus permisos.\n*   **Facturación:** Acceso a los planes y pagos de la organización.\n*   **Integraciones:** Capacidad para configurar Webhooks, Slack, Jira, etc.\n\n**Cómo asignarlo:**\n1.  Ve a **Panel de Control > Configuración > Usuarios**.\n2.  Busca el perfil de tu diseñador o envíale una invitación nueva.\n3.  En el selector de roles, elige **ADMIN**.\n\n**Nota de seguridad:** Te recomiendo que, al darle este nivel de acceso, le sugieras configurar la **Autenticación de Dos Factores (2FA)** desde *Configuración > Seguridad*, ya que los administradores tienen control total sobre los datos de la organización.\n\n¿Necesitas ayuda con algún otro rol para el resto de tu equipo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Listo, ¿les llega un correo o qué onda?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, una vez que los invites desde **Panel de Control > Configuración > Usuarios**, el sistema les enviará un correo electrónico de verificación automáticamente.\n\nTen en cuenta los siguientes detalles importantes sobre el proceso:\n\n1.  **Verificación por Email:** El enlace que recibirán en su correo tiene una **validez de 24 horas**. Si no lo abren en ese tiempo, el enlace caducará y deberás reenviar la invitación.\n2.  **Registro:** Al hacer clic en el enlace, deberán completar su información básica (nombre, teléfono y foto de perfil si lo desean).\n3.  **Si no les llega el correo:**\n    *   Pídeles que revisen su carpeta de **Spam** o correo no deseado.\n    *   Verifica que el email que ingresaste sea el correcto.\n    *   Asegúrate de que tu organización esté correctamente registrada (puedes revisar esto en `https://app.ejemplo.com/signup`).\n\n**Recomendación adicional:**\nUna vez que tu diseñador (Admin) y el resto del equipo entren, diles que pueden configurar su **zona horaria personal** y sus **preferencias de notificaciones** (Email, Push o Slack) desde su perfil para que no se pierdan ninguna actualización de los tickets.\n\n¿Quieres que te ayude a configurar las notificaciones para que les avise por Slack o Teams cuando les llegue un ticket?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:37:17.317014"
+}

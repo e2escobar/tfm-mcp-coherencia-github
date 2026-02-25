@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0073",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Pantalla en blanco al iniciar sesión",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Tengo un problema con la plataforma, no me deja entrar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés teniendo problemas para acceder a la plataforma. Para poder ayudarte mejor, ¿podrías decirme si te aparece algún mensaje de error específico o qué sucede exactamente cuando intentas ingresar?\n\nMientras tanto, basándome en nuestra documentación técnica, te sugiero realizar las siguientes comprobaciones iniciales:\n\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n2.  **Limpia la caché y cookies:** Intenta borrar las cookies y la caché de tu navegador, o prueba a ingresar desde una ventana de **incógnito**.\n3.  **Estado de la cuenta:** Es posible que los permisos de tu usuario hayan cambiado o que la cuenta esté deshabilitada.\n4.  **Conexión de red:** Si utilizas una **VPN o Firewall**, intenta desactivarlos momentáneamente para descartar bloqueos de red.\n5.  **Errores de servidor:** Si ves un \"Error 500\" o similar, por favor házmelo saber, ya que esto indicaría un problema interno que requiere revisar los logs del sistema.\n\n¿Has intentado alguno de estos pasos o recibes algún código de error en particular?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "O sea, pongo mi clave y todo bien, pero luego se queda la pantalla en blanco total.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, que la pantalla se quede en blanco justo después de validar tus credenciales suele estar relacionado con un problema en la carga de la sesión o con archivos temporales del navegador.\n\nBasado en nuestra documentación técnica de **Errores de Autenticación (doc_id: trouble_autenticacion)**, te sugiero seguir estos pasos en orden para resolverlo:\n\n1.  **Limpieza profunda del navegador:**\n    *   Presiona `Ctrl + Shift + R` (en Windows) o `Cmd + Shift + R` (en Mac) para forzar la recarga de la página ignorando la caché.\n    *   Si persiste, intenta borrar las **cookies** específicamente para el sitio de la plataforma.\n2.  **Prueba en Modo Incógnito:**\n    *   Abre una ventana de incógnito e intenta iniciar sesión. Si aquí funciona, el problema es definitivamente una extensión del navegador o la caché acumulada.\n3.  **Verificación de Token/Sesión:**\n    *   A veces el sistema intenta usar un \"token\" de sesión antiguo que ya expiró. Al limpiar las cookies (paso 1) esto debería solucionarse.\n4.  **Revisión de Extensiones:**\n    *   Desactiva temporalmente bloqueadores de anuncios (como AdBlock) o extensiones de seguridad, ya que a veces bloquean scripts críticos necesarios para mostrar la interfaz tras el login.\n\n**¿Es la primera vez que intentas entrar o ya habías podido acceder antes?** \n\nSi después de estos pasos sigues viendo la pantalla en blanco, por favor dime si tienes algún número de ticket previo (**TKT-XXX**) para revisar el historial de tu caso, o si prefieres que busquemos información sobre cómo reportar este error específico al equipo de desarrollo.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No carga nada, se queda así un buen rato y no pasa nada. ¿Qué onda?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, no es el comportamiento esperado. Según nuestra documentación técnica sobre **Errores de Autenticación (doc_id: trouble_autenticacion)**, cuando la pantalla se queda en blanco tras ingresar la clave, suele deberse a un fallo en la carga de los permisos del usuario o un conflicto con el \"token\" de sesión.\n\nPara resolverlo de inmediato, por favor intenta lo siguiente:\n\n1.  **Prueba con otro navegador:** Si usas Chrome, intenta con Firefox o Edge. Esto descartará si es un problema específico de la configuración de tu navegador actual.\n2.  **Revisa la Consola de Desarrollador (Paso clave):**\n    *   En la pantalla en blanco, presiona `F12` (o clic derecho -> Inspeccionar) y ve a la pestaña **\"Console\"**.\n    *   Si ves algún mensaje en **rojo** (como \"403 Forbidden\", \"500 Internal Server Error\" o \"CORS error\"), por favor dímelo. Eso nos dirá exactamente qué está fallando por detrás.\n3.  **Verificación de Permisos:** Existe la posibilidad de que tu usuario no tenga asignado un \"Rol\" inicial, lo que causa que la plataforma no sepa qué pantalla mostrarte.\n\n**¿Eres un usuario nuevo que acaba de configurar su cuenta?** Si es así, puedo buscarte la guía de **Primeros Pasos** para verificar si falta algún paso en tu perfil.\n\nSi nada de esto funciona, ¿tienes algún número de ticket (**TKT-XXX**) abierto para este problema? Si no, puedo indicarte cómo abrir uno para que nuestro equipo técnico revise tus permisos internos.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya borré las cookies y eso que dicen siempre, pero sigue igual de trabado.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista después de limpiar las cookies. Dado que la pantalla sigue en blanco, esto suele indicar que la autenticación fue exitosa pero la plataforma no logra cargar tu perfil o los datos iniciales.\n\nBasado en nuestra documentación técnica de **Errores de Autenticación (doc_id: trouble_autenticacion)** y **Problemas de Conexión (doc_id: trouble_conexion_red)**, existen tres causas probables que debemos descartar:\n\n1.  **Falta de Rol o Permisos:** Si tu usuario no tiene un \"Rol\" asignado (ej. Administrador, Editor), la plataforma no sabe qué interfaz mostrarte y se queda en blanco. ¿Es posible que tu administrador de cuenta deba asignarte permisos?\n2.  **Bloqueo de Red/CORS:** Si estás en una red corporativa o usas una **VPN**, es posible que el navegador esté bloqueando la conexión con nuestra API. \n    *   *Prueba rápida:* Intenta entrar desde tu celular usando datos móviles (no el Wi-Fi de la oficina) para ver si carga.\n3.  **Error de Script (Consola):** Para darte una solución definitiva, necesito saber qué error \"ve\" tu navegador. \n    *   En la pantalla en blanco, presiona la tecla **F12** (o clic derecho -> Inspeccionar).\n    *   Haz clic en la pestaña **\"Console\"** (Consola).\n    *   Dime si ves algún mensaje en **rojo** que diga algo como `403 Forbidden`, `500 Internal Server Error` o `CORS error`.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto para este caso?** Si me lo proporcionas, puedo revisar si hay algún reporte de falla en tu servidor específico. Si no, puedo ayudarte a escalar esto con el equipo técnico ahora mismo.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Estoy en Chrome, pero ya probé en otro y es lo mismo. Me urge porque tengo que entregar un reporte.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia por tu reporte. Si ya probaste con otros navegadores y borraste cookies sin éxito, el problema no es tu navegador, sino probablemente algo relacionado con tu **cuenta específica** o la **red** desde la que te conectas.\n\nBasado en nuestra documentación técnica de **Errores de Autenticación (doc_id: trouble_autenticacion)** y **Problemas de Conexión (doc_id: trouble_conexion_red)**, aquí tienes los pasos definitivos para resolverlo o identificar la falla:\n\n1.  **Prueba con Datos Móviles:**\n    *   Si estás en una oficina con **VPN o Firewall**, estos pueden estar bloqueando los scripts que cargan la interfaz (errores de CORS).\n    *   Intenta entrar desde tu celular usando **datos móviles** (no el Wi-Fi). Si ahí carga, el problema es el bloqueo de red de tu oficina.\n\n2.  **Verificación de \"Rol\" de Usuario:**\n    *   A veces, si un administrador te dio de alta pero no te asignó un **Rol** (ej. \"Analista\" o \"Visualizador\"), la plataforma entra pero no tiene nada que mostrarte, resultando en la pantalla blanca.\n    *   ¿Alguien más en tu equipo puede entrar? Si ellos entran y tú no, es un problema de los permisos de tu perfil.\n\n3.  **El \"Error Rojo\" (Crucial para soporte):**\n    *   En la pantalla blanca, presiona la tecla **F12** y ve a la pestaña **\"Console\"**.\n    *   Si ves un error que dice **`403 Forbidden`** o **`500 Internal Server Error`**, tómale una captura o cópialo. Esto confirma que es un error del servidor y no tuyo.\n\n**¿Tienes algún número de ticket (TKT-XXX) ya abierto?** \nSi no lo tienes, por favor facilítame tu **correo de usuario** (sin la contraseña) para que pueda buscar si hay alguna incidencia reportada con tu cuenta o, si prefieres, puedo darte los pasos para escalar esto como una **prioridad alta** con el equipo técnico debido a tu entrega pendiente.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me sale ningún error, solo blanco.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que sigas con este inconveniente, especialmente teniendo un reporte pendiente. Si ya descartamos el navegador y las cookies, el problema apunta a un tema de **permisos de tu cuenta** o un **bloqueo de red corporativa**.\n\nBasado en nuestra documentación técnica de **Errores de Autenticación (doc_id: trouble_autenticacion)**, aquí están las dos causas más probables para una pantalla en blanco persistente:\n\n1.  **Falta de \"Rol\" o Permisos:** \n    Si tu usuario fue creado pero no se le asignó un **Rol** (ej. Administrador, Analista) o un **Espacio de Trabajo**, la plataforma no tiene nada que mostrarte y se queda en blanco. \n    *   **Acción:** ¿Podrías confirmar si algún compañero de tu mismo equipo sí puede entrar? Si ellos entran y tú no, es casi seguro que tu perfil necesita que un administrador te asigne permisos.\n\n2.  **Bloqueo de Firewall/VPN (CORS):**\n    A veces, las redes de oficina bloquean los \"scripts\" que cargan la interfaz después del login.\n    *   **Acción rápida:** Intenta entrar desde tu **celular usando datos móviles** (desconectado del Wi-Fi de la oficina). Si en el celular sí carga la plataforma, el problema es el Firewall de tu empresa.\n\n3.  **Error \"Invisible\" en la Consola:**\n    Aunque la pantalla se vea blanca, el navegador suele registrar el error internamente. \n    *   Presiona `F12` en tu teclado.\n    *   Haz clic en la pestaña **\"Console\"** (Consola).\n    *   Si ves algún texto en **rojo** (como `403 Forbidden` o `Failed to load resource`), por favor dímelo. Eso me dirá exactamente qué pieza falta.\n\n**¿Tienes algún número de ticket (TKT-XXX) para este caso?** \nSi no lo tienes, por favor facilítame tu **correo de usuario** (solo el correo) y puedo intentar verificar desde aquí si tu cuenta tiene los permisos activos o si hay alguna incidencia masiva reportada en tu servidor.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:35:06.554119"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0204",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito soporte con mi cuenta de desarrollador.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento que estés teniendo problemas con tu cuenta de desarrollador. Para poder ayudarte de manera más precisa, necesito algunos detalles adicionales:\n\n1. **¿De qué plataforma es tu cuenta de desarrollador?**  \n   Por ejemplo: Apple Developer, Google Play Console, Microsoft Partner Center, Unity, Firebase, etc.\n\n2. **¿Qué tipo de problema estás experimentando?**  \n   - ¿No puedes iniciar sesión?  \n   - ¿Tienes problemas al subir una aplicación o juego?  \n   - ¿Hay un error específico que estás viendo?  \n   - ¿Necesitas ayuda con la verificación de tu cuenta, certificados o configuraciones?  \n\n3. **¿Puedes compartir el mensaje de error o la situación exacta que estás enfrentando?**  \n   Esto me ayudará a identificar la causa del problema.\n\nPor favor, proporciona esta información y estaré encantado de ayudarte. ¡Gracias! 😊",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está bloqueando las peticiones la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para resolver el problema de las peticiones bloqueadas por la API, sigue estos pasos:\n\n1. **Verifica la clave de API**  \n   - Asegúrate de que la clave de API esté correctamente configurada en la sección **Configuración > Usuarios > API keys personales**.  \n   - Si la clave está expirada o no está activa, genera una nueva clave desde allí.\n\n2. **Comprueba los encabezados de la solicitud**  \n   - Asegúrate de incluir el encabezado `Authorization: Bearer <tu_clave_API>` en todas las peticiones.  \n   - Ejemplo de encabezado válido:  \n     ```http\n     Authorization: Bearer abc123xyz456\n     ```\n\n3. **Revisa los límites de tasa (rate limiting)**  \n   - Si estás realizando demasiadas solicitudes en un corto período de tiempo, la API podría bloquear temporalmente las peticiones.  \n   - Espera unos minutos y reintenta. Si el problema persiste, contacta al soporte para solicitar un aumento de límite.\n\n4. **Verifica la autenticación SSO (si aplica)**  \n   - Si tu organización usa **SSO con Azure AD**, asegúrate de que estás autenticado correctamente a través de OAuth 2.0.  \n   - En este caso, no se requiere una clave de API; en su lugar, usa un token de acceso obtenido mediante la autenticación SSO.\n\n5. **Revisa los registros de la API**  \n   - Si tienes acceso a los logs de la API, consulta los errores detallados para identificar la causa exacta del bloqueo (por ejemplo, credenciales inválidas, permisos insuficientes, etc.).\n\nSi el problema persiste después de estos pasos, proporciona más detalles sobre el tipo de error (código de estado, mensaje) para una solución más específica.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sale el error 429, pero no estoy haciendo casi nada de tráfico.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **429 (Too Many Requests)** indica que el sistema ha detectado un exceso de solicitudes desde tu IP o cuenta, incluso si no estás generando tráfico activamente. Aquí hay posibles causas y soluciones basadas en el contexto proporcionado:\n\n---\n\n### **Posibles causas y soluciones**\n1. **Límites de tasa (rate limiting) del sistema**  \n   - El sistema implementa **límites de tasa** para prevenir abuso y garantizar un uso justo. Si tu cuenta o IP está alcanzando estos límites, se bloquearán las solicitudes adicionales.  \n   - **Acción:**  \n     - Revisa la documentación del sistema sobre **límites de tasa** (si está disponible).  \n     - Si usas una API, verifica si estás excediendo los límites establecidos para endpoints específicos.  \n\n2. **Actividad no visible (ej. scripts o herramientas en segundo plano)**  \n   - Aunque no estés interactuando activamente, herramientas como **scripts automatizados, extensiones del navegador, o aplicaciones de terceros** podrían generar solicitudes en segundo plano.  \n   - **Acción:**  \n     - Desactiva temporalmente herramientas o scripts que puedan estar interactuando con el sistema.  \n\n3. **Problemas técnicos del sistema (ej. tickets relacionados)**  \n   - Si hay tickets abiertos relacionados con **problemas de infraestructura** (ej. TKT-001: error de conexión a base de datos en producción), podrían estar afectando la capacidad del sistema para manejar solicitudes.  \n   - **Acción:**  \n     - Revisa si hay tickets abiertos en tu organización que afecten la infraestructura (ej. TKT-001, TKT-015).  \n     - Si es el caso, contacta al equipo de soporte para reportar el impacto en el servicio.  \n\n4. **Cuentas compartidas o IPs compartidas**  \n   - Si estás usando una **IP o cuenta compartida** (ej. en un entorno empresarial), otras personas podrían estar generando tráfico que afecta tu límite.  \n   - **Acción:**  \n     - Coordina con tu administrador de red o cuenta para revisar el uso compartido.  \n\n---\n\n### **Pasos adicionales**\n- **Contacta al soporte técnico** para verificar si hay un **problema temporal en el sistema** o si tu cuenta está afectada por un **bloqueo incorrecto**.  \n- **Revisa los logs de tu actividad** (si están disponibles) para identificar patrones de solicitudes no intencionadas.  \n\nSi el problema persiste, proporciona más detalles sobre:  \n- La acción que estás realizando cuando aparece el error.  \n- El tipo de cuenta o plan que estás usando (ej. Plan Básico, Pro, Enterprise).  \n- Cualquier herramienta o integración que estés utilizando.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, no es un bucle en mi código.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si no es un bucle en tu código, ¿podrías proporcionar más detalles sobre el problema que estás experimentando? Por ejemplo:  \n- ¿Está relacionado con un ticket específico (como TKT-001, TKT-002, etc.)?  \n- ¿Involucra configuraciones de seguridad, integraciones, o gestión de tickets?  \n- ¿Hay errores en los logs o comportamientos inesperados que menciones?  \n\nEsto me ayudaría a orientarte mejor basándome en la información disponible.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Mi ID de cliente es el de siempre, el que termina en 99.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento informarte que no tengo acceso a información específica sobre IDs de clientes o detalles de identificación personalizados. Si necesitas verificar o actualizar tu ID de cliente, te recomiendo:\n\n1. Revisar tu correo electrónico para notificaciones de confirmación de cuenta\n2. Consultar la sección \"Configuración > Información de la organización\" en la plataforma\n3. Contactar al equipo de soporte técnico si necesitas asistencia adicional\n\nRecuerda que siempre debes mantener confidencialidad con tus credenciales y datos de identificación.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue fallando. Necesito que revisen si mi cuota mensual se reseteó mal.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que siga fallando. No tengo información disponible sobre cuotas mensuales o su reinicio en el contexto proporcionado. Para resolver esto, te sugiero:\n\n1. **Verificar tu plan**: Revisa la configuración de tu cuenta para confirmar si estás en un plan con cuotas limitadas (ej: Enterprise, Pro, etc.).\n2. **Revisar logs de uso**: Si tu plan incluye herramientas de monitoreo, verifica si hay registros de uso excesivo o errores relacionados con cuotas.\n3. **Contactar soporte**: Si no encuentras información clara, describe el problema a soporte técnico con detalles como:\n   - Fecha del reinicio de cuota (si la conoces).\n   - Tickets relacionados (ej: TKT-015, TKT-042 si aplican).\n   - Errores específicos que estás experimentando.\n\nSi necesitas ayuda con otro aspecto del sistema, ¡avísame!",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto tiempo va a tardar esto?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "No tengo información suficiente para estimar el tiempo de una tarea específica. El contexto proporcionado no menciona ningún proceso en curso ni tarea concreta que esté siendo realizada. Si puedes aclarar qué tarea o proceso te refieres, estaré encantado de ayudarte con una estimación basada en la información disponible.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:03:43.667842"
+}

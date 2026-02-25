@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0065",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Timeout en API requests",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo problemas con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Buenas tardes. Lamento que estés teniendo dificultades con la API. Para poder ayudarte mejor, ¿podrías indicarme qué tipo de error estás recibiendo o qué acción estás intentando realizar?\n\nBasado en nuestra documentación técnica, aquí tienes los puntos clave para verificar tu conexión y configuración:\n\n1.  **Autenticación**: Asegúrate de estar utilizando uno de los tres métodos soportados:\n    *   **API Key**: Incluida en el header como `Authorization: Bearer <tu_token>`.\n    *   **OAuth 2.0**.\n    *   **JWT tokens**.\n2.  **Endpoints**: Verifica que estés apuntando a la URL correcta: `https://api.ejemplo.com/v1`.\n3.  **Límites de Rate Limiting**: Dependiendo de tu plan, podrías estar excediendo los límites (el tier básico permite 1000 req/hora). Si recibes un **error 429**, es que has excedido el límite.\n4.  **Diagnóstico de Red**: Si no logras conectar, puedes probar la salud del servicio con el comando:\n    *   `curl -v https://api.ejemplo.com/health`\n\nSi me proporcionas el código de error (como un 401, 403, 429 o 500), podré darte una solución mucho más específica.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me están saltando errores de timeout constantemente.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Los errores de **timeout** suelen estar relacionados con la conectividad de red o con una sobrecarga en el procesamiento de las solicitudes. De acuerdo con nuestra documentación técnica, te recomiendo seguir estos pasos de diagnóstico y solución:\n\n### 1. Diagnóstico de Red (Inmediato)\n*   **Verifica el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu red.\n*   **Comprueba el DNS:** Ejecuta un `ping api.ejemplo.com` para confirmar que la resolución de nombres funciona.\n*   **Prueba de Salud:** Utiliza el comando `curl -v https://api.ejemplo.com/health` para ver en qué punto de la conexión se detiene la solicitud.\n*   **Revisa Certificados:** Un certificado SSL mal configurado o expirado puede causar demoras en el apretón de manos (handshake).\n\n### 2. Optimización de Performance (Si eres el administrador del servidor)\nSi el timeout ocurre porque el servidor tarda demasiado en responder (más de 200ms por request), considera estas soluciones:\n*   **Incrementar Memoria:** Edita la configuración para asignar al menos **8GB de RAM** (`MEMORY_LIMIT=8G`).\n*   **Escalar Workers:** Aumenta el número de procesos en la configuración (`WORKERS=4`).\n*   **Caché:** Habilita **Redis** para mejorar los tiempos de respuesta.\n*   **Base de Datos:** Revisa el *slow query log* para identificar consultas pesadas que puedan estar bloqueando la API.\n\n### 3. Límites de la API\n*   Recuerda que existe un **Burst allowance** de 20 req/minuto. Si envías ráfagas muy intensas, podrías experimentar latencia.\n\n**¿El error ocurre al intentar listar tickets o al realizar una exportación de datos?** (Saber esto me ayudará a identificar si es un problema de volumen de datos, como ocurre con el ticket **TKT-003**, que falla en Excel pero no en CSV).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No, mi conexión va perfecta. Otras webs cargan bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si tu conexión a internet funciona correctamente con otros servicios, el problema de timeout podría estar localizado en la comunicación específica con nuestro servidor o en la configuración de recursos del mismo.\n\nBasado en la **Documentación Técnica**, te sugiero revisar estos puntos específicos que no dependen de tu conexión general a internet:\n\n### 1. Verificación de Seguridad y Bloqueos\n*   **Firewall y Puertos:** Aunque navegues bien, tu red o servidor podrían tener bloqueados los puertos específicos que utiliza nuestra API (**80, 443 o 8000**).\n*   **Certificado SSL:** Un error en la cadena de confianza o una fecha de expiración incorrecta puede causar que la negociación de la conexión sea extremadamente lenta o falle. Puedes verificarlo con:\n    *   `openssl s_client -connect api.ejemplo.com:443`\n*   **Configuración de Proxy/VPN:** Si utilizas un proxy o VPN, estos suelen introducir latencias que provocan timeouts en llamadas de API de larga duración.\n\n### 2. Causas en el Lado del Servidor (Si tienes acceso al Panel)\nSi eres administrador del sistema, el timeout puede deberse a que el servidor está sobrepasado:\n*   **Logs de Red:** Revisa el archivo `/var/log/producto/network.log` para ver si hay errores de handshake.\n*   **Uso de Recursos:** Comprueba con `htop` si la CPU o la memoria están al límite. El sistema recomienda un mínimo de **8GB de RAM** y el uso de **SSD** para un rendimiento óptimo (< 200ms por request).\n*   **Workers y Caché:** Si el volumen de peticiones es alto, asegúrate de tener configurados al menos **4 workers** (`WORKERS=4`) y tener habilitado **Redis** para la caché.\n\n### 3. Límites y Cuotas\n*   Si estás realizando peticiones muy seguidas, podrías estar activando el **Burst allowance** (límite de ráfaga) de **20 req/minuto**, lo que causa que las peticiones excedentes queden en espera hasta que expiren.\n\n**¿Qué endpoint estás intentando consultar exactamente?** (Por ejemplo: `GET /tickets` o `POST /users`). Algunos procesos, como la exportación de grandes volúmenes de datos, tienen tiempos de respuesta mayores y pueden requerir ajustes en el timeout de tu cliente.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando llamar al endpoint de procesamiento de datos masivos.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El procesamiento de datos masivos es una de las tareas más exigentes para el sistema y, según nuestra documentación técnica, es la causa más probable de los **timeouts** que estás experimentando.\n\nAquí tienes las causas específicas y las soluciones recomendadas para este escenario:\n\n### 1. Limitaciones de Memoria y Performance\nEl procesamiento masivo puede fallar si el servidor no tiene recursos suficientes. Como referencia, el ticket **TKT-003** documenta que las exportaciones grandes fallan por errores de memoria.\n*   **Solución:** Asegúrate de que el servidor cumpla con los **8GB de RAM recomendados** y utiliza un **SSD**.\n*   **Ajuste de Configuración:** Incrementa el límite de memoria en el archivo de configuración (`MEMORY_LIMIT=8G`) y escala los workers a 4 (`WORKERS=4`).\n\n### 2. Optimización de la Petición (API)\nSi estás listando o procesando muchos registros a la vez, la petición puede exceder el tiempo de espera antes de que el servidor termine de generar la respuesta.\n*   **Paginación:** Utiliza los parámetros de paginación para reducir la carga por petición: `?page=N&per_page=M`.\n*   **Filtros:** Aplica filtros específicos (`status`, `priority`, `date_range`) para procesar bloques de datos más pequeños.\n*   **Formato de Datos:** Si estás exportando, considera usar **CSV** en lugar de Excel, ya que este último consume mucha más memoria y es propenso a errores en volúmenes grandes.\n\n### 3. Verificación de Logs\nPara identificar exactamente por qué se detiene el proceso, revisa los siguientes logs en el servidor:\n*   `/var/log/producto/error.log`: Para errores internos (500) durante el procesamiento.\n*   `/var/log/producto/sync.log`: Si el procesamiento implica sincronización de datos, aquí verás si hay bloqueos de concurrencia.\n\n### 4. Alternativa: Tareas Asíncronas\nPara procesos masivos, el sistema está diseñado para trabajar con **Celery** y **Redis**.\n*   Verifica que `CELERY_BROKER_URL` y `REDIS_URL` estén correctamente configurados en tus variables de entorno. Esto permite que las tareas pesadas se ejecuten en segundo plano sin bloquear la conexión de la API.\n\n**¿Estás intentando procesar datos históricos?** Recuerda que los planes tienen límites de retención: el **Plan Básico** permite hasta 6 meses, el **Pro** hasta 2 años y solo el **Enterprise** es ilimitado. Si intentas acceder a datos fuera de tu rango, la consulta podría ser ineficiente y causar el timeout.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, se queda cargando hasta que corta.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema sigue cortando la conexión tras haber aplicado las optimizaciones de memoria y workers, el problema reside probablemente en la **configuración del proxy inverso o en los límites de tiempo de ejecución (timeouts) del servidor web**.\n\nBasado en la documentación técnica, aquí están los pasos críticos para resolver este comportamiento de \"carga infinita\" que termina en corte:\n\n### 1. Revisar Configuración de Proxy Inverso (Nginx/Apache)\nSi utilizas **Nginx** o **Apache** (recomendados para producción), estos suelen tener un `proxy_read_timeout` por defecto de 60 segundos. Si el procesamiento masivo tarda más, el proxy corta la conexión aunque el servidor siga trabajando.\n*   **Solución:** Incrementa los tiempos de espera en tu configuración de Nginx/Apache para permitir procesos largos.\n*   **Verificación:** Revisa `/var/log/producto/error.log` para confirmar si hay mensajes de \"upstream timed out\".\n\n### 2. Configuración del Servidor WSGI (Gunicorn/uWSGI)\nEl servidor que ejecuta la aplicación Python también tiene su propio timeout.\n*   **Ajuste:** Si usas Gunicorn, aumenta el parámetro `--timeout` (por defecto suele ser 30s). Para procesos masivos, podrías necesitar subirlo a 120s o más dependiendo del volumen de datos.\n\n### 3. Diagnóstico de la Base de Datos\nEl sistema soporta PostgreSQL 12+ y MySQL 8+. Un proceso masivo puede estar bloqueando tablas o sufriendo por consultas lentas.\n*   **Slow Query Log:** Revisa el log de consultas lentas de tu base de datos.\n*   **Connection Pool:** Verifica que no hayas agotado el pool de conexiones (`check connection pool` en la sección de Sincronización de Datos).\n\n### 4. Alternativa de Exportación/Procesamiento\nSi el volumen es similar al del ticket **TKT-015** (50,000 tickets o más), la API REST directa puede no ser el método más eficiente debido a la latencia de red.\n*   **Uso de Webhooks:** En lugar de esperar la respuesta, configura un **Webhook** (`POST /webhooks`). El sistema puede procesar los datos y notificarte a una URL de destino (`X-Event-Type: ticket.updated` o similar) cuando termine.\n*   **Formato:** Asegúrate de estar usando **CSV o JSON**, ya que el formato Excel falla con reportes grandes por errores de memoria (ver ticket **TKT-003**).\n\n### 5. Verificación Final de Recursos\nEjecuta `df -h` en tu servidor. Si el procesamiento masivo genera archivos temporales o logs extensos y el disco está lleno (el sistema requiere al menos **2GB-5GB libres**), la operación se detendrá abruptamente.\n\n**¿Qué volumen de datos estás intentando procesar?** Si superas los límites de tu plan (ej. más de 6 meses en Plan Básico), el sistema podría estar realizando escaneos de tabla completa muy costosos que agotan el tiempo de espera.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Llevo media hora intentándolo y no hay manera. ¿Hay alguna incidencia?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Actualmente, no tengo reportes de una incidencia general reportada en el sistema, pero analizando los **Tickets de Ejemplo** y la **Documentación Técnica**, hay un par de situaciones críticas que coinciden con lo que estás experimentando (intentos repetidos que fallan en procesamiento masivo):\n\n### 1. Incidencias Recientes Relacionadas\nExisten dos tickets activos que podrían estar afectando tu operación si coinciden con tu caso:\n*   **TKT-001 (Alta Prioridad):** Reporta errores intermitentes y **timeouts de conexión a PostgreSQL** en producción. Esto causa que los procesos que dependen de la base de datos (como el procesamiento masivo) se queden cargando y luego corten.\n*   **TKT-003 (Resuelto en v2.5.1):** Si estás intentando procesar o exportar reportes grandes en formato **Excel**, existe un bug conocido de **error de memoria**. La recomendación es actualizar a la versión 2.5.1 o usar el formato **CSV**.\n\n### 2. Bloqueo por Reintentos (Rate Limiting)\nAl llevar media hora intentándolo repetidamente, es muy probable que hayas activado los mecanismos de protección de la API:\n*   **Burst Allowance:** El sistema solo permite **20 req/minuto**.\n*   **Rate Limit:** Si estás en un Plan Básico, el límite es de **1000 req/hora**. Si has excedido esto, el servidor empezará a rechazar o encolar tus peticiones, devolviendo un **Error 429**.\n\n### 3. Verificación Técnica Inmediata\nTe sugiero realizar estas tres comprobaciones rápidas para descartar una caída de tu instancia:\n1.  **Health Check:** Ejecuta `curl -v https://api.ejemplo.com/health`. Si no responde en menos de 200ms, tu servidor está saturado.\n2.  **Logs de Error:** Revisa `/var/log/producto/error.log`. Si ves mensajes de \"Connection pool exhausted\" o \"Memory Error\", el servidor no puede procesar la carga masiva.\n3.  **Versión del Sistema:** Ejecuta `producto --version`. Si estás por debajo de la **v2.5.1**, podrías estar sufriendo el bug de exportación masiva mencionado en el TKT-003.\n\n**¿Qué versión estás utilizando y en qué formato estás enviando/pidiendo los datos?** Si el volumen es muy alto (cercano a los 50,000 registros como en el **TKT-015**), la API directa podría seguir fallando hasta que se optimicen los workers (`WORKERS=4`) y la memoria (`MEMORY_LIMIT=8G`).",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:08:00.755532"
+}

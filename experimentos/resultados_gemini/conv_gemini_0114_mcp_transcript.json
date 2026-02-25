@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0114",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar variables de entorno",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema configurando unas variables.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo dificultades con la configuración. Para poder ayudarte de manera precisa, ¿podrías indicarme a qué tipo de variables te refieres?\n\nDependiendo del contexto, el proceso puede variar:\n\n1.  **Variables de Entorno (Server/App):** Si estás configurando el servidor y recibes algún error (como un **Error 500**), la documentación sugiere verificar que las variables estén correctamente definidas en tu archivo de configuración. Un paso común es activar temporalmente `DEBUG=True` para obtener más detalles del error (solo en entornos de desarrollo).\n2.  **Variables de API / Keys:** Si se trata de tokens de autenticación o API Keys, estas se gestionan usualmente desde el **Panel de Control > Configuración > Seguridad** o en tu perfil personal.\n3.  **Variables de Notificaciones:** Si estás personalizando mensajes para Slack, Teams o Email, estas se configuran en la sección de **Integraciones** o **Preferencias de Notificaciones**.\n4.  **Variables en Integraciones:** ¿Es para alguna herramienta específica como Jira, GitHub o Slack?\n\nSi tienes algún mensaje de error específico o un número de ticket (**TKT-XXX**) relacionado, por favor compártelo para revisar el estado actual.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me las reconoce el sistema cuando arranco la app.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para resolver el problema de que el sistema no reconoce las variables al arrancar la aplicación, te sugiero seguir estos pasos basados en nuestra documentación técnica:\n\n### 1. Verificar Variables Requeridas\nAsegúrate de que las siguientes variables obligatorias estén correctamente definidas en tu archivo de configuración (usualmente un archivo `.env` o el generado por el sistema):\n*   **`DATABASE_URL`**: La cadena de conexión a tu base de datos.\n*   **`SECRET_KEY`**: Una clave única para la seguridad de la sesión.\n*   **`ALLOWED_HOSTS`**: Los dominios o IPs permitidos para acceder a la app.\n\n### 2. Inicialización de la Configuración\nSi es una instalación nueva, es posible que falte el archivo base. Puedes generarlo ejecutando el comando:\n```bash\nproducto-nombre init\n```\nEsto creará la estructura de configuración necesaria donde debes colocar tus variables.\n\n### 3. Diagnóstico mediante Logs\nSi la aplicación falla al iniciar, el motivo exacto suele quedar registrado. Revisa el archivo de log en la siguiente ruta:\n*   `/var/log/producto/error.log`\n\n### 4. Activar Modo Depuración (Solo en Desarrollo)\nPara obtener un mensaje de error más detallado en la consola o el navegador, cambia temporalmente la variable `DEBUG` a `True`:\n```env\nDEBUG=True\n```\n*Nota: Recuerda cambiarlo a `False` una vez resuelto el problema y antes de pasar a producción.*\n\n### 5. Verificación de Formato\n*   Asegúrate de que no haya espacios alrededor del signo `=` (ejemplo: `KEY=valor`, no `KEY = valor`).\n*   Si usas un archivo `.env`, asegúrate de que el sistema lo esté cargando (algunos entornos requieren reiniciar el servicio o el contenedor de Docker para aplicar cambios).\n\n**¿Estás viendo algún código de error específico (como un Error 500) o tienes un ticket abierto (TKT-XXX) para que pueda revisar los detalles técnicos?**\n\n*Fuente: Documentación de Instalación (Configuración de Variables de Entorno) y Guía de Troubleshooting (Errores HTTP 500).*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando un archivo .env en Node.js.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para solucionar el problema de que Node.js no reconoce las variables de tu archivo `.env`, te sugiero seguir esta lista de verificación basada en nuestra documentación técnica y las mejores prácticas de configuración:\n\n### 1. Carga Correcta del Módulo `dotenv`\nAsegúrate de que el paquete `dotenv` esté instalado e invocado en la **primera línea** de tu archivo de entrada principal (ej. `index.js` o `app.js`):\n```javascript\nrequire('dotenv').config();\n// El resto de tu código...\n```\n*Si no lo tienes instalado, ejecútalo en tu terminal:* `npm install dotenv`\n\n### 2. Verificar Variables Requeridas\nSegún nuestra guía de **Configuración de Variables de Entorno**, el sistema requiere que al menos estas tres variables estén definidas para funcionar correctamente:\n*   `DATABASE_URL`: URL de conexión a tu base de datos.\n*   `SECRET_KEY`: Clave de seguridad para sesiones.\n*   `ALLOWED_HOSTS`: Dominios o IPs permitidos.\n\n### 3. Formato y Ubicación del Archivo\n*   **Nombre exacto:** El archivo debe llamarse exactamente `.env` (sin extensiones como `.env.txt`).\n*   **Ubicación:** Debe estar en la **raíz** de tu proyecto, no dentro de carpetas como `src/` o `config/`.\n*   **Sintaxis:** No debe haber espacios alrededor del signo `=`. Ejemplo: `DATABASE_URL=postgres://...` (Correcto) vs `DATABASE_URL = postgres://...` (Incorrecto).\n\n### 4. Diagnóstico y Logs\nSi la aplicación sigue sin arrancar, consulta los logs para identificar el error específico:\n*   **Ruta de logs:** `/var/log/producto/error.log`\n*   **Modo Debug:** Cambia temporalmente `DEBUG=True` en tu archivo `.env` para ver el error detallado en la consola al intentar arrancar.\n\n### 5. Inicialización del Sistema\nSi es la primera vez que configuras el entorno, puedes intentar regenerar la estructura base con el comando:\n```bash\nproducto-nombre init\n```\n\n**¿Recibes algún mensaje de error específico en la consola (como un Error 500 o \"undefined\")?** Si tienes un ticket abierto (**TKT-XXX**), por favor compártelo para revisar los detalles técnicos de tu caso.\n\n*Fuentes: Guía de Instalación (Configuración de Variables) y Documentación de Troubleshooting (Errores HTTP 500).*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya puse el dotenv.config() al principio, pero nada.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has incluido `require('dotenv').config();` al inicio de tu archivo principal y las variables siguen sin reconocerse, es probable que el problema se deba a la ubicación del archivo, al orden de ejecución o al formato.\n\nAquí tienes los pasos específicos para solucionar este problema en un entorno Node.js, integrando las recomendaciones de nuestra documentación técnica:\n\n### 1. Verificar la Ubicación y Nombre del Archivo\nEl archivo debe estar estrictamente en la **raíz de tu proyecto** (al mismo nivel que tu `package.json`).\n*   **Nombre correcto:** `.env` (asegúrate de que no tenga extensiones ocultas como `.env.txt`).\n*   **Prueba de ruta:** Si tu archivo no está en la raíz, debes especificar la ruta manualmente:\n    ```javascript\n    require('dotenv').config({ path: '/ruta/a/tu/archivo/.env' });\n    ```\n\n### 2. Orden de Importación (Crítico para ES Modules)\nSi estás usando `import` (ES Modules) en lugar de `require`, el orden es vital. Las variables deben cargarse **antes** de cualquier otro módulo que las utilice:\n*   **Incorrecto:**\n    ```javascript\n    import { db } from './database.js'; // Si esto usa process.env, fallará\n    import 'dotenv/config';\n    ```\n*   **Correcto:**\n    ```javascript\n    import 'dotenv/config';\n    import { db } from './database.js';\n    ```\n\n### 3. Método de Precarga (Recomendado)\nPara evitar problemas de orden en el código, puedes cargar las variables directamente desde la terminal al arrancar la app. Esto garantiza que estén disponibles desde el primer milisegundo:\n```bash\nnode -r dotenv/config index.js\n```\n\n### 4. Diagnóstico de Variables y Logs\nPara confirmar qué está viendo Node.js, añade esta línea justo después de configurar dotenv:\n```javascript\nconsole.log(\"DATABASE_URL:\", process.env.DATABASE_URL);\n```\nSi imprime `undefined`, el archivo no se está leyendo.\n\nSegún nuestra **Guía de Troubleshooting (Error 500)**, si la app falla al arrancar por falta de variables, también puedes:\n*   **Revisar logs del sistema:** Consulta `/var/log/producto/error.log` para ver si hay errores de permisos de lectura en el archivo `.env`.\n*   **Activar DEBUG:** Asegúrate de tener `DEBUG=True` en tu `.env` para obtener trazas completas del error en la consola.\n\n### 5. Formato del Contenido\nRevisa que el archivo `.env` no tenga espacios innecesarios:\n*   **Bien:** `API_KEY=12345`\n*   **Mal:** `API_KEY = 12345` (Node.js puede interpretar el espacio como parte del valor o fallar al leerlo).\n\n**¿Estás usando algún framework específico (como Express o NestJS) o Docker?** Si tienes un ticket de soporte abierto (**TKT-XXX**), facilítame el número para revisar si hay alguna restricción de infraestructura reportada en tu cuenta.\n\n*Fuente: Documentación de Configuración de Variables y Guía de Errores HTTP 500.*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sí, el archivo está en la raíz del proyecto.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el archivo `.env` está en la raíz y `dotenv.config()` está al inicio pero las variables siguen sin cargarse, el problema suele estar en el **contexto de ejecución** o en el **formato del archivo**.\n\nAquí tienes los pasos técnicos para diagnosticarlo, basados en nuestra guía de **Configuración de Variables de Entorno** y **Troubleshooting**:\n\n### 1. Verificar el Directorio de Ejecución (CWD)\nNode.js busca el archivo `.env` relativo al directorio desde donde lanzas el comando, no necesariamente donde está el archivo `.js`.\n*   **Prueba esto:** Ejecuta tu aplicación siempre desde la raíz del proyecto:\n    ```bash\n    # Asegúrate de estar en la raíz (donde está el .env)\n    node index.js \n    ```\n*   **Diagnóstico rápido:** Añade esto al inicio de tu código para ver qué carpeta está mirando Node:\n    ```javascript\n    console.log(\"Directorio actual:\", process.cwd());\n    ```\n\n### 2. Problemas de Formato y Codificación\nA veces los editores de texto guardan archivos con una codificación que `dotenv` no puede leer (como UTF-8 con BOM).\n*   **Solución:** Asegúrate de que el archivo esté guardado como **UTF-8 (sin BOM)**.\n*   **Sintaxis:** Verifica que no haya comillas innecesarias o espacios:\n    *   `DATABASE_URL=postgres://user:pass@host:port/db` (Correcto)\n    *   `DATABASE_URL = \"postgres://...\"` (Puede fallar en algunas versiones)\n\n### 3. Permisos de Archivo\nSi el proceso de Node.js no tiene permisos de lectura sobre el archivo `.env`, no podrá cargarlo.\n*   **Revisión:** Según nuestra documentación de errores, verifica los permisos en Linux/macOS:\n    ```bash\n    ls -l .env\n    # Asegúrate de que el usuario que corre el proceso tenga permisos de lectura (r)\n    ```\n\n### 4. Uso de la Herramienta de Inicialización\nNuestra guía de instalación recomienda usar el comando de inicialización para asegurar que la estructura sea la correcta:\n```bash\nproducto-nombre init\n```\nEsto regenerará los archivos de configuración base. Si ya tienes datos, haz un respaldo de tu `.env` actual antes de ejecutarlo.\n\n### 5. Revisar Logs del Sistema\nSi la aplicación falla silenciosamente o da un **Error 500**, consulta el log oficial para ver si hay un error de \"File not found\" o \"Permission denied\":\n*   **Ruta:** `/var/log/producto/error.log`\n\n### 6. Comprobación Final\nIntenta forzar la carga desde la terminal para descartar problemas en el código:\n```bash\nnode -r dotenv/config index.js\n```\n\n**¿Estás usando algún contenedor como Docker o un orquestador?** A veces estos entornos sobrescriben las variables del archivo `.env`. Si tienes un ticket abierto (**TKT-XXX**), por favor indícamelo para revisar si hay alguna configuración específica en tu cuenta que esté bloqueando la lectura.\n\n*Fuentes: Guía de Configuración de Variables de Entorno e Instrucciones de Instalación Básica.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ah, ¿tengo que reiniciar la terminal después de cambiarlas?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "No es necesario reiniciar la terminal completa, pero **sí es obligatorio reiniciar el proceso de Node.js** (la aplicación) cada vez que realices un cambio en el archivo `.env`.\n\nAquí te explico por qué y cómo asegurarte de que se carguen correctamente:\n\n### 1. ¿Por qué reiniciar la aplicación?\nEl módulo `dotenv` lee el archivo `.env` únicamente en el momento en que se ejecuta la línea `require('dotenv').config()`. Si cambias un valor en el archivo mientras la aplicación está corriendo, Node.js no detectará ese cambio automáticamente porque ya cargó las variables en la memoria (`process.env`) al arrancar.\n\n### 2. ¿Cuándo sí tendrías que reiniciar la terminal?\nSolo tendrías que reiniciar la terminal (o abrir una nueva pestaña) si estuvieras configurando variables de entorno **del sistema** (usando comandos como `export` en Linux/macOS o `setx` en Windows) o si hubieras modificado archivos de perfil como `.bashrc` o `.zshrc`. Para archivos `.env` locales, con reiniciar el comando `node index.js` es suficiente.\n\n### 3. Verificación rápida\nPara confirmar que los cambios se aplicaron, puedes añadir un log temporal en tu código:\n```javascript\nrequire('dotenv').config();\nconsole.log(\"Valor actual de DATABASE_URL:\", process.env.DATABASE_URL);\n```\nSi después de reiniciar la app el log sigue mostrando el valor antiguo o `undefined`, verifica lo siguiente:\n*   **Guardado:** Asegúrate de haber guardado los cambios en el archivo `.env`.\n*   **Procesos en segundo plano:** Verifica que no tengas otra instancia de la aplicación corriendo en segundo plano que esté bloqueando el puerto o usando la configuración vieja.\n\n### 4. Recomendación de automatización\nSi estás en etapa de desarrollo, te recomiendo usar **`nodemon`**. Esta herramienta reinicia automáticamente tu aplicación cada vez que detecta un cambio en tus archivos (incluyendo el `.env`):\n```bash\nnpx nodemon index.js\n```\n\nSegún nuestra **Guía de Instalación**, si tras reiniciar la aplicación sigues teniendo problemas, recuerda que puedes ejecutar el comando de diagnóstico:\n```bash\nproducto-nombre init\n```\nEsto verificará si la estructura de tus variables coincide con los requisitos del sistema (como `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS`).\n\n**¿Lograste ver el cambio reflejado tras reiniciar el proceso?** Si el problema persiste y tienes un número de ticket (**TKT-XXX**), dímelo para revisar si hay algún reporte de error en los logs de tu servidor (`/var/log/producto/error.log`).\n\n*Fuente: Documentación de Configuración de Variables de Entorno y Guía de Troubleshooting.*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ahora sí funciona. Gracias.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que ya esté funcionando! Me alegra que el reinicio del proceso de Node.js haya resuelto el problema de carga de las variables.\n\nRecuerda estos puntos clave para el futuro:\n*   **Reiniciar siempre:** Cada vez que edites el archivo `.env`, debes detener y volver a arrancar tu aplicación.\n*   **Herramientas de desarrollo:** Usar `nodemon` te ahorrará tiempo al automatizar este reinicio.\n*   **Logs de error:** Si vuelves a tener problemas de arranque, no olvides revisar `/var/log/producto/error.log` o activar `DEBUG=True` en tu configuración.\n\nSi necesitas ayuda con otros pasos de la configuración inicial, como la base de datos o integraciones con Slack/Jira, puedes consultarme o revisar nuestra guía de **Primeros Pasos** con el comando `get_onboarding_info(topic='first_steps')`.\n\n¿Hay algo más en lo que pueda ayudarte hoy? Si tienes algún ticket abierto (**TKT-XXX**), puedo revisar su estado por ti.\n\n*Fuente: Guía de Configuración de Variables de Entorno y Documentación de Troubleshooting.*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:11:12.162329"
+}

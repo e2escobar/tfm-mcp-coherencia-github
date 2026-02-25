@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0121",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error de conexión a base de datos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la base de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento escuchar que estás teniendo problemas con la base de datos. Para poder ayudarte de manera más precisa, ¿podrías darme más detalles sobre lo que está ocurriendo?\n\nBasado en nuestra documentación técnica, los problemas más comunes suelen estar relacionados con:\n\n1.  **Sincronización de datos:** ¿Los datos no se están actualizando o aparecen incompletos?\n2.  **Errores de Conexión:** ¿Recibes algún mensaje indicando que no se puede establecer la conexión o problemas de red/firewall?\n3.  **Errores de Autenticación:** ¿Tienes problemas con las credenciales o permisos de usuario?\n4.  **Errores 500 (Internal Server Error):** ¿La aplicación muestra un error general al intentar realizar una consulta?\n\nSi tienes acceso a los logs, te recomiendo revisar `/var/log/producto/sync.log` para temas de sincronización o `/var/log/producto/error.log` para errores generales del servidor.\n\n¿Te aparece algún código de error específico o un mensaje de error detallado?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de conexión y no me deja entrar a nada.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, un error de conexión que impide el acceso total suele estar relacionado con la red o la configuración del servidor. Basado en nuestra documentación técnica de resolución de problemas, te sugiero seguir estos pasos para diagnosticar y solucionar el problema:\n\n### 1. Verificación de Red y Firewall\nAsegúrate de que los puertos necesarios estén abiertos y que no haya bloqueos:\n*   **Puertos:** Verifica que los puertos **80, 443 y 8000** estén permitidos en tu firewall.\n*   **VPN/Proxy:** Si utilizas una VPN o un Proxy, intenta desactivarlos temporalmente para descartar que estén bloqueando la conexión.\n*   **DNS:** Comprueba si puedes alcanzar el servidor realizando un `ping` a la dirección de la API (ej. `ping api.tu-dominio.com`).\n\n### 2. Prueba de Conectividad Directa\nPuedes ejecutar el siguiente comando en tu terminal para verificar si el servicio de salud de la API responde:\n```bash\ncurl -v https://api.ejemplo.com/health\n```\n*(Sustituye la URL por la de tu instancia).*\n\n### 3. Revisión de Logs\nPara obtener el detalle exacto del error, revisa el archivo de registro de red en tu servidor:\n*   **Ruta del log:** `/var/log/producto/network.log`\n\n### 4. Estado de la Base de Datos\nSi la red está bien, el problema podría ser el \"Connection Pool\" o la disponibilidad del servicio:\n*   Verifica que el servicio de la base de datos esté activo.\n*   Si tienes acceso al servidor, comprueba el espacio en disco con el comando `df -h`, ya que la falta de espacio puede impedir nuevas conexiones.\n\n**¿Has realizado algún cambio reciente en la configuración de red o en las credenciales de acceso?** Si el problema persiste tras estas comprobaciones, por favor indícame si recibes algún código de error numérico (como un Error 500 o 503).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé las credenciales y están bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si las credenciales son correctas, el problema suele estar en la capa de red o en la disponibilidad del servicio de la base de datos. Basado en nuestra documentación técnica de soporte, te sugiero realizar las siguientes comprobaciones en este orden:\n\n### 1. Verificar el Estado del Servicio y Recursos\nA veces el servicio de la base de datos puede estar caído o bloqueado por falta de recursos:\n*   **Espacio en disco:** Ejecuta `df -h` en el servidor. Si el disco está al 100%, la base de datos no permitirá nuevas conexiones.\n*   **Servicio activo:** Asegúrate de que el proceso de la base de datos esté corriendo (ej. `systemctl status postgresql` o el motor que utilices).\n*   **Connection Pool:** Si hay demasiadas conexiones abiertas, el servidor puede rechazar nuevas solicitudes. Intenta reiniciar el servicio para liberar el pool.\n\n### 2. Comprobar Conectividad de Red (Firewall y Puertos)\nEs posible que el tráfico esté siendo bloqueado antes de llegar a la base de datos:\n*   **Puertos:** Confirma que los puertos **80, 443 y 8000** están abiertos en tu firewall o grupo de seguridad.\n*   **Prueba de visibilidad:** Desde la máquina donde intentas conectar, ejecuta:\n    ```bash\n    nc -zv [IP_DEL_SERVIDOR] [PUERTO_DB]\n    ```\n    *(Sustituye por la IP y el puerto de tu base de datos, ej. 5432 para PostgreSQL).*\n\n### 3. Revisión de Logs Específicos\nPara identificar la causa raíz, revisa los siguientes archivos de registro:\n*   **Errores generales:** `/var/log/producto/error.log`\n*   **Problemas de red:** `/var/log/producto/network.log`\n*   **Sincronización:** `/var/log/producto/sync.log`\n\n### 4. Variables de Entorno y SSL\n*   **Variables:** Verifica que las variables de entorno (como `DB_HOST` o `DB_PORT`) no tengan espacios en blanco o caracteres especiales invisibles.\n*   **Certificados SSL:** Si la conexión requiere SSL, verifica que el certificado no haya expirado. Puedes probar la conexión SSL con:\n    ```bash\n    openssl s_client -connect [TU_DOMINIO]:443\n    ```\n\n**¿Has notado si este error ocurre solo desde una ubicación específica (como una oficina o VPN) o es general para todos los usuarios?** Si después de revisar el espacio en disco y los puertos sigues sin acceso, por favor facilítame el mensaje de error exacto que aparece en el log para darte una solución más específica.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es el error 500 o algo así, dice 'Connection refused'.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"Connection refused\"** junto con un **Error 500** indica que tu aplicación está intentando contactar con la base de datos, pero el servidor de la base de datos está rechazando la conexión o no está disponible en el puerto especificado.\n\nBasado en nuestra documentación técnica de resolución de problemas (`trouble_errores_500` y `trouble_conexion_red`), por favor sigue estos pasos en orden:\n\n### 1. Verificar si el servicio está activo\nEs muy probable que el motor de la base de datos se haya detenido. Ejecuta el comando correspondiente a tu sistema para verificar su estado:\n*   **PostgreSQL:** `systemctl status postgresql`\n*   **MySQL/MariaDB:** `systemctl status mysql`\n*   **Redis:** `systemctl status redis`\n*   *Si el servicio está detenido, intenta iniciarlo con `sudo systemctl start [nombre-del-servicio]`.*\n\n### 2. Comprobar el espacio en disco\nUn error 500 persistente suele ocurrir cuando el servidor se queda sin espacio, lo que impide que la base de datos acepte nuevas conexiones o escriba logs.\n*   Ejecuta: `df -h`\n*   **Acción:** Si alguna partición (especialmente `/` o donde residan los datos) está al **100%**, deberás liberar espacio eliminando archivos temporales o logs antiguos.\n\n### 3. Revisar los Logs del Servidor\nPara confirmar la causa exacta, revisa el archivo de errores principal:\n*   **Comando:** `tail -n 50 /var/log/producto/error.log`\n*   Busca líneas que mencionen `ECONNREFUSED` o `Connection refused`. Esto te dirá exactamente a qué IP y puerto está intentando conectar y fallando.\n\n### 4. Verificar el Puerto y Firewall\nSi el servicio está corriendo pero sigues viendo el error:\n*   Asegúrate de que el puerto de la base de datos (ej. 5432 para Postgres, 3306 para MySQL) esté abierto en el firewall.\n*   Prueba la conexión localmente desde el servidor: `telnet localhost [PUERTO]`.\n\n**¿Has verificado recientemente si hubo algún reinicio del servidor o actualización de seguridad que pudiera haber cerrado los puertos?** Si el disco tiene espacio y el servicio está corriendo, el problema podría estar en el archivo de configuración de la base de datos (como el `pg_hba.conf` en Postgres) que podría estar restringiendo las IPs permitidas.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Necesito esto arreglado ya, es para producción.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia al tratarse de un entorno de producción. El error **\"Connection refused\" (Error 500)** en producción generalmente significa que el servicio de la base de datos se ha detenido o que el servidor ha alcanzado un límite crítico (como espacio en disco o conexiones máximas).\n\nSigue esta **Guía de Emergencia** paso a paso para restablecer el servicio de inmediato:\n\n### 1. Verificar Espacio en Disco (Causa #1 en Producción)\nSi el disco está lleno, la base de datos se bloquea automáticamente para evitar la corrupción de datos.\n*   **Comando:** `df -h`\n*   **Acción:** Si alguna partición (especialmente `/` o `/var`) está al **100%**, debes liberar espacio eliminando logs antiguos o archivos temporales inmediatamente.\n\n### 2. Reiniciar el Servicio de la Base de Datos\nEs posible que el proceso se haya colgado. Intenta reiniciarlo:\n*   **PostgreSQL:** `sudo systemctl restart postgresql`\n*   **MySQL/MariaDB:** `sudo systemctl restart mysql`\n*   **Redis:** `sudo systemctl restart redis`\n*   *Verifica el estado después del reinicio:* `sudo systemctl status [nombre-del-servicio]`\n\n### 3. Comprobar si el Puerto está Escuchando\nSi el servicio dice estar \"activo\" pero sigues con \"Connection refused\", verifica si realmente está escuchando en el puerto esperado (ej. 5432 o 3306):\n*   **Comando:** `sudo ss -tulpn | grep [PUERTO]`\n*   Si no aparece nada, el servicio no ha iniciado correctamente a pesar de lo que diga el status.\n\n### 4. Revisar el Log de Errores Críticos\nPara ver el motivo exacto del rechazo, ejecuta:\n*   **Comando:** `sudo tail -n 50 /var/log/producto/error.log`\n*   Busca mensajes como `Too many connections` (indica que necesitas aumentar el connection pool) o `Read-only file system` (indica fallo de hardware o disco lleno).\n\n### 5. Verificar Firewall de Producción\nSi hubo un cambio reciente en la infraestructura (AWS, Azure, Google Cloud), asegúrate de que los **Security Groups** o el firewall local permitan el tráfico en los puertos **80, 443 y 8000** (según nuestra guía `trouble_conexion_red`).\n\n---\n\n**¿Has podido verificar el espacio en disco con `df -h`?** Si el disco tiene espacio y el servicio no reinicia, por favor dime qué error aparece en las últimas 5 líneas del log (`/var/log/producto/error.log`) para darte el comando exacto de reparación.\n\n*Si necesitas que escale esto internamente, por favor facilítame tu ID de cliente o un número de ticket si ya tienes uno abierto.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el problema persiste en producción después de reiniciar el servicio y verificar el espacio en disco, es probable que nos enfrentemos a un bloqueo a nivel de red o una saturación de conexiones.\n\nBasado en nuestra documentación técnica de resolución de problemas (`trouble_errores_500` y `trouble_conexion_red`), por favor ejecuta estos **3 comandos de diagnóstico avanzado** y dime el resultado:\n\n### 1. Verificar si el puerto está realmente abierto y escuchando\nA veces el servicio dice estar \"activo\", pero no está aceptando conexiones en la interfaz correcta.\n*   **Comando:** `sudo netstat -tulpn | grep :[PUERTO_DB]`\n    *(Sustituye `[PUERTO_DB]` por el tuyo, ej: 5432 o 3306).*\n*   **Qué buscar:** Si aparece `127.0.0.1:[PUERTO]`, la base de datos solo acepta conexiones locales. Debe decir `0.0.0.0:[PUERTO]` o la IP del servidor para permitir conexiones externas.\n\n### 2. Comprobar el límite de conexiones (Connection Pool)\nSi el error es intermitente o ocurrió de repente en producción, puede que hayas alcanzado el máximo de conexiones permitidas.\n*   **Revisa el log:** `sudo tail -n 100 /var/log/producto/error.log | grep \"too many connections\"`\n*   **Acción:** Si ves este error, necesitas aumentar el parámetro `max_connections` en la configuración de tu base de datos.\n\n### 3. Prueba de conexión manual desde la aplicación\nIntenta conectar directamente desde la línea de comandos del servidor donde corre la aplicación hacia la base de datos:\n*   **Comando:** `telnet [IP_BASE_DATOS] [PUERTO]`\n*   **Resultado:** Si dice `Connection refused`, el firewall (iptables, ufw o el de tu proveedor de nube como AWS/Azure) está bloqueando el tráfico específicamente en ese puerto.\n\n---\n\n**¿Tienes algún número de ticket abierto (TKT-XXX) para este caso?** Si no es así, por favor facilítame los resultados de los comandos anteriores para poder escalar esto con prioridad de producción.\n\n**Nota importante:** Según la guía `trouble_errores_500`, asegúrate de que los permisos de la carpeta de logs y archivos temporales sean correctos, ya que un error de permisos también puede disparar un Error 500 genérico.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dime qué más tengo que hacer porque no funciona.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la gravedad de la situación al estar en producción. Si los pasos anteriores no han funcionado, es probable que el problema sea una **restricción de acceso a nivel de configuración de la base de datos** o un **conflicto de red interno**.\n\nPor favor, ejecuta estas comprobaciones avanzadas de inmediato:\n\n### 1. Verificar la Dirección de Escucha (Listen Address)\nEs posible que la base de datos esté corriendo pero solo acepte conexiones desde `localhost` (127.0.0.1), rechazando las peticiones de tu servidor de aplicaciones.\n*   **Comando:** `sudo netstat -plnt | grep [PUERTO_DB]`\n*   **Qué revisar:** Si ves `127.0.0.1:[PUERTO]`, la base de datos **no aceptará conexiones externas**. Debe decir `0.0.0.0:[PUERTO]` o la IP privada del servidor.\n*   **Solución:** Debes editar el archivo de configuración (ej. `postgresql.conf` o `my.cnf`) y cambiar `listen_addresses = 'localhost'` por `listen_addresses = '*'`.\n\n### 2. Control de Acceso (ACL) - Solo para PostgreSQL\nSi usas PostgreSQL, el archivo `pg_hba.conf` controla quién puede conectarse.\n*   **Ubicación común:** `/etc/postgresql/[version]/main/pg_hba.conf`\n*   **Acción:** Asegúrate de que exista una línea que permita la IP de tu servidor de aplicaciones:\n    `host  all  all  [IP_APP_SERVER]/32  md5`\n*   *Después de editar, debes recargar la configuración:* `sudo systemctl reload postgresql`.\n\n### 3. Procesos \"Zombie\" o Bloqueos de Puerto\nA veces, un proceso antiguo queda \"colgado\" y bloquea el puerto, impidiendo que el nuevo servicio acepte conexiones reales.\n*   **Comando:** `sudo fuser -k [PUERTO_DB]/tcp` (Esto matará cualquier proceso que esté usando el puerto).\n*   **Acción:** Luego de ejecutarlo, reinicia el servicio de la base de datos nuevamente.\n\n### 4. Firewall de Salida (App Server)\nVerifica que el servidor donde corre la aplicación no esté bloqueando la **salida** hacia la base de datos:\n*   **Comando:** `sudo iptables -L -n` o `sudo ufw status`\n*   Asegúrate de que no haya reglas `REJECT` o `DROP` para el puerto de la base de datos.\n\n---\n\n**Para poder escalar esto con nuestro equipo de ingeniería de guardia ahora mismo, necesito que me confirmes:**\n1.  ¿Qué motor de base de datos usas? (PostgreSQL, MySQL, Redis, etc.)\n2.  ¿Tienes algún número de ticket abierto (**TKT-XXX**)? Si no, dime tu ID de cliente para abrir uno con prioridad **CRÍTICA**.\n\n**Si tienes un ticket, por favor facilítame el ID para consultar su estado actual.**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:34:18.676499"
+}

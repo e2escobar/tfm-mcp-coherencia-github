@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0028",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Manejo de errores en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Lamento que estés teniendo inconvenientes con la API. Para poder ayudarte de la mejor manera, ¿podrías darme más detalles sobre el problema?\n\nMientras tanto, te comparto la información básica de conexión y los errores más comunes según nuestra documentación:\n\n**Información de acceso:**\n*   **Base URL:** `https://api.ejemplo.com/v1`\n*   **Autenticación:** Puedes usar API Key (en el header `Authorization: Bearer <token>`), OAuth 2.0 o JWT tokens.\n*   **Rate Limits:** Si recibes un error **429**, es porque has excedido el límite de solicitudes (1,000 req/hora para el plan básico).\n\n**Problemas comunes a revisar:**\n1.  **Conexión:** Verifica si puedes hacer un ping a `api.ejemplo.com` o usa el comando `curl -v https://api.ejemplo.com/health`.\n2.  **Autenticación:** Revisa si tu token ha expirado o si las credenciales son correctas.\n3.  **CORS:** Si estás haciendo peticiones desde un navegador, verifica la configuración de dominios permitidos.\n\nSi me indicas el **endpoint** que estás usando o el **código de error** que recibes, podré darte una solución más específica.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me tira error cada vez que intento hacer un POST al endpoint de usuarios.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. El error al intentar realizar un `POST` al endpoint de usuarios (`/users`) suele estar relacionado con un problema de permisos o de autenticación, ya que esta es una operación restringida.\n\nDe acuerdo con nuestra documentación técnica, aquí tienes los puntos clave para solucionar este problema:\n\n1.  **Verifica tus Permisos:** La mayoría de las operaciones en el endpoint de usuarios, especialmente la creación de nuevos registros, **requiere permisos de Administrador (Admin)**. Si tu rol es *Agent* o *Viewer*, la API rechazará la solicitud.\n2.  **Revisa el Endpoint:** Asegúrate de que la URL sea exactamente `POST https://api.ejemplo.com/v1/users`.\n3.  **Límites de la API (Rate Limiting):** Si has realizado muchos intentos seguidos, podrías haber alcanzado el **Burst allowance** de 20 requerimientos por minuto o el límite de tu tier (1,000 req/hora para el plan básico). Si es así, recibirás un error **429**.\n4.  **Autenticación:**\n    *   Asegúrate de incluir el header `Authorization: Bearer <tu_token>`.\n    *   Si usas **JWT**, verifica que el token no haya expirado.\n    *   Si es una petición *cross-origin*, comprueba que la configuración **CORS** sea correcta.\n5.  **Variables de Entorno:** Si estás desarrollando la integración, asegúrate de que `ALLOWED_HOSTS` incluya el dominio desde donde realizas la petición.\n\n**Para darte una respuesta más precisa, ¿podrías confirmarme qué código de error HTTP recibes (por ejemplo, 401 Unauthorized, 403 Forbidden o 429 Too Many Requests)?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé la documentación y mi token está bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si tu token es correcto y está vigente, el problema podría estar relacionado con el **rol de tu usuario** o con la **configuración del servidor**.\n\nDado que estás intentando crear un usuario (`POST /users`), te sugiero verificar los siguientes puntos técnicos basados en nuestra documentación:\n\n1.  **Nivel de Privilegios (RBAC):** Aunque el token sea válido, el sistema implementa un control de acceso basado en roles (RBAC). La creación de usuarios **requiere permisos de administrador**. Si tu usuario tiene un rol de *Manager* o *Agent*, la API denegará la operación.\n2.  **Variables de Entorno Requeridas:** Si estás configurando el servidor tú mismo, asegúrate de que la variable `SECRET_KEY` sea única y que los dominios estén correctamente declarados en `ALLOWED_HOSTS`.\n3.  **Logs de Diagnóstico:** Para identificar la causa exacta, puedes revisar los registros en el servidor:\n    *   Errores generales: `/var/log/producto/error.log`\n    *   Errores de red/conectividad: `/var/log/producto/network.log`\n4.  **Validación de Formato:** Asegúrate de que el cuerpo del POST incluya los campos requeridos para un perfil de usuario (nombre, email, etc.) y que el header `Content-Type` esté configurado como `application/json`.\n\nSi el error persiste, ¿podrías indicarme qué **código de estado HTTP** te devuelve la API? (Por ejemplo: 403 Forbidden, 400 Bad Request o 500 Internal Server Error). Esto me permitirá decirte exactamente qué está fallando.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me sale un 422 Unprocessable Entity pero el JSON está perfecto.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El código **422 Unprocessable Entity** indica que, aunque el JSON está bien formado sintácticamente, el servidor no puede procesar las instrucciones debido a errores de validación lógica o datos faltantes.\n\nBasado en la documentación de **Gestión de Usuarios**, te sugiero revisar lo siguiente:\n\n1.  **Campos Obligatorios:** Verifica que el JSON incluya todos los datos requeridos para el **Paso 1: Perfil Personal** (nombre, email y teléfono).\n2.  **Duplicidad de Datos:** El error 422 es muy común cuando intentas crear un usuario con un **email que ya existe** en el sistema.\n3.  **Formato de Archivos:** Si estás enviando una foto de perfil en el cuerpo de la petición, recuerda que debe ser **JPG/PNG y no exceder los 2MB**.\n4.  **Configuración de Roles:** Asegúrate de que el campo `role` que estás enviando coincida exactamente con uno de los roles predefinidos: `Admin`, `Manager`, `Agent` o `Viewer`.\n5.  **Mapeo de Grupos:** Si estás en una configuración de entorno Enterprise (como el caso del ticket **TKT-042**), el error podría deberse a un fallo en el mapeo de grupos o roles específicos que la API espera recibir.\n\n**Acción recomendada:**\nIntenta realizar un `GET /users/me` para confirmar qué permisos tiene exactamente tu token actual y asegúrate de que el email que estás enviando en el `POST` sea único.\n\n¿Estás intentando asignar algún rol específico o añadir al usuario a un equipo en particular?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no entiendo qué pasa.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración. Si el JSON es correcto, el email es único y el token tiene permisos, el problema podría ser más profundo o específico de la configuración del sistema.\n\nBasado en la **Documentación Técnica**, vamos a descartar estos tres puntos críticos que suelen causar el error 422 o bloqueos en el endpoint de usuarios:\n\n1.  **Validación de Dominio (ALLOWED_HOSTS):**\n    Si el servidor está en producción, verifica que el dominio desde el que lanzas la petición esté incluido en la variable de entorno `ALLOWED_HOSTS`. Si no está registrado, el servidor puede rechazar la entidad.\n\n2.  **Conflictos de Sincronización o Caché:**\n    Si recientemente hubo cambios en los roles o permisos, intenta limpiar el caché del sistema. Si tienes acceso a la terminal, ejecuta:\n    `cache-clear`\n    Esto resuelve problemas de **conflictos de concurrencia** o locks en la base de datos que impiden crear nuevos registros.\n\n3.  **Configuración de la Base de Datos:**\n    Si estás usando una base de datos externa (PostgreSQL o MySQL), revisa que el pool de conexiones no esté lleno. Puedes verificar el log de sincronización en:\n    `/var/log/producto/sync.log`\n\n**¿Podrías intentar lo siguiente para diagnosticarlo definitivamente?**\n*   Realiza un **GET /users** para ver si la lista de usuarios carga correctamente. Si esto falla con un error similar, el problema es de conexión con la base de datos o de permisos del rol.\n*   Si tienes acceso al servidor, activa temporalmente `DEBUG=True` en las variables de entorno para ver el detalle exacto del error de validación en la respuesta de la API (solo recomendado en ambiente de desarrollo).\n\nComo última opción, ¿me podrías decir si este usuario que intentas crear pertenece a algún **equipo específico** (Soporte, Ventas, Técnico)? A veces la falta de un equipo por defecto configurado bloquea la creación vía API.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Necesito que alguien lo vea ya, esto me está bloqueando el despliegue.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia, especialmente tratándose de un bloqueo en el despliegue. Debido a que el error 422 persiste tras las verificaciones, esto requiere una revisión directa por parte de nuestro equipo técnico según tu plan de soporte.\n\nDe acuerdo a nuestro **horario de soporte [kb_002]**, estas son tus opciones de escalación inmediata:\n\n*   **Si tienes Plan Enterprise:** Tienes soporte **24/7** con línea telefónica dedicada y un canal de **Slack privado**. El tiempo de respuesta es de **1 hora** para casos críticos. Te recomiendo contactarnos por esos canales ahora mismo.\n*   **Si tienes Plan Pro:** El horario es de Lunes-Viernes 8:00-20:00 GMT a través de chat o tickets (tiempo de respuesta: 4h).\n*   **Si tienes Plan Básico:** El horario es de Lunes-Viernes 9:00-18:00 GMT vía email (tiempo de respuesta: 24h).\n\n**Para agilizar la solución mientras te contactas, te sugiero preparar la siguiente información para el técnico:**\n1.  **Logs de error:** Copia las últimas líneas de `/var/log/producto/error.log`.\n2.  **Request ID:** Si la respuesta API incluye un header `X-Delivery-ID`, proporciónalo.\n3.  **Ambiente:** Confirma si el error ocurre en tu entorno de *Staging* o *Producción*.\n\nSi estás en un entorno de desarrollo, recuerda que puedes activar temporalmente la variable `DEBUG=True` para obtener el mensaje de error detallado que explica exactamente qué campo del JSON está fallando.\n\n¿Deseas que te ayude a revisar cómo obtener los logs del servidor para tenerlos listos?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:46:15.054711"
+}

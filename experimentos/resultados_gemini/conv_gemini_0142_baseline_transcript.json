@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0142",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar webhooks",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿me podéis ayudar con un tema de configuración?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Claro que sí, con gusto te ayudaré con la configuración que necesites.\n\nPara poder darte las instrucciones precisas, ¿podrías indicarme qué aspecto específico deseas configurar? Basado en nuestra documentación, puedo asistirte en temas como:\n\n*   **Configuración General:** Idioma, zona horaria y formato de fecha.\n*   **Notificaciones:** Ajustes para Email, SMS, Push o integraciones como Slack/Teams.\n*   **Seguridad:** Configuración de autenticación de dos factores (2FA) o gestión de contraseñas.\n*   **Roles y Permisos:** Gestión de usuarios (Admin, Manager, Agent, Viewer).\n*   **Interfaz:** Temas (claro/oscuro), layouts y widgets.\n*   **Integraciones:** Conexión con herramientas como Jira, GitHub o Salesforce.\n\nDime qué necesitas ajustar y te guiaré paso a paso.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que quiero poner un webhook para mi tienda.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar un webhook en el sistema, puedes seguir estos pasos detallados en nuestra documentación técnica:\n\n1.  **Accede a la configuración:** Ve al **Panel > Integraciones > Webhooks** y haz clic en **Nuevo**.\n2.  **URL de destino:** Ingresa la URL donde quieres recibir las notificaciones. Es importante que la URL sea **HTTPS**.\n3.  **Selecciona los eventos:** Elige qué acciones dispararán el webhook. Los eventos disponibles son:\n    *   `ticket.created`\n    *   `ticket.updated`\n    *   `ticket.closed`\n    *   `user.created`\n    *   `comment.added`\n4.  **Seguridad (Opcional):** Puedes configurar un **Secret** para validar la firma **HMAC-SHA256** que se envía en los headers.\n5.  **Prueba:** Utiliza el botón **\"Enviar Evento de Prueba\"** para verificar que la conexión funciona correctamente.\n\n**Información técnica adicional que te puede ser útil:**\n*   **Headers incluidos:** Cada envío incluye los encabezados `X-Webhook-Signature`, `X-Event-Type` y `X-Delivery-ID`.\n*   **Reintentos:** Si el envío falla, el sistema reintentará automáticamente **3 veces** con un retraso exponencial (1 min, 5 min y 15 min).\n*   **Logs:** Tendrás acceso a los registros de envíos (deliveries) durante **30 días**.\n\n¿Necesitas ayuda con algún evento específico o con la validación de la firma?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, pero no sé exactamente dónde tengo que entrar en el menú.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar el webhook, debes seguir esta ruta exacta en el menú de navegación:\n\n1.  **Inicia sesión** con una cuenta que tenga rol de **Administrador** (los agentes o observadores no tienen acceso a esta configuración).\n2.  Dirígete al **Panel de Control** (o simplemente **Panel** en el menú principal).\n3.  Busca la sección de **Integraciones**.\n4.  Dentro de Integraciones, selecciona la opción **Webhooks**.\n5.  Una vez allí, haz clic en el botón **Nuevo**.\n\n**Nota importante:** Si no visualizas la opción \"Integraciones\" o \"Webhooks\", es muy probable que tu usuario no tenga los permisos suficientes. Solo el rol de **Admin** tiene acceso completo a la gestión de webhooks y configuraciones globales del sistema.\n\n¿Has podido localizar la sección de Integraciones en tu panel?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo veo. ¿Qué URL tengo que poner ahí?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "La URL que debes ingresar es la **dirección del servidor o servicio externo** donde quieres recibir la información de los eventos de tu sistema.\n\nTen en cuenta los siguientes puntos para elegir la URL correcta:\n\n1.  **Debe ser HTTPS:** Por seguridad, el sistema solo permite enviar datos a URLs cifradas.\n2.  **Origen de la URL:** \n    *   Si estás usando una herramienta de automatización (como Zapier o Make), ellos te proporcionarán una \"Webhook URL\" específica al crear un nuevo flujo.\n    *   Si es para un desarrollo propio en tu tienda, es la ruta del script o endpoint que hayas programado para procesar peticiones **POST**.\n3.  **Qué recibirá esa URL:** Nuestro sistema enviará una petición POST con un cuerpo en formato JSON cada vez que ocurra uno de los eventos que selecciones (como `ticket.created` o `user.created`).\n\n**Un consejo técnico:** Si estás desarrollando el receptor tú mismo, recuerda que puedes usar el header `X-Webhook-Signature` (HMAC-SHA256) para verificar que los datos realmente vienen de nuestro sistema y no de un tercero.\n\n¿Estás usando alguna plataforma específica para recibir estos datos o es un desarrollo propio?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya la he puesto, pero me dice que la firma no es válida.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El error de \"firma no válida\" suele ocurrir cuando hay una discrepancia entre el **Secret** configurado en nuestro panel y el que tu servidor está utilizando para verificar la autenticidad de la petición.\n\nPara solucionar esto, revisa los siguientes puntos:\n\n1.  **Verifica el Secret:**\n    *   Entra de nuevo en **Panel > Integraciones > Webhooks** y edita el webhook que creaste.\n    *   Asegúrate de haber definido un **Secret** (una clave secreta). Si no pusiste nada, tu servidor no podrá validar la firma.\n    *   Copia ese Secret exactamente igual en la configuración de tu tienda o servidor.\n\n2.  **Algoritmo de cifrado:**\n    *   Confirma que tu servidor esté utilizando el algoritmo **HMAC-SHA256** para calcular la firma. Es el estándar que utiliza nuestro sistema.\n\n3.  **Header de la firma:**\n    *   Tu servidor debe buscar la firma en el encabezado (header) llamado `X-Webhook-Signature`. Asegúrate de que tu código esté leyendo ese header específico.\n\n4.  **Prueba de envío:**\n    *   Utiliza el botón **\"Enviar Evento de Prueba\"** en la configuración del webhook. Esto te permitirá ver en los logs de tu servidor qué datos están llegando exactamente y compararlos con lo que esperas.\n\n**¿Estás programando tú mismo la validación o usas algún plugin/herramienta externa?** Si me das más detalles sobre cómo estás validando la firma, puedo intentar ser más específico.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde consigo ese secreto que dices?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "El **Secret** (o secreto) no es algo que el sistema te asigne automáticamente, sino que **tú mismo lo defines** al momento de crear o editar el webhook.\n\nPara encontrarlo o configurarlo, sigue estos pasos:\n\n1.  Ve a **Panel > Integraciones > Webhooks**.\n2.  Busca el webhook que acabas de crear y haz clic en **Editar** (o selecciónalo).\n3.  Busca el campo llamado **\"Secret\"** o **\"Secreto\"**.\n4.  **Si está vacío:** Escribe una clave o frase secreta (como si fuera una contraseña). Te recomiendo que sea una cadena de texto compleja.\n5.  **Guarda los cambios.**\n6.  **Copia ese mismo texto** y pégalo en la configuración de tu tienda o servidor donde te piden la clave para validar la firma.\n\n**¿Por qué es importante?**\nEste \"secreto\" sirve para que nuestro sistema firme los datos que te envía usando el algoritmo **HMAC-SHA256**. Tu servidor usará ese mismo secreto para comprobar que el mensaje realmente viene de nosotros y no ha sido alterado.\n\nSi prefieres no complicarte con la validación de la firma por ahora, puedes dejar el campo del **Secret vacío** en nuestro panel y desactivar la verificación de firma en tu servidor, aunque por seguridad **no es lo más recomendable**.\n\n¿Has podido localizar el campo para escribir tu secreto?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ok, voy a intentar copiarlo de nuevo a ver si funciona.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, inténtalo de nuevo. Un par de consejos rápidos para que la copia sea exitosa:\n\n1.  **Sin espacios:** Asegúrate de que al copiar y pegar el **Secret** no se cuele ningún espacio en blanco al principio o al final, ya que eso invalidaría la firma.\n2.  **Guardar cambios:** Recuerda hacer clic en **\"Guardar\"** o **\"Actualizar\"** en nuestro panel antes de realizar la prueba en tu servidor.\n3.  **Evento de prueba:** Una vez que lo hayas pegado en tu tienda, usa el botón **\"Enviar Evento de Prueba\"** en nuestra configuración de webhooks. Es la forma más rápida de verificar si la comunicación es correcta.\n\nSi después de esto te sigue dando error, recuerda que en la misma sección de **Webhooks** tienes acceso a los **Logs de deliveries** (disponibles por 30 días). Ahí podrás ver exactamente qué respuesta está devolviendo tu servidor (el código de error HTTP) y el ID de la entrega (`X-Delivery-ID`).\n\n¡Quedo atento a si logras vincularlo correctamente!",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:58:35.677951"
+}

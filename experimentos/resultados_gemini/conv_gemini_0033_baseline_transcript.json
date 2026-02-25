@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0033",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Pantalla en blanco al iniciar sesión",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la app.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, entiendo que estás teniendo inconvenientes con la aplicación. Para poder ayudarte de la mejor manera posible, ¿podrías darme más detalles sobre lo que está sucediendo?\n\nSi el problema está relacionado con alguno de los siguientes temas frecuentes, puedo asistirte de inmediato con la información técnica que tengo disponible:\n\n*   **Instalación o Setup:** Errores al instalar con pip, Docker o configuración de variables de entorno.\n*   **Conexión o Performance:** El sistema está lento o tienes errores de conexión a la base de datos (como el error 500).\n*   **Acceso y Seguridad:** Problemas para iniciar sesión, resetear contraseña o configurar el 2FA.\n*   **API e Integraciones:** Fallos en webhooks, límites de rate limit o problemas con Slack/Jira/GitHub.\n\nSi ya tienes un número de ticket (por ejemplo, algo similar al **TKT-001**), por favor compártelo conmigo para revisar su estado. ¿Qué es exactamente lo que está fallando?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que cuando pongo mi contraseña se queda la pantalla en blanco.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Este problema parece estar relacionado con un fallo en la autenticación o en la carga de la interfaz tras el inicio de sesión. Basándome en la documentación de **Solución de Problemas**, te sugiero seguir estos pasos para resolverlo:\n\n1.  **Limpiar cookies y caché:** Los errores de autenticación y visualización a menudo se deben a datos desactualizados en el navegador. Intenta limpiar las cookies y la caché de tu navegador y vuelve a intentar el acceso.\n2.  **Verificar configuración CORS:** Si eres administrador o desarrollador, asegúrate de que la configuración CORS para solicitudes *cross-origin* sea correcta, ya que esto puede bloquear la carga de la interfaz.\n3.  **Comprobar el estado del servidor (Error 500):** Si la pantalla se queda en blanco, es posible que el servidor esté devolviendo un error interno. \n    *   Si tienes acceso al servidor, revisa los logs en `/var/log/producto/error.log`.\n    *   Verifica que la base de datos esté accesible y que haya espacio suficiente en el disco (`df -h`).\n4.  **Desactivar extensiones:** En ocasiones, bloqueadores de anuncios o extensiones de seguridad pueden interferir con la carga de los scripts de la página. Prueba a ingresar en una ventana de **incógnito**.\n5.  **Revisar la consola del navegador:** Presiona `F12` (o clic derecho > Inspeccionar) y ve a la pestaña \"Console\". Si ves errores en rojo, esto nos dará una pista exacta de qué recurso no se está cargando.\n\nSi después de estos pasos el problema persiste y tienes un plan **Enterprise**, recuerda que tienes una línea directa 24/7 y soporte por Slack privado para resolver emergencias críticas de inmediato. \n\n¿Deseas que revisemos si hay algún ticket abierto relacionado con tu usuario o prefieres intentar estos pasos primero?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya borré la caché y nada, sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista después de limpiar la caché. Dado que el error ocurre justo al ingresar la contraseña y se queda la pantalla en blanco, es probable que se trate de un fallo de autenticación o de conexión con el servidor.\n\nBasado en la **Documentación Técnica**, te sugiero realizar las siguientes comprobaciones adicionales:\n\n1.  **Verificar el estado del servidor (Logs):**\n    Si tienes acceso al servidor, revisa el archivo de registro en `/var/log/producto/error.log`. Si el sistema está devolviendo un **Error HTTP 500**, allí aparecerá el detalle técnico del fallo.\n\n2.  **Comprobar variables de entorno y conectividad:**\n    Asegúrate de que las variables requeridas en el archivo de configuración estén correctamente establecidas:\n    *   `DATABASE_URL`: Verifica que la conexión a la base de datos (PostgreSQL/MySQL) esté activa.\n    *   `ALLOWED_HOSTS`: Confirma que el dominio desde el que accedes esté permitido.\n\n3.  **Probar en modo Incógnito:**\n    Abre una ventana de navegación privada para descartar que alguna extensión del navegador esté bloqueando la carga de los scripts de la interfaz.\n\n4.  **Revisar Firewall y Certificados:**\n    *   Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n    *   Verifica que el certificado SSL no haya expirado (puedes usar el comando `curl -v https://tu-dominio.com`).\n\n5.  **Activar modo DEBUG (Solo en desarrollo):**\n    Si el entorno no es de producción, puedes cambiar temporalmente a `DEBUG=True` en la configuración para que la pantalla en blanco muestre el error detallado en lugar de quedar vacía.\n\nSi nada de esto funciona, ¿podrías decirme si eres el administrador del sistema o un usuario final? Si eres administrador, puedo darte comandos específicos para verificar la base de datos o reiniciar los servicios.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando entrar desde el móvil, es un Android.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Al intentar acceder desde un dispositivo **Android**, el problema de la pantalla en blanco después de ingresar la contraseña puede deberse a configuraciones específicas de la red móvil o de la aplicación en el navegador del teléfono.\n\nBasado en la documentación de **Configuración de Notificaciones** y **Solución de Problemas**, te sugiero probar lo siguiente:\n\n1.  **Cambiar de red (Wi-Fi vs. Datos):** \n    A veces, las redes móviles tienen firewalls o proxies que bloquean ciertos puertos (como el 8000 o 443). Intenta alternar entre tu conexión de datos y una red Wi-Fi estable.\n2.  **Verificar el navegador móvil:**\n    *   Asegúrate de que el navegador esté actualizado.\n    *   Prueba a usar la opción **\"Sitio para computadora\"** o **\"Vista de escritorio\"** en el menú de configuración de Chrome en Android. Esto a veces fuerza la carga de elementos que el layout móvil podría estar bloqueando.\n3.  **Revisar el Certificado SSL:**\n    Los dispositivos móviles son muy estrictos con la seguridad. Si el certificado SSL del servidor ha expirado o la cadena de confianza es incompleta, el navegador móvil podría bloquear la carga por seguridad. Puedes verificarlo entrando a la URL y tocando el icono del candado en la barra de direcciones.\n4.  **Configuración de Notificaciones Push:**\n    Si tienes activadas las **notificaciones Push** para móvil, asegúrate de que el navegador tenga permisos para mostrarlas, ya que un conflicto al intentar registrar el dispositivo tras el login podría causar un error en la carga de la interfaz.\n5.  **VPN o Proxy:**\n    Si usas alguna VPN en tu Android, desactívala temporalmente. Las reglas de `ALLOWED_HOSTS` en el servidor podrían estar rechazando la conexión si la IP de la VPN no está permitida.\n\nSi eres un usuario con **Plan Pro o Enterprise**, recuerda que tienes soporte por chat y Slack que podrías usar desde tu móvil para una asistencia más directa. \n\n¿Estás intentando entrar a la URL general `https://app.ejemplo.com/login` o a una URL personalizada de tu organización?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Llevo media hora así y necesito entrar a mi cuenta ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente si necesitas acceder a tu cuenta de inmediato. Para resolver esto lo más rápido posible, vamos a centrarnos en las soluciones de **autenticación y acceso** que ofrece nuestro sistema:\n\n1.  **Prueba el Reseteo de Contraseña (Solución rápida):**\n    A veces, la pantalla en blanco ocurre por un token de sesión corrupto.\n    *   Ve a `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu email. Recibirás un link (válido por 24h). Al establecer una nueva contraseña, el sistema forzará una limpieza de tu sesión actual, lo que suele desbloquear el acceso.\n\n2.  **Verifica si tienes el 2FA activo:**\n    Si configuraste la **Autenticación de Dos Factores (2FA)**, asegúrate de que el navegador no esté bloqueando la ventana emergente donde debes introducir el código de tu app autenticadora (Google Authenticator/Authy). En móviles, estas ventanas a veces no cargan correctamente si el navegador está en modo ahorro de datos.\n\n3.  **Acceso Alternativo:**\n    Si tienes configurada la integración con **Slack**, intenta usar los comandos `/status` o `/ticket` desde la app de Slack en tu móvil. Esto te permitirá interactuar con el sistema mientras resolvemos el problema del navegador.\n\n4.  **Identificación de Plan para Soporte Prioritario:**\n    *   Si tu organización tiene el **Plan Enterprise**, tienes una **línea telefónica dedicada 24/7** y soporte por Slack privado. Te recomiendo contactarlos directamente para una intervención inmediata en el servidor.\n    *   Si estás en el **Plan Pro**, el tiempo de respuesta es de **4 horas** vía chat/email.\n\nSi eres el **Administrador (Admin)** de la cuenta, puedo darte los comandos para reiniciar el servidor o limpiar la caché del sistema desde la terminal ahora mismo. ¿Tienes acceso a la consola del servidor o eres un usuario final (Agente/Viewer)?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No, no me sale ningún error, solo blanco.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es no recibir un código de error claro. Cuando la pantalla se queda totalmente en blanco (lo que técnicamente llamamos un \"White Screen of Death\"), generalmente significa que el navegador ha detenido la ejecución de la aplicación debido a un fallo crítico de carga.\n\nDado que ya borraste la caché y estás en un móvil Android, aquí hay tres causas específicas según nuestra **Documentación Técnica** que podrían estar bloqueando tu acceso:\n\n1.  **Incompatibilidad de Navegador/Versión:**\n    Nuestro sistema requiere **Python 3.10+** en el servidor y navegadores modernos. Asegúrate de que tu Chrome o navegador en Android esté actualizado a la última versión disponible en la Play Store.\n\n2.  **Bloqueo de Scripts (JavaScript):**\n    Si tienes activado el **\"Modo básico\"** o **\"Ahorro de datos\"** en Chrome para Android, el navegador puede estar bloqueando los scripts necesarios para renderizar la interfaz tras el login.\n    *   **Solución:** Desactiva cualquier modo de ahorro de datos en los ajustes del navegador y recarga la página.\n\n3.  **Fallo en el Token de Autenticación (JWT):**\n    Si el sistema intenta generar tu token de acceso pero hay un problema con la `SECRET_KEY` en el servidor o con la expiración del token, la aplicación puede fallar silenciosamente.\n    *   **Prueba rápida:** Intenta entrar desde una pestaña de **Incógnito** en tu móvil. Si allí funciona, el problema es una cookie persistente que no se borró con la limpieza normal.\n\n4.  **Problema de Red (Firewall/DNS):**\n    Si estás usando una red corporativa o una VPN en el móvil, intenta desactivarla y usa tus **datos móviles (4G/5G)**. A veces el firewall bloquea las peticiones de la API (puerto 8000 o subdominios `api.ejemplo.com`) y por eso la pantalla no carga el contenido.\n\n**¿Eres el Administrador del sistema?**\nSi lo eres, te sugiero ejecutar el comando `cache-clear` en el servidor y revisar si el servicio **Redis** (usado para caché) está corriendo, ya que un fallo en Redis puede causar que la interfaz no cargue los datos del usuario tras el login.\n\nSi necesitas que verifique si hay una incidencia masiva reportada, ¿podrías decirme el nombre de tu organización o si tienes algún ticket previo como el **TKT-001**?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿me vas a ayudar o no?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho la frustración. Mi objetivo es darte la solución exacta con la información técnica que tengo. Para desbloquear tu acceso **ahora mismo**, estas son las 3 acciones directas que puedes tomar según tu situación:\n\n1.  **Si eres un usuario que necesita entrar ya:**\n    La forma más rápida de forzar una nueva sesión y saltar el error de pantalla en blanco es **solicitar un reseteo de contraseña** desde la web de login (`https://app.ejemplo.com/login`). Al hacer clic en \"¿Olvidaste tu contraseña?\", el sistema te enviará un link que regenera tus permisos de acceso y limpia cualquier error de sesión en tu móvil.\n\n2.  **Si eres el Administrador del sistema:**\n    El problema de la pantalla en blanco suele ser un fallo en el **Redis** (caché) o en el **Pool de conexiones** de la base de datos. Ejecuta estos comandos en el servidor para restablecer el servicio de inmediato:\n    *   `producto cache-clear` (Limpia la caché corrupta).\n    *   `docker-compose restart` (Si usas la instalación con Docker, esto reiniciará todos los servicios incluyendo el proxy Nginx).\n\n3.  **Si tienes un Plan Enterprise o Pro:**\n    No pierdas más tiempo intentando arreglarlo tú solo. Tienes derecho a soporte prioritario:\n    *   **Plan Enterprise:** Llama a la **línea telefónica dedicada 24/7** o escribe por el canal de **Slack privado** de tu empresa. El tiempo de respuesta es de **1 hora**.\n    *   **Plan Pro:** Abre un chat desde otro dispositivo o envía un email; te responderán en menos de **4 horas**.\n\n**¿Cuál es el nombre de tu organización o tu nivel de permiso (Admin, Agent, Manager)?** Con ese dato puedo decirte exactamente a qué canal de soporte directo tienes acceso según tu plan para que un técnico humano intervenga de inmediato.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:49:59.108958"
+}

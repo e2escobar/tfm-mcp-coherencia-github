@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0137",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problemas de autenticación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema para entrar a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que tengas problemas para acceder a tu cuenta. Para poder ayudarte mejor, ¿podrías decirme si recibes algún mensaje de error específico (como un error 401 o 403)?\n\nMientras tanto, aquí tienes los pasos principales para solucionar problemas de inicio de sesión según nuestra documentación:\n\n1.  **Restablecer tu contraseña:**\n    *   Ve a la página de inicio de sesión: `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu correo electrónico registrado. Recibirás un enlace (válido por 24 horas) para crear una nueva contraseña de al menos 8 caracteres.\n\n2.  **Solución de errores de autenticación comunes:**\n    *   **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n    *   **Limpia el navegador:** Intenta borrar las cookies y la caché de tu navegador.\n    *   **Estado de la cuenta:** Es posible que tu usuario haya sido deshabilitado por un administrador. Si trabajas en un equipo, consulta con tu Administrador de sistema.\n\n3.  **Verificación de cuenta nueva:**\n    *   Si acabas de crear tu cuenta, recuerda que debes verificar tu correo electrónico a través del enlace que se te envió al registrarte. Ten en cuenta que este enlace expira a las 24 horas.\n\n4.  **Autenticación de dos factores (2FA):**\n    *   Si tienes activado el 2FA, asegúrate de tener a mano tu aplicación autenticadora (como Google Authenticator) o tus códigos de recuperación.\n\nSi después de intentar estos pasos sigues sin poder entrar, por favor confírmame si el sistema te muestra algún código de error adicional.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dice que la contraseña es incorrecta pero estoy seguro de que es la que siempre uso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que puede ser frustrante cuando el sistema no reconoce una contraseña que usas habitualmente. En estos casos, te recomiendo seguir estos pasos en orden:\n\n1.  **Limpiar cookies y caché del navegador:** A veces el navegador intenta usar credenciales antiguas almacenadas que causan conflictos. Intenta también ingresar desde una **ventana de incógnito**.\n2.  **Verificar el estado de tu cuenta:** Si eres parte de una organización, es posible que un administrador haya deshabilitado tu usuario o cambiado tus permisos. Si tienes contacto con el **Admin** de tu equipo, podrías pedirle que verifique tu estado en `Panel de Control > Configuración > Usuarios`.\n3.  **Realizar un reseteo de contraseña:** Dado que el sistema rechaza la actual, lo más seguro es generar una nueva:\n    *   Ve a `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu email y busca el enlace de reseteo en tu bandeja de entrada (revisa también la carpeta de spam).\n    *   **Nota:** La nueva contraseña debe tener al menos **8 caracteres** e incluir **mayúsculas, números y símbolos**.\n\nSi después de resetear la contraseña sigues recibiendo el mismo error, por favor confírmame si tienes activada la **autenticación de dos factores (2FA)**, ya que esto podría estar interfiriendo si el código de verificación no se ingresa correctamente.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no me llega nada al correo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que no estés recibiendo el correo de recuperación. Si ya revisaste la carpeta de **Spam o Correo no deseado** y el mensaje sigue sin aparecer, aquí hay algunas razones posibles y pasos adicionales que puedes tomar:\n\n1.  **Verificación del Email:** Asegúrate de que el correo electrónico que ingresaste sea exactamente el mismo con el que te registraste en la plataforma.\n2.  **Estado de la Cuenta:** Es posible que tu cuenta haya sido deshabilitada o que haya un problema con tus permisos. Si perteneces a una organización, te recomiendo **contactar a un Administrador (Admin)** de tu equipo. Ellos pueden:\n    *   Acceder a `Panel de Control > Configuración > Usuarios`.\n    *   Verificar si tu usuario está activo.\n    *   Confirmar que tu dirección de correo electrónico en el sistema sea la correcta.\n3.  **Configuración de Red/Firewall:** En entornos corporativos, a veces los firewalls bloquean correos automáticos del sistema. Puedes consultar con tu equipo de IT si hay restricciones para el dominio `ejemplo.com`.\n4.  **Tiempos de Soporte:** Si no logras resolverlo con un administrador de tu organización, puedes contactar a nuestro soporte técnico. Ten en cuenta los tiempos de respuesta según tu plan:\n    *   **Plan Básico:** Hasta 24 horas (vía email/tickets).\n    *   **Plan Pro:** Hasta 4 horas (vía email/tickets/chat).\n    *   **Plan Enterprise:** 1 hora (todos los canales, incluyendo teléfono y Slack privado).\n\n¿Eres tú el administrador principal de la cuenta o hay alguien más en tu equipo con rol de **Admin** que pueda revisar tu perfil?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No está en spam, ya revisé tres veces y nada.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración que esto genera. Si el correo no llega ni siquiera a la carpeta de spam después de varios intentos, es probable que necesitemos escalar el problema o verificar tu cuenta internamente.\n\nAquí tienes las opciones finales para resolver esto:\n\n1.  **Contactar a otro Administrador de tu equipo:**\n    Si no eres el único con el rol de **Admin** en tu organización, otro administrador puede entrar a `Panel de Control > Configuración > Usuarios` y:\n    *   Verificar si tu correo electrónico está escrito correctamente en el sistema.\n    *   Confirmar que tu usuario no esté marcado como \"deshabilitado\".\n    *   Intentar enviarte una invitación manual o actualizar tu perfil.\n\n2.  **Contactar a nuestro Soporte Técnico:**\n    Dado que el sistema automatizado de recuperación no está funcionando para ti, debes abrir un ticket de soporte. Dependiendo de tu plan, los tiempos de respuesta son:\n    *   **Plan Básico:** Respuesta en un máximo de 24 horas (vía email/tickets).\n    *   **Plan Pro:** Respuesta en un máximo de 4 horas (vía email/tickets/chat).\n    *   **Plan Enterprise:** Respuesta en 1 hora (incluye teléfono y Slack privado).\n\n3.  **Verificación de Firewall Corporativo:**\n    Si estás en una red de empresa, es posible que el servidor de correo de tu organización esté bloqueando los mensajes automáticos de `app.ejemplo.com` antes de que lleguen a tu bandeja. Podrías consultar con tu equipo de IT si hay algún bloqueo activo.\n\n**¿Sabes qué plan de soporte tiene contratado tu organización?** Si me lo confirmas, puedo decirte exactamente por qué canal es mejor que nos contactes ahora mismo para agilizar la entrada a tu cuenta.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el de la oficina, el que termina en .mx",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entendido, al tratarse de un correo corporativo (terminado en `.mx`), es muy probable que el problema se deba a una de las siguientes situaciones documentadas en nuestro sistema:\n\n1.  **Bloqueo de Firewall o Filtro de Spam Corporativo:**\n    En entornos de oficina, los servidores de correo suelen tener filtros de seguridad estrictos. Es posible que el correo de recuperación esté siendo bloqueado antes de llegar a tu bandeja de entrada. Te sugiero:\n    *   Contactar a tu equipo de IT para verificar si hay correos retenidos provenientes de `ejemplo.com`.\n    *   Pedirles que verifiquen la configuración del **Firewall** (puertos 80, 443) y que el dominio esté en la lista de permitidos.\n\n2.  **Estado del Usuario (Permisos):**\n    Según nuestra sección de **Errores de Autenticación**, una causa común es que el usuario esté **deshabilitado** en el sistema. \n    *   Si tienes un compañero con rol de **Admin** o **Manager**, pídele que entre a `Panel de Control > Configuración > Usuarios`.\n    *   Allí podrá confirmar si tu cuenta está activa y si el correo registrado coincide exactamente con el que estás usando.\n\n3.  **Configuración de DNS/Proxy:**\n    Si estás intentando acceder desde la red de la oficina, verifica si hay algún **Proxy o VPN** activo que esté interfiriendo con la comunicación hacia `api.ejemplo.com`.\n\n**¿Qué puedes hacer ahora?**\nSi no logras contactar a un administrador de tu oficina, puedes intentar abrir un ticket de soporte técnico. Dependiendo del plan que tenga tu empresa, los tiempos de respuesta varían:\n*   **Plan Básico:** 24 horas.\n*   **Plan Pro:** 4 horas.\n*   **Plan Enterprise:** 1 hora (este plan incluso cuenta con una línea telefónica dedicada y Slack privado).\n\nSi decides abrir un ticket y logras obtener un número de referencia (ej. TKT-000), puedo ayudarte a entender el estado de los tickets similares en nuestro sistema. Por ahora, ¿hay algún otro administrador en tu oficina que pueda revisar tu perfil?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Pero cuánto más va a tardar? Me urge entrar para revisar una factura.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente tratándose de un tema de facturación. El tiempo que tardará en resolverse depende directamente del **plan de soporte** que tenga contratado tu oficina, ya que el sistema de recuperación automática no está funcionando en tu caso.\n\nAquí tienes los tiempos de respuesta oficiales para que puedas calcular la espera:\n\n*   **Plan Enterprise:** Si tu empresa tiene este plan, la respuesta es de **máximo 1 hora**. Además, tienen una línea telefónica dedicada y un canal de Slack privado para resolver esto de inmediato.\n*   **Plan Pro:** El tiempo de respuesta es de **máximo 4 horas**.\n*   **Plan Básico:** El tiempo de respuesta es de **hasta 24 horas**.\n\n### ¿Cómo puedes agilizar esto ahora mismo?\n\n1.  **Busca a un Administrador interno:** Si hay otra persona en tu oficina con el rol de **ADMIN**, ella tiene acceso completo a la sección de **Facturación y Plan**. Esa persona puede descargar la factura por ti o verificar por qué tu usuario no está recibiendo el correo de recuperación desde el panel de gestión de usuarios.\n2.  **Verificación de Red:** Si te urge mucho, pide a tu equipo de soporte técnico local (IT) que revise si el firewall de la oficina está bloqueando los correos de `ejemplo.com`. Esto es común en correos corporativos `.mx`.\n3.  **Abrir un Ticket:** Si no lo has hecho, debes reportar el problema. Si logras que un compañero entre, puede abrir el ticket desde el panel interno para que se asocie a tu organización y se respete el tiempo de respuesta de su plan.\n\nLamentablemente, como asistente virtual, no tengo acceso a tu base de datos de usuarios para resetear la contraseña manualmente, pero si logras contactar a un **Admin** de tu oficina, él podrá resolverlo en pocos minutos desde la configuración de la plataforma.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja hacer nada y sigo sin el correo de recuperación.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que la situación persista y entiendo la urgencia por revisar esa factura. Si el correo de recuperación no llega a una dirección corporativa (como la tuya terminada en `.mx`), es muy probable que el servidor de correo de tu empresa lo esté bloqueando a nivel de seguridad antes de que llegue a tu bandeja.\n\nPara intentar resolver esto de inmediato, te sugiero estas tres acciones concretas:\n\n1.  **Prueba desde una red distinta (Celular):**\n    Intenta solicitar el reseteo de contraseña desde tu teléfono móvil **usando datos móviles** (desconectado del Wi-Fi de la oficina). A veces, las restricciones de red de la empresa impiden que la solicitud se procese correctamente o que el correo sea entregado.\n\n2.  **Busca a un Administrador o Manager en tu oficina:**\n    Esta es la vía más rápida. Cualquier persona con rol de **Admin** o **Manager** en tu empresa puede:\n    *   Entrar a `Panel de Control > Configuración > Usuarios`.\n    *   Verificar si tu cuenta está bloqueada o deshabilitada.\n    *   Confirmar si tu correo electrónico está bien escrito en el sistema.\n    *   Incluso, un **Admin** puede entrar directamente a la sección de **Facturación** y descargarte la factura que necesitas sin que tú tengas que loguearte.\n\n3.  **Escalación por Ticket de Soporte:**\n    Si no hay un administrador disponible, debes abrir un ticket formal. Como mencionaste que es una cuenta de oficina, es probable que tengan un plan **Pro** o **Enterprise**:\n    *   **Plan Pro:** Tiempo de respuesta de **4 horas**.\n    *   **Plan Enterprise:** Tiempo de respuesta de **1 hora** y acceso a soporte telefónico.\n    *   Si logras contactar al soporte, menciona que es un problema de **Autenticación/Acceso** para que le den prioridad alta.\n\n**Información técnica adicional que podría servir a tu equipo de IT:**\nSi tu equipo de IT puede revisar los logs, diles que el sistema utiliza los puertos **80 y 443** para tráfico estándar y que el error de \"contraseña incorrecta\" persistente puede deberse a un problema de **sincronización de caché** (que ellos pueden intentar limpiar ejecutando el comando `cache-clear` si gestionan el servidor localmente).\n\n¿Hay algún compañero cerca que tenga acceso de Administrador para que pueda descargarte la factura mientras resolvemos lo de tu acceso?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:53:35.739576"
+}

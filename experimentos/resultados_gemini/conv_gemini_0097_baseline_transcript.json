@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0097",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problemas de autenticación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema para entrar a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que tengas problemas para acceder a tu cuenta. Para poder ayudarte de la mejor manera, ¿podrías decirme qué tipo de error estás experimentando?\n\nDependiendo de tu situación, aquí tienes las soluciones más comunes según nuestra documentación:\n\n1.  **Si olvidaste tu contraseña:**\n    *   Ve a la página de inicio de sesión: `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu email registrado y recibirás un enlace de reseteo (válido por 24 horas).\n    *   Crea una nueva contraseña de al menos 8 caracteres (debe incluir mayúsculas, números y símbolos).\n\n2.  **Si el problema es con la Autenticación de Dos Factores (2FA):**\n    *   Asegúrate de estar ingresando el código de tu app autenticadora (Google Authenticator, Authy) o el código recibido por SMS.\n    *   Si perdiste el acceso al método 2FA, intenta usar los **códigos de recuperación** que se te proporcionaron al activar la función.\n\n3.  **Si recibes un error de credenciales incorrectas:**\n    *   Verifica que el usuario y la contraseña sean correctos.\n    *   Limpia las **cookies y el caché** de tu navegador.\n    *   Comprueba que tu usuario no haya sido deshabilitado por un administrador.\n\n4.  **Si sospechas de un problema de red o conexión:**\n    *   Verifica que no tengas una VPN o firewall bloqueando el acceso.\n    *   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/health`.\n\nSi el error persiste, por favor facilítame el mensaje de error específico o el código de estado HTTP que visualizas para darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dice que la contraseña es incorrecta, pero la acabo de cambiar ayer.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Es frustrante cuando la contraseña recién cambiada no funciona. Dado que la cambiaste ayer, te sugiero seguir estos pasos para resolver el problema de acceso:\n\n1.  **Verifica el formato y caracteres:**\n    *   Asegúrate de que la tecla **Bloq Mayús** no esté activada.\n    *   Recuerda que el sistema requiere un mínimo de **8 caracteres**, incluyendo mayúsculas, números y símbolos.\n\n2.  **Limpia el navegador:**\n    *   **Limpia las cookies y el caché** de tu navegador. A veces el navegador intenta completar automáticamente la contraseña antigua que tenías guardada.\n    *   Intenta acceder desde una **ventana de incógnito** para descartar problemas de extensiones o datos guardados.\n\n3.  **Verifica la expiración del enlace (si usaste el proceso de reseteo):**\n    *   Si el cambio de ayer fue a través de un enlace de recuperación por email, recuerda que ese enlace solo es **válido por 24 horas**. Si el proceso no se completó correctamente, podrías seguir teniendo la contraseña anterior o ninguna.\n\n4.  **Realiza un nuevo reseteo (Recomendado):**\n    *   Si sigues sin poder entrar, lo más rápido es solicitar un nuevo reseteo en: `https://app.ejemplo.com/login` > **\"¿Olvidaste tu contraseña?\"**.\n    *   Recibirás un nuevo email. Asegúrate de usar el enlace más reciente que te llegue.\n\n5.  **Revisión de Seguridad (2FA):**\n    *   Si tienes activada la **Autenticación de Dos Factores (2FA)**, asegúrate de que el sistema no te esté pidiendo el código de verificación de tu app (Google Authenticator/Authy) en lugar de la contraseña.\n\nSi después de intentar un nuevo reseteo sigues recibiendo el error de \"contraseña incorrecta\", por favor indícame si eres un usuario administrador o si perteneces a un equipo específico para escalar el caso.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no me deja pasar de la pantalla de inicio.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has intentado resetear la contraseña y limpiar el caché sin éxito, es posible que el problema esté relacionado con la configuración de seguridad o un bloqueo de sesión.\n\nPor favor, intenta lo siguiente para determinar la causa exacta:\n\n1. **Verifica errores de red o DNS:**\n   Abre una terminal y ejecuta este comando para verificar si tu conexión con nuestro servidor es estable:\n   `curl -v https://api.ejemplo.com/health`\n   Si recibes un error de certificado SSL o de conexión, el problema podría ser tu **Firewall o VPN** (asegúrate de que los puertos 80, 443 y 8000 estén abiertos).\n\n2. **Revisión de Sesiones Activas:**\n   Si tienes acceso en otro dispositivo (como tu móvil), ve a **Configuración > Seguridad > Sesiones activas** y cierra todas las sesiones antiguas. A veces, una sesión conflictiva puede impedir un nuevo inicio de sesión.\n\n3. **Estado del Usuario:**\n   ¿Eres el **Administrador** de la cuenta o un **Agente/Manager**? \n   * Si no eres el administrador, contacta al Admin de tu organización para que verifique en **Panel de Control > Usuarios** si tu cuenta está **deshabilitada** o si tus permisos han sido modificados recientemente.\n   * Si eres el administrador y no puedes entrar de ninguna forma, verifica si el sistema está arrojando un **Error HTTP 500** o un **Error 429** (Too Many Requests).\n\n4. **Configuración CORS/Cookies:**\n   Asegúrate de que tu navegador no esté bloqueando las cookies de terceros o que la configuración **CORS** sea la correcta para peticiones *cross-origin*.\n\n**¿Ves algún código de error específico en la pantalla (como Error 401, 403 o 500)?** Esto me ayudaría a identificar si es un problema de permisos de usuario o un fallo del servidor.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No me llega ningún código al celular, esto es desesperante.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si no estás recibiendo el código en tu celular, el problema está específicamente en el paso de la **Autenticación de Dos Factores (2FA)**.\n\nEsto puede suceder por varias razones según nuestra configuración de seguridad:\n\n1.  **Verifica el método configurado:**\n    *   ¿Estás esperando un **SMS** o el código de una **App autenticadora** (como Google Authenticator o Authy)?\n    *   Si es por SMS, recuerda que el sistema solo envía mensajes para alertas **urgentes** o verificación. Revisa si tienes buena señal o si hay un bloqueo de números desconocidos en tu equipo.\n\n2.  **Usa tus Códigos de Recuperación:**\n    *   Al configurar el 2FA, el sistema te pide que guardes unos **códigos de recuperación** en un lugar seguro.\n    *   En la pantalla donde te pide el código del celular, busca una opción que diga **\"Usar código de recuperación\"** e ingresa uno de ellos. Esto te permitirá saltar el paso del SMS/App.\n\n3.  **Sincronización de hora:**\n    *   Si usas una App autenticadora, asegúrate de que la **hora de tu celular** esté configurada en \"Automático\". Si la hora del teléfono no coincide exactamente con la del servidor, los códigos generados serán inválidos.\n\n4.  **Si eres parte de una organización (Plan Pro/Enterprise):**\n    *   Contacta al **Administrador (Admin)** de tu equipo. Los administradores tienen permisos en **Panel de Control > Configuración > Seguridad** para gestionar usuarios.\n    *   El Admin puede verificar si tu método 2FA está bloqueado o, en algunos casos, resetear tu configuración de seguridad para que puedas volver a configurar el acceso.\n\n5.  **Revisión de Red:**\n    *   Si estás bajo una **VPN o Firewall** corporativo, estos pueden bloquear el tráfico de los servicios de notificación. Intenta cambiar a datos móviles para ver si el código llega.\n\n**¿Tienes a mano los códigos de recuperación que el sistema te dio al activar el 2FA?** Si no los tienes y no eres el administrador de la cuenta, tendré que indicarte cómo contactar a nuestro soporte técnico según tu plan (Básico, Pro o Enterprise) para una recuperación manual de la cuenta.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé y nada, ni en spam ni en mensajes de texto.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si no estás recibiendo el código por SMS ni el correo de recuperación en ninguna bandeja (incluyendo spam), es muy probable que estemos ante un problema de **configuración de red** o de **permisos de usuario**.\n\nPara resolverlo, probemos lo siguiente basándonos en nuestra documentación técnica:\n\n1. **Verificación de Conectividad (Firewall/DNS):**\n   A veces, los firewalls corporativos bloquean las peticiones de autenticación. Intenta lo siguiente:\n   * Ejecuta en una terminal: `curl -v https://api.ejemplo.com/health`\n   * Verifica si los **puertos 80, 443 y 8000** están abiertos en tu red.\n   * Si estás usando una **VPN**, desconéctala e intenta de nuevo.\n\n2. **Uso de Códigos de Recuperación:**\n   ¿Tienes guardados los **códigos de recuperación** que el sistema te obligó a descargar al configurar el 2FA? \n   * Si los tienes, selecciona \"Usar código de recuperación\" en la pantalla de inicio de sesión. Esto saltará el paso del celular/email.\n\n3. **Acceso como Administrador:**\n   * **Si NO eres el administrador:** Contacta al Admin de tu organización. Él puede entrar a **Panel de Control > Configuración > Seguridad** y revisar tu estado o resetear tu método de autenticación.\n   * **Si ERES el administrador:** Verifica si el sistema está arrojando un **Error 429** (demasiadas peticiones). Si intentaste muchas veces, el sistema aplica un *Rate Limiting* (límite de 20 req/minuto) y deja de enviar códigos temporalmente. Espera 15 minutos e intenta de nuevo.\n\n4. **Revisión de Logs (Si tienes acceso al servidor):**\n   Si eres parte del equipo técnico y tienes acceso a la instalación, revisa los logs en:\n   * `/var/log/producto/network.log` (para ver fallos de envío).\n   * `/var/log/producto/error.log` (para ver si hay un Error 500 interno).\n\n**¿Qué plan de soporte tienes contratado?**\n* **Plan Pro:** Podemos atenderte por chat de Lunes a Viernes (8:00-20:00 GMT).\n* **Plan Enterprise:** Tienes soporte **24/7** y una **línea directa o Slack privado** donde un técnico puede resetear tu acceso manualmente ahora mismo.\n\nSi no conoces tu plan o no tienes los códigos de recuperación, indícame si hay algún otro administrador en tu equipo que pueda habilitarte el acceso desde el panel de gestión de usuarios.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿No pueden simplemente desbloquearla ustedes? Necesito trabajar ya.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente si tienes tareas pendientes. Sin embargo, como asistente virtual de soporte técnico, **no tengo acceso directo a tu base de datos ni herramientas dinámicas para modificar cuentas o contraseñas en tiempo real** por razones de seguridad y privacidad de datos.\n\nPara que puedas volver a trabajar lo antes posible, estas son tus opciones de desbloqueo inmediato según tu **Plan de Soporte**:\n\n1.  **Si tienes Plan Enterprise:**\n    *   Tienes acceso a **soporte 24/7** a través de tu **línea telefónica dedicada** o tu **canal de Slack privado**.\n    *   Ellos pueden realizar un reseteo manual de tu 2FA tras verificar tu identidad.\n    *   El tiempo de respuesta para este plan es de **1 hora**.\n\n2.  **Si tienes Plan Pro:**\n    *   Puedes contactarnos por **chat en vivo** (Lunes-Viernes 8:00-20:00 GMT). El tiempo de respuesta es de **4 horas**.\n\n3.  **Si tienes Plan Básico:**\n    *   El soporte es vía **email/tickets** con un tiempo de respuesta de **24 horas**.\n\n**¿Qué puedes hacer AHORA mismo sin esperar a soporte?**\n*   **Contactar a otro Administrador de tu empresa:** Si no eres el único administrador, cualquier otro usuario con rol **Admin** puede entrar a `Panel de Control > Configuración > Usuarios`, buscar tu perfil y **resetear tu método de autenticación** o cambiar tu contraseña temporalmente.\n*   **Códigos de Recuperación:** Busca en tus archivos o gestor de contraseñas el documento de \"Códigos de Recuperación\" que el sistema te pidió guardar al activar el 2FA. Estos códigos están diseñados precisamente para casos como este donde no llega el SMS.\n\nSi me indicas qué plan tienes, puedo darte los datos de contacto específicos (como el horario exacto según tu zona horaria) para agilizar el proceso.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es la cuenta que termina en @empresa.com, ¿sirve de algo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "El dominio `@empresa.com` me indica que perteneces a una organización, lo cual es muy útil porque confirma que tu cuenta está bajo un entorno gestionado.\n\nBasado en la documentación, esto significa que tienes dos vías rápidas para solucionar el acceso ahora mismo:\n\n1.  **Contactar a tu Administrador Interno (La vía más rápida):**\n    Al ser una cuenta corporativa, alguien en tu empresa tiene el rol de **Admin** en nuestra plataforma. Esa persona puede:\n    *   Ir a **Panel de Control > Usuarios**.\n    *   Seleccionar tu perfil (`@empresa.com`).\n    *   **Resetear tu 2FA** o verificar si tu cuenta está bloqueada por demasiados intentos fallidos.\n    *   Confirmar si los permisos de tu rol (**Agent, Manager o Admin**) están correctamente configurados.\n\n2.  **Identificar tu Plan Corporativo:**\n    Las cuentas con dominios empresariales suelen estar bajo el **Plan Pro** o **Plan Enterprise**:\n    *   **Si es Plan Enterprise:** Tu empresa tiene una **línea directa 24/7** y un **Slack privado** con nosotros. Si contactas por esos canales, el soporte técnico puede intervenir manualmente en menos de 1 hora.\n    *   **Si es Plan Pro:** El soporte por chat está disponible de Lunes a Viernes (8:00-20:00 GMT).\n\n**¿Sabes quién es el administrador del sistema en tu oficina?** \nSi no lo sabes, te recomiendo contactar a tu departamento de TI, ya que ellos tienen el control sobre el **RBAC (Role-Based Access Control)** y pueden desbloquearte sin necesidad de esperar a que nosotros procesemos un ticket externo.\n\nSi decides esperar a nuestro soporte técnico, por favor confirma si visualizas algún error específico como **\"Error 429\"** (que indicaría que el sistema te ha bloqueado temporalmente por seguridad tras muchos intentos).",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:43:49.634411"
+}

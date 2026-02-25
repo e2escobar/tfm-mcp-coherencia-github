@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0060",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Manejo de errores en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, la API me está dando problemas.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo inconvenientes con la API. Para poder ayudarte mejor, ¿podrías indicarme qué tipo de error estás recibiendo o qué acción estás intentando realizar?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los puntos de diagnóstico principales para problemas con la API:\n\n1.  **Verificación de Conexión:**\n    *   Asegúrate de que la URL base sea `https://api.ejemplo.com/v1`.\n    *   Comprueba tu conexión ejecutando: `curl -v https://api.ejemplo.com/health`.\n    *   Verifica que los puertos 80, 443 o 8000 no estén bloqueados por un firewall.\n\n2.  **Autenticación:**\n    *   Si usas **API Key**, el header debe ser: `Authorization: Bearer <tu_token>`.\n    *   Si el error es de autenticación, revisa si el token ha expirado o si el usuario tiene los permisos necesarios.\n\n3.  **Límites de Rate Limiting (Error 429):**\n    *   Si recibes un error 429, has excedido tu cuota. Los límites según el plan son:\n        *   **Gratis:** 100 req/hora.\n        *   **Básico:** 1,000 req/hora.\n        *   **Pro:** 10,000 req/hora.\n    *   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n4.  **Errores del Servidor (Error 500):**\n    *   Si el error es interno, te recomiendo revisar los logs en `/var/log/producto/error.log` y verificar que la base de datos esté accesible.\n\nSi tienes un código de error específico (como 401, 403, 429 o 500), por favor dímelo para darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error cuando intento conectar mi CRM.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder asistirte mejor, ¿podrías confirmarme si estás intentando conectar un CRM específico (como **Salesforce** o **Jira**) o si estás desarrollando una integración propia mediante nuestra **API REST**?\n\nDependiendo de la situación, aquí tienes las causas más comunes de error al conectar sistemas externos:\n\n### 1. Si es una integración nativa (Salesforce/Jira):\n*   **Permisos:** Asegúrate de que el usuario que realiza la conexión tenga el rol de **Admin** en nuestra plataforma.\n*   **Tokens:** Si es con **Jira**, verifica que hayas generado correctamente el API token en Jira y mapeado los estados en `Integraciones > Jira`.\n*   **Salesforce:** Actualmente tenemos un ticket abierto (**TKT-002**) trabajando en una integración bidireccional para clientes Enterprise. Si este es tu caso, la funcionalidad podría estar aún en progreso.\n\n### 2. Si es una integración personalizada vía API:\n*   **Error 401 (Unauthorized):** Revisa que el header `Authorization: Bearer <token>` sea correcto.\n*   **Error 403 (Forbidden):** El usuario asociado al token podría no tener permisos suficientes. Recuerda que la gestión de usuarios y la mayoría de operaciones requieren permisos de administrador.\n*   **CORS / Dominios:** Si conectas desde un navegador, verifica que el dominio esté en la variable de entorno `ALLOWED_HOSTS`.\n*   **SSL:** Asegúrate de que tu CRM soporte conexiones HTTPS, ya que es obligatorio en producción. Puedes verificar el certificado con:\n    `openssl s_client -connect api.ejemplo.com:443`\n\n### 3. Diagnóstico de Red:\nSi el CRM no logra \"ver\" nuestra API, intenta realizar un diagnóstico básico:\n1.  Verifica si hay un firewall bloqueando los puertos **80, 443 o 8000**.\n2.  Comprueba los logs de red en: `/var/log/producto/network.log`.\n3.  Si recibes un **Error 500**, revisa los logs del servidor en `/var/log/producto/error.log`.\n\n¿Recibes algún código de error numérico (ej. 403, 429, 500) o un mensaje de \"Timeout\"?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es un error 500, pero solo pasa a veces.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Un **Error 500 (Internal Server Error)** que ocurre de forma intermitente suele estar relacionado con problemas de recursos, saturación o configuración del servidor.\n\nBasado en nuestra documentación técnica, te recomiendo seguir estos pasos de diagnóstico para identificar la causa:\n\n### 1. Revisión de Logs (Paso Crítico)\nLo primero es revisar los logs del servidor para ver el mensaje de error exacto que se genera cuando falla la conexión:\n*   **Log de errores:** `/var/log/producto/error.log`\n*   **Log de red:** `/var/log/producto/network.log`\n\n### 2. Causas Comunes de Intermitencia\n*   **Performance Lento / Timeouts:** Si el sistema está bajo mucha carga, puede responder con un Error 500. Prueba lo siguiente:\n    *   **Incrementar memoria:** Asegúrate de tener al menos **8GB de RAM** (mínimo recomendado para evitar fallos por falta de memoria).\n    *   **Escalar Workers:** Si usas un servidor WSGI (Gunicorn/uWSGI), incrementa el número de workers (ej. `WORKERS=4`).\n*   **Conexión a Base de Datos:** Los errores intermitentes suelen ser causados por **timeouts en el pool de conexiones**. Verifica que PostgreSQL o MySQL no estén rechazando conexiones por exceso de peticiones.\n*   **Caché:** Si el problema persiste, intenta limpiar el caché ejecutando el comando: `cache-clear`.\n\n### 3. Verificación de Recursos\nEjecuta el comando `htop` en tu servidor para monitorear el uso de CPU y memoria en tiempo real. Un pico de consumo podría estar tirando las peticiones de tu CRM.\n\n### 4. Entorno de Desarrollo\nSi estás en un ambiente de pruebas, puedes activar temporalmente `DEBUG=True` en tus variables de entorno para obtener un rastro (stack trace) detallado del error 500 en la respuesta de la API. **Importante:** No hagas esto en producción por motivos de seguridad.\n\n**¿Tienes acceso a los logs del servidor para ver si aparece algún mensaje de \"Connection Timeout\" o \"Out of Memory\"?** Esto nos daría la clave definitiva.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé los logs y no veo nada raro de mi lado, es vuestro servidor.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si has descartado problemas de recursos, memoria y conectividad en tu servidor, y considerando que el **Error 500** es intermitente, es posible que estemos ante un problema de concurrencia o de saturación en los workers de la aplicación de nuestro lado.\n\nBasado en nuestra documentación técnica de solución de problemas, te sugiero realizar las siguientes verificaciones en la configuración del servicio (si tienes acceso a la administración del servidor de la aplicación):\n\n1.  **Optimización de Workers y Caché:**\n    *   **Escalar Workers:** Si el tráfico de tu CRM es alto, incrementa el número de workers en la configuración (ej. `WORKERS=4`).\n    *   **Habilitar/Revisar Redis:** Asegúrate de que **Redis** esté funcionando correctamente como caché, ya que esto alivia la carga de la base de datos y previene errores 500 por saturación.\n    *   **Limpieza de Caché:** Ejecuta el comando `cache-clear` para eliminar posibles conflictos de datos antiguos que causen fallos aleatorios.\n\n2.  **Base de Datos (PostgreSQL/MySQL):**\n    *   Revisa el **slow query log** de la base de datos. A veces, una consulta pesada bloquea el pool de conexiones, causando que las peticiones subsiguientes fallen con un error 500 hasta que se libera el lock.\n    *   Verifica que el **DATABASE_URL** en tus variables de entorno sea correcto y no esté experimentando micro-cortes.\n\n3.  **Monitoreo de Salud:**\n    *   Ejecuta `curl -v https://api.ejemplo.com/health` repetidamente para ver si el error es reproducible de forma constante bajo carga.\n    *   Revisa si hay algún proceso de **migración de datos** (como el **TKT-015**) o tareas asíncronas pesadas en **Celery** que puedan estar consumiendo los recursos del sistema en momentos específicos.\n\nSi tras estas verificaciones el error persiste, por favor confírmame tu **Plan de Soporte**:\n*   Si eres **Plan Enterprise**, tienes soporte **24/7** y una línea directa para emergencias críticas.\n*   Si eres **Plan Pro**, el horario es de Lunes-Viernes 8:00-20:00 GMT con respuesta en menos de 4 horas.\n\n¿Deseas que revisemos si hay algún ticket relacionado con tu organización o prefieres intentar el escalado de workers primero?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto va a tardar esto? Me urge bastante.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. El tiempo de resolución dependerá de tu **Plan de Soporte** actual, ya que cada uno tiene tiempos de respuesta (SLA) definidos:\n\n*   **Plan Enterprise:** Tiempo de primera respuesta en **1 hora**. Tienes acceso a soporte **24/7**, una línea telefónica dedicada y un canal de Slack privado para agilizar la comunicación.\n*   **Plan Pro:** Tiempo de primera respuesta en **4 horas** (Lunes a Viernes, 8:00-20:00 GMT).\n*   **Plan Básico:** Tiempo de primera respuesta en **24 horas** (Lunes a Viernes, 9:00-18:00 GMT).\n\n### Acciones rápidas que puedes tomar ahora mismo:\n\n1.  **Si eres Enterprise:** Llama a la **línea directa 24/7** o escribe por el **Slack privado** de tu organización para una atención inmediata.\n2.  **Escalado manual (5-10 min):** Si tienes acceso al servidor, intenta incrementar el número de workers en la configuración (`WORKERS=4`) y reiniciar el servicio. Esto suele mitigar errores 500 intermitentes por saturación de peticiones.\n3.  **Limpieza de Caché (1 min):** Ejecuta el comando `cache-clear` o ve a **Configuración > Sistema > Limpiar Caché** en el panel.\n\n**¿Podrías confirmarme qué plan tienes contratado?** Si me indicas tu plan, podré decirte con exactitud cuánto tiempo máximo deberías esperar para que un técnico especializado tome tu caso.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que las soluciones rápidas no hayan funcionado. Si el **Error 500** persiste tras limpiar la caché y revisar los workers, es probable que estemos ante un problema de infraestructura más profundo o una saturación en el pool de conexiones de la base de datos.\n\nPara escalar esto de inmediato y darte una solución definitiva, necesito confirmar lo siguiente:\n\n1.  **¿Qué Plan de Soporte tienes?**\n    *   **Enterprise:** Si tienes este plan, por favor utiliza tu **línea telefónica dedicada** o el **Slack privado**. Tienes garantizada una respuesta en **menos de 1 hora** las 24/7.\n    *   **Pro:** El tiempo de respuesta es de **4 horas** (estamos dentro del horario 8:00-20:00 GMT).\n    *   **Básico:** El tiempo es de hasta **24 horas**.\n\n2.  **Verificación de logs específicos:**\n    Como mencionaste que de tu lado no hay errores, por favor revisa si en el servidor donde corre nuestra app el archivo `/var/log/producto/sync.log` muestra algún **conflicto de concurrencia** o **locks** en la base de datos. Esto explicaría por qué el error es intermitente.\n\n3.  **Acción técnica recomendada (Downtime 5 min):**\n    Si te urge y tienes permisos de administrador, podrías intentar un reinicio completo de los servicios asociados:\n    *   `docker-compose restart` (si usas Docker).\n    *   O reiniciar manualmente: **Redis**, **PostgreSQL** y el **servidor WSGI** (Gunicorn).\n\n**¿Deseas que abra un ticket de soporte técnico de alta prioridad ahora mismo?** Si me confirmas tu plan, puedo indicarte el procedimiento exacto para que un ingeniero senior revise la conectividad de tu CRM con nuestra API.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:07:50.663289"
+}

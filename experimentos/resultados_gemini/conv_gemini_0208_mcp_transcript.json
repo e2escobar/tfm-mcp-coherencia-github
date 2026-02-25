@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0208",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Webhooks para eventos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con los webhooks.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece haber un problema técnico con las herramientas de soporte. No puedo acceder a la documentación o base de conocimiento en este momento. Sin embargo, puedo ofrecerte algunos pasos generales para troubleshootear webhooks:\n\n1. **Verificar URL del webhook**: Asegúrate de que la URL sea válida y accesible desde internet.\n2. **Comprobar autenticación**: Si se requiere, verifica que las credenciales (como tokens o claves) estén correctamente configuradas.\n3. **Testear el endpoint**: Usa herramientas como Postman para enviar una solicitud manual al webhook y ver la respuesta.\n4. **Revisar logs del servidor**: Busca errores en los registros del servidor que puedan indicar el problema.\n5. **Verificar configuración en la plataforma**: Asegúrate de que el webhook esté habilitado y configurado correctamente en la interfaz de usuario.\n\nSi el problema persiste, por favor proporciona más detalles sobre el error específico que estás experimentando.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me están llegando las notificaciones de pago.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré información directa sobre notificaciones de pago en la base de conocimiento. Sin embargo, aquí tienes pasos técnicos para verificar:\n\n**Verificación de notificaciones de pago:**\n1. **Configuración del webhook**  \n   - Confirma que el webhook esté activado en la sección de **Notificaciones > Pagos**.  \n   - Verifica que la URL del webhook sea correcta y accesible (ej: `https://tu-servidor.com/webhook`).  \n\n2. **Autenticación**  \n   - Si usa tokens (ej: `X-API-KEY`), asegúrese de que estén actualizados en la configuración del webhook.  \n\n3. **Prueba manual**  \n   - Usa Postman o cURL para enviar un evento de pago simulado al webhook:  \n     ```bash\n     curl -X POST \"https://tu-servidor.com/webhook\" \\\n       -H \"X-API-KEY: tu_token\" \\\n       -d '{\"evento\": \"pago_realizado\", \"monto\": 100, \"id_transaccion\": \"12345\"}'\n     ```  \n   - Verifica si el servidor responde con `200 OK`.  \n\n4. **Logs del servidor**  \n   - Revisa los registros del servidor para errores como:  \n     - `401 Unauthorized` (token inválido).  \n     - `404 Not Found` (URL incorrecta).  \n     - `500 Internal Error` (problema en el servidor receptor).  \n\n5. **Configuración del sistema de pagos**  \n   - Asegúrate de que el sistema que genera las notificaciones (ej: Stripe, PayPal) tenga el webhook configurado correctamente.  \n\nSi el problema persiste, por favor proporciona:  \n- El tipo de sistema de pagos que usas.  \n- Cualquier mensaje de error específico.  \n- Capturas de pantalla de la configuración del webhook.  \n\nEsto me ayudará a investigar con más detalle.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé mi servidor y está todo bien configurado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que su servidor está correctamente configurado, el problema podría estar relacionado con la configuración en el **sistema de pagos** o en la **transmisión de notificaciones**. Aquí le sugiero verificar los siguientes puntos:\n\n---\n\n### **1. Configuración en el sistema de pagos**\n- **Verifique que el webhook esté activado** en la plataforma del sistema de pagos (ej: Stripe, PayPal, MercadoPago, etc.).  \n- **Revise los parámetros del webhook** en la plataforma:  \n  - **URL**: Asegúrese de que coincida exactamente con la URL pública de su servidor (ej: `https://tu-dominio.com/webhook`).  \n  - **Método HTTP**: Confirme si se usa `POST` (muy común en webhooks).  \n  - **Encabezados (headers)**: Algunos sistemas requieren encabezados específicos (ej: `Content-Type: application/json`).  \n\n---\n\n### **2. Prueba con herramientas de terceros**\n- Use **ngrok** o **localhost.run** para exponer su servidor local y probar si el webhook recibe notificaciones:  \n  - Ejemplo con ngrok:  \n    ```bash\n    ngrok http 3000\n    ```\n  - En la plataforma de pagos, configure el webhook con la URL proporcionada por ngrok (ej: `https://abc123.ngrok.io/webhook`).  \n  - Esto ayuda a descartar problemas de acceso a internet o configuraciones de firewall.\n\n---\n\n### **3. Verificar SSL/TLS**\n- Algunos sistemas de pagos **requieren certificados SSL válidos** en el webhook.  \n- Asegúrese de que:  \n  - Su servidor tenga un certificado SSL (ej: Let's Encrypt).  \n  - No haya errores de certificado (ej: `SSL_ERROR_BAD_CERT_DOMAIN`).  \n\n---\n\n### **4. Prueba con un webhook de prueba**\n- En sistemas como **Stripe**, puede usar **webhooks de prueba** para simular notificaciones:  \n  1. Vaya a **Dashboard > Webhooks**.  \n  2. Haga clic en **\"Add test webhook\"**.  \n  3. Envíe una notificación de prueba y verifique si su servidor la recibe.  \n\n---\n\n### **5. Revisar logs del sistema de pagos**\n- Algunas plataformas muestran **registros de entrega de webhooks** en su dashboard.  \n- Busque errores como:  \n  - `Webhook delivery failed` (falla en la entrega).  \n  - `HTTP 401/403` (problemas de autenticación).  \n  - `HTTP 5xx` (problemas en el servidor receptor).  \n\n---\n\n### **6. Comprobar retrasos o limitaciones**\n- Algunos sistemas de pagos tienen **retrasos en la entrega** de notificaciones (ej: hasta 1 hora).  \n- Verifique si el problema ocurre solo con **notificaciones recientes** o si es persistente.  \n\n---\n\n### **¿Qué información adicional puedo pedirle?**\nPara ayudarle mejor, por favor proporcione:  \n1. **El nombre del sistema de pagos** que está usando (ej: Stripe, PayPal, etc.).  \n2. **Capturas de pantalla** de la configuración del webhook en ese sistema.  \n3. **Cualquier mensaje de error** que aparezca en el sistema de pagos o en los logs.  \n\nEsto me permitirá darle instrucciones más precisas.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "El endpoint es https://mi-api.com/webhooks/v1 y el evento es 'payment.success'.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "No encontré información específica en la documentación sobre el evento `payment.success` o la configuración del endpoint `https://mi-api.com/webhooks/v1`. Para continuar, le sugiero los siguientes pasos:\n\n---\n\n### **1. Verificar la URL del webhook**\n- Asegúrese de que la URL `https://mi-api.com/webhooks/v1` sea **correcta** y **accesible públicamente**.  \n- Use una herramienta como [https://www.pingdom.com](https://www.pingdom.com) para verificar si la URL responde correctamente.  \n\n---\n\n### **2. Comprobar requisitos de autenticación**\n- Algunos sistemas requieren **tokens o claves** en los encabezados (headers) de la solicitud.  \n- Ejemplo de encabezado común:  \n  ```http\n  X-API-Key: tu_clave_secreta\n  ```  \n- Verifique en la documentación del sistema de pagos si se requiere autenticación.  \n\n---\n\n### **3. Prueba con ngrok (si usa un servidor local)**\nSi su servidor está en local, use **ngrok** para exponerlo temporalmente:  \n```bash\nngrok http 3000\n```\n- Configure el webhook en el sistema de pagos con la URL de ngrok (ej: `https://abc123.ngrok.io/webhooks/v1`).  \n- Esto ayuda a descartar problemas de firewall o DNS.  \n\n---\n\n### **4. Revisar logs del sistema de pagos**\n- En la plataforma del sistema de pagos (ej: Stripe, PayPal), busque **registros de entrega de webhooks**.  \n- Busque errores como:  \n  - `Webhook delivery failed`  \n  - `HTTP 401/403` (problemas de autenticación)  \n  - `HTTP 5xx` (problemas en el servidor receptor)  \n\n---\n\n### **5. ¿Qué sistema de pagos está usando?**\nPor favor, indíqueme **el nombre del sistema de pagos** (ej: Stripe, PayPal, MercadoPago, etc.). Esto me permitirá revisar su documentación específica y ofrecerle instrucciones más precisas.  \n\n¿Podría proporcionar esa información?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no recibo nada y me urge porque los clientes se quejan.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Vamos a abordar esto de manera estructurada para identificar rápidamente la causa. Por favor, responda a las siguientes preguntas **de inmediato** para acelerar la solución:\n\n---\n\n### **Paso 1: Verificación crítica del sistema de pagos**\n1. **¿Qué sistema de pagos está usando?**  \n   (Ej: Stripe, PayPal, MercadoPago, WooCommerce, etc.)  \n   *Este dato es clave para revisar su documentación específica.*\n\n2. **¿Está configurado el webhook en el modo de prueba (sandbox/test) del sistema de pagos?**  \n   - Si no, **active el modo de prueba** y configure el webhook allí.  \n   - Ejemplo: En Stripe, vaya a **Webhooks > Add endpoint** y use la URL `https://mi-api.com/webhooks/v1`.\n\n3. **¿Recibe notificaciones en el modo de prueba?**  \n   - Si no, el problema está en la **configuración del sistema de pagos** o en la **URL del webhook**.  \n   - Si sí, el problema podría ser **un error en la producción** o **un retraso en la entrega**.\n\n---\n\n### **Paso 2: Prueba inmediata con ngrok (sin cambiar su servidor)**\n1. Descargue e instale [ngrok](https://ngrok.com/download).  \n2. Ejecute en terminal:  \n   ```bash\n   ngrok http 3000\n   ```\n   (Asegúrese de que su servidor esté escuchando en el puerto 3000 o el puerto correcto).  \n3. Copie la URL pública de ngrok (ej: `https://abc123.ngrok.io`).  \n4. En el sistema de pagos, **actualice la URL del webhook temporalmente a la de ngrok**.  \n5. Simule un pago en el sistema de pagos y vea si ngrok recibe la solicitud.  \n\n   - **Si sí**: El problema está en su dominio (`https://mi-api.com`).  \n   - **Si no**: El problema está en la **configuración del sistema de pagos** o en la **URL del webhook**.\n\n---\n\n### **Paso 3: Verificación de SSL/TLS**\n- Si usa un dominio propio (`https://mi-api.com`), asegúrese de que:  \n  - Tenga un **certificado SSL válido** (ej: Let's Encrypt).  \n  - No haya errores como `SSL_ERROR_BAD_CERT_DOMAIN`.  \n  - La URL del webhook **coincida exactamente** con el dominio del certificado.  \n\n---\n\n### **Paso 4: Prueba con un webhook de prueba del sistema de pagos**\n- En sistemas como **Stripe**, vaya a **Dashboard > Webhooks > Test webhook** y envíe un evento de prueba.  \n- Verifique si su servidor recibe la solicitud.  \n\n---\n\n### **¿Qué hacer si no recibe nada?**\n1. **Revisar logs del sistema de pagos**:  \n   - En Stripe: **Dashboard > Webhooks > Logs**.  \n   - En PayPal: **Dashboard > Webhooks > Activity**.  \n   - Busque errores como:  \n     - `Webhook delivery failed`  \n     - `HTTP 401/403` (problemas de autenticación)  \n     - `HTTP 5xx` (problemas en el servidor receptor).  \n\n2. **Contactar soporte del sistema de pagos**:  \n   - Proporcione:  \n     - El ID del webhook.  \n     - La URL del endpoint.  \n     - Capturas de pantalla de la configuración.  \n     - Errores encontrados en los logs.  \n\n---\n\n### **¿Puede responder ahora a las preguntas 1 y 2?**  \n- **Sistema de pagos usado**  \n- **¿Está configurado en modo de prueba?**  \n\nEsto me permitirá darle instrucciones **específicas y urgentes**.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿puedes ver si hay algún error de timeout en sus logs?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamentablemente, **no tengo acceso directo a los logs de su servidor** ni a los de la plataforma de pagos. Sin embargo, puedo guiarlo para que **verifique posibles errores de timeout** en sus registros:\n\n---\n\n### **Cómo identificar errores de timeout en los logs**\n1. **Revisar logs del servidor (ej: Nginx, Apache, Node.js, etc.)**  \n   - Busque mensajes como:  \n     - `504 Gateway Timeout` (el servidor no respondió a tiempo).  \n     - `503 Service Unavailable` (sobrecarga del servidor).  \n     - `Connection reset by peer` (el cliente cortó la conexión).  \n   - Ejemplo en logs de Nginx:  \n     ```\n     2023-10-05 12:34:56 [error] 12345#67890: *102 upstream timed out (110: Connection timed out) while reading response header from upstream\n     ```\n\n2. **Revisar logs del sistema de pagos**  \n   - En plataformas como **Stripe**, vaya a **Dashboard > Webhooks > Logs**.  \n   - Busque errores como:  \n     - `Webhook delivery failed`  \n     - `HTTP 504 Gateway Timeout`  \n     - `HTTP 503 Service Unavailable`  \n\n3. **Verificar configuración del servidor**  \n   - Asegúrese de que su servidor no tenga **tiempos de espera (timeout)** configurados demasiado bajos.  \n   - Ejemplo en Nginx:  \n     ```nginx\n     proxy_read_timeout 300s;\n     proxy_connect_timeout 300s;\n     ```\n\n---\n\n### **¿Qué hacer si encuentra un timeout?**\n- **Aumentar los tiempos de espera** en el servidor.  \n- **Optimizar el código** que maneja el webhook para que responda más rápido.  \n- **Verificar redes/firewalls**: A veces, los timeout se deben a retrasos en la red o bloqueos temporales.  \n\n---\n\n### **¿Podría compartir el nombre del sistema de pagos?**  \nEsto me permitiría darle instrucciones **específicas para revisar sus logs** en esa plataforma.  \n\n¿Puede responder ahora?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:16:24.327918"
+}

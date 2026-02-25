@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0134",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar permisos de usuario",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la configuración de la cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Claro! Configurar tu cuenta correctamente es el primer paso para aprovechar al máximo la plataforma. Aquí tienes una guía detallada basada en nuestros materiales de onboarding y documentación técnica:\n\n### Guía de Configuración de Cuenta en 5 Pasos\n\n1.  **Perfil Personal:**\n    *   Sube una foto de perfil (JPG/PNG, máx. 2MB).\n    *   Verifica tu nombre, email y teléfono.\n    *   Ajusta tu **Zona Horaria** (puedes hacerlo en *Panel de Control > Configuración > General*).\n\n2.  **Seguridad:**\n    *   Establece una contraseña de al menos 12 caracteres.\n    *   Activa la **Autenticación de dos factores (2FA/MFA)** para mayor protección.\n    *   Revisa tus sesiones activas y genera API keys si planeas realizar integraciones.\n\n3.  **Preferencias de Notificaciones:**\n    *   **Canales:** Configura alertas por Email (inmediato o resúmenes), Push (navegador/móvil) o integraciones como Slack/Teams.\n    *   **Eventos:** Elige qué te notifica (tickets asignados, menciones, actualizaciones de métricas o alertas de sistema).\n\n4.  **Privacidad y Datos:**\n    *   Define la visibilidad de tu perfil (Equipo, Organización o Público).\n    *   Configura la retención de datos y las opciones de exportación según normativas como GDPR.\n\n5.  **Personalización e Integraciones:**\n    *   **Interfaz:** Elige entre tema claro, oscuro o de alto contraste, y ajusta el layout (compacto o espacioso).\n    *   **Conectividad:** Vincula tu calendario (Google/Outlook) y servicios de almacenamiento (Drive/Dropbox).\n\n---\n\n### Información Adicional Importante:\n*   **Roles y Permisos:** Si tienes un rol de Administrador, puedes gestionar los permisos del resto del equipo (Admin, Manager, Agent, Viewer) mediante el sistema RBAC (Control de Acceso Basado en Roles).\n*   **Idioma:** Soportamos 15 idiomas diferentes, configurables desde la sección de *Configuración General*.\n\n¿Hay algún paso específico en el que necesites ayuda o te gustaría que profundicemos en alguna configuración técnica?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que mi compañero no puede entrar a ver las facturas, dice que no tiene permiso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para que tu compañero pueda acceder a las facturas, es necesario ajustar su rol o sus permisos específicos dentro de la plataforma. Según nuestra documentación técnica sobre el **Sistema de Permisos y Roles (RBAC)**, el acceso a la facturación suele estar restringido a roles con privilegios elevados.\n\nAquí te explico cómo puedes solucionarlo:\n\n### 1. Verificar el Rol Actual\nEs muy probable que tu compañero tenga asignado un rol de **Agent** o **Viewer**, los cuales tienen acceso limitado a la operación básica o solo lectura de tickets, pero no a la configuración financiera. Solo el rol de **Admin** tiene \"acceso completo\" por defecto.\n\n### 2. Pasos para cambiar el Rol o Permisos\nSi tienes permisos de Administrador, sigue estos pasos:\n1. Ve al **Panel de Control**.\n2. Entra en la sección de **Configuración**.\n3. Selecciona **Gestión de Usuarios** (o *Usuarios y Equipos*).\n4. Busca el nombre de tu compañero y haz clic en **Editar**.\n5. En el apartado de **Rol**, tienes dos opciones:\n   *   **Cambiar a Admin:** Esto le dará acceso total, incluyendo facturas.\n   *   **Personalizar Permisos:** Si no quieres que sea Admin, busca la opción de **\"Acceso a Facturación\"** o **\"Configuración de Sistema\"** dentro de los permisos personalizables y actívala.\n6. Guarda los cambios.\n\n### 3. Recomendación de Seguridad\nSi tu compañero solo necesita ver las facturas pero no gestionar el resto del sistema, te recomendamos revisar si tu plan permite crear un **Rol Personalizado** específico para \"Finanzas\", de modo que solo tenga acceso al módulo de facturación sin comprometer otras configuraciones críticas.\n\n**Nota:** Una vez realizado el cambio, pide a tu compañero que cierre sesión y vuelva a entrar para que los nuevos permisos se apliquen correctamente.\n\n¿Te gustaría que verifique si hay algún ticket previo relacionado con este acceso o necesitas ayuda con algún otro paso de la configuración?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en Ajustes pero no me sale nada de roles.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, es frustrante no encontrar la opción cuando la necesitas. Si no ves la sección de \"Roles\" o \"Gestión de Usuarios\" dentro de Ajustes, lo más probable es que se deba a una de estas dos razones según nuestra documentación técnica:\n\n### 1. Nivel de Permisos (La causa más común)\nPara ver y gestionar roles, **tu propio usuario debe tener el rol de \"Admin\"**. \n*   Si tu usuario es *Manager*, *Agent* o *Viewer*, la pestaña de gestión de usuarios y roles estará oculta para ti por seguridad.\n*   **Cómo verificarlo:** Mira en la esquina superior derecha de tu pantalla, junto a tu nombre o avatar. A veces aparece una etiqueta con tu rol actual. Si no aparece, intenta acceder a la sección de \"Facturación\" tú mismo; si no puedes entrar, es que no eres Administrador.\n\n### 2. Ubicación del Menú\nA veces se confunden los \"Ajustes de Perfil\" (personales) con la \"Configuración de la Organización\". Asegúrate de seguir esta ruta exacta:\n1.  Haz clic en el icono de engranaje o **Panel de Control** en el menú lateral principal (no el que está dentro de tu foto de perfil).\n2.  Busca la sección llamada **Configuración** o **Administración**.\n3.  Dentro de ahí, busca una pestaña o submenú que diga **\"Usuarios y Equipos\"** o **\"Seguridad\"**. Es ahí donde reside el control de **Roles (RBAC)**.\n\n### ¿Qué puedes hacer ahora?\n*   **Si eres el dueño de la cuenta:** Asegúrate de haber iniciado sesión con el correo electrónico principal con el que se creó la cuenta.\n*   **Si no eres el administrador:** Deberás pedirle a la persona que tenga el rol de **Admin** que realice el cambio por ti o que te ascienda a Administrador para que puedas gestionar al resto del equipo.\n\n**¿Ves alguna opción que diga \"Panel de Control\" o \"Administración\" en tu barra lateral, o solo ves opciones como \"Mi Perfil\" y \"Notificaciones\"?** Esto me ayudará a confirmarte si tienes los permisos necesarios.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Soy el administrador, debería poder cambiarlo yo mismo, ¿no?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Siendo el administrador, deberías tener visibilidad total de esas opciones. Si no te aparecen en el menú de \"Ajustes\", es probable que estemos buscando en la sección de configuración personal en lugar de la configuración de la organización, o que haya un problema de visualización.\n\nBasado en la documentación técnica (doc_id: `config_general_permisos` y `config_general_basico`), aquí tienes los pasos exactos para localizar la gestión de roles:\n\n### 1. Verifica la ruta correcta\nNo busques en los ajustes de tu perfil (donde cambias tu foto o contraseña). Debes ir a la **Configuración de la Organización**:\n*   En el menú lateral izquierdo, busca el icono de **Panel de Control** o **Administración**.\n*   Navega a **Configuración > Usuarios y Equipos** (o simplemente *Usuarios*).\n*   Dentro de esa sección, deberías ver una pestaña llamada **Roles** o **Permisos**.\n\n### 2. Posibles razones por las que no aparece:\n*   **Caché del navegador:** A veces, tras un cambio de permisos o actualización, la interfaz no se refresca correctamente. Intenta presionar `Ctrl + F5` (o `Cmd + Shift + R` en Mac) para forzar la recarga de la página.\n*   **Suscripción del Plan:** Algunos planes básicos tienen roles fijos y no permiten la creación de roles personalizados o la edición granular de permisos. Sin embargo, como administrador, siempre deberías poder asignar el rol de \"Admin\" a otro usuario para que vea las facturas.\n*   **Módulo de Facturación:** En algunas configuraciones, el acceso a facturas está en una sección separada llamada **\"Facturación y Suscripción\"** (Billing), y no dentro de los roles generales.\n\n### 3. Cómo dar acceso rápido a tu compañero:\nSi logras entrar en **Usuarios y Equipos**:\n1.  Busca a tu compañero en la lista.\n2.  Haz clic en **Editar**.\n3.  Cambia su rol a **Admin** (esto le dará acceso inmediato a las facturas) o asegúrate de que el permiso de **\"Acceso a reportes/configuración\"** esté marcado.\n\n**¿Ves alguna opción que diga \"Organización\", \"Equipo\" o \"Facturación\" en tu menú principal?** Si sigues sin verlo, por favor confírmame si tienes algún número de ticket abierto (TKT-XXX) para que pueda revisar el estado de tu cuenta directamente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "A ver, espera... me sale un error de acceso denegado cuando intento guardar los cambios.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es frustrante recibir un error de \"Acceso Denegado\" cuando tienes el rol de administrador. Según nuestra documentación técnica sobre **Autenticación y Permisos (RBAC)**, este error suele ocurrir por tres razones principales:\n\n### 1. Sesión Expirada o Token Inválido\nEs posible que tu sesión haya caducado mientras navegabas por los menús. Aunque veas la interfaz, el servidor rechaza la solicitud de guardado por seguridad.\n*   **Solución:** Cierra sesión completamente, limpia las cookies de tu navegador y vuelve a entrar. Esto renovará tu token de acceso.\n\n### 2. Jerarquía de Roles (Owner vs. Admin)\nEn algunas configuraciones de nuestra plataforma, existe una distinción entre el **Admin** y el **Owner (Propietario)** de la cuenta.\n*   Si tu compañero está intentando acceder a **Facturación**, a veces solo el *Owner* (la persona que creó la cuenta originalmente) tiene permisos para modificar quién más puede ver las facturas.\n*   **Verificación:** Revisa en la lista de usuarios si hay alguien con la etiqueta \"Propietario\" o \"Owner\". Si tú no eres el Owner, es posible que necesites que esa persona te otorgue permisos específicos de facturación.\n\n### 3. Requisito de Seguridad (2FA)\nPara realizar cambios sensibles (como modificar roles o acceder a datos financieros), el sistema puede bloquear la acción si no tienes activada la **Autenticación de Dos Factores (2FA)**.\n*   **Solución:** Ve a tu perfil personal y asegúrate de que el 2FA esté activo.\n\n---\n\n### ¿Qué podemos hacer ahora?\nSi después de re-iniciar sesión el error persiste, por favor facilítame lo siguiente para ayudarte mejor:\n1.  **¿Tienes algún ticket de soporte abierto?** Si es así, dime el número (ej. **TKT-12345**) para revisar el historial técnico de tu cuenta.\n2.  **¿El error aparece justo al darle al botón \"Guardar\"?** Si aparece un código numérico (como Error 403), confírmamelo.\n\n**Recomendación inmediata:** Intenta realizar el cambio desde una **ventana de incógnito**. Si ahí funciona, el problema es definitivamente la caché de tu navegador.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, esto es desesperante.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Siendo el administrador, recibir un error de \"Acceso Denegado\" al intentar guardar cambios es una señal de que hay una restricción de seguridad o un conflicto de sesión.\n\nBasado en la documentación técnica de **Soporte de Nivel 2** (doc_id: `trouble_autenticacion` y `config_general_permisos`), aquí están las 3 causas exactas por las que esto sucede y cómo resolverlo:\n\n### 1. Jerarquía: Admin vs. Propietario (Owner)\nEn nuestro sistema, el rol de **Administrador** tiene casi todo el control, pero el acceso a **Facturación** y la capacidad de modificar permisos de otros administradores está reservada exclusivamente para el **Propietario (Owner)** de la cuenta (la persona que la creó originalmente).\n*   **Cómo comprobarlo:** Ve a la lista de usuarios. Si ves a alguien con la etiqueta \"Propietario\" y tú solo tienes la de \"Administrador\", esa persona es la única que puede habilitar el acceso a facturas para tu compañero.\n\n### 2. Conflicto de Token de Sesión (CSRF)\nEl error de \"Acceso Denegado\" al guardar suele ser un fallo de validación de seguridad porque tu sesión ha quedado \"huérfana\" (el servidor no reconoce tu permiso actual para esa acción específica).\n*   **Solución técnica:**\n    1.  Cierra sesión completamente.\n    2.  Limpia las cookies y la caché de tu navegador (o usa una **ventana de incógnito**).\n    3.  Vuelve a entrar y realiza el cambio de nuevo. Esto regenerará tu token de seguridad.\n\n### 3. Requisito de Seguridad 2FA\nPara realizar cambios en la estructura de permisos o acceder a datos financieros, el sistema exige que el administrador tenga activa la **Autenticación de Dos Factores (2FA)**. Si no la tienes activa, el servidor rechazará la solicitud de \"Guardar\" por política de seguridad.\n*   **Solución:** Activa el 2FA en tu perfil y vuelve a intentarlo.\n\n---\n\n### ¿Cómo podemos avanzar ahora?\nSi después de intentar lo anterior (especialmente lo de la ventana de incógnito) sigues con el error:\n\n1.  **¿Tienes un número de ticket?** Si ya reportaste esto antes, por favor dime el ID (ej. **TKT-12345**) para que pueda revisar los logs de error de tu cuenta ahora mismo.\n2.  **¿Qué plan tienes?** Algunos planes básicos limitan la cantidad de administradores que pueden gestionar la facturación.\n\n**Si no tienes un ticket, puedo ayudarte a redactar la información técnica necesaria para que el equipo de soporte lo resuelva de inmediato.** ¿Te gustaría que lo hagamos?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:57:39.536680"
+}

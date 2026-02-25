@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0099",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Nuevo usuario configurando cuenta",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Soy tu asistente virtual de soporte técnico. Estoy aquí para ayudarte con cualquier duda o problema que tengas respecto a la plataforma.\n\nPara poder asistirte mejor, ¿podrías indicarme qué necesitas? Aquí tienes algunas áreas comunes en las que puedo ayudarte:\n\n*   **Configuración y Onboarding:** Pasos iniciales para configurar tu cuenta, roles de equipo o notificaciones.\n*   **Soporte Técnico:** Problemas de conexión, errores 500, lentitud del sistema o fallos de autenticación.\n*   **API y Desarrollo:** Información sobre endpoints, autenticación mediante tokens o configuración de webhooks.\n*   **Gestión de Tickets:** Consultar el estado de tickets específicos (como el TKT-001 o TKT-042) o procesos de exportación de datos.\n*   **Integraciones:** Configuración con Slack, Jira, GitHub o Salesforce.\n\nDime en qué puedo apoyarte hoy.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No puedo entrar a mi cuenta nueva, me da error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a tu cuenta nueva. Para ayudarte a resolverlo, por favor verifica los siguientes puntos basados en nuestro sistema de diagnóstico:\n\n1.  **Verificación de Email:** Si acabas de registrarte, recuerda que debes verificar tu dirección de correo electrónico a través del enlace que enviamos a tu bandeja de entrada. Ten en cuenta que este enlace **expira en 24 horas**.\n2.  **Estado de las Credenciales:** Asegúrate de que el usuario y la contraseña sean correctos. Si no recuerdas la contraseña, puedes resetearla en [https://app.ejemplo.com/login](https://app.ejemplo.com/login) haciendo clic en \"¿Olvidaste tu contraseña?\".\n3.  **Errores de Autenticación Comunes:**\n    *   **Caché y Cookies:** Intenta limpiar las cookies y el caché de tu navegador.\n    *   **Configuración 2FA:** Si ya activaste la autenticación de dos factores, asegúrate de tener a mano tu aplicación autenticadora o el código SMS.\n4.  **Problemas de Red:** \n    *   Verifica que tu firewall no esté bloqueando los puertos **80, 443 o 8000**.\n    *   Si usas una VPN, intenta desactivarla temporalmente para descartar conflictos de conexión.\n\nSi el sistema te muestra un código de error específico (como un **Error 500** o un mensaje de **\"Token expirado\"**), por favor dímelo para darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el correo y no me llega nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no has recibido el correo de verificación para tu cuenta nueva, te recomiendo seguir estos pasos de diagnóstico:\n\n1.  **Revisar carpetas secundarias:** Comprueba las carpetas de **Spam**, Correo no deseado, Promociones o Notificaciones de tu gestor de email.\n2.  **Tiempo de expiración:** Recuerda que el enlace de verificación es válido por **24 horas**. Si ha pasado más tiempo desde tu registro, deberás solicitar un nuevo envío.\n3.  **Verificación de datos:** Asegúrate de que el email ingresado en el registro ([https://app.ejemplo.com/signup](https://app.ejemplo.com/signup)) sea el correcto y no contenga errores tipográficos.\n4.  **Configuración de red/firewall:** En algunos entornos corporativos, los firewalls pueden bloquear correos automáticos. Verifica que los puertos **80 y 443** estén permitidos.\n5.  **Lista de permitidos:** Si tu organización utiliza filtros estrictos, solicita al administrador de sistemas que añada nuestro dominio a la lista de remitentes permitidos.\n\n**Nota sobre Soporte:**\nSi después de estos pasos sigues sin recibirlo, ten en cuenta los tiempos de respuesta según tu plan:\n*   **Plan Básico:** Respuesta en 24h (L-V 9:00-18:00 GMT).\n*   **Plan Pro:** Respuesta en 4h (L-V 8:00-20:00 GMT).\n*   **Plan Enterprise:** Respuesta en 1h (Soporte 24/7).\n\n¿Te gustaría que revisemos algún otro detalle de la configuración de tu red o los requisitos del sistema?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es que el link de activación no me sirve, me dice que ya expiró y acabo de registrarme.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Este es un problema conocido que puede ocurrir por varias razones técnicas. Si el enlace te indica que ha expirado inmediatamente después de recibirlo, te recomiendo seguir estos pasos para solucionarlo:\n\n1.  **Solicita un nuevo enlace:** Ve a la página de inicio de sesión ([https://app.ejemplo.com/login](https://app.ejemplo.com/login)) e intenta ingresar tus credenciales. El sistema debería ofrecerte la opción de **\"Reenviar email de verificación\"**.\n2.  **Limpia la caché del navegador:** A veces el navegador almacena una versión antigua de la página de error. Limpia las cookies y la caché antes de hacer clic en el nuevo enlace.\n3.  **Evita múltiples clics:** Si haces clic varias veces en el botón de registro o de reenvío, el sistema genera múltiples tokens y solo el **último enviado** será el válido. Espera unos minutos a que llegue el correo más reciente.\n4.  **Verifica la configuración de red:**\n    *   Si estás en una red corporativa, el servidor de correo podría estar \"pre-escaneando\" los enlaces por seguridad, lo que consume el token de un solo uso antes de que tú hagas clic.\n    *   Asegúrate de que los puertos **80 y 443** estén abiertos y que no haya una VPN interfiriendo.\n5.  **Requisitos de Seguridad:** Recuerda que una vez que logres entrar, es recomendable configurar tu **2FA (Autenticación de Dos Factores)** en `Configuración > Seguridad` para evitar futuros bloqueos.\n\nSi después de generar un nuevo enlace el error persiste, es posible que necesitemos elevar tu caso a soporte técnico. Dependiendo de tu plan (Básico, Pro o Enterprise), el tiempo de respuesta para resolver incidencias de acceso varía entre **1 y 24 horas**.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿me lo puedes mandar otra vez?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lo lamento, pero como asistente virtual de soporte técnico **no tengo acceso a herramientas dinámicas ni a la base de datos de usuarios**, por lo que no puedo enviarte correos electrónicos directamente ni generar nuevos enlaces de activación.\n\nPara solucionar esto, debes realizar el proceso manualmente siguiendo estos pasos:\n\n1.  **Generar el envío:** Ve a la página de inicio de sesión en [https://app.ejemplo.com/login](https://app.ejemplo.com/login).\n2.  **Solicitar reenvío:** Al intentar ingresar tus datos, el sistema detectará que tu cuenta no está verificada y te mostrará un botón o enlace que dice **\"Reenviar email de verificación\"**. Haz clic ahí.\n3.  **Espera al último correo:** No hagas clic varias veces, ya que cada nueva solicitud anula el enlace anterior. Espera unos minutos y abre únicamente el correo más reciente que recibas.\n\n**Si el problema persiste:**\nEs posible que tu servidor de correo corporativo esté bloqueando o \"consumiendo\" el enlace antes de que tú lo abras. Te sugiero:\n*   Intentar el registro con una red diferente (fuera de la VPN o firewall corporativo).\n*   Contactar a tu administrador de sistemas para verificar que los puertos **80 y 443** no estén interfiriendo con la validación del certificado SSL.\n\nSi tu plan es **Enterprise**, recuerda que tienes soporte **24/7** y una línea directa para resolver este tipo de bloqueos de acceso de forma inmediata.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ahora sí me dejó entrar. ¿Cómo subo mi foto de perfil?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Me alegra que hayas podido acceder a tu cuenta. Para subir tu foto de perfil, debes seguir estos pasos dentro de la **Configuración de cuenta detallada (Paso 1)**:\n\n1.  Navega a tu **Perfil Personal**.\n2.  Busca la sección de **Foto de perfil**.\n3.  Selecciona el archivo de imagen desde tu equipo. Ten en cuenta los siguientes requisitos técnicos:\n    *   **Formatos soportados:** JPG o PNG.\n    *   **Tamaño máximo:** 2MB.\n4.  Guarda los cambios.\n\nAdemás, te recomiendo aprovechar que estás en esa sección para configurar tu **información básica** (nombre, email, teléfono) y tu **zona horaria personal**, especialmente si es distinta a la de tu organización.\n\n¿Deseas ayuda con algún otro paso de la configuración inicial, como invitar a tu equipo o configurar las notificaciones?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:45:01.307933"
+}

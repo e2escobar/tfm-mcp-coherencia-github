@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0137",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problemas de autenticación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema para entrar a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a tu cuenta. Para poder ayudarte mejor, ¿podrías decirme si te aparece algún mensaje de error específico?\n\nMientras tanto, basándome en nuestra documentación técnica, te sugiero seguir estos pasos iniciales para intentar solucionar el problema:\n\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos (revisa si tienes activada la tecla Mayús).\n2.  **Limpia la caché y cookies:** A veces, datos antiguos en el navegador pueden causar conflictos en el inicio de sesión. Intenta limpiar la caché de tu navegador o prueba a entrar desde una ventana de incógnito.\n3.  **Estado de la cuenta:** Es posible que la cuenta esté deshabilitada o que los permisos hayan cambiado. Si eres parte de una organización, consulta con tu administrador.\n4.  **Conexión y Red:** Si usas una VPN o proxy, intenta desactivarlos temporalmente para descartar problemas de conexión.\n\nSi después de intentar esto sigues sin poder entrar, por favor confírmame el error exacto que visualizas para profundizar en la solución. (Fuente: *Errores de Autenticación - Doc ID: trouble_autenticacion*)",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dice que la contraseña es incorrecta pero estoy seguro de que es la que siempre uso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es frustrante cuando la contraseña que usas habitualmente no funciona. Basado en nuestra documentación técnica y guías de configuración, te sugiero seguir estos pasos para resolverlo:\n\n1.  **Restablecer Contraseña:** Dado que el sistema rechaza la clave actual, la forma más rápida de recuperar el acceso es usar la opción **\"¿Olvidaste tu contraseña?\"** en la pantalla de inicio de sesión. Esto te enviará un enlace de recuperación a tu correo electrónico registrado.\n2.  **Verificar Autenticación de Dos Factores (2FA):** Si tienes activado el 2FA, asegúrate de que el código que estás ingresando sea el correcto y no haya expirado. A veces, el sistema puede dar un error genérico de credenciales si el segundo factor falla (Fuente: *Guía de Configuración de Cuenta*).\n3.  **Estado de la Cuenta:** Existe la posibilidad de que tu cuenta haya sido deshabilitada temporalmente por seguridad o por un administrador. Si estás en una cuenta corporativa, te sugiero contactar al administrador de tu equipo para verificar que tu usuario esté \"Activo\" (Fuente: *Doc ID: trouble_autenticacion*).\n4.  **Limpieza Profunda del Navegador:** Intenta acceder desde una **ventana de incógnito** o borra específicamente las cookies del sitio. A veces, una sesión antigua mal cerrada interfiere con el nuevo inicio de sesión.\n\n**¿Ya has intentado restablecer la contraseña a través del correo?** Si ya lo hiciste y el problema persiste, o si tienes un número de ticket previo (ej. TKT-12345), por favor dímelo para revisar el estado actual de tu caso.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no me llega nada al correo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no estás recibiendo el correo de restablecimiento, puede deberse a varias razones técnicas identificadas en nuestra documentación y guías de configuración:\n\n1.  **Carpeta de Spam o Correo No Deseado:** Aunque parezca obvio, es la causa más común. Por favor, revisa también las pestañas de \"Promociones\" o \"Social\" si usas Gmail.\n2.  **Configuración de Notificaciones:** Según nuestra *Guía de Configuración de Cuenta (Step 3)*, es posible que las notificaciones por email estén desactivadas o configuradas como \"resumen semanal\", lo que podría interferir con el envío inmediato de correos de sistema en ciertos casos.\n3.  **Estado de la Cuenta:** De acuerdo con el documento *Errores de Autenticación (Doc ID: trouble_autenticacion)*, si tu cuenta ha sido **deshabilitada** por un administrador o por seguridad, el sistema no enviará correos de recuperación automáticamente.\n4.  **Lista de Permitidos (Whitelist):** Si estás en una red corporativa, el firewall o el filtro de correo de tu empresa podría estar bloqueando nuestros dominios. Asegúrate de que los correos de nuestro dominio no estén siendo filtrados por el servidor de tu organización.\n5.  **Error en la Dirección:** Verifica que no haya errores tipográficos al ingresar tu correo en el formulario de recuperación. El sistema, por seguridad, no confirmará si el correo existe o no en la base de datos.\n\n**¿Qué puedes hacer ahora?**\n*   Si tienes un administrador de sistema en tu empresa, pídele que verifique si tu usuario aparece como **\"Activo\"**.\n*   Si el problema persiste, puedo ayudarte a escalar esto con el equipo técnico. ¿Deseas que busquemos si ya existe un ticket abierto para tu caso o prefieres que te indique cómo abrir uno nuevo?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No está en spam, ya revisé tres veces y nada.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si ya has verificado la carpeta de spam y el correo sigue sin aparecer, existen algunas razones técnicas adicionales basadas en nuestra documentación que podrían estar bloqueando el proceso:\n\n1.  **Cuenta Deshabilitada:** Según el documento técnico *Errores de Autenticación (Doc ID: trouble_autenticacion)*, si una cuenta ha sido deshabilitada por un administrador o por motivos de seguridad, el sistema **no enviará correos de restablecimiento** de forma automática. Te sugiero contactar al administrador de tu organización para confirmar que tu usuario sigue en estado \"Activo\".\n2.  **Configuración de Notificaciones:** En algunos casos, si las notificaciones están configuradas únicamente como \"resumen semanal\" o están restringidas a nivel de organización, esto podría interferir con el envío de correos automáticos del sistema (Fuente: *Configuración de Notificaciones - Doc ID: config_general_notificaciones*).\n3.  **Bloqueo a Nivel de Servidor (IT):** Si usas un correo corporativo, es posible que el servidor de correo de tu empresa esté bloqueando los mensajes de nuestro dominio antes de que lleguen a tu bandeja de entrada. Tu equipo de IT podría necesitar agregar nuestra dirección a la \"lista de permitidos\".\n\n**¿Cómo podemos proceder?**\n*   **¿Tienes un administrador a quien consultar?** Ellos pueden ver el estado de tu cuenta en el Panel de Control.\n*   **¿Deseas abrir un ticket de soporte?** Si no tienes acceso a un administrador, puedo ayudarte a escalar esto. Si ya tienes un ticket abierto (ej. TKT-12345), por favor proporciónamelo para revisar su estado actual con la herramienta de seguimiento.\n\n¿Te gustaría que verifique el estado de algún ticket o prefieres que te indique los pasos para contactar directamente con el equipo técnico?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el de la oficina, el que termina en .mx",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El hecho de que estés usando un correo corporativo (con terminación **.mx**) es un dato clave. En entornos de oficina, existen capas de seguridad adicionales que suelen ser la causa de que no recibas el correo de restablecimiento.\n\nBasado en nuestra documentación técnica y de configuración, aquí están las razones más probables y los pasos a seguir:\n\n1.  **Bloqueo del Servidor Corporativo (Whitelist):**\n    Es muy común que los servidores de correo de empresas bloqueen correos automáticos externos. Según la *Guía de Configuración de Variables de Entorno (Doc ID: install_variables_entorno)*, el sistema envía correos desde un host específico. Si tu departamento de IT no tiene nuestra dirección en su \"lista de permitidos\" (whitelist), el correo será rechazado antes de llegar a tu bandeja de entrada o spam.\n    *   **Acción:** Contacta a tu equipo de IT y pídeles que verifiquen si hay correos bloqueados provenientes de nuestro dominio.\n\n2.  **Estado de la Cuenta en la Organización:**\n    De acuerdo con el documento *Errores de Autenticación (Doc ID: trouble_autenticacion)*, si tu cuenta ha sido **deshabilitada** por un administrador de tu oficina, el sistema no procesará la solicitud de cambio de contraseña.\n    *   **Acción:** Consulta con el administrador de la plataforma en tu oficina para confirmar que tu usuario aparece como **\"Activo\"** y no \"Suspendido\".\n\n3.  **Configuración de Notificaciones:**\n    Existe la posibilidad de que las notificaciones de sistema estén configuradas como \"resumen semanal\" o desactivadas para tu perfil organizacional (Fuente: *Doc ID: config_general_notificaciones*).\n    *   **Acción:** Un administrador puede revisar esta configuración desde el Panel de Control > Gestión de Usuarios.\n\n**¿Cómo quieres proceder?**\n*   Si ya tienes un reporte abierto con tu equipo de IT o con nosotros, por favor facilítame el número de ticket (ej. **TKT-12345**) para revisar su estado.\n*   Si no tienes un ticket, puedo indicarte cómo generar uno formalmente para que nuestro equipo técnico contacte directamente al área de IT de tu oficina.\n\n¿Deseas que verifique algún número de ticket ahora mismo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Pero cuánto más va a tardar? Me urge entrar para revisar una factura.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente tratándose de una factura que necesitas revisar de inmediato.\n\nDado que no estás recibiendo el correo de recuperación y el acceso es crítico, aquí tienes las opciones más rápidas para obtener esa factura:\n\n1.  **Solicitud al Administrador (La vía más rápida):**\n    Si tu cuenta es de oficina, hay un **Administrador de la Plataforma** en tu empresa. Ellos tienen permisos para:\n    *   Descargar la factura directamente desde su panel y enviártela por otro medio.\n    *   Verificar si tu usuario está bloqueado o deshabilitado (lo cual impide que te lleguen correos de recuperación).\n    *   Restablecer tu contraseña manualmente desde la consola de administración (Fuente: *Doc ID: trouble_autenticacion*).\n\n2.  **Revisión de IT (Bloqueo de Dominio):**\n    Como usas un correo corporativo **.mx**, es muy probable que el servidor de tu empresa esté reteniendo el correo. Si pides a tu equipo de IT que revise el \"log de correos entrantes\" para tu dirección, ellos pueden liberar el mensaje de restablecimiento al instante.\n\n3.  **Soporte Técnico Directo:**\n    Si no tienes un administrador interno, necesito que generemos un ticket de soporte. Si ya tienes uno, por favor **proporcióname el número (ej. TKT-12345)**. Con ese número puedo usar la herramienta `check_ticket_status` para ver en qué etapa está y solicitar una priorización por urgencia de facturación.\n\n**¿Cuentas con algún número de ticket o prefieres que te indique cómo contactar al equipo de soporte ahora mismo para que te envíen la factura por una vía alterna?**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja hacer nada y sigo sin el correo de recuperación.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia por revisar esa factura. Al tratarse de un correo corporativo **.mx**, el problema suele estar en una de estas dos áreas que requieren intervención de tu empresa:\n\n1.  **Bloqueo de Seguridad de IT (Whitelist):** Los servidores de empresas con dominios .mx suelen tener filtros muy estrictos. Es muy probable que el correo de recuperación esté siendo bloqueado por el firewall de tu oficina antes de llegar a tu bandeja.\n    *   **Solución:** Pide a tu equipo de IT que autorice los correos provenientes de nuestro dominio.\n\n2.  **Estado de la Cuenta (Admin):** Según nuestra documentación (*Doc ID: trouble_autenticacion*), si tu usuario fue desactivado o sus permisos cambiaron, el sistema no enviará correos de recuperación.\n    *   **Solución:** Contacta al **Administrador de la plataforma en tu oficina**. Él tiene un rol de \"Admin\" con acceso completo (*Doc ID: config_general_permisos*) y puede:\n        *   **Descargar la factura por ti** y enviártela ahora mismo.\n        *   Verificar si tu cuenta está \"Activa\".\n        *   Cambiar tu contraseña manualmente desde su panel.\n\n**¿Qué podemos hacer ahora mismo?**\n*   **Si ya reportaste esto al soporte técnico:** Por favor, dame el número de ticket (ej. **TKT-12345**). Usaré mi herramienta para revisar el estado exacto y pedir que se priorice por el tema de la factura.\n*   **Si no tienes ticket:** ¿Te gustaría que te indique cómo abrir uno formalmente o prefieres intentar primero con el administrador de tu oficina para obtener la factura más rápido?\n\nDime cómo prefieres proceder para que no pierdas más tiempo con la factura.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:02:53.049442"
+}

@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0065",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Timeout en API requests",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo problemas con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo inconvenientes con la API. Para poder ayudarte mejor, ¿podrías indicarme qué tipo de error estás recibiendo o qué acción intentas realizar?\n\nBasado en nuestra documentación técnica, aquí hay algunos puntos clave que podrías revisar:\n\n1.  **Errores de Autenticación (401/403):**\n    *   Verifica que tu **API Key** o **Token JWT** sea válido y no haya expirado.\n    *   Asegúrate de incluir el header correcto: `Authorization: Bearer <tu_token>`.\n    *   Si usas OAuth 2.0, confirma que el flujo (client_credentials, etc.) esté bien configurado.\n\n2.  **Límites de Tasa (Error 429):**\n    *   Dependiendo de tu plan, existen límites de solicitudes (ej. 1000 req/hora para el tier básico). Revisa los headers `X-RateLimit-Remaining` en la respuesta.\n\n3.  **Errores de Conexión o SSL:**\n    *   Verifica que la URL base sea `https://api.ejemplo.com/v1`.\n    *   Comprueba que tu firewall permita conexiones a los puertos 80/443 y que el certificado SSL sea válido.\n\n4.  **Error Interno (500):**\n    *   Si recibes un error 500, esto suele ser un problema del servidor. Te recomiendo revisar los logs o intentar nuevamente en unos minutos.\n\n**¿Podrías proporcionarme el código de error HTTP o el endpoint (ej: `/tickets`, `/users`) que estás utilizando?** Esto me permitirá darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me están saltando errores de timeout constantemente.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Los errores de **timeout** en la API suelen indicar que la solicitud está tardando más de lo permitido en completarse o que hay una interrupción en la comunicación entre tu cliente y nuestro servidor.\n\nBasado en nuestra documentación técnica de resolución de problemas, te sugiero seguir estos pasos para identificar la causa:\n\n### 1. Diagnóstico de Red y Conectividad\nEs posible que un firewall o proxy esté bloqueando o cortando la conexión. Realiza las siguientes pruebas:\n*   **Verifica los puertos:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu red.\n*   **Prueba de latencia (Ping):** Ejecuta `ping api.ejemplo.com` para verificar la estabilidad de la conexión.\n*   **Comando de salud:** Ejecuta el siguiente comando en tu terminal para verificar si el servicio responde:\n    ```bash\n    curl -v https://api.ejemplo.com/health\n    ```\n    *Si este comando también falla por timeout, el problema es probablemente de red local o firewall.*\n\n### 2. Revisión de la Solicitud (Payload)\nSi el timeout ocurre solo en ciertos endpoints (como `/reports` o búsquedas complejas):\n*   **Tamaño de los datos:** ¿Estás enviando o solicitando una gran cantidad de datos? Intenta reducir el tamaño del payload o usar paginación.\n*   **Filtros complejos:** Consultas con muchos filtros pueden tardar más en procesarse en el servidor.\n\n### 3. Configuración del Cliente\n*   **Aumenta el Timeout:** Si estás realizando operaciones pesadas, intenta aumentar el tiempo de espera en tu cliente HTTP (ej. en Python `requests.get(url, timeout=30)`).\n*   **Logs locales:** Revisa los logs de tu aplicación. Si estás en un entorno Linux, puedes consultar `/var/log/producto/network.log` para ver detalles de las conexiones fallidas.\n\n**Para darte una respuesta más específica, ¿podrías decirme:**\n1. ¿Qué **endpoint** estás consultando? (ej: `/v1/data`, `/v1/upload`)\n2. ¿El error ocurre con **todas** las peticiones o solo con algunas?\n3. ¿Estás usando alguna **VPN o Proxy** corporativo?\n\n*Fuente: Documentación técnica - Problemas de Conexión a Red (ID: trouble_conexion_red)*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No, mi conexión va perfecta. Otras webs cargan bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si tu conexión a internet funciona correctamente con otros servicios, el problema de **timeout** probablemente se deba a la forma en que se está procesando la solicitud en el servidor o a una configuración específica de la API.\n\nBasado en nuestra documentación técnica, aquí hay 3 causas comunes para timeouts cuando la red no es el problema:\n\n### 1. Falta de Paginación en Consultas Grandes\nSi estás consultando endpoints como `/tickets` o `/users` y tienes muchos registros, la base de datos puede tardar demasiado en responder, causando un timeout.\n*   **Solución:** Implementa paginación usando los parámetros `page` y `per_page`.\n*   **Ejemplo:** `https://api.ejemplo.com/v2/tickets?page=1&per_page=50`\n*   *Fuente: API Endpoints - Tickets (doc_id: api_endpoints_tickets)*\n\n### 2. Uso de la Versión Deprecada (v1)\nRecientemente hubo cambios importantes en la arquitectura. La **API v1 está deprecada** y puede presentar mayor latencia o inestabilidad.\n*   **Solución:** Asegúrate de estar usando la **v2** (`https://api.ejemplo.com/v2/...`). La nueva versión utiliza una arquitectura de microservicios y caché en Redis para mejorar la velocidad.\n*   *Fuente: Breaking Changes por Versión (doc_id: update_breaking_changes)*\n\n### 3. Procesamiento de Payloads Pesados\nSi estás haciendo un `POST` o `PATCH` con archivos grandes o JSONs muy extensos, el servidor puede agotar el tiempo de espera antes de terminar de procesar.\n*   **Sugerencia:** Intenta reducir el tamaño del cuerpo de la solicitud o verifica si el endpoint soporta subidas asíncronas.\n\n**Para ayudarte a resolverlo ahora mismo, ¿podrías confirmarme lo siguiente?**\n1.  **¿Qué endpoint exacto estás llamando?** (Ejemplo: `GET /v1/tickets`)\n2.  **¿Cuántos datos esperas recibir?** (¿Son cientos o miles de registros?)\n3.  **¿Estás usando algún filtro?** (Ejemplo: `?status=open`)\n\nSi me proporcionas estos detalles, puedo decirte exactamente cómo optimizar la llamada para evitar el timeout.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando llamar al endpoint de procesamiento de datos masivos.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El procesamiento de datos masivos a través de la API es una operación crítica que requiere una configuración específica para evitar errores de **timeout**.\n\nBasado en la documentación técnica y las mejores prácticas para operaciones de gran volumen, aquí tienes las causas y soluciones más probables:\n\n### 1. Uso de Procesamiento Síncrono vs. Asíncrono\nSi estás enviando un volumen masivo de datos en una sola petición `POST` o `PUT`, el servidor intentará procesarlos todos antes de cerrar la conexión. Si el proceso tarda más de **60 segundos** (límite estándar del servidor), recibirás un timeout.\n*   **Solución:** Verifica si el endpoint soporta procesamiento asíncrono. En lugar de esperar la respuesta final, el servidor debería devolver un `202 Accepted` y un `job_id`.\n*   **Endpoint recomendado:** Asegúrate de estar usando la versión optimizada: `POST /v2/bulk/import`.\n\n### 2. Límites de Tamaño del Payload\nEl sistema tiene un límite de seguridad para el cuerpo de las peticiones (Payload).\n*   **Límite:** Máximo **10MB** por petición o **5,000 registros**.\n*   **Solución:** Si tus datos exceden este límite, debes \"fragmentar\" (chunking) tu carga en múltiples peticiones más pequeñas.\n*   *Fuente: Límites y Quotas API (doc_id: api_rate_limits)*\n\n### 3. Optimización de la Petición\nPara mejorar el rendimiento y evitar que el servidor se sature:\n*   **Compresión:** Envía tus datos usando el header `Content-Encoding: gzip`. Esto reduce drásticamente el tiempo de transferencia.\n*   **Headers de Control:** Asegúrate de incluir `Connection: keep-alive` para mantener la sesión abierta durante múltiples ráfagas de datos.\n\n### 4. Verificación de Estado del Servicio\nSi el problema persiste a pesar de reducir el tamaño de la carga, es posible que haya una degradación temporal en el servicio de procesamiento.\n*   **Prueba de Salud:** Ejecuta `curl -I https://api.ejemplo.com/v2/bulk/status` para verificar si el motor de procesamiento masivo está operativo.\n\n**¿Podrías confirmarme lo siguiente para darte el comando exacto?**\n1.  **¿Qué formato de datos usas?** (JSON, CSV, etc.)\n2.  **¿Aproximadamente cuántos registros intentas procesar por llamada?**\n3.  **¿Tienes un número de ticket abierto (TKT-XXX) sobre este tema?** Si es así, puedo consultar su estado actual para ver si hay un problema reportado en tu instancia.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, se queda cargando hasta que corta.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el problema persiste incluso después de optimizar la carga, es muy probable que estemos ante una limitación de la arquitectura de procesamiento síncrono o un problema de configuración en el servidor para tu cuenta.\n\nBasado en la documentación técnica avanzada, aquí tienes los pasos definitivos para resolver esto:\n\n### 1. Cambia a Procesamiento Asíncrono (Recomendado)\nSi el endpoint que usas se queda \"colgado\", es porque el servidor intenta procesar todo antes de responder. Debes usar el flujo de **Jobs**:\n1.  **Inicia el proceso:** Usa `POST /v2/bulk/import` enviando tus datos. El servidor te devolverá inmediatamente un `job_id` con un código `202 Accepted`.\n2.  **Consulta el estado:** No mantengas la conexión abierta. Haz peticiones `GET /v2/bulk/status/{job_id}` cada cierto tiempo para ver si terminó.\n3.  *Fuente: Guía de Procesamiento Masivo (doc_id: api_bulk_guide)*\n\n### 2. Verifica el Límite de Tiempo del Servidor (Keep-Alive)\nSi estás usando un cliente que no soporta reconexión automática, el servidor puede cortar la conexión a los **60 segundos** por inactividad.\n*   **Solución:** Asegúrate de que tu cliente HTTP tenga el header `Connection: keep-alive` y que el timeout de lectura (`read timeout`) en tu código sea superior a 120 segundos para este endpoint específico.\n\n### 3. Revisa posibles Bloqueos de Seguridad\nSi la conexión se corta abruptamente (\"Connection reset by peer\"), puede que nuestro WAF (Web Application Firewall) esté detectando el volumen de datos como un ataque.\n*   **Acción:** ¿Tienes un número de ticket abierto? Si me proporcionas el **TKT-XXX**, puedo revisar si hay alertas de seguridad bloqueando tu IP o si tu cuota de procesamiento masivo necesita ser ampliada.\n\n**¿Podrías decirme qué lenguaje de programación o herramienta (Postman, cURL, Python, etc.) estás usando?** Así podré darte el fragmento de código exacto para implementar el flujo asíncrono y evitar el timeout.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Llevo media hora intentándolo y no hay manera. ¿Hay alguna incidencia?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, ha ocurrido un error procesando tu solicitud. Error: Cannot connect to API: read ETIMEDOUT",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T14:55:23.921246"
+}

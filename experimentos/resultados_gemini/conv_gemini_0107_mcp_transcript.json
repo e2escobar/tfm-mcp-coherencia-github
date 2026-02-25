@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0107",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la plataforma.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a comenzar con la plataforma. Aquí tienes una guía rápida de los **Primeros Pasos** para que puedas configurar todo correctamente:\n\n### 🚀 Guía de Inicio Rápido\n\n1.  **Crear tu cuenta (5 min):** Regístrate en el portal, verifica tu email y completa la información básica de tu organización.\n2.  **Configuración inicial (10 min):** Ajusta el idioma, zona horaria y, muy importante, invita a tu equipo desde la sección de *Usuarios*. Te recomendamos activar la autenticación de dos factores (2FA) por seguridad.\n3.  **Personalizar Workspace (15 min):** Define tus categorías de tickets, estados, prioridades y SLAs para que se ajusten a tu flujo de trabajo.\n4.  **Integraciones (20 min):** Conecta tu email para recibir tickets automáticamente e integra herramientas como Slack, Teams, Jira o GitHub.\n5.  **Primer Ticket (5 min):** Crea un ticket de prueba, asígnalo y experimenta con los comentarios antes de pasar a producción.\n\n*Tiempo total estimado: 55 minutos.*\n\n**¿Hay algo específico en lo que necesites ayuda ahora mismo?** Por ejemplo:\n*   ¿Tienes algún problema técnico o error?\n*   ¿Necesitas ayuda con una configuración específica (API, integraciones)?\n*   ¿Quieres consultar el estado de un ticket (TKT-XXX)?\n\nDime qué necesitas y buscaré la información exacta para ti.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero meter a mi equipo de trabajo pero no veo el botón por ningún lado.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para añadir a tu equipo de trabajo, debes seguir una ruta específica dentro del panel de administración. Es muy probable que no veas el botón si no tienes los permisos necesarios o si estás buscando en el menú general.\n\nAquí tienes los pasos exactos para invitar a tus colaboradores:\n\n### 🛠️ Pasos para invitar a tu equipo\n1.  **Verifica tu rol:** Asegúrate de haber iniciado sesión con una cuenta de **Administrador**. Solo los administradores tienen acceso a la gestión global de usuarios.\n2.  **Navega a la sección:** En el menú lateral, ve a **Panel de Control**.\n3.  **Entra en Configuración:** Haz clic en el icono de engranaje (**Configuración**).\n4.  **Selecciona Usuarios:** Dentro del menú de configuración, busca la pestaña o sección llamada **Usuarios** (o *Users*).\n5.  **Haz clic en \"Invitar\":** Allí verás un botón (generalmente de color resaltado) que dice **\"Invitar a tu equipo\"** o **\"Añadir Usuario\"**.\n\n### 👥 Roles que puedes asignar\nAl invitarlos, podrás elegir entre estos roles predefinidos:\n*   **Admin:** Acceso total a configuración y facturación.\n*   **Manager:** Gestión de equipos, asignaciones y reportes.\n*   **Agent:** Operación diaria de tickets y comentarios.\n*   **Viewer:** Solo lectura (ideal para supervisores que no operan).\n\n**¿Logras ver la opción de \"Usuarios\" dentro de Configuración?** Si sigues sin verla, es posible que tu cuenta no tenga permisos de Administrador. En ese caso, tendrías que contactar a la persona que creó la organización en la plataforma.\n\n*Fuente: Guía de Primeros Pasos y Documentación de Configuración General.*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Somos 4 personas en total.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para un equipo de **4 personas**, la configuración es bastante sencilla y eficiente. Aquí te doy una recomendación de cómo organizar los roles y los pasos exactos para que todos queden activos hoy mismo:\n\n### 1. Distribución de Roles Recomendada\nPara un equipo pequeño, lo ideal es mantener una estructura clara:\n*   **Tú (Administrador):** Tienes acceso total a la configuración, facturación y gestión de los otros 3 usuarios.\n*   **1 Manager (Opcional):** Si alguien más te ayuda a supervisar el trabajo o ver reportes, asígnale este rol.\n*   **2 o 3 Agents:** Son quienes atenderán los tickets y realizarán la operación diaria.\n\n### 2. Cómo invitarlos (Paso a paso detallado)\nSi aún no ves el botón, asegúrate de seguir esta ruta exacta:\n1.  Haz clic en el **icono de engranaje** (Configuración) en la esquina inferior izquierda.\n2.  Busca la sección **\"Gestión de Equipo\"** o **\"Usuarios\"**.\n3.  Haz clic en el botón azul **\"+ Añadir Usuario\"** o **\"Invitar\"**.\n4.  Introduce el correo de tus 3 compañeros y selecciona el **Rol** (Agent o Manager).\n5.  Ellos recibirán un correo electrónico para activar su cuenta.\n\n### 3. Lo que cada uno debe configurar (Onboarding)\nUna vez que acepten la invitación, pídeles que completen estos **3 pasos críticos** para que el equipo funcione bien:\n*   **Perfil y Zona Horaria:** Que aseguren que su zona horaria es la correcta para que los tiempos de respuesta de los tickets sean precisos.\n*   **Notificaciones:** Configurar si quieren recibir alertas por Email, Slack o notificaciones Push en el navegador (muy importante para no perderse ningún ticket).\n*   **Seguridad (2FA):** Por seguridad de la empresa, es recomendable que los 4 activen la autenticación de dos factores en su sección de *Perfil > Seguridad*.\n\n**¿Lograste encontrar la sección de \"Usuarios\" con estos pasos?** Si el menú sigue sin aparecer, confírmame si eres el dueño de la cuenta o si alguien más la creó originalmente.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Y cómo hago para que no todos puedan editar las facturas?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para restringir el acceso a la facturación y que no todos puedan editar las facturas, debes utilizar el sistema de **Roles y Permisos (RBAC)** de la plataforma.\n\nEn un equipo de 4 personas, la configuración recomendada para proteger tu información financiera es la siguiente:\n\n### 1. Asignación de Roles Estratégicos\nLa plataforma tiene roles predefinidos con diferentes niveles de acceso:\n*   **Admin (Tú):** Es el único rol con **acceso completo**. Solo los Administradores pueden ver, editar y descargar facturas, así como cambiar los métodos de pago.\n*   **Manager / Agent:** Estos roles están enfocados en la **operación de tickets** y gestión de equipos. **No tienen acceso** a la sección de facturación ni a la configuración del sistema por defecto.\n*   **Viewer:** Solo lectura, ideal si alguien solo necesita supervisar sin tocar nada.\n\n### 2. Cómo configurar los permisos\nPara asegurarte de que tus 3 compañeros no tengan acceso a las facturas, sigue estos pasos:\n1.  Ve a **Panel de Control > Configuración > Usuarios**.\n2.  Busca el nombre de cada integrante de tu equipo.\n3.  Haz clic en **\"Editar Perfil\"** o en el selector de **\"Rol\"**.\n4.  Asegúrate de que tengan asignado el rol de **Agent** o **Manager**. \n5.  **IMPORTANTE:** Verifica que tú seas el único con el rol de **Admin**.\n\n### 3. Verificación de Seguridad\nUna vez que cambies sus roles, ellos verán el menú de configuración de forma limitada:\n*   La pestaña de **\"Facturación\"** o **\"Billing\"** desaparecerá de su panel lateral.\n*   No podrán realizar cambios en el plan de suscripción ni ver el historial de pagos.\n\n**¿Te gustaría que te ayude a verificar si algún otro permiso (como borrar tickets o exportar datos) también debería estar restringido para tu equipo?**\n\n*Fuente: Documentación Técnica - Sistema de Permisos y Roles (RBAC).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No me aparece esa pestaña de Configuración de Equipo que dices.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas la pestaña de **Configuración de Equipo**, lo más probable es que se deba a un tema de **permisos de tu rol** o a la ubicación exacta en el menú.\n\nAquí tienes la solución basada en la documentación técnica y las guías de onboarding:\n\n### 1. Verifica tu Rol (Causa más común)\nPara gestionar el equipo y las facturas, **debes tener el rol de ADMIN**.\n*   **Admin:** Tiene acceso total a \"Gestión de usuarios\", \"Facturación\" e \"Integraciones\".\n*   **Manager:** Puede gestionar equipos y reportes, pero **no puede modificar la configuración global** ni ver facturación.\n*   **Agent / Viewer:** No tienen acceso al menú de configuración.\n\n**Si no ves el icono de engranaje (Configuración) en el panel lateral, significa que tu usuario actual no es Administrador.** En ese caso, deberás contactar a la persona que creó la cuenta originalmente para que te asigne el rol de Admin.\n\n### 2. Ruta Exacta en la Interfaz\nSi eres Administrador, la ruta exacta para encontrar a tu equipo es:\n1.  Dirígete al **Panel de Control** (menú lateral izquierdo).\n2.  Haz clic en el icono de **Configuración** (el engranaje ⚙️).\n3.  Dentro de Configuración, busca la pestaña llamada **\"General\"** o **\"Usuarios\"**.\n    *   *Nota:* En algunas versiones, la gestión de equipo está dentro de **\"Configuración > General > Gestión de Usuarios\"**.\n\n### 3. Resumen de Roles para tu equipo de 4\nUna vez que logres entrar, así es como debes configurar a los demás para proteger tus facturas:\n*   **Tú:** Rol **Admin** (puedes ver facturas y configurar todo).\n*   **Tus 3 compañeros:** Rol **Agent** o **Manager**.\n    *   **Importante:** Al asignarles estos roles, la pestaña de \"Facturación\" y \"Configuración Global\" **desaparecerá automáticamente** para ellos.\n\n**¿Ves el icono del engranaje (⚙️) en tu barra lateral izquierda?** Si no te aparece, confírmame para indicarte cómo solicitar el cambio de rango.\n\n*Fuente: Guía de Gestión de Equipos y Roles / Configuración General Básica.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya la encontré, estaba escondida. ¿Puedo poner a uno como supervisor y a los otros como empleados normales?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Qué bueno que ya encontraste la sección. Sí, puedes organizar a tu equipo de 4 personas exactamente como mencionas usando los roles predefinidos del sistema.\n\nPara tu caso, la configuración ideal es la siguiente:\n\n### 1. El Supervisor (Rol: **Manager**)\nAsigna este rol a la persona que estará a cargo de los demás.\n*   **Lo que puede hacer:** Ver reportes de rendimiento, supervisar los tickets de los demás, reasignar tareas y gestionar las colas de trabajo.\n*   **Lo que NO puede hacer:** No tiene acceso a la configuración global del sistema ni a la **facturación/pagos**.\n\n### 2. Los Empleados (Rol: **Agent**)\nAsigna este rol a las otras 2 personas.\n*   **Lo que pueden hacer:** Crear, responder y resolver tickets que tengan asignados. Es el rol operativo estándar.\n*   **Lo que NO pueden hacer:** No pueden ver reportes generales del equipo, no pueden cambiar configuraciones y, por supuesto, **no tienen acceso a las facturas**.\n\n### 3. Tú (Rol: **Admin**)\nTú mantienes el control total. Eres el único que puede ver la pestaña de facturación y cambiar los roles de los demás si fuera necesario.\n\n---\n\n### 🛠️ Cómo aplicarlo ahora mismo:\n1.  En la pestaña de **Usuarios** que acabas de encontrar, verás la lista de tus invitados.\n2.  Junto al nombre de cada uno, hay un menú desplegable que dice **\"Rol\"**.\n3.  Selecciona **\"Manager\"** para tu supervisor y **\"Agent\"** para los otros dos.\n4.  Haz clic en **\"Guardar cambios\"** (si el sistema no lo hace automáticamente).\n\n**Un consejo extra:** Si en algún momento necesitas que alguien solo entre a \"mirar\" sin poder tocar nada (como un auditor o un cliente), puedes usar el rol **Viewer**.\n\n¿Necesitas ayuda con alguna otra configuración inicial para tu equipo?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Les llega un correo o tengo que avisarles yo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, el sistema les envía un **correo electrónico de invitación automático** en cuanto los registras en la plataforma.\n\nEsto es lo que sucede exactamente:\n\n1.  **Correo de Bienvenida:** Cada uno de tus 3 compañeros recibirá un email con un enlace único de activación.\n2.  **Configuración de Contraseña:** Al hacer clic en ese enlace, se les pedirá que creen su propia contraseña para acceder.\n3.  **Onboarding Inicial:** Una vez dentro, el sistema los guiará por los pasos básicos (completar su perfil, elegir su zona horaria y configurar sus notificaciones).\n\n### 💡 Recomendaciones para ti como Administrador:\n*   **Avisarles por fuera:** Aunque el correo es automático, te sugiero enviarles un mensaje rápido por Slack o WhatsApp diciéndoles que revisen su bandeja de entrada (y la carpeta de **Spam/Promociones**, por si acaso).\n*   **Estado de la invitación:** En la misma pantalla de **Usuarios** donde los agregaste, podrás ver el estado de cada uno. Si dice **\"Pendiente\"**, es que aún no han hecho clic en el enlace del correo. Una vez que entren, cambiará a **\"Activo\"**.\n*   **Reenviar invitación:** Si alguno no recibe el correo, verás una opción de **\"Reenviar invitación\"** junto a su nombre en la lista de usuarios.\n\n**¿Ya los agregaste a todos o necesitas que te ayude con algún paso más de la configuración inicial?**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:46:32.559647"
+}

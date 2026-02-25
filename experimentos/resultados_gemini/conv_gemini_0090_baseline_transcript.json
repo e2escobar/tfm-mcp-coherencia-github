@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0090",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar backup automático",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas. Tengo un problema con el backup.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, buenas tardes. Para poder ayudarte de la mejor manera con el problema de backup, ¿podrías indicarme en qué paso del proceso te encuentras o qué error específico estás visualizando?\n\nBasado en la documentación técnica, aquí tienes los puntos clave sobre los backups según el contexto:\n\n1.  **Antes de Actualizar:** Es obligatorio realizar un backup completo de la base de datos y archivos antes de cualquier actualización de versión o migración.\n2.  **Exportación de Datos:** Si lo que necesitas es respaldar información histórica, puedes hacerlo en **Panel > Reportes > Exportar Datos**. \n    *   Puedes elegir formatos CSV, JSON o Excel.\n    *   El rango de tiempo depende de tu plan (Básico: 6 meses, Pro: 2 años, Enterprise: ilimitado).\n3.  **Rollback:** Si el backup es necesario porque una actualización falló, el procedimiento consiste en restaurar la base de datos, reinstalar la versión anterior mediante `pip install producto==VERSION_ANTERIOR` y revertir las migraciones.\n\nSi recibes algún error de conexión o de base de datos durante el proceso, por favor compártelo para darte los pasos de diagnóstico adecuados.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero configurar que se haga automático porque siempre se me olvida.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, automatizar estos procesos es fundamental para evitar olvidos. Según la documentación disponible, las opciones para automatizar o programar estas tareas dependen de tu plan y del tipo de datos:\n\n*   **Exportaciones Programadas:** Si te refieres a respaldos de datos históricos (tickets, usuarios, métricas), esta funcionalidad está disponible de forma automatizada únicamente a través de la **API**.\n*   **Actualizaciones Automáticas:** Si lo que buscas es que el sistema se mantenga actualizado sin intervención manual, esta característica es exclusiva del **Plan Enterprise**.\n*   **Tareas Asíncronas:** Para configuraciones técnicas avanzadas, el sistema soporta variables de entorno como `CELERY_BROKER_URL` y `REDIS_URL`, que se utilizan para gestionar tareas en segundo plano.\n\n**Recomendación según tu perfil:**\n1.  **Si eres Administrador:** Puedes verificar en *Panel de Control > Configuración > General* si tu plan actual permite programaciones.\n2.  **Si eres Desarrollador:** Puedes utilizar los endpoints de la API (`GET /tickets`, `GET /users`) para crear un script externo que extraiga la información periódicamente usando tu **API Key** o **JWT token**.\n\n¿Tienes contratado el Plan Enterprise o necesitas que te indique cómo generar una API Key para intentar la automatización por tu cuenta?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "En Windows, la app de escritorio.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para la aplicación en **Windows 10+**, la configuración de automatización y el entorno técnico tienen requisitos específicos que debes revisar para asegurar que el sistema de backups y tareas programadas funcione correctamente:\n\n### 1. Requisitos de Entorno en Windows\nAsegúrate de que tu instalación cumple con lo siguiente para evitar errores en procesos automáticos:\n*   **Python:** Debe ser versión 3.10+ (recomendado 3.11+).\n*   **Espacio en disco:** Mínimo 2GB libres (5GB SSD recomendado para backups grandes).\n*   **Variables de Entorno:** Debes tener configurada la `DATABASE_URL` y la `SECRET_KEY` en las variables de sistema de Windows para que las tareas de base de datos no fallen.\n\n### 2. Automatización de Tareas (Backends)\nSi estás utilizando la instalación estándar de Windows, la automatización de procesos de fondo (como los backups programados) requiere:\n*   **Redis:** El sistema utiliza `REDIS_URL` para gestionar tareas asíncronas. Debes asegurarte de que el servicio de Redis esté corriendo en tu máquina o servidor.\n*   **Workers:** Es recomendable escalar los workers (configuración `WORKERS=4`) para que las tareas de exportación pesada no bloqueen la interfaz.\n\n### 3. Alternativa de Exportación Programada\nSi tu objetivo es automatizar la salida de datos históricos:\n*   **Vía API:** Puedes programar un script en Windows (usando el Programador de Tareas) que haga peticiones a `https://api.ejemplo.com/v1/tickets` con tu **API Key** en el header `Authorization: Bearer <token>`.\n*   **Límites:** Ten en cuenta que si estás en el **Tier Básico**, tienes un límite de 1000 req/hora. Si es **Pro**, sube a 10,000 req/hora.\n\n### 4. Recomendación de Seguridad\nSi vas a dejar procesos automáticos corriendo en Windows:\n*   Configura el **2FA** en *Configuración > Seguridad* para proteger tu cuenta de administrador.\n*   Verifica que el firewall de Windows permita el tráfico en los puertos necesarios (80, 443, 8000) si el backup se envía a un servidor externo.\n\n**¿Deseas que te explique cómo generar el API Key en Windows para que puedas programar tu propio script de respaldo?**",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No me sale nada de 'Ajustes avanzados', ¿dónde está eso?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Dentro de la documentación técnica y la interfaz del sistema, **no existe una sección denominada específicamente \"Ajustes avanzados\"**. Es probable que la configuración que buscas esté bajo otro nombre dependiendo de tu rol de usuario.\n\nPara acceder a las configuraciones de sistema y automatización en Windows, debes seguir estas rutas según lo que necesites modificar:\n\n1.  **Configuración de Sistema (Solo Administradores):**\n    *   Navega a **Panel de Control > Configuración > General**.\n    *   Aquí es donde gestionas el idioma, zona horaria y formatos. Si no ves esta opción, es posible que tu rol sea **Agent** o **Viewer**, los cuales no tienen acceso a la configuración global.\n\n2.  **Configuración de Seguridad y API:**\n    *   Navega a **Configuración > Seguridad**.\n    *   Aquí encontrarás la gestión de **API Keys** (necesarias para automatizar backups vía script) y la **Autenticación de Dos Factores (2FA)**.\n\n3.  **Configuración de Integraciones y Webhooks:**\n    *   Navega a **Panel > Integraciones > Webhooks**.\n    *   Desde aquí puedes configurar eventos en tiempo real (como `ticket.created`) para enviar datos a otras aplicaciones automáticamente.\n\n4.  **Variables de Entorno (Configuración Técnica):**\n    *   Si te refieres a configuraciones como `DATABASE_URL`, `REDIS_URL` o `WORKERS`, estas **no se encuentran dentro de la interfaz gráfica**. Se configuran directamente en el sistema operativo Windows (Variables de entorno del sistema) o en el archivo de configuración que se genera al ejecutar `producto-nombre init`.\n\n**¿Qué rol tienes asignado en el sistema?** Si no eres **Admin**, muchas de estas opciones de configuración avanzada estarán ocultas para ti. Puedes verificar tu perfil en **Configuración > Usuarios** o consultando con el administrador de tu organización.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, pero no veo la opción de elegir la hora.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si te encuentras en la sección de **Exportación de Datos** (**Panel > Reportes > Exportar Datos**), la interfaz solo permite realizar exportaciones **manuales** en el momento. Por eso no visualizas una opción para programar una hora específica.\n\nDe acuerdo con la documentación, la programación de tareas automáticas a una hora determinada se maneja de la siguiente manera:\n\n1.  **Vía API (Recomendado para Windows):**\n    Para elegir una hora exacta de backup, debes usar un script externo o el **Programador de Tareas de Windows** que llame a la API:\n    *   **Endpoint:** `GET /tickets` o `GET /users`\n    *   **Filtro de fecha:** Puedes usar el parámetro `?date_range` para obtener solo los datos del día.\n    *   **Autenticación:** Debes incluir tu API Key en el header (`Authorization: Bearer <token>`).\n\n2.  **Plan Enterprise:**\n    Si tu organización cuenta con el **Plan Enterprise**, las actualizaciones y ciertos procesos de mantenimiento son automáticos. Si no ves la opción de \"Programación\" en tu panel, es probable que estés en un **Plan Básico o Pro**, donde la exportación es bajo demanda.\n\n3.  **Configuración de Notificaciones:**\n    Si lo que buscas es recibir un **resumen de datos** a una hora fija, puedes configurar el canal de **Email** en *Configuración > Notificaciones* para que sea un **\"resumen diario\"**. Aunque esto no es un backup completo de la base de datos, te envía un reporte periódico de la actividad.\n\n**Resumen:** La interfaz gráfica (GUI) actual no incluye un selector de hora para backups automáticos de archivos o base de datos. Esta funcionalidad debe implementarse externamente mediante la **API** o mediante el **Plan Enterprise** para actualizaciones gestionadas.\n\n¿Te gustaría que te indique los parámetros de paginación (`?page=N&per_page=M`) para que tu script de backup no sature el sistema al descargar los datos?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "A las 3 de la mañana.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar un respaldo automático a las **3:00 AM** en un entorno Windows, dado que la interfaz gráfica no incluye un selector de hora para backups de base de datos o archivos, debes utilizar el **Programador de Tareas de Windows** junto con la **API** del sistema.\n\nAquí tienes los pasos técnicos para lograrlo basándome en la documentación:\n\n### 1. Requisitos Previos\n*   **API Key:** Debes generarla en `Configuración > Seguridad > API Keys`.\n*   **Rol:** Necesitas ser **Admin** para tener acceso completo a los datos.\n*   **Tier de API:** Si tienes el **Plan Básico**, recuerda que el límite es de 1000 req/hora.\n\n### 2. Configuración en Windows (Programador de Tareas)\nComo la aplicación no tiene un cronómetro interno en la interfaz, debes delegar la ejecución a Windows:\n1.  Abre el **Programador de Tareas** de Windows.\n2.  Crea una **Nueva Tarea** llamada \"Backup Automático Producto\".\n3.  En la pestaña **Desencadenadores**, selecciona: \"Diariamente\" y ajusta la hora a las **03:00 AM**.\n4.  En la pestaña **Acciones**, selecciona \"Iniciar un programa\".\n\n### 3. Comando de Ejecución (Script de Backup)\nEl programa que debe ejecutar Windows es un script (puede ser un archivo `.bat` o un script de Python) que realice la petición de exportación. El comando base utilizando la API sería:\n\n```bash\ncurl -X GET \"https://api.ejemplo.com/v1/tickets?per_page=100\" ^\n     -H \"Authorization: Bearer TU_TOKEN_AQUÍ\" ^\n     -o \"C:\\Backups\\backup_tickets_%date%.json\"\n```\n\n### 4. Consideraciones de Performance a esa hora\n*   **Workers:** Asegúrate de tener configurados suficientes workers (`WORKERS=4`) en tus variables de entorno para que el proceso no falle si la base de datos es grande.\n*   **Redis:** Verifica que el servicio de Redis esté activo, ya que es necesario para el manejo de caché y tareas asíncronas durante la extracción masiva de datos.\n*   **Logs:** Puedes revisar si el backup se completó correctamente consultando el log en `/var/log/producto/sync.log` (o la ruta equivalente en tu instalación de Windows).\n\nSi prefieres no usar scripts, la única alternativa para procesos automáticos gestionados por el sistema a horas específicas es subir al **Plan Enterprise**, el cual incluye actualizaciones y mantenimientos automatizados.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Listo, espero que ahora sí funcione.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Excelente, con la tarea programada en Windows a las **3:00 AM** y el uso de tu **API Key**, el sistema debería realizar la extracción de datos de forma automática.\n\nPara asegurar que todo funcione correctamente mañana, te sugiero verificar estos tres puntos finales basados en la documentación técnica:\n\n1.  **Verificación de Logs:** Mañana después de las 3:00 AM, revisa el archivo de registro en `C:\\ProgramData\\producto\\sync.log` (o la ruta de logs en tu instalación) para confirmar que la sincronización no tuvo errores de conectividad.\n2.  **Límites de la API (Rate Limiting):** Si tu base de datos es muy grande, recuerda que el **Tier Básico** permite **1000 req/hora**. Si el backup excede esto, recibirás un **Error 429**. En ese caso, deberás usar la paginación `?page=N&per_page=100` en tu comando.\n3.  **Estado del Servidor:** Asegúrate de que el servidor (`producto-nombre runserver`) y el servicio de **Redis** estén activos a esa hora, ya que son requisitos mínimos para que la API responda a las peticiones de exportación.\n\nSi llegaras a notar lentitud en el sistema tras el backup, recuerda que puedes **limpiar la caché** en *Configuración > Sistema > Limpiar Caché* o incrementar la memoria asignada en la configuración (`MEMORY_LIMIT=8G`).\n\n¡Cualquier otra duda con la configuración de tu equipo o los tickets, aquí estaré!",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:38:31.917964"
+}

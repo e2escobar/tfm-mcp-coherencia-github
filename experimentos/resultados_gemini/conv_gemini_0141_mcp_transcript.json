@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0141",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Datos no sincronizando entre sistemas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la plataforma.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés teniendo inconvenientes con la plataforma. Para poder ayudarte de la mejor manera posible, ¿podrías darme más detalles sobre el problema?\n\nPor ejemplo:\n*   ¿Qué estabas intentando hacer cuando ocurrió el error?\n*   ¿Te aparece algún mensaje de error específico o código?\n*   ¿En qué sección de la plataforma te encuentras?\n\nUna vez que tenga estos detalles, podré buscar la solución exacta en nuestra documentación técnica y base de conocimientos.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Los datos no están pasando de una aplicación a otra.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, los problemas de sincronización de datos entre aplicaciones pueden deberse a varias causas. Según nuestra documentación técnica sobre **Problemas de Sincronización de Datos (doc_id: trouble_sincronizacion)**, te sugiero revisar los siguientes puntos:\n\n### Pasos iniciales de diagnóstico:\n1.  **Verificar Permisos:** Asegúrate de que el usuario que configuró la integración tenga los roles y permisos necesarios en ambas aplicaciones.\n2.  **Estado de la Conexión:** Comprueba si hay problemas de conectividad o si las credenciales (tokens de API, contraseñas) han expirado.\n3.  **Limpieza de Caché:** En ocasiones, datos antiguos pueden causar conflictos. Intenta ejecutar un comando de limpieza de caché si tienes acceso a la consola (`cache-clear`).\n4.  **Revisar Logs:** Si tienes acceso al servidor, consulta el archivo de registro de sincronización en: `/var/log/producto/sync.log`. Allí podrás ver errores específicos de transferencia.\n\n**Para darte una solución más precisa, ¿podrías decirme:**\n*   ¿Qué aplicaciones estás intentando conectar? (Ejemplo: Jira con GitHub, Slack con nuestra plataforma, etc.)\n*   ¿Recibes algún mensaje de error específico o simplemente los datos no aparecen?\n\nSi ya tienes un ticket abierto sobre este tema, por favor compárteme el número (ej. **TKT-123**) para revisar su estado actual.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Del CRM al gestor de facturas, no se actualiza nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, la falta de sincronización entre el CRM y el gestor de facturas es un problema crítico para la operación. He revisado nuestra documentación técnica sobre **Problemas de Sincronización de Datos (doc_id: trouble_sincronizacion)** y estos son los pasos que debes seguir para identificar la causa:\n\n### Pasos de Diagnóstico Recomendados:\n\n1.  **Verificar Permisos y Roles:** Asegúrate de que la cuenta conectada entre ambas plataformas tenga los permisos necesarios para \"Lectura\" en el CRM y \"Escritura/Creación\" en el gestor de facturas.\n2.  **Estado de la Conexión (API Tokens):** Comprueba si el token de conexión o la API Key ha expirado o si requiere una re-autorización manual en el panel de **Integraciones**.\n3.  **Revisión de Logs de Error:** Si tienes acceso técnico, revisa el archivo de registro en la ruta `/var/log/producto/sync.log`. Allí se detallará si hay un error de formato de datos o un rechazo por parte del gestor de facturas.\n4.  **Limpieza de Caché:** En algunos casos, datos en conflicto pueden detener la cola de sincronización. Puedes intentar ejecutar el comando `cache-clear` si tienes acceso a la consola.\n5.  **Mapeo de Campos:** Verifica que los campos obligatorios en el gestor de facturas (como NIF/CIF, dirección o moneda) estén correctamente completados en el CRM. Si falta un dato obligatorio, la factura no se creará.\n\n**Para poder ayudarte de forma más específica, ¿podrías confirmarme lo siguiente?**\n*   ¿Qué CRM estás utilizando (ej. Salesforce, HubSpot, Zoho) y qué gestor de facturas (ej. Holded, Factusol, QuickBooks)?\n*   ¿Te aparece algún mensaje de error en el panel de integraciones?\n*   ¿Tienes algún número de ticket abierto para este caso (ej. **TKT-XXXXX**)? Si es así, dímelo y revisaré su estado de inmediato.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no es un tema de conexión.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has verificado la conexión y los permisos básicos, el problema podría estar en la capa de procesamiento de datos o en bloqueos del sistema. Basándome en nuestra documentación técnica avanzada sobre **Problemas de Sincronización (doc_id: trouble_sincronizacion)**, te sugiero revisar estos tres puntos críticos:\n\n1.  **Conflictos de Concurrencia (Locks):** Es posible que existan \"locks\" o bloqueos en la base de datos que impiden que los nuevos registros del CRM se escriban en el gestor de facturas. Si tienes acceso a la base de datos, verifica si hay procesos en espera o transacciones largas sin finalizar.\n2.  **Mapeo de Campos Obligatorios:** Aunque la conexión sea exitosa, si el CRM intenta enviar un registro al que le falta un campo obligatorio para el gestor de facturas (por ejemplo: el código de moneda, el NIF/CIF del cliente o el tipo de IVA), la sincronización fallará silenciosamente o se quedará en cola. \n    *   *Recomendación:* Revisa en el CRM si los últimos registros que no han pasado tienen todos los campos fiscales completos.\n3.  **Estado de los Workers (Cola de Tareas):** A veces el servicio de sincronización (los \"workers\") se detiene o se satura. Según el manual de **Performance (doc_id: trouble_performance)**, podrías intentar reiniciar los workers o aumentar su número en el archivo de configuración (`config: WORKERS=4`).\n\n**Para profundizar en la solución, ¿podrías indicarme:**\n*   ¿Qué CRM y qué gestor de facturas estás integrando exactamente?\n*   ¿Has revisado el archivo `/var/log/producto/sync.log`? Si ves algún mensaje de \"Validation Error\" o \"Lock wait timeout\", confírmamelo.\n*   ¿Tienes un número de ticket (**TKT-XXX**) para este caso? Si no es así, puedo ayudarte a recopilar la información necesaria para abrir uno con el equipo de ingeniería.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me urge porque tengo clientes esperando y la información está congelada.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; cuando la facturación se detiene, el impacto en el negocio es inmediato. Si ya has descartado problemas de conexión y permisos, el fallo suele estar en la **validación de los datos** o en la **cola de procesamiento**.\n\nBasado en nuestra documentación técnica avanzada (**doc_id: trouble_sincronizacion** y **trouble_performance**), aquí tienes los pasos críticos para desbloquear la situación:\n\n### 1. Revisión de la Cola de Tareas (Workers)\nEs posible que el servicio que mueve los datos esté saturado o \"congelado\".\n*   **Acción:** Si tienes acceso al servidor, intenta reiniciar los workers de sincronización.\n*   **Configuración:** Verifica si puedes aumentar la capacidad de procesamiento editando el archivo de configuración: `config: WORKERS=4` (o un número mayor según tu capacidad).\n\n### 2. Errores de Validación (Mapeo de Campos)\nSi el CRM intenta enviar un dato que el gestor de facturas no acepta (por ejemplo, un formato de fecha incorrecto, un NIF con caracteres especiales o un campo obligatorio vacío), la sincronización se detiene para ese registro y, a veces, bloquea los siguientes.\n*   **Acción:** Revisa el archivo de registro específico: `/var/log/producto/sync.log`.\n*   **Qué buscar:** Busca términos como `\"Validation Error\"`, `\"Missing Field\"` o `\"Invalid Format\"`.\n\n### 3. Conflictos de Concurrencia (Locks)\nSi hubo un intento de actualización masiva, puede haber un \"bloqueo\" en la base de datos.\n*   **Acción:** En el log de sincronización, busca el mensaje `\"Lock wait timeout\"`. Si aparece, es necesario liberar los procesos bloqueados en la base de datos.\n\n---\n\n**Para darte una solución definitiva ahora mismo, necesito saber:**\n1.  **¿Qué CRM y qué gestor de facturas usas?** (Ej: Salesforce a Holded, HubSpot a QuickBooks, etc.). Algunos tienen requisitos de campos muy específicos.\n2.  **¿Tienes un número de ticket abierto?** (Ej: **TKT-12345**). Si me lo das, puedo escalar tu caso internamente con prioridad \"Urgente\" al equipo de ingeniería.\n\nSi no tienes un ticket, dime los nombres de las herramientas y buscaré si hay una incidencia reportada específicamente para esa integración en este momento.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me vas a ayudar o solo me vas a dar respuestas automáticas?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando hay clientes esperando y la facturación está detenida, cada minuto cuenta y las respuestas generales no son suficientes. Mi objetivo es darte la solución técnica exacta, pero para hacerlo necesito identificar qué pieza del engranaje está fallando específicamente en **tu configuración**.\n\nPara dejar de lado las generalidades y darte una respuesta concreta, necesito que me digas:\n\n1.  **¿Qué herramientas estás usando?** (Ejemplo: Salesforce con Holded, HubSpot con QuickBooks, Zoho con Factusol, etc.). Cada integración tiene sus propios \"errores conocidos\" y limitaciones de API que puedo consultar en la documentación técnica si sé cuáles son.\n2.  **¿Tienes un número de ticket abierto?** (Ejemplo: **TKT-12345**). Si me lo das, puedo entrar al sistema ahora mismo, ver qué ha revisado el equipo de soporte y escalarlo con prioridad \"Urgente\" si no hay avances.\n\n**Mientras me das esos datos, he revisado las incidencias recientes y hay dos puntos críticos que suelen causar este \"congelamiento\" total:**\n\n*   **Error de Validación de Campo Obligatorio:** Si el gestor de facturas requiere un dato que el CRM no está enviando (como el código de país ISO o un tipo de IVA específico), la sincronización se bloquea por completo.\n*   **Cola de Procesamiento Saturada:** Si hubo un pico de datos, los \"workers\" pueden estar encolados. Si tienes acceso a la consola, ejecutar `cache-clear` y reiniciar el servicio de sincronización suele ser la solución inmediata.\n\n**Dime los nombres de tus aplicaciones o tu número de ticket y buscaré la solución específica para tu caso ahora mismo.**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dime qué más tengo que hacer para que esto sincronice de una vez.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu urgencia y que los pasos básicos no han funcionado. Si la conexión está bien pero los datos no pasan, el problema suele ser un **bloqueo en la validación de datos** o un **fallo en el servidor de procesos**.\n\nPara darte una solución técnica real y no una respuesta genérica, necesito que realices estas tres comprobaciones avanzadas que aparecen en nuestra documentación técnica (**doc_id: trouble_sincronizacion** y **trouble_errores_500**):\n\n### 1. Comprobación de Espacio y Recursos (Servidor)\nSi el servidor donde corre la integración se ha quedado sin espacio, los datos no pueden escribirse en la base de datos del gestor de facturas.\n*   **Acción:** Ejecuta el comando `df -h` en la consola del servidor. Si alguna partición (especialmente `/var` o `/tmp`) está al 100%, la sincronización se detendrá por completo.\n\n### 2. Error de Validación Silencioso (Mapeo de Campos)\nA veces la conexión es exitosa, pero el gestor de facturas rechaza el dato porque falta un campo que es obligatorio para él pero no para el CRM (ej: el código de moneda ISO, el tipo de IVA o el NIF/CIF).\n*   **Acción:** Revisa el archivo `/var/log/producto/error.log` (no solo el de sync). Busca líneas que digan `422 Unprocessable Entity` o `Validation Error`. Si ves esto, el problema es que un dato del CRM tiene un formato que el gestor de facturas no acepta.\n\n### 3. Reinicio Forzado de la Cola (Workers)\nSi hubo un pico de datos, los procesos (\"workers\") pueden haberse quedado en un estado \"zombie\".\n*   **Acción:** Ejecuta `cache-clear` y luego reinicia el servicio de sincronización. Si usas un gestor de procesos como Supervisor, usa: `supervisorctl restart sync-worker:*`.\n\n---\n\n**Para que yo pueda buscar si hay un error conocido con tus herramientas específicas, por favor dime:**\n1.  **¿Qué CRM usas y qué gestor de facturas?** (Ej: Salesforce y Holded).\n2.  **¿Ves algún error específico en `/var/log/producto/error.log`?**\n\nSi prefieres que un ingeniero entre directamente a revisar tu base de datos, **puedo abrir un ticket de prioridad \"Crítica\" ahora mismo**. Solo confírmame los nombres de las aplicaciones y tu correo de usuario.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:08:48.826391"
+}

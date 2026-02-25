@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0029",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Memory overflow en aplicación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la aplicacion.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo. Para poder brindarte la información más precisa, ¿podrías decirme qué necesitas hacer?\n\nPor ejemplo, puedo ayudarte con:\n*   **Primeros pasos:** Si eres un usuario nuevo y quieres saber cómo empezar.\n*   **Configuración:** Si necesitas ayuda para ajustar alguna función o integrar otras herramientas.\n*   **Problemas técnicos:** Si algo no está funcionando correctamente.\n*   **Estado de un ticket:** Si ya tienes un reporte abierto (solo necesito el número TKT-XXX).\n\n¿En qué área te gustaría que profundicemos?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me esta saliendo un error raro y se cierra sola.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que la aplicación se esté cerrando de forma inesperada. Para poder ayudarte a resolverlo, ¿podrías decirme si aparece algún código de error específico (como un número) o algún mensaje de texto antes de cerrarse?\n\nMientras tanto, basándome en nuestra documentación técnica de *troubleshooting*, te sugiero realizar estas comprobaciones básicas que suelen solucionar cierres inesperados:\n\n1.  **Limpieza de Caché:** Intenta limpiar las cookies y la caché de tu navegador o de la aplicación.\n2.  **Verificación de Conexión:** Asegúrate de que no haya una VPN o Firewall bloqueando la conexión, ya que esto a veces fuerza el cierre de la sesión.\n3.  **Espacio y Recursos:** Verifica que tu dispositivo tenga suficiente espacio en disco y memoria RAM disponible.\n\nSi el problema persiste, sería de mucha ayuda si pudieras revisar los logs o decirme en qué sección exacta de la aplicación ocurre el fallo (por ejemplo, al iniciar sesión o al cargar un módulo específico).\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto por este tema para que pueda revisar su estado?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de Out of Memory o desbordamiento de memoria, no entiendo por que.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, el error de **\"Out of Memory\"** (o desbordamiento de memoria) ocurre cuando la aplicación intenta utilizar más recursos de los que el sistema tiene asignados o disponibles, lo que provoca el cierre automático para proteger el resto del equipo.\n\nBasado en nuestra documentación técnica de rendimiento y resolución de problemas, aquí tienes los pasos para solucionar este incidente:\n\n1.  **Incrementar el límite de memoria:**\n    Si tienes acceso a la configuración del sistema, busca el archivo de configuración y localiza la variable `MEMORY_LIMIT`. Se recomienda aumentarla (por ejemplo, a `8G`) para permitir procesos más pesados.\n\n2.  **Optimización de recursos:**\n    *   **Cerrar pestañas o aplicaciones:** Si usas la versión web, cierra otras pestañas del navegador. Si es la versión de escritorio, cierra aplicaciones en segundo plano que consuman mucha RAM.\n    *   **Limpiar caché:** Ejecuta el comando de limpieza de caché si tu rol lo permite (ej: `cache-clear`) o limpia los datos del navegador.\n\n3.  **Revisión de procesos pesados:**\n    Este error suele dispararse al procesar archivos muy grandes o generar reportes extensos. Intenta realizar la acción en bloques más pequeños.\n\n4.  **Verificación técnica (para administradores):**\n    Si el problema persiste en el servidor, es recomendable revisar el uso de memoria con herramientas como `htop` y verificar si hay consultas a la base de datos que estén bloqueando el sistema (Slow Query Log).\n\n**¿Te gustaría que abra un ticket de soporte técnico (TKT) para que un especialista revise tus logs de error específicos?** Solo necesitaría confirmar si este error te sucede siempre en el mismo apartado o si es aleatorio.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no ha cambiado nada.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que los pasos iniciales no hayan funcionado. Si el error de memoria persiste después de haber aumentado el límite y limpiado la caché, es probable que estemos ante una fuga de memoria (memory leak) o un conflicto de recursos más profundo.\n\nDe acuerdo con nuestra **documentación técnica de troubleshooting**, cuando el problema es persistente debemos escalar al siguiente nivel de diagnóstico:\n\n1.  **Revisión de Logs del Servidor:**\n    Es fundamental revisar el archivo de errores para identificar el proceso exacto que está fallando. Si tienes acceso, busca en: `/var/log/producto/error.log`.\n2.  **Verificación de Espacio en Disco:**\n    A veces, el sistema reporta \"Out of Memory\" cuando en realidad el disco duro está lleno y no puede crear archivos temporales de intercambio (swap). Puedes verificarlo con el comando `df -h`.\n3.  **Configuración de Workers:**\n    Si usas un entorno con múltiples procesos, intenta ajustar la variable `WORKERS=4` (o un número menor si el servidor tiene pocos recursos) para evitar que compitan por la misma memoria.\n4.  **Modo Debug:**\n    Si es un entorno de desarrollo, activa temporalmente `DEBUG=True` para obtener el rastreo completo (stack trace) del error justo antes del cierre.\n\n**¿Te gustaría que escalemos este caso abriendo un ticket formal de soporte técnico?** \nPara hacerlo, solo confírmame:\n*   ¿En qué sección o acción específica ocurre el cierre? (Ej: al exportar un PDF, al cargar el dashboard, etc.)\n*   ¿Qué sistema operativo o navegador estás utilizando?\n\nCon esta información, podré generar el reporte para que un ingeniero revise tus logs directamente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ocurre justo cuando intento cargar el archivo de ventas de este mes.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, el hecho de que el error ocurra específicamente al cargar el **archivo de ventas de este mes** es una señal clara de que el sistema está superando su capacidad de procesamiento para ese volumen de datos.\n\nBasado en la documentación técnica de resolución de problemas de rendimiento, este fallo suele deberse a que el archivo es demasiado grande para la configuración actual de la memoria (`MEMORY_LIMIT`). Aquí tienes los pasos específicos para resolverlo:\n\n1.  **Fragmentar el archivo:** Si el archivo de ventas es muy extenso, intenta dividirlo en dos o tres partes más pequeñas (por ejemplo, por semanas) y cárgalas por separado. Esto reducirá la carga inmediata en la memoria RAM.\n2.  **Verificar el formato:** Asegúrate de que el archivo no tenga celdas vacías infinitas o formatos pesados (como macros en Excel). Lo ideal es usar un formato **CSV plano**.\n3.  **Ajuste del Límite de Memoria (Si eres administrador):**\n    *   Accede al archivo de configuración de la aplicación.\n    *   Busca la variable `MEMORY_LIMIT`.\n    *   Increméntala a **`8G`** (o el doble de lo que tenga actualmente).\n    *   Reinicia el servicio para que los cambios surtan efecto.\n4.  **Revisar Espacio Temporal:** Verifica con el comando `df -h` que el disco donde se suben los archivos temporales no esté al 100%, ya que esto dispara errores de memoria falsos.\n\n**¿Qué tamaño tiene el archivo que intentas subir?** Si el archivo no es especialmente grande (menos de 10MB) y aun así falla, podría tratarse de un error en una fila específica del documento que está causando un bucle infinito.\n\nSi prefieres que un técnico analice el archivo directamente, puedo **abrir un ticket de soporte (TKT)** ahora mismo. Solo confírmame si deseas proceder con la creación del ticket.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es Windows 10 y tengo 16GB de RAM, no deberia pasar esto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes toda la razón; con **16GB de RAM** en Windows 10, el hardware no debería ser el cuello de botella. El problema no es la memoria total de tu computadora, sino **cuánta memoria tiene permitida usar la aplicación** o el navegador antes de que el sistema operativo detenga el proceso.\n\nBasado en la documentación técnica sobre límites de recursos y carga de archivos, aquí te explico por qué sucede y cómo solucionarlo en tu entorno:\n\n### 1. Límite del Navegador o Proceso (Heap Size)\nAunque tengas 16GB, los navegadores (como Chrome o Edge) o el motor de la aplicación suelen tener un límite interno de memoria (frecuentemente 1GB o 2GB por pestaña). Si el archivo de ventas es muy grande o el script de carga no es eficiente, sobrepasa ese límite \"virtual\" y se cierra.\n\n### 2. Soluciones Específicas para Windows 10:\n*   **Aumentar la Memoria Virtual (Archivo de paginación):**\n    Asegúrate de que Windows esté gestionando automáticamente el tamaño del archivo de paginación. Ve a: *Configuración del sistema avanzada > Rendimiento > Opciones avanzadas > Memoria virtual*. Debe estar en \"Administrar automáticamente\".\n*   **Desactivar Extensiones:** Si usas la versión web, las extensiones de Chrome pueden consumir gran parte de la memoria asignada a la pestaña. Intenta realizar la carga en una **ventana de Incógnito**.\n*   **Verificar el \"Memory Limit\" en la Configuración:**\n    Si la aplicación tiene un archivo `.env` o un panel de configuración, busca la variable `MEMORY_LIMIT`. Aunque tu PC tenga 16GB, si la app está configurada con `MEMORY_LIMIT=512M`, fallará al procesar el archivo de ventas. Prueba subirlo a `4G` o `8G`.\n\n### 3. Diagnóstico del Archivo\nSi el error persiste, el problema podría estar en el contenido del archivo de ventas:\n*   **¿El archivo es un .xlsx con muchas fórmulas o formatos?** Intenta guardarlo como **CSV (delimitado por comas)** y súbelo de nuevo. Los archivos CSV consumen muchísima menos memoria al ser procesados.\n*   **Filas Fantasma:** A veces, los archivos de Excel tienen miles de filas \"vacías\" al final que el sistema intenta procesar. Selecciona las filas debajo de tus datos y elimínalas por completo antes de guardar.\n\n**¿Te gustaría que generemos un ticket (TKT) para que nuestro equipo técnico analice el archivo de ventas que está causando el conflicto?** Podrían identificar si hay algún carácter especial o estructura que esté disparando el consumo de memoria.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me van a dar una solucion hoy? Necesito terminar este reporte.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; los reportes de fin de mes son críticos. Para darte una solución lo más rápido posible hoy mismo, vamos a aplicar una estrategia de dos vías: una técnica inmediata y una de soporte directo.\n\n### 1. Solución Técnica Inmediata (Workaround)\nDado que tienes 16GB de RAM pero el sistema se bloquea con el archivo de ventas, el problema es el **procesamiento en memoria del formato del archivo**. Por favor, intenta lo siguiente ahora mismo:\n\n*   **Convertir a CSV:** Si tu archivo es un `.xlsx` (Excel), guárdalo como **\"CSV (delimitado por comas)\"**. Los archivos CSV no cargan metadatos ni formatos en la memoria, lo que suele reducir el consumo de recursos en un 80% y permite que la carga finalice con éxito.\n*   **Carga Parcial:** Si el archivo es muy grande, divídelo en dos partes (ej. Ventas_Parte1.csv y Ventas_Parte2.csv). Esto liberará la memoria entre cada carga y te permitirá completar el reporte hoy.\n*   **Modo Incógnito:** Abre la aplicación en una ventana de incógnito de tu navegador. Esto asegura que ninguna extensión de Windows o del navegador esté \"robando\" la memoria que la aplicación necesita para el archivo.\n\n### 2. Soporte Directo y Escalación\nPara garantizar que esto se resuelva hoy, **voy a generar un ticket de soporte de alta prioridad ahora mismo.** \n\nPor favor, confírmame lo siguiente para completar el reporte técnico:\n1.  **¿Aproximadamente cuántas filas tiene el archivo de ventas?**\n2.  **¿Te aparece algún código de error adicional (ej. Error 500, Error 504)?**\n\n**¿Deseas que proceda con la apertura del ticket TKT para que un agente de guardia lo revise de inmediato?** Mientras tanto, prueba la conversión a CSV, ya que es la solución que más éxito tiene para reportes urgentes.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:35:21.364287"
+}

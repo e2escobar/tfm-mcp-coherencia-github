@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0001",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error de conexión a base de datos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la base de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Siento que estés experimentando problemas con la base de datos. Para poder ayudarte mejor, ¿podrías darme más detalles sobre lo que está ocurriendo?\n\nDependiendo del síntoma, aquí tienes algunas validaciones iniciales basadas en nuestra documentación técnica:\n\n1.  **Si es un error de conexión (como el TKT-001 reportado en producción):**\n    *   Verifica que la variable de entorno `DATABASE_URL` esté correctamente configurada.\n    *   Comprueba si la base de datos está accesible y el servicio está corriendo.\n    *   Revisa si hay bloqueos de firewall en los puertos necesarios.\n    *   Puedes consultar los logs en `/var/log/producto/network.log`.\n\n2.  **Si el sistema está lento:**\n    *   Se recomienda habilitar el caché con **Redis**.\n    *   Optimiza las consultas revisando el *slow query log* e implementando filtros o índices.\n    *   Asegúrate de tener al menos los 8GB de RAM recomendados.\n\n3.  **Si hay errores de sincronización de datos:**\n    *   Verifica el *connection pool*.\n    *   Revisa posibles conflictos de concurrencia (locks).\n    *   Consulta el log específico en `/var/log/producto/sync.log`.\n\n**Nota importante:** Actualmente tenemos abierto el **Ticket TKT-001** asignado a Ana García, que trata específicamente sobre errores intermitentes de conexión a PostgreSQL en producción. Si tu problema coincide con esto, ya estamos trabajando en ello.\n\n¿Recibes algún código de error específico (como un Error 500) o algún mensaje en los logs?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale el error 500 al intentar conectar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El **Error 500 (Internal Server Error)** indica un fallo general en el servidor que suele estar relacionado con la comunicación con la base de datos o la configuración del entorno.\n\nPara diagnosticarlo y solucionarlo, te sugiero seguir estos pasos basados en nuestra documentación técnica:\n\n1.  **Revisa los logs del servidor:** Es el primer paso para identificar la causa raíz. Consulta el archivo:\n    *   `/var/log/producto/error.log`\n2.  **Verifica las variables de entorno:** Asegúrate de que las variables requeridas estén correctamente configuradas, especialmente:\n    *   `DATABASE_URL`: Debe contener la cadena de conexión correcta a tu PostgreSQL o MySQL.\n    *   `SECRET_KEY`: Debe ser única y estar presente.\n3.  **Comprueba la accesibilidad de la base de datos:**\n    *   Verifica que el servicio de la base de datos esté corriendo.\n    *   Si usas Docker, puedes intentar reiniciar los servicios con `docker-compose up -d`.\n    *   Revisa si el disco está lleno usando el comando `df -h` (un disco sin espacio puede causar errores 500 al intentar escribir logs o archivos temporales).\n4.  **Revisa los permisos de archivos:** Asegúrate de que el sistema tenga permisos de escritura en las carpetas de logs y de subida de archivos (uploads).\n5.  **Activa el modo DEBUG (Solo en desarrollo):** Si estás en un entorno de pruebas, puedes cambiar temporalmente a `DEBUG=True` en tu configuración para ver el detalle exacto del error en el navegador. **No hagas esto en producción.**\n\n**Dato adicional:** Como te mencioné anteriormente, el **Ticket TKT-001** está abierto actualmente por errores de conexión (timeouts) a PostgreSQL en producción. Si tu error 500 está ocurriendo en un entorno de producción, es muy probable que esté relacionado con este incidente que Ana García está investigando.\n\n¿Estás intentando conectar desde un entorno local (SQLite) o desde un servidor de producción?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es un ConnectionTimeout, ya revisé el firewall y parece estar bien. ¿Qué pasa?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has descartado el firewall, el error de **ConnectionTimeout** suele estar relacionado con problemas de red más profundos o con la saturación del servidor de base de datos. \n\nDado que este síntoma coincide exactamente con el **Ticket TKT-001** (asignado a Ana García), es muy probable que estés experimentando la misma incidencia técnica reportada en producción.\n\nAquí tienes los siguientes pasos de diagnóstico recomendados en nuestra documentación técnica:\n\n1.  **Comprobación de Red y DNS:**\n    *   Ejecuta un ping a la dirección de tu base de datos para descartar problemas de resolución de nombres.\n    *   Usa el comando: `curl -v https://api.ejemplo.com/health` para verificar la salud general del endpoint.\n    *   Revisa si hay algún **Proxy o VPN** activo que pueda estar interfiriendo con la ruta de conexión.\n\n2.  **Revisión de Logs Específicos:**\n    *   Consulta el log de red: `/var/log/producto/network.log`.\n    *   Consulta el log de sincronización para ver si hay bloqueos: `/var/log/producto/sync.log`.\n\n3.  **Configuración del Pool de Conexiones:**\n    *   Un timeout puede ocurrir si el *connection pool* está lleno. Verifica en tu configuración si el número de conexiones permitidas es suficiente para la carga actual.\n    *   Si el sistema está bajo mucha carga, considera incrementar los workers (ej. `WORKERS=4`) y la memoria asignada (`MEMORY_LIMIT=8G`).\n\n4.  **Estado del Servidor de BD:**\n    *   Verifica si la base de datos PostgreSQL está recibiendo demasiadas consultas lentas (*slow queries*).\n    *   Asegúrate de que el servicio de la base de datos no esté reiniciándose por falta de recursos.\n\n**Recomendación:** Como el **TKT-001** es de prioridad **Alta**, te sugiero esperar a la resolución oficial de Ana García si estás en el entorno de producción, ya que ella está investigando específicamente los timeouts en PostgreSQL.\n\n¿Estás intentando conectar desde",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que ya has realizado todas las validaciones técnicas (firewall, logs, DNS y configuración básica) y el problema persiste.\n\nDado que los síntomas de **ConnectionTimeout** coinciden exactamente con la incidencia crítica reportada en el **Ticket TKT-001**, y que las pruebas estándar no lo han resuelto,",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando PostgreSQL en el entorno de producción.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmado. Al estar en un entorno de **producción** con **PostgreSQL** y presentar **ConnectionTimeouts**, tu caso coincide exactamente con la incidencia crítica registrada en el **Ticket TKT-001**.\n\nEste ticket está actualmente **abierto** con prioridad **Alta** y asignado a **Ana García**. Ella está investigando por qué los logs muestran estos tiempos de espera agotados (timeouts) al conectar con la base de datos.\n\nMientras se resuelve el ticket principal, la documentación técnica sugiere las siguientes acciones específicas para entornos de producción con este problema:\n\n1.  **Revisión del Pool de Conexiones:** Verifica en la configuración de tu base de datos si el pool de conexiones está saturado. Un límite de conexiones bajo puede causar estos timeouts.\n2.  **Optimización de Recursos:**\n    *   Asegúrate de que el servidor cumpla con los requisitos recomendados: **8GB de RAM** y **SSD**.\n    *   Verifica si el límite de memoria en la configuración está establecido en `MEMORY_LIMIT=8G`.\n    *   Considera escalar el número de workers (configuración: `WORKERS=4`) para manejar mejor la carga.\n3.  **Logs de Diagnóstico:** Revisa específicamente estos dos archivos para encontrar pistas adicionales:\n    *   `/var/log/producto/network.log` (para descartar micro-cortes de red).\n    *   `/var/log/producto/sync.log` (para identificar bloqueos de concurrencia o *locks*).\n4.  **Caché:** Si el sistema está lento antes de dar el timeout, verifica si **Redis** está habilitado y funcionando correctamente para aliviar la carga de la base de datos.\n\n**Estado del Incidente (TKT-001):**\n*   **Asignado a:** Ana García.\n*   **",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, necesito esto arreglado ya, estamos perdiendo datos.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia y la gravedad de la situación, especialmente si hay riesgo de pérdida de datos. Dado que el **Ticket TKT-001** (asignado a Ana García) ya está catalogado como **Prioridad Alta** por este mismo problema en producción, aquí tienes las acciones inmediatas que puedes tomar según nuestro protocolo de soporte:\n\n### 1. Acciones de Mitigación Inmediata (KB_004)\nPara intentar aliviar la carga del sistema y recuperar la conectividad:\n*   **Limpiar Caché:** Ve a `Configuración > Sistema > Limpiar Caché`.\n*   **Cerrar Sesiones:** Cierra todas las sesiones inactivas para liberar conexiones al pool de la base de datos.\n*   **Espacio en Disco:** Ejecuta `df -h` en el servidor. Si el disco está al 100%, la base de datos no podrá escribir y provocará errores 500 y pérdida de datos.\n\n### 2. Verificación de Infraestructura Crítica\nAsegúrate de que los recursos del servidor no estén al límite:\n*   **Memoria:** El sistema recomienda un mínimo de **8GB de RAM** y **SSD** para producción.\n*   **Workers:** Verifica si puedes escalar los workers en la configuración (`WORKERS=4`) para gestionar mejor las peticiones concurrentes.\n\n### 3. Escalación según tu Plan de Soporte (KB_002)\nDependiendo de tu plan, puedes acelerar la resolución de la siguiente manera:\n*   **Plan Enterprise:** Tienes una **línea directa 24/7** y un canal de **Slack privado**. Si cuentas con este plan, te sugiero contactar por esos medios inmediatamente para una respuesta en menos de 1 hora.\n*   **Plan Pro:** El tiempo de respuesta es de 4 horas.\n*   **Plan Básico:** El tiempo es de 24 horas.\n\n### 4. Revisión de Logs de Error (Crítico)\nPara que Ana García o el equipo técnico puedan actuar más rápido, verifica el final del archivo de log para ver el error exacto del timeout:\n*   `tail -n 100 /var/log/producto/error.log`\n\n**Nota sobre el TKT-001:** Este ticket",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T01:43:35.283704"
+}

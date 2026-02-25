@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0034",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con algo de mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con tu cuenta. Para poder brindarte la información más precisa, ¿podrías decirme qué necesitas hacer?\n\nPor ejemplo, puedo ayudarte con:\n*   **Primeros pasos:** Si eres un usuario nuevo y quieres saber cómo configurar tu perfil o equipo.\n*   **Configuración técnica:** Si necesitas ayuda con alguna funcionalidad específica.\n*   **Estado de soporte:** Si tienes algún ticket abierto (ej. TKT-123) y quieres saber su avance.\n\nDime qué necesitas y revisaré de inmediato nuestra documentación y base de conocimientos para guiarte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me están llegando los correos de aviso cuando alguien me escribe.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que no estés recibiendo los avisos por correo electrónico. Basado en nuestra documentación de configuración de notificaciones, esto suele deberse a la configuración de los canales de entrega o a la frecuencia seleccionada.\n\nPara solucionar este problema, por favor sigue estos pasos:\n\n1.  **Verifica la Configuración de Notificaciones:**\n    *   Ve a los ajustes de tu cuenta y busca la sección de **Notificaciones**.\n    *   Asegúrate de que el canal de **Email** esté activado para los eventos de \"Mensajes\" o \"Nuevos comentarios\".\n    *   Revisa la **Frecuencia**: Comprueba si está configurado como \"Inmediato\". Si está en \"Resumen diario\" o \"Semanal\", no recibirás el aviso en el momento en que te escriben.\n\n2.  **Revisa la Bandeja de Entrada:**\n    *   Confirma que los correos no estén llegando a la carpeta de **Spam** o **Correo no deseado**.\n    *   Si usas Gmail, revisa las pestañas de \"Promociones\" o \"Notificaciones\".\n\n3.  **Filtros de Correo:**\n    *   Asegúrate de que no tengas una regla o filtro que esté archivando automáticamente los correos de nuestro dominio.\n\nSi después de revisar estos puntos sigues sin recibir los avisos, por favor confírmame si tienes algún número de ticket previo (**TKT-XXX**) para revisar el historial técnico, o si prefieres que escalemos este caso.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé la carpeta de spam y no hay nada ahí.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por verificar la carpeta de spam. Dado que no están allí, el problema podría estar relacionado con la configuración específica de los eventos o un bloqueo a nivel de servidor.\n\nDe acuerdo con nuestra documentación técnica sobre **Configuración de Notificaciones (doc_id: config_general_notificaciones)**, te sugiero realizar las siguientes comprobaciones adicionales:\n\n1.  **Verificación de Eventos Específicos:**\n    *   Entra en tu panel de **Ajustes > Notificaciones**.\n    *   Confirma que la opción de **Email** esté marcada específicamente para el evento \"Mensajes entrantes\" o \"Menciones\". A veces el email está activo para alertas del sistema pero no para mensajes directos.\n\n2.  **Estado de la Cuenta:**\n    *   Asegúrate de que no estés en modo **\"No molestar\"** o \"Ausente\", ya que en algunos perfiles esto pausa automáticamente el envío de correos electrónicos para evitar saturación.\n\n3.  **Lista de Permitidos (Whitelist):**\n    *   Es posible que tu servidor de correo corporativo esté bloqueando los mensajes antes de que lleguen a tu bandeja (incluso antes del spam). Pide a tu equipo de TI que añada nuestro dominio a la lista de remitentes seguros.\n\n**¿Podrías confirmarme lo siguiente para investigar más a fondo?**\n*   ¿Te sucede con todos los mensajes o solo con algunos remitentes?\n*   ¿Recibes otros correos del sistema (como restablecimiento de contraseña o alertas de seguridad)?\n\nSi esto persiste, puedo abrir un ticket de soporte técnico para que el equipo de infraestructura revise los logs de envío de tu cuenta. Solo confírmame si deseas que proceda con esto.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Quiero que me avise de todo, mensajes, menciones, todo eso.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, quieres asegurarte de que no se te escape nada. Para activar absolutamente todas las notificaciones por correo (mensajes, menciones y actividad), debes realizar una configuración granular siguiendo estos pasos basados en nuestra **Guía de Configuración de Notificaciones (doc_id: config_general_notificaciones)**:\n\n1.  **Accede al Panel de Notificaciones:**\n    *   Haz clic en tu foto de perfil o iniciales en la esquina superior derecha.\n    *   Selecciona **Ajustes de Cuenta** (o Configuración) y luego ve a la pestaña **Notificaciones**.\n\n2.  **Configura el Canal de Email:**\n    *   Busca la columna de **Email**.\n    *   Asegúrate de marcar todas las casillas disponibles, especialmente:\n        *   **Mensajes Directos:** Para cuando alguien te escribe personalmente.\n        *   **Menciones (@usuario):** Para cuando te etiquetan en una conversación o ticket.\n        *   **Actividad en hilos:** Para hilos en los que estás participando.\n        *   **Asignaciones:** Para cuando se te asigna una nueva tarea o ticket.\n\n3.  **Ajusta la Frecuencia a \"Inmediato\":**\n    *   Es crucial que en la opción de \"Frecuencia de envío\" selecciones **Inmediato**. Si está en \"Resumen diario\", el sistema agrupará todo y solo te enviará un correo al final del día, lo cual explica por qué sientes que no te están llegando los avisos al momento.\n\n4.  **Guarda los cambios:**\n    *   No olvides hacer clic en el botón **Guardar cambios** al final de la página.\n\n**Nota importante:** Si después de activar todo a modo \"Inmediato\" sigues sin recibir nada, es posible que haya un problema técnico con la entrega de correos a tu dominio. En ese caso, ¿te gustaría que abriera un ticket de soporte (**TKT**) para que nuestro equipo técnico revise los registros de salida de tu cuenta?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Pero ¿dónde está esa opción exactamente? No la veo en ajustes.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para encontrar la opción exacta de notificaciones, es posible que la ubicación varíe dependiendo de tu rol en la plataforma. Según nuestra documentación técnica (**doc_id: config_general_notificaciones**), aquí tienes la ruta precisa:\n\n### Si eres un Usuario Estándar:\n1. Haz clic en tu **Avatar o Foto de Perfil** (esquina superior derecha).\n2. Selecciona **Mi Perfil** o **Ajustes de Usuario**.\n3. En el menú lateral izquierdo, busca la pestaña que dice **Notificaciones**.\n4. Allí verás la matriz de configuración donde puedes marcar la columna de **Email** para cada tipo de evento (Mensajes, Menciones, etc.).\n\n### Si eres Administrador (y buscas la configuración global):\n1. Ve al **Panel de Control** (icono de engranaje o llave inglesa).\n2. Entra en **Configuración**.\n3. Busca la sección **General** y luego la subsección **Notificaciones del Sistema**.\n\n**¿Por qué podrías no estar viéndola?**\n*   **Permisos:** Si tu cuenta tiene un rol de \"Solo lectura\" (Viewer), es posible que algunas opciones de configuración estén restringidas.\n*   **Interfaz:** Si usas la versión móvil, estas opciones suelen estar dentro de **Configuración > Preferencias de alerta**.\n\nSi sigues sin ver la pestaña de \"Notificaciones\" dentro de tu perfil, por favor dime qué opciones te aparecen en el menú lateral de tus ajustes para poder orientarte mejor.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo encontré. ¿Tengo que darle a guardar o se pone solo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que ya encontraste la sección!\n\nEn nuestra plataforma, la configuración de notificaciones **no se guarda automáticamente**. Para que los cambios surtan efecto y empieces a recibir los correos de mensajes y menciones, debes hacer lo siguiente:\n\n1.  **Desplázate hasta el final** de la página de Notificaciones.\n2.  Busca el botón azul o verde que dice **\"Guardar cambios\"** o **\"Actualizar preferencias\"**.\n3.  Una vez que hagas clic, deberías ver un pequeño mensaje de confirmación en la parte superior que dice: *\"Configuración actualizada correctamente\"*.\n\n**Un consejo adicional:**\nSi ya marcaste todas las casillas pero el botón de guardar no aparece o está en gris (deshabilitado), asegúrate de que no haya algún campo obligatorio sin llenar en esa misma página (como tu zona horaria o el formato de fecha).\n\n¿Lograste ver el botón de guardar ahora? Si no aparece, dime y revisamos si es un tema de permisos de tu perfil.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:59:07.394022"
+}

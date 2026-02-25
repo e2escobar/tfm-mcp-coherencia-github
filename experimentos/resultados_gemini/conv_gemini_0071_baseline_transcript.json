@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0071",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con mi primer proyecto.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a dar tus primeros pasos con el sistema. Para comenzar con tu primer proyecto u organización, te recomiendo seguir nuestra **Guía de Inicio Rápido**, que toma aproximadamente 55 minutos en total:\n\n1.  **Crear tu cuenta (5 min):** Registra tu organización en `https://app.ejemplo.com/signup` y verifica tu email (el enlace expira en 24 horas).\n2.  **Configuración inicial (10 min):**\n    *   Ve a **Configuración > General** para ajustar el idioma, zona horaria y formato de fecha.\n    *   En **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Activa la **autenticación de dos factores (2FA)** en el apartado de Seguridad.\n3.  **Personalizar tu Workspace (15 min):** Define tus categorías de tickets, flujos de trabajo (workflows), estados y prioridades.\n4.  **Integraciones (20 min):** Conecta tu correo electrónico para recibir tickets automáticamente e integra herramientas como Slack o Teams para las notificaciones.\n5.  **Tu primer Ticket (5 min):** Crea un ticket de prueba, asígnalo a alguien y prueba las funciones de comentarios y cierre.\n\nSi necesitas ayuda específica con la instalación técnica (Python, Docker, etc.) o con la configuración de roles para tu equipo, dime y profundizaré en esos detalles. ¿Por dónde te gustaría empezar?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me deja avanzar, me sale un error raro al intentar subir las cosas.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte mejor, ¿podrías confirmarme qué tipo de \"subida\" estás intentando realizar? Dependiendo del proceso, el error puede deberse a distintas causas según nuestra documentación:\n\n1.  **Si es un error al instalar el sistema (Setup):**\n    *   Verifica que cumples con los **requisitos mínimos**: Python 3.10+, 4GB de RAM y 2GB de espacio en disco.\n    *   Si usas base de datos, asegúrate de haber ejecutado el comando `producto-nombre db migrate` después de la instalación.\n\n2.  **Si es un error al exportar o subir archivos (Tickets/Reportes):**\n    *   **Límite de tamaño:** Las fotos de perfil deben ser JPG/PNG y máximo **2MB**.\n    *   **Error de memoria:** Si intentas exportar reportes grandes en Excel y falla, intenta usar el formato **CSV** (como se indica en el ticket `TKT-003`).\n\n3.  **Si es un error de conexión (Red):**\n    *   Verifica tu **Firewall**: Los puertos 80, 443 y 8000 deben estar abiertos.\n    *   Revisa los logs en `/var/log/producto/network.log` para ver el detalle técnico.\n\n4.  **Si es un error 500 (Internal Server Error):**\n    *   Revisa el log `/var/log/producto/error.log`.\n    *   Verifica que las variables de entorno obligatorias (`DATABASE_URL`, `SECRET_KEY`, `ALLOWED_HOSTS`) estén correctamente configuradas.\n\nSi te aparece un código de error específico o un mensaje de texto, por favor compártelo para darte la solución exacta.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista. Para poder darte una solución definitiva, necesito que me confirmes en qué paso específico te encuentras, ya que las soluciones varían según el área del sistema:\n\n1.  **Si el error es al instalar el software (vía terminal/consola):**\n    *   ¿Has verificado que tienes **Python 3.10+** y al menos **4GB de RAM**?\n    *   Prueba ejecutar el comando de diagnóstico: `curl -v https://api.ejemplo.com/health` para descartar problemas de red o certificados SSL.\n    *   Revisa el archivo de log en: `/var/log/producto/error.log`.\n\n2.  **Si el error es al subir archivos o imágenes (en la interfaz web):**\n    *   Si es una **foto de perfil**, asegúrate de que sea JPG/PNG y no supere los **2MB**.\n    *   Si es una **exportación de datos**, intenta cambiar el formato de Excel a **CSV**, ya que los archivos grandes pueden dar error de memoria (como se vio en el ticket `TKT-003`).\n\n3.  **Si el error es de base de datos:**\n    *   Asegúrate de haber corrido las migraciones con: `producto-nombre db migrate`.\n    *   Verifica que la variable `DATABASE_URL` en tu configuración de entorno sea correcta.\n\n**¿Podrías decirme exactamente qué mensaje de error te aparece o qué comando estás ejecutando?** Sin el mensaje de error específico o el código (por ejemplo, un Error 500 o un 429 de límite de quota), es difícil determinar si es un problema de permisos, de red o de requisitos del sistema.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "O sea, literal sigo todos los pasos del tutorial y nada. ¿Por qué es tan complicado esto?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Configurar un sistema nuevo puede ser complejo cuando algo no sale como se espera. Si estás siguiendo la **Guía de Inicio Rápido** y te has quedado trabado, vamos a intentar simplificarlo al máximo revisando los tres puntos donde la mayoría de los usuarios suelen tener problemas:\n\n1.  **Requisitos Técnicos (Si estás instalando el software):**\n    *   ¿Confirmaste que tienes **Python 3.10** o superior? Versiones anteriores (como la 3.8) ya no son compatibles desde la versión v3.0.\n    *   ¿Tienes al menos **4GB de RAM** libres? El sistema puede fallar silenciosamente si no hay memoria suficiente.\n\n2.  **Variables de Entorno (El error más común):**\n    *   Asegúrate de haber configurado estas tres variables obligatorias, de lo contrario el servidor no arrancará:\n        *   `DATABASE_URL` (Conexión a tu base de datos).\n        *   `SECRET_KEY` (Una clave de seguridad única).\n        *   `ALLOWED_HOSTS` (Los dominios permitidos).\n\n3.  **Comandos de Inicialización:**\n    *   Después de instalar con `pip install`, ¿ejecutaste `producto-nombre db migrate`? Sin este paso, la base de datos no se crea y el sistema dará errores de conexión constantes.\n\n**Para poder darte la solución exacta ahora mismo, ¿podrías decirme en cuál de estos 5 pasos de la guía te encuentras?**\n1. Registro de cuenta/email.\n2. Configuración General (Idioma/Zona horaria).\n3. Instalación técnica (Python/Terminal).\n4. Configuración de Base de Datos.\n5. Intento de inicio del servidor (`runserver`).\n\nSi me dices qué comando escribiste y qué respondió la pantalla (aunque sea un \"Error 500\" o \"Connection Refused\"), podré decirte exactamente qué archivo de configuración o log revisar.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Aparte me urge para hoy. ¿Tengo que pagar algo extra para que funcione?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "No tienes que pagar nada extra para que el sistema funcione, ya que las funcionalidades básicas están incluidas en todos los planes. Sin embargo, el nivel de soporte que recibes para resolver esto hoy mismo depende del plan que tengas contratado:\n\n*   **Plan Básico:** El soporte es por email/tickets y el tiempo de respuesta es de **24 horas** (Lunes a Viernes 9:00-18:00 GMT).\n*   **Plan Pro:** El tiempo de respuesta es de **4 horas** y tienes acceso a **Chat en vivo** (Lunes a Viernes 8:00-20:00 GMT).\n*   **Plan Enterprise:** Tienes soporte **24/7**, teléfono dedicado y un canal de Slack privado con respuesta en **1 hora**.\n\n**Si te urge para hoy y no logras avanzar con los pasos técnicos, te sugiero revisar estos 3 puntos críticos que suelen causar bloqueos inmediatos:**\n\n1.  **Variables de Entorno:** Asegúrate de que `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS` estén configuradas. Sin ellas, el sistema no arranca.\n2.  **Base de Datos:** ¿Ejecutaste `producto-nombre db migrate`? Es el paso indispensable después de la instalación.\n3.  **Logs de error:** Si el sistema te da un **Error 500**, revisa el archivo `/var/log/producto/error.log`. Ahí dirá exactamente qué falta (permisos, espacio en disco o conexión).\n\nSi me proporcionas el **mensaje de error exacto** que ves en pantalla o en los logs, puedo decirte la solución técnica ahora mismo sin que tengas que esperar al soporte humano.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es un archivo .zip de 5MB.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Ahí tenemos el problema. El sistema tiene restricciones específicas según lo que estés intentando hacer con ese archivo de **5MB**:\n\n1.  **Si es una Foto de Perfil:**\n    El límite máximo permitido es de **2MB** y solo se aceptan formatos **JPG o PNG**. Un archivo .zip de 5MB será rechazado automáticamente por el sistema.\n\n2.  **Si es una Exportación de Datos:**\n    Como se menciona en el ticket **TKT-003**, las exportaciones grandes (especialmente en Excel) suelen fallar por errores de memoria. La recomendación técnica es realizar la exportación en formato **CSV**, que es mucho más ligero y procesable.\n\n3.  **Si es para Adjuntar a un Ticket:**\n    Si estás intentando subirlo como evidencia en un ticket, asegúrate de que no estás excediendo la cuota de tu plan. El **Plan Básico** tiene límites de retención y almacenamiento más estrictos que los planes Pro o Enterprise.\n\n4.  **Si es para una Migración de Datos (Legacy):**\n    Para archivos de este tipo (como en el ticket **TKT-015**), el proceso no es una subida directa simple. Requiere:\n    *   Mapeo de campos customizados.\n    *   Verificar que la base de datos (PostgreSQL 12+ o MySQL 8+) tenga espacio suficiente (`df -h` para comprobar disco).\n\n**Solución inmediata para hoy:**\n*   Si es una imagen, redúcela a menos de **2MB** y cámbiala a **JPG/PNG**.\n*   Si son datos, intenta subirlos o exportarlos en **formato CSV** en lugar de .zip o Excel.\n*   Si el error persiste, revisa el log en `/var/log/producto/error.log` para confirmar si es un fallo de \"Memory Limit\" o de \"File Type\".",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, voy a intentar eso que dices. ¿Si no jala me vuelves a ayudar?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Claro que sí! Estaré aquí para ayudarte en cuanto lo pruebes.\n\nSi el cambio de formato o la reducción del tamaño del archivo no funcionan, por favor anota el **mensaje de error exacto** que te aparezca en pantalla o revisa el archivo de registro en `/var/log/producto/error.log`.\n\nCon ese mensaje específico podré decirte de inmediato si el problema es:\n*   Un límite de memoria (**MEMORY_LIMIT** en la configuración).\n*   Falta de permisos en la carpeta de subidas (**uploads**).\n*   O un problema de conexión con la base de datos (**DATABASE_URL**).\n\n¡Inténtalo y me avisas! Aquí sigo pendiente para que lo dejes listo hoy mismo.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:11:54.677802"
+}

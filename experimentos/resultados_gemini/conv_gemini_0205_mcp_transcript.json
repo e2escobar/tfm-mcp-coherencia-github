@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0205",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problema de performance lento",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas. Esto me va lentísimo hoy.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Se han encontrado soluciones técnicas para problemas de rendimiento lento. Aquí están las recomendaciones:\n\n1. **Aumentar memoria**: Edite la configuración y establezca `MEMORY_LIMIT=8G`  \n2. **Habilitar caché Redis**: Acelera el acceso a datos frecuentes  \n3. **Optimizar consultas DB**: Revise el *slow query log* para mejorar consultas lentas  \n4. **Escalar workers**: Ajuste `WORKERS=4` en la configuración  \n5. **Monitoreo de recursos**: Use `htop` para revisar uso de CPU/memoria  \n\n¿Desea instrucciones detalladas para alguna de estas acciones o quiere que verifiquemos el estado actual de sus recursos?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que se queda pillado todo el rato, no carga nada.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Se han encontrado soluciones técnicas para problemas de congelamiento del sistema. Aquí están las acciones recomendadas:\n\n### **Soluciones inmediatas:**\n1. **Limpiar caché**:  \n   - Ir a `Configuración > Sistema > Limpiar Caché` (recomendado para resolver bloqueos temporales).\n\n2. **Cerrar sesiones inactivas**:  \n   - Verificar en el panel de administración si hay sesiones abandonadas que puedan estar consumiendo recursos.\n\n3. **Monitorear recursos**:  \n   - Usar `htop` en el servidor para revisar uso de CPU/memoria. Si algún proceso está usando >90% de recursos, podría causar congelamientos.\n\n4. **Verificar logs de errores**:  \n   - Revisar `/var/log/producto/error.log` para detectar excepciones o fallos críticos que interrumpan el flujo.\n\n---\n\n### **Soluciones a largo plazo:**\n- **Escalar recursos**:  \n  - Aumentar memoria del servidor (mínimo 8GB recomendado).  \n  - Habilitar Redis para caché (reduce carga en la base de datos).\n\n- **Optimizar base de datos**:  \n  - Revisar `slow query log` y agregar índices a consultas lentas.\n\n¿Desea instrucciones paso a paso para alguna de estas acciones o quiere que verifiquemos el estado actual de los logs del servidor?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya he probado a reiniciar y nada, sigue igual de mal.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Se han encontrado soluciones técnicas para problemas de congelamiento persistente. Aquí están las acciones críticas:\n\n### **Diagnóstico inmediato:**\n1. **Verificar logs de reinicio**:  \n   - Revisar `/var/log/syslog` o `/var/log/messages` para errores durante el reinicio.  \n   - Buscar entradas como `kernel panic`, `OOM-killer`, o `service failed`.\n\n2. **Comprobar recursos del servidor**:  \n   - Ejecutar `free -h` (memoria), `df -h` (almacenamiento) y `top` (CPU).  \n   - Si la memoria o el almacenamiento están al 100%, el sistema podría congelarse.\n\n3. **Verificar actualizaciones pendientes**:  \n   - Revisar si hay parches críticos no aplicados:  \n     ```bash\n     sudo apt update && sudo apt upgrade -y\n     ```\n\n---\n\n### **Soluciones técnicas avanzadas:**\n- **Habilitar modo seguro**:  \n  Reiniciar el sistema y entrar en **modo single-user** para descartar conflictos de drivers o servicios.\n\n- **Verificar configuración de swap**:  \n  - Si no hay swap configurado, el sistema puede congelarse por falta de memoria:  \n    ```bash\n    sudo swapon --show\n    ```\n\n- **Revisar dependencias del sistema**:  \n  - Asegurarse de que todas las dependencias estén instaladas:  \n    ```bash\n    sudo apt install -f\n    ```\n\n---\n\n### **Acciones adicionales:**\n- Si el problema persiste, **abrir un ticket de soporte** con:  \n  - Capturas de pantalla del congelamiento.  \n  - Resultados de `journalctl -b -1` (logs del reinicio anterior).  \n  - Especificaciones del hardware del servidor.  \n\n¿Desea que verifiquemos los logs del sistema o necesitas ayuda para abrir un ticket?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¡Qué desesperación! Llevo media hora intentando abrir un archivo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Se han encontrado soluciones técnicas para problemas de apertura de archivos. Aquí están las acciones críticas:\n\n### **Diagnóstico inmediato:**\n1. **Verificar permisos del archivo**:  \n   - Ejecutar `ls -l [ruta-del-archivo]` para confirmar que el usuario tiene permisos de lectura.  \n   - Si es necesario, ajustar permisos con:  \n     ```bash\n     sudo chmod 644 [ruta-del-archivo]\n     ```\n\n2. **Comprobar integridad del archivo**:  \n   - Usar `fsck` para verificar errores en el sistema de archivos:  \n     ```bash\n     sudo fsck /dev/[disco]\n     ```\n   - Reemplazar `[disco]` con el dispositivo correspondiente (ej: `sda1`).\n\n3. **Verificar recursos del sistema**:  \n   - Ejecutar `htop` y `iotop` para revisar si algún proceso está consumiendo todos los recursos (CPU, I/O) y bloqueando la apertura de archivos.\n\n4. **Verificar logs de errores**:  \n   - Revisar `/var/log/syslog` o `journalctl -u [servicio]` (si el archivo está relacionado con un servicio específico) para errores de acceso.\n\n---\n\n### **Soluciones técnicas avanzadas:**\n- **Forzar cierre de aplicaciones bloqueantes**:  \n  - Usar `pkill [nombre-del-proceso]` si una aplicación está congelando el sistema.  \n\n- **Verificar configuración de swap**:  \n  - Si no hay swap configurado, el sistema puede congelarse por falta de memoria:  \n    ```bash\n    sudo swapon --show\n    ```\n\n- **Revisar dependencias del sistema**:  \n  - Asegurarse de que todas las dependencias estén instaladas:  \n    ```bash\n    sudo apt install -f\n    ```\n\n---\n\n### **Acciones adicionales:**\n- Si el problema persiste, **abrir un ticket de soporte** con:  \n  - Capturas de pantalla del congelamiento.  \n  - Resultados de `journalctl -b -1` (logs del reinicio anterior).  \n  - Especificaciones del hardware del servidor.  \n\n¿Desea que verifiquemos los logs del sistema o necesitas ayuda para abrir un ticket?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me pasa sobre todo en la versión de escritorio, en el móvil parece que va algo mejor.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Se han encontrado soluciones técnicas para problemas específicos en la versión de escritorio. Aquí están las acciones críticas:\n\n### **Diagnóstico inmediato:**\n1. **Verificar compatibilidad del sistema**:  \n   - Asegurarse de que el sistema operativo (Windows, macOS, Linux) esté actualizado a la última versión compatible con la aplicación.  \n   - Revisar en la documentación si hay requisitos mínimos de hardware o SO no cumplidos.\n\n2. **Comprobar uso de recursos en escritorio**:  \n   - Abrir **Administrador de tareas** (Windows) o **Activity Monitor** (macOS) para revisar:  \n     - Uso de CPU, memoria y disco.  \n     - Procesos que consuman >90% de recursos (pueden bloquear la aplicación).  \n\n3. **Verificar logs de la aplicación de escritorio**:  \n   - Buscar en `/var/log/[nombre-app]/desktop.log` (Linux) o en la carpeta de instalación de la app (Windows/macOS) para errores específicos.  \n\n4. **Comparar configuraciones entre móvil y escritorio**:  \n   - Revisar si hay ajustes de rendimiento o caché en la versión de escritorio que no estén en la móvil (ej: `config.json` o ajustes de renderizado).  \n\n---\n\n### **Soluciones técnicas:**\n- **Reinstalar la aplicación de escritorio**:  \n  - Desinstalar completamente la app, borrar archivos de configuración y reinstalar desde la última versión estable.  \n\n- **Habilitar modo de compatibilidad**:  \n  - En Windows, ejecutar la app en modo **Compatibilidad** (botón derecho > Propiedades > Compatibilidad).  \n\n- **Verificar conflictos con antivirus o firewalls**:  \n  - Temporalmente deshabilitar antivirus/firewall para descartar bloqueos de procesos.  \n\n- **Optimizar renderizado gráfico**:  \n  - Si la app usa GPU, ajustar configuraciones de renderizado en `Configuración > Avanzado` (ej: reducir calidad gráfica para mejorar fluidez).  \n\n---\n\n### **Acciones adicionales:**\n- Si el problema persiste, **abrir un ticket de soporte** con:  \n  - Especificaciones del sistema operativo (versión, arquitectura).  \n  - Capturas de pantalla del congelamiento en escritorio.  \n  - Logs de la aplicación de escritorio y resultados de `htop`/`iotop`.  \n\n¿Desea que verifiquemos los logs de la aplicación de escritorio o necesitas ayuda para reinstalarla?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No sé, hace un par de días iba bien.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Se han encontrado soluciones técnicas para problemas recientes de rendimiento. Aquí están las acciones críticas:\n\n### **Diagnóstico de cambios recientes:**\n1. **Verificar actualizaciones del sistema**:  \n   - Revisar si se instaló una actualización del SO (Windows, macOS, Linux) en los últimos días.  \n   - Ejemplo:  \n     ```bash\n     sudo apt update && sudo apt upgrade -y  # Linux\n     ```\n\n2. **Comprobar actualizaciones de la aplicación**:  \n   - Verificar si hay una versión reciente de la app instalada.  \n   - Si es posible, reinstalar la versión anterior que funcionaba correctamente.  \n\n3. **Buscar cambios en configuraciones**:  \n   - Revisar si se modificaron ajustes de rendimiento, caché o permisos en los últimos días.  \n   - Ejemplo:  \n     ```bash\n     cat /etc/[nombre-app]/config.json  # Verificar configuraciones\n     ```\n\n4. **Verificar conflictos de software**:  \n   - Revisar si se instaló un nuevo antivirus, firewall o herramienta de monitoreo que pueda interferir.  \n\n---\n\n### **Soluciones técnicas:**\n- **Restaurar sistema a un punto anterior**:  \n  - Si el problema comenzó después de una actualización, usar **Restauración del sistema** (Windows) o **Time Machine** (macOS) para revertir cambios.  \n\n- **Verificar logs de errores recientes**:  \n  - Revisar logs del sistema y de la aplicación para detectar errores desde el momento en que el problema comenzó.  \n  - Ejemplo:  \n    ```bash\n    journalctl --since \"2 days ago\"  # Linux\n    ```\n\n- **Desactivar actualizaciones automáticas**:  \n  - Si el problema persiste, deshabilitar actualizaciones automáticas del SO o de la aplicación para evitar cambios inesperados.  \n\n---\n\n### **Acciones adicionales:**\n- Si no se identifica el cambio, **abrir un ticket de soporte** con:  \n  - Fecha aproximada en que comenzó el problema.  \n  - Capturas de pantalla del congelamiento.  \n  - Logs del sistema y de la aplicación desde el inicio del problema.  \n  - Especificaciones del hardware y del SO.  \n\n¿Desea que verifiquemos los logs del sistema desde el inicio del problema o necesitas ayuda para restaurar el sistema a un punto anterior?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Venga, a ver si me dais una solución pronto que tengo prisa.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "**Solución urgente para mejorar el rendimiento inmediato:**\n\n1. **Cerrar aplicaciones en segundo plano**:  \n   - Abre **Administrador de tareas** (Windows) o **Activity Monitor** (macOS) y cierra procesos que consuman >70% de CPU o memoria (ej: navegadores con muchas pestañas, antivirus, etc.).\n\n2. **Limpiar caché de la aplicación**:  \n   - En la carpeta de instalación de la app, busca una carpeta llamada `cache` o `temp` y elimina su contenido.  \n   - En Windows: `C:\\Users$$Usuario]\\AppData\\Local$$NombreApp]`  \n   - En macOS: `~/Library/Caches/$NombreApp]`\n\n3. **Reinstalar la aplicación**:  \n   - Desinstala la app completamente (usando el instalador de desinstalación si existe).  \n   - Borra la carpeta de configuración (ver paso anterior).  \n   - Descarga la última versión desde el sitio oficial e instálala de nuevo.\n\n4. **Verificar actualizaciones del sistema**:  \n   - En Windows: `Configuración > Actualización y seguridad > Windows Update`.  \n   - En macOS: `Preferencias del sistema > Actualización de software`.  \n   - Asegúrate de tener el SO actualizado a la última versión estable.\n\n**Si nada funciona en 5 minutos:**  \n- **Abre un ticket de soporte** con:  \n  - Captura de pantalla del congelamiento.  \n  - Resultados de `htop` (Linux) o Administrador de tareas (Windows/macOS).  \n  - Versión del SO y de la app.  \n\n¿Necesitas ayuda para reinstalar la app o ver los resultados de `htop`?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:41:47.770114"
+}

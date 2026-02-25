@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0029",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Memory overflow en aplicación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la aplicacion.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo. Como asistente técnico, puedo asistirte en diversos temas relacionados con la aplicación.\n\nPara poder darte la información más precisa, ¿podrías indicarme qué necesitas hacer? Aquí tienes algunas áreas comunes en las que puedo ayudarte:\n\n*   **Instalación y Setup:** Requisitos del sistema, instalación con Docker o despliegue en producción.\n*   **Configuración:** Ajustes de notificaciones, gestión de roles y permisos, o personalización de la interfaz.\n*   **Gestión de Tickets:** Información sobre tickets específicos (como el TKT-001 o TKT-042) o cómo crear y gestionar nuevos.\n*   **API y Desarrollo:** Autenticación, endpoints disponibles o configuración de webhooks.\n*   **Solución de Problemas:** Errores de conexión, lentitud del sistema o fallos de autenticación.\n*   **Integraciones:** Configuración con Slack, Jira, GitHub o Salesforce.\n\nSi eres un usuario nuevo, también puedo guiarte a través de los **Primeros Pasos** para configurar tu cuenta y workspace. ¡Dime cómo prefieres empezar!",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me esta saliendo un error raro y se cierra sola.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés experimentando este problema. Para poder identificar la causa del cierre inesperado, lo ideal es revisar los registros del sistema. Dependiendo de tu instalación, puedes localizar los errores aquí:\n\n1.  **Revisar Logs de Error:**\n    *   Si es una instalación estándar, revisa: `/var/log/producto/error.log`\n    *   Si es un problema de red que causa el cierre, consulta: `/var/log/producto/network.log`\n\n2.  **Causas comunes según la documentación:**\n    *   **Error 500 (Internal Server Error):** Puede deberse a que la base de datos no está accesible o a falta de permisos en las carpetas de logs/uploads. Verifica el espacio en disco con el comando `df -h`.\n    *   **Falta de Memoria:** Si el sistema está procesando tareas pesadas y se cierra, es posible que necesites aumentar el límite. El mínimo recomendado son 4GB, pero para un rendimiento óptimo se sugieren **8GB RAM** (puedes editar la configuración en `MEMORY_LIMIT=8G`).\n    *   **Variables de Entorno:** Asegúrate de que las variables requeridas (`DATABASE_URL`, `SECRET_KEY`, `ALLOWED_HOSTS`) estén correctamente configuradas.\n\n**¿Podrías decirme qué sistema operativo usas o si visualizas algún código de error específico (como un Error 500 o un mensaje de \"Timeout\") antes de que se cierre?**\n\nSi estás en un entorno de desarrollo, puedes activar temporalmente `DEBUG=True` en tus variables de entorno para ver el detalle exacto del error.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de Out of Memory o desbordamiento de memoria, no entiendo por que.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Ese error confirma que el sistema está intentando utilizar más recursos de los que tiene asignados o disponibles. Según la documentación técnica, esto suele ocurrir por las siguientes razones:\n\n1.  **Requisitos insuficientes:** El sistema requiere un **mínimo de 4GB de RAM**, pero para un rendimiento estable se recomiendan **8GB de RAM**.\n2.  **Procesamiento de grandes volúmenes de datos:** Por ejemplo, el ticket **TKT-003** documenta que las exportaciones de reportes grandes en Excel fallaban por errores de memoria (solucionado en la v2.5.1).\n\n### Soluciones recomendadas:\n\n*   **Aumentar la memoria asignada:** Si tienes acceso al archivo de configuración, busca y edita la variable:\n    `MEMORY_LIMIT=8G`\n*   **Optimizar el rendimiento inmediato:**\n    1.  Limpia la caché desde **Panel de Control > Configuración > Sistema > Limpiar Caché**.\n    2.  Cierra sesiones inactivas.\n    3.  Reduce la cantidad de widgets activos en tu panel principal.\n*   **Escalar Workers:** Si el servidor está bajo mucha carga, intenta subir el número de workers en la configuración: `WORKERS=4`.\n*   **Uso de Redis:** Asegúrate de tener **Redis** configurado y habilitado para manejar la caché, lo cual alivia la carga de la memoria principal.\n\n**Un dato importante:** Si estás intentando realizar una migración masiva (como la del ticket **TKT-015** de 50,000 tickets) o exportaciones muy grandes, el sistema es propenso a estos errores si no cuentas con el hardware recomendado (SSD y 8GB+ de RAM).\n\n¿Estás intentando realizar alguna exportación o proceso pesado en este momento?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no ha cambiado nada.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has aumentado la memoria a **8GB** y el sistema sigue cerrándose con errores de memoria, es probable que el problema no sea la capacidad total, sino cómo se están gestionando los recursos o un fallo en la configuración de capas inferiores.\n\nBasado en la documentación técnica, te sugiero estos pasos de diagnóstico avanzado:\n\n1.  **Verificar el Motor de Base de Datos:**\n    Si estás usando **SQLite**, recuerda que es solo para desarrollo (`dev only`). Para entornos estables con carga de datos, debes migrar a **PostgreSQL 12+** o **MySQL 8+**, ya que SQLite no gestiona bien la concurrencia y puede causar bloqueos que derivan en consumo excesivo de memoria.\n\n2.  **Revisar Procesos de Fondo (Celery/Redis):**\n    Si tienes tareas asíncronas pesadas, verifica que la variable `CELERY_BROKER_URL` y `REDIS_URL` estén correctamente configuradas. Un fallo en la comunicación con Redis puede causar que las tareas se acumulen en la memoria RAM del servidor principal hasta agotarla.\n\n3.  **Diagnóstico de Performance en Tiempo Real:**\n    Accede a **Panel > Métricas** para ver el uso de recursos en tiempo real. Si el pico de memoria ocurre al realizar una acción específica (como una exportación o búsqueda), intenta lo siguiente:\n    *   Usa el comando `htop` en tu servidor para identificar si es el proceso de la app o la base de datos la que consume la RAM.\n    *   Revisa el log de consultas lentas (**slow query log**) de tu base de datos; una consulta mal indexada puede saturar el sistema.\n\n4.  **Actualización de Versión:**\n    ¿En qué versión te encuentras? Ten en cuenta que en la **v2.0** la arquitectura cambió a microservicios y **Redis pasó a ser obligatorio**. Si actualizaste recientemente y no configuraste Redis, el sistema fallará. Además, el ticket **TKT-003** menciona específicamente un error de memoria en exportaciones que solo se solucionó a partir de la **v2.5.1**.\n\n**¿Podrías confirmarme si el error ocurre al hacer algo específico (como exportar un reporte o abrir un ticket con muchos adjuntos) o si sucede de forma aleatoria al iniciar el servidor?**",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ocurre justo cuando intento cargar el archivo de ventas de este mes.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Esto confirma el origen del problema. Según la documentación técnica y los casos registrados (como el **TKT-003**), el sistema presenta fallos de memoria específicos al procesar archivos grandes o reportes complejos.\n\nPara solucionar este error al cargar el archivo de ventas, sigue estos pasos técnicos basados en los protocolos de soporte:\n\n1.  **Verifica el Formato del Archivo:**\n    *   Si estás usando **Excel (.xlsx)**, intenta convertir el archivo a **CSV**. El sistema gestiona mucho mejor el formato CSV, mientras que las librerías de Excel (como *openpyxl*) consumen mucha más RAM y pueden causar desbordamientos.\n\n2.  **Limpia la Caché del Sistema:**\n    *   Antes de intentar la carga de nuevo, ve a **Configuración > Sistema > Limpiar Caché** para liberar recursos que puedan estar retenidos.\n\n3.  **Configuración de Producción (Importante):**\n    *   Asegúrate de que no estás corriendo el servidor en modo desarrollo. Verifica que en tus variables de entorno tengas **`DEBUG=False`**. El modo debug consume memoria adicional para registrar cada paso del proceso, lo que agrava los errores de *Out of Memory*.\n\n4.  **Revisión de la Versión:**\n    *   Si tu versión es inferior a la **2.5.1**, este es un bug conocido. Te recomiendo actualizar ejecutando:\n        1. `pip install --upgrade producto`\n        2. `producto migrate`\n        3. Reiniciar el servicio.\n\n5.  **Optimización de Base de Datos:**\n    *   Si el archivo de ventas es muy grande (miles de registros), asegúrate de no estar usando **SQLite**. Para cargas masivas de datos, es obligatorio usar **PostgreSQL 12+** o **MySQL 8+**, ya que SQLite bloquea la base de datos y dispara el uso de memoria durante inserciones largas.\n\n**¿Qué tamaño tiene el archivo que intentas subir y en qué formato está?** Si el archivo supera los límites habituales, podrías considerar fraccionarlo en partes más pequeñas para procesarlo sin saturar los 8GB de RAM.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es Windows 10 y tengo 16GB de RAM, no deberia pasar esto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes razón, con **16GB de RAM** y **Windows 10**, tu hardware supera con creces los requisitos recomendados (8GB). El problema no es la falta de memoria física, sino una limitación en la configuración de la aplicación o del entorno de ejecución.\n\nEn Windows 10, para que la aplicación aproveche esos 16GB y no se cierre al cargar el archivo de ventas, debes revisar lo siguiente:\n\n1.  **Configuración del Servidor WSGI:**\n    Si estás usando el servidor de desarrollo predeterminado (`producto runserver`), este no está optimizado para archivos grandes y tiene límites de memoria internos muy bajos. En producción (o para tareas pesadas en Windows), se recomienda usar un servidor compatible como **Waitress** o configurar correctamente los **Workers**.\n    *   Verifica en tu archivo de configuración que la variable `WORKERS` esté establecida en **4** o más para distribuir la carga.\n\n2.  **Límite de Memoria de la Aplicación (MEMORY_LIMIT):**\n    Aunque tu PC tenga 16GB, si en la configuración de la aplicación (archivo de entorno o config) el parámetro `MEMORY_LIMIT` sigue por defecto, la app se cerrará al alcanzar ese tope artificial.\n    *   Asegúrate de haber editado el config a: `MEMORY_LIMIT=8G` (o incluso `12G` dado que tienes 16GB disponibles).\n\n3.  **Versión de Python:**\n    La documentación técnica especifica que se requiere **Python 3.10+**. Las versiones anteriores de Python tienen una gestión de memoria menos eficiente con archivos grandes.\n    *   Ejecuta `python --version` en tu terminal para confirmar que cumples con este requisito.\n\n4.  **Base de Datos en Windows:**\n    Si estás usando **SQLite** (que viene por defecto para desarrollo), este motor en Windows suele bloquearse y generar desbordamientos de memoria al procesar inserciones masivas (como un archivo de ventas mensual). \n    *   **Solución:** Para archivos de este volumen, la documentación exige migrar a **PostgreSQL 12+** o **MySQL 8+**.\n\n5.  **Modo Debug Activo:**\n    Si tienes **`DEBUG=True`** en tus variables de entorno, Windows reservará una copia en memoria de cada registro que intentes cargar para mostrarlo en los logs de error. Esto agotará la memoria asignada a la aplicación rápidamente sin importar cuánta RAM física tengas.\n    *   Cambia a **`DEBUG=False`** antes de cargar el archivo.\n\n**Sugerencia inmediata:** Intenta convertir el archivo de ventas a **formato CSV** antes de subirlo. Como se menciona en el caso **TKT-003**, el procesamiento de Excel (.xlsx) en versiones anteriores a la 2.5.1 tiene fugas de memoria conocidas que Windows no puede gestionar automáticamente.\n\n¿Qué versión de la aplicación tienes instalada actualmente? (Puedes verlo con `pip show producto-nombre`).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me van a dar una solucion hoy? Necesito terminar este reporte.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia de tu reporte. Para darte una solución **ahora mismo** y que puedas procesar ese archivo de ventas sin que el sistema se cierre, sigue estos 3 pasos de choque en este orden:\n\n1.  **Convierte el archivo a CSV:**\n    Si tu archivo es un Excel (.xlsx), ábrelo y guárdalo como **CSV (delimitado por comas)**. El sistema tiene un bug documentado de memoria con Excel (TKT-003) que se soluciona procesando archivos planos (CSV), los cuales consumen una fracción de la RAM.\n\n2.  **Desactiva el modo DEBUG:**\n    En Windows, el modo Debug es el principal causante de que la app agote la memoria al cargar archivos grandes.\n    *   Busca tu archivo de configuración o variables de entorno.\n    *   Cambia `DEBUG=True` a **`DEBUG=False`**.\n    *   Reinicia el servidor: `producto runserver`.\n\n3.  **Limpia la caché antes de subir:**\n    Libera los recursos que están ocupando tus 16GB de RAM actualmente:\n    *   Ve a **Configuración > Sistema > Limpiar Caché**.\n    *   Cierra cualquier otra pestaña de la aplicación.\n\n**Si después de esto sigue fallando:**\nFracciona el archivo de ventas en dos partes (ej. quincena 1 y quincena 2) y súbelos por separado. Esto evitará que el proceso de Python exceda el límite de memoria asignado en Windows.\n\n**Nota sobre soporte:**\nSi tu plan es **Pro**, nuestro equipo de soporte está disponible hasta las **20:00 GMT** (vía chat/email). Si eres **Enterprise**, tienes soporte **24/7** y podrías solicitar asistencia telefónica inmediata para que un técnico revise tu configuración de base de datos (PostgreSQL/MySQL), ya que el uso de SQLite en Windows es la causa raíz más probable de estos bloqueos en archivos de ventas.\n\n¿Lograste convertir el archivo a CSV para probar la carga de nuevo?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:46:56.809282"
+}

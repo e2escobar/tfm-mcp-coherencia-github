@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0100",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con las keys.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Para poder ayudarte mejor, ¿podrías indicarme a qué tipo de \"keys\" te refieres?\n\nBasado en la documentación técnica, el sistema maneja distintos tipos de claves según lo que necesites hacer:\n\n1.  **API Keys Personales:** Se utilizan para la autenticación en la API REST. Se configuran desde el apartado de **Configuración de Seguridad** en tu perfil.\n2.  **SECRET_KEY:** Es una variable de entorno obligatoria para la seguridad del sistema durante la instalación y despliegue.\n3.  **Hardware Keys:** Utilizadas como método para la Autenticación de Dos Factores (2FA).\n\nSi te refieres a problemas de **autenticación con la API**, te recomiendo verificar lo siguiente:\n*   Que el header sea `Authorization: Bearer <tu_token>`.\n*   Que el token no haya expirado.\n*   Si has excedido el **Rate Limit** (por ejemplo, 1000 req/hora en el tier básico).\n\n¿Podrías darme más detalles sobre el error que estás recibiendo o qué estás intentando configurar?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que trato de conectar y me da error 401 todo el tiempo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error **401 Unauthorized** indica que el servidor no puede autenticar tu identidad. Basado en la documentación técnica de nuestra API, te sugiero realizar las siguientes verificaciones para solucionar el problema:\n\n1.  **Formato del Header:** Asegúrate de que estás enviando la clave correctamente en el encabezado de la petición. El formato exacto debe ser:\n    `Authorization: Bearer <tu_token>`\n\n2.  **Validez del Token:**\n    *   Verifica si el token ha **expirado**. Los JWT tokens tienen una expiración configurable.\n    *   Si estás usando una API Key personal, confirma que no haya sido revocada en tu perfil (**Configuración > Seguridad > API keys personales**).\n\n3.  **Permisos del Usuario:** Comprueba si tu usuario está habilitado. Si el usuario ha sido deshabilitado por un administrador, las credenciales devolverán error de autenticación.\n\n4.  **Configuración de Seguridad (CORS):** Si estás haciendo la petición desde un navegador, verifica que la configuración **CORS** para solicitudes *cross-origin* sea correcta.\n\n5.  **Variables de Entorno:** Si eres el administrador del sistema, asegúrate de que la variable `SECRET_KEY` esté correctamente configurada en el servidor, ya que es fundamental para la validación de la seguridad.\n\n**¿Qué puedes intentar ahora?**\n*   Prueba realizar una llamada al endpoint de salud del sistema para descartar otros problemas: `curl -v https://api.ejemplo.com/health`.\n*   Si el problema persiste, intenta limpiar las cookies y el caché de tu navegador o cliente de API (como Postman).\n\n¿Estás intentando conectar mediante una **API Key** directa o usando un flujo de **OAuth 2.0**?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya la regeneré tres veces y nada, sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración. Si ya has regenerado la API Key tres veces y el error **401** persiste, el problema probablemente no sea la clave en sí, sino cómo se está enviando o una configuración a nivel de servidor.\n\nBasado en la **Documentación Técnica**, por favor verifica estos 4 puntos críticos:\n\n1.  **Formato exacto del Header:**\n    Asegúrate de que no haya errores de sintaxis. El sistema requiere estrictamente:\n    `Authorization: Bearer <tu_nueva_key>`\n    *(Nota: Revisa que no haya espacios extra o caracteres especiales invisibles al copiar/pegar).*\n\n2.  **Variables de Entorno (Si eres administrador):**\n    Si tú mismo gestionas la instancia, verifica que la variable `ALLOWED_HOSTS` en tu configuración incluya el dominio desde el cual estás haciendo la petición. Si el dominio no está permitido, la autenticación puede fallar.\n\n3.  **Configuración de Nginx/Proxy Inverso:**\n    Si estás usando **Nginx** o **Apache** como proxy inverso (común en despliegues de producción), asegúrate de que esté configurado para **pasar los headers de autorización** al servidor de la aplicación. A veces los proxies eliminan el header `Authorization` por defecto.\n\n4.  **Prueba de Diagnóstico Rápido:**\n    Utiliza este comando en tu terminal para descartar problemas de tu aplicación o navegador:\n    ```bash\n    curl -v -H \"Authorization: Bearer TU_API_KEY\" https://api.ejemplo.com/v1/tickets\n    ```\n    *   **Si esto funciona:** El problema está en el código de tu aplicación o en la configuración de CORS de tu navegador.\n    *   **Si esto también da 401:** El problema está en la validación del lado del servidor.\n\n**Pregunta técnica adicional:**\n¿Estás trabajando en un entorno de **Desarrollo (dev)** o **Producción**? Si es en desarrollo y usas SQLite, recuerda que para producción se requiere **PostgreSQL 12+** o **MySQL 8+**, lo cual podría afectar la persistencia de las nuevas keys si la base de datos no está sincronizada correctamente.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, estoy usando el header Authorization: Bearer.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has confirmado que el header `Authorization: Bearer <token>` es correcto y has regenerado la key sin éxito, el problema de autenticación (401) probablemente se encuentre en la configuración del servidor o en la infraestructura.\n\nBasado en la **Documentación Técnica de Solución de Problemas**, te sugiero revisar estos 3 puntos críticos que suelen causar este comportamiento persistente:\n\n1.  **Sincronización de Base de Datos y Caché:**\n    Si el servidor no está reconociendo las nuevas claves que generas, puede haber un desfase. \n    *   **Acción:** Ejecuta el comando `cache-clear` en el servidor para forzar la actualización de las credenciales en memoria.\n    *   **Verificación:** Si usas **Redis** para caché (recomendado en producción), asegúrate de que el servicio esté corriendo correctamente (`REDIS_URL` en variables de entorno).\n\n2.  **Configuración del Proxy Inverso (Nginx/Apache):**\n    Es muy común que el servidor web (Nginx o Apache) esté bloqueando o no redirigiendo el header de autorización hacia la aplicación Python.\n    *   **Acción:** Revisa los logs de acceso de tu proxy en `/var/log/producto/network.log`. Si el header no llega a la aplicación, siempre recibirás un 401 aunque la key sea válida.\n\n3.  **Variables de Entorno Críticas:**\n    Verifica que la variable **`SECRET_KEY`** en tu archivo de configuración sea consistente. Si esta variable cambió o no es persistente, el sistema no podrá validar correctamente los tokens generados.\n    *   **Nota:** Asegúrate de que **`DEBUG=False`** si estás en producción, ya que esto cambia la forma en que se manejan ciertos errores de seguridad.\n\n**Propuesta de diagnóstico final:**\nPara descartar si es un problema de tu usuario específico o del sistema global, intenta acceder al endpoint de tu propio perfil:\n`GET /v1/users/me`\n\nSi este también falla con 401 después de limpiar el caché, el problema reside definitivamente en la comunicación entre tu cliente y el servidor (Firewall/Proxy) o en la validación de la `SECRET_KEY` del sistema.\n\n¿Tienes acceso a los logs del servidor en `/var/log/producto/error.log` para ver el motivo exacto del rechazo?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "A ver... espera.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Tómate tu tiempo. Si tienes acceso a los logs del servidor mientras revisas, busca específicamente entradas en:\n\n*   **/var/log/producto/error.log**: Aquí aparecerá si hay un fallo interno al validar el token.\n*   **/var/log/producto/network.log**: Aquí podrás ver si el header `Authorization` está llegando realmente al servidor o si el proxy lo está filtrando.\n\nSi prefieres, mientras esperas, puedes confirmarme si estás usando la instalación estándar con **Docker** (`docker-compose up -d`) o una **instalación básica** con `pip`. Esto me ayudará a darte el comando exacto para revisar los logs si lo necesitas.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Nada, me sigue diciendo 'Invalid Authentication Credentials'. Me urge esto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Si el mensaje es específicamente **\"Invalid Authentication Credentials\"** y ya has regenerado las keys y verificado el header, el problema apunta a una falta de persistencia o una desincronización en la base de datos/caché.\n\nPor favor, realiza estas tres acciones técnicas de inmediato para forzar al sistema a reconocer tus credenciales:\n\n1.  **Limpiar el Caché del Sistema:**\n    Si el sistema está usando Redis (requerido desde la v2.0), es posible que esté validando contra una key antigua almacenada en memoria. Ejecuta:\n    `producto cache-clear` o `cache-clear` (según tu instalación).\n\n2.  **Verificar la Base de Datos:**\n    Si las keys se generan pero no se validan, puede que la base de datos no esté sincronizada. Asegúrate de que las migraciones estén al día:\n    `producto-nombre db migrate`\n\n3.  **Reiniciar los Workers:**\n    Si estás en producción, los workers de **Gunicorn/uWSGI** pueden tener procesos colgados con configuraciones antiguas. Reinicia el servicio:\n    *   Si usas Docker: `docker-compose restart app`\n    *   Si es Linux: `systemctl restart producto`\n\n**Información adicional importante:**\n*   **Permisos del Usuario:** Verifica en el Panel de Control que tu usuario no esté marcado como \"Inactivo\" o que su rol no haya sido cambiado a **Viewer** (el cual tiene limitaciones).\n*   **Logs de Error:** Si tienes acceso al archivo `/var/log/producto/error.log`, busca el error 401. Si dice \"Signature has expired\" o \"Invalid Signature\", el problema es la **SECRET_KEY** de tu archivo de configuración.\n\nSi nada de esto funciona, ¿podrías decirme si recientemente actualizaste a la **v3.0**? Recuerda que en esa versión la autenticación cambió y ahora requiere MFA (Autenticación de Múltiples Factores) de forma obligatoria para ciertos accesos.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:45:37.354137"
+}

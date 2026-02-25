@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0083",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda para configurar mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a configurar tu cuenta. Aquí tienes una guía paso a paso para completar la configuración inicial de manera exitosa:\n\n1.  **Perfil Personal:**\n    *   Sube una foto de perfil (JPG/PNG, máx. 2MB).\n    *   Completa tu información básica (nombre, email, teléfono).\n    *   Ajusta tu zona horaria y preferencias de notificaciones.\n\n2.  **Seguridad:**\n    *   Establece una contraseña segura (mínimo 12 caracteres).\n    *   Activa la **Autenticación de dos factores (2FA/MFA)** para mayor protección.\n    *   Revisa tus sesiones activas y genera tus API keys personales si planeas usar integraciones técnicas.\n\n3.  **Preferencias de Notificaciones:**\n    *   Configura la frecuencia de correos (inmediato, resumen diario o semanal).\n    *   Activa las notificaciones Push para navegador y móvil.\n    *   Conecta Slack o Teams para recibir alertas de menciones o tickets asignados.\n\n4.  **Privacidad y Datos:**\n    *   Define la visibilidad de tu perfil (equipo, organización o público).\n    *   Configura la retención de datos y las opciones de exportación (GDPR).\n\n5.  **Integraciones Personales:**\n    *   Sincroniza tu calendario (Google Calendar u Outlook).\n    *   Conecta tus servicios de almacenamiento (Google Drive, Dropbox o OneDrive).\n\n¿Hay algún paso específico en el que necesites más detalle o alguna otra cosa en la que pueda apoyarte?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me deja crear el espacio de trabajo, me sale un error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés teniendo problemas para crear tu espacio de trabajo. Para poder ayudarte a resolverlo, ¿podrías decirme qué mensaje o código de error te aparece exactamente?\n\nMientras tanto, basándome en nuestra documentación técnica y procedimientos comunes, te sugiero revisar los siguientes puntos que suelen causar este inconveniente:\n\n### 1. Verificación de Permisos\nPara crear un espacio de trabajo, es necesario que tu usuario tenga el rol de **Admin**.\n*   **Cómo verificar:** Ve a tu perfil y revisa si tienes permisos de administración. Si eres un usuario con rol de *Agent* o *Viewer*, no tendrás habilitada esta función (Ref: `config_general_permisos`).\n\n### 2. Límites del Plan\nDependiendo de tu suscripción actual, es posible que hayas alcanzado el límite máximo de espacios de trabajo permitidos.\n*   **Acción:** Revisa en la sección de \"Facturación\" o \"Plan\" si tienes espacios disponibles para crear.\n\n### 3. Validación del Nombre\nAsegúrate de que el nombre del espacio de trabajo cumpla con lo siguiente:\n*   No esté siendo usado por otra organización (debe ser único).\n*   No contenga caracteres especiales no permitidos (usa solo letras, números y guiones).\n\n### 4. Problemas Técnicos Comunes\nSi el error es un \"Error 500\" o un problema de conexión, intenta lo siguiente:\n*   **Limpiar caché y cookies:** A veces el navegador guarda sesiones antiguas que interfieren con el proceso.\n*   **Conexión:** Asegúrate de no estar tras un firewall o VPN que bloquee las peticiones a nuestra API (Ref: `trouble_conexion_red`).\n*   **Modo Incógnito:** Intenta realizar la creación desde una ventana de incógnito para descartar interferencias de extensiones del navegador.\n\n**Si el problema persiste, por favor compárteme el código de error (ej. Error 500, 403) o una captura del mensaje para darte una solución más precisa.**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya intenté refrescar la página y nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que refrescar la página no ha funcionado. Para poder darte la solución exacta, **¿podrías decirme qué mensaje o código de error te aparece?** (Por ejemplo: \"Error 500\", \"403 Forbidden\", o un mensaje como \"El nombre ya está en uso\").\n\nMientras me confirmas el error, basándome en nuestra guía de **Primeros Pasos** y **Gestión de Roles**, aquí están las causas más probables y cómo solucionarlas:\n\n### 1. Verificación de Email Pendiente\nSegún nuestro proceso de onboarding, el primer paso tras el registro es verificar tu correo electrónico.\n*   **Problema:** Si no has hecho clic en el enlace de verificación que enviamos a tu email, el sistema bloqueará la creación del espacio de trabajo por seguridad.\n*   **Solución:** Revisa tu bandeja de entrada (y la carpeta de spam). El enlace expira en 24 horas.\n\n### 2. Permisos de Usuario (Rol Admin)\nPara crear y configurar un espacio de trabajo, tu usuario debe tener el rol de **ADMIN**.\n*   **Problema:** Si fuiste invitado por alguien más y tienes un rol de *Agent* o *Viewer*, no tendrás permisos para crear nuevos espacios.\n*   **Solución:** Contacta al administrador de tu organización para que eleve tus permisos o cree el espacio por ti (Ref: `equipos_y_roles`).\n\n### 3. Restricciones del Nombre del Espacio\nEl sistema tiene reglas específicas para el nombre del workspace:\n*   **Unicidad:** El nombre debe ser único en toda la plataforma. Si intentas usar uno que ya existe (ej. \"Soporte\"), fallará.\n*   **Formato:** No uses caracteres especiales ni espacios innecesarios. Intenta usar solo letras, números y guiones.\n\n### 4. Error Técnico (Error 500 / Conexión)\nSi el error es un \"Error 500\", suele indicar un problema temporal de comunicación con nuestra base de datos o un fallo en la sesión.\n*   **Solución:** Intenta cerrar sesión completamente y volver a entrar, o prueba desde una **ventana de incógnito** para asegurar que no haya cookies corruptas interfiriendo (Ref: `trouble_autenticacion`).\n\n**¿Te aparece algún código específico o el botón de \"Crear\" simplemente no reacciona?** Quedo atento para seguir ayudándote.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya lo hice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que ya has intentado los pasos básicos (refrescar, verificar email y roles) y el problema persiste. Para poder darte una solución definitiva, **necesito saber exactamente qué mensaje o código de error te aparece** (por ejemplo: \"Error 500\", \"403 Forbidden\", o \"Nombre no disponible\").\n\nBasado en nuestra documentación técnica (`trouble_autenticacion` y `trouble_errores_500`), aquí tienes los puntos críticos que podrían estar bloqueando la creación de tu espacio de trabajo:\n\n### 1. Conflicto de Nombre (Error de Validación)\n*   **El problema:** El nombre del espacio de trabajo debe ser **único en toda la plataforma**. Si intentas usar un nombre común (como \"Soporte\" o \"Ventas\"), es muy probable que ya esté ocupado por otra organización.\n*   **Solución:** Intenta con un nombre más específico, por ejemplo: `[NombreDeTuEmpresa]-Soporte`.\n\n### 2. Error de Permisos o Sesión (Error 403)\n*   **El problema:** A veces la sesión del navegador no se actualiza correctamente tras la verificación del email.\n*   **Solución:** \n    1.  Cierra sesión completamente.\n    2.  Limpia las **cookies y la caché** de tu navegador (esto es vital según la guía `trouble_autenticacion`).\n    3.  Inicia sesión nuevamente e intenta crear el espacio.\n\n### 3. Error del Servidor (Error 500)\n*   **El problema:** Si ves un \"Error 500\", puede ser un fallo temporal en nuestra base de datos o en la comunicación con la API.\n*   **Solución:** Si este es el caso, por favor espera unos minutos. Si persiste, es posible que necesitemos revisar los logs internos de tu cuenta.\n\n### 4. Restricciones de Red\n*   **El problema:** Si estás en una red corporativa, un **Firewall o VPN** podría estar bloqueando la petición de creación (Ref: `trouble_conexion_red`).\n*   **Solución:** Intenta realizar la creación desde una red diferente o desactiva temporalmente la VPN para descartar este bloqueo.\n\n**¿Te aparece algún código numérico en la pantalla?** Si ya tienes un ticket de soporte abierto para esto, por favor pásame el número (ej. **TKT-12345**) y revisaré el estado actual de la investigación.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de permisos de administrador pero yo soy el dueño.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy frustrante que, siendo el dueño de la cuenta, el sistema te pida permisos de administrador. Esto suele suceder por una de estas tres razones técnicas detectadas en nuestra documentación de **Roles y Permisos** (`config_general_permisos`):\n\n### 1. Diferencia entre \"Dueño de Cuenta\" y \"Rol de Administrador\"\nEn nuestra plataforma, el **Dueño (Owner)** es quien paga la suscripción, pero para realizar acciones técnicas como crear espacios de trabajo, tu usuario debe tener asignado explícitamente el **Rol de Admin**.\n*   **Solución:** Ve a tu perfil y asegúrate de que en el apartado de \"Rol\" aparezca **Admin (acceso completo)**. Si aparece otro rol, aunque seas el dueño legal, el sistema restringirá la creación de espacios.\n\n### 2. Verificación de Email Pendiente (Causa #1 de este error)\nAunque seas el dueño, si no has confirmado tu dirección de correo electrónico a través del enlace que enviamos al registrarte, el sistema bloquea las funciones de administración por seguridad.\n*   **Solución:** Busca en tu correo un mensaje de \"Verificación de cuenta\". Si ya expiró, puedes solicitar uno nuevo desde la configuración de tu perfil.\n\n### 3. Conflicto de Sesión (Caché de Roles)\nSi acabas de registrarte o de cambiar tu plan, es posible que tu navegador tenga guardada una sesión con permisos limitados.\n*   **Solución:** \n    1.  Cierra sesión completamente.\n    2.  Limpia la caché de tu navegador.\n    3.  Vuelve a entrar. Esto forzará al sistema a leer tus permisos actualizados de \"Dueño/Admin\".\n\n### 4. Límite de Espacios según tu Plan\nSi tu plan actual solo permite un espacio de trabajo y ya existe uno (aunque esté vacío), el sistema arrojará un error de permisos al intentar crear un segundo.\n*   **Solución:** Revisa en la sección de **Facturación** cuántos espacios de trabajo tienes disponibles.\n\n**¿Te aparece algún código de error específico (como Error 403)?** Si nada de esto funciona, por favor facilítame tu **ID de usuario** o, si ya tienes un ticket abierto, el número (ej. **TKT-XXXXX**) para que pueda escalarlo de inmediato con el equipo técnico.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me urge terminar esto hoy, ¿puedes arreglarlo ya?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia y lamento los inconvenientes. Como asistente virtual, no puedo modificar directamente los permisos en la base de datos, pero basándome en la documentación técnica (`trouble_autenticacion` y `equipos_y_roles`), aquí tienes la **solución inmediata** para forzar la actualización de tu perfil de \"Dueño\" a \"Administrador\":\n\n### 1. Forzar la sincronización de roles (Solución más rápida)\nA veces, aunque seas el dueño, el navegador mantiene una \"sesión antigua\" que no reconoce tus permisos de administrador.\n*   **Acción:** Cierra sesión completamente, presiona `Ctrl + Shift + R` (o `Cmd + Shift + R` en Mac) para limpiar la caché de la página, e inicia sesión de nuevo. Esto obliga al sistema a leer tus permisos reales desde el servidor.\n\n### 2. Verifica tu Rol en el Perfil\nAunque seas el dueño de la cuenta (quien paga), el sistema requiere que tu usuario específico tenga asignado el **Rol: ADMIN**.\n*   **Cómo verificar:** Ve a **Configuración > Mi Perfil**.\n*   **Qué buscar:** Asegúrate de que en el campo \"Rol\" diga **ADMIN**. Si dice \"Manager\" o \"Agent\", no podrás crear el espacio de trabajo aunque seas el dueño legal.\n\n### 3. Validación del Plan (Límite de Espacios)\nSi tu plan es el **Básico**, solo permite **1 espacio de trabajo**. Si ya existe uno (aunque esté vacío o sea de prueba), el sistema te dará un error de permisos al intentar crear un segundo.\n*   **Acción:** Revisa en **Facturación** si tienes espacios disponibles. Si ya tienes uno, debes editar ese en lugar de crear uno nuevo.\n\n### 4. ¿Tienes un ticket abierto?\nSi ya contactaste a soporte técnico por correo, por favor **pásame el número de ticket (ej. TKT-12345)**. Puedo consultar su estado actual y ver si el equipo técnico ya identificó un bloqueo específico en tu base de datos.\n\n**Si nada de esto funciona y no tienes un ticket:**\nDime tu **ID de usuario o el nombre de tu organización** y abriré un reporte interno con prioridad **ALTA** para que un agente humano lo resuelva manualmente en los próximos minutos. ¡Estoy aquí para que lo termines hoy mismo!",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:09:00.217918"
+}

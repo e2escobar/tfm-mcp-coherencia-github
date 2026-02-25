@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0036",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con la API. Para poder darte la información más precisa, ¿podrías indicarme qué necesitas hacer específicamente?\n\nBasado en la documentación técnica, aquí tienes los detalles generales para comenzar:\n\n### 1. Autenticación\nLa API REST está disponible en `https://api.ejemplo.com/v1` y soporta tres métodos:\n*   **API Key:** Enviada en el header como `Authorization: Bearer <token>`.\n*   **OAuth 2.0:** Flujos de `authorization_code` y `client_credentials`.\n*   **JWT tokens:** Con expiración configurable.\n\n### 2. Endpoints Principales\n*   **Tickets:** Listar (`GET /tickets`), Crear (`POST /tickets`), Detalle (`GET /tickets/{id}`), Actualizar (`PATCH /tickets/{id}`) y Eliminar (`DELETE /tickets/{id}`).\n*   **Usuarios:** Listar (`GET /users`), Crear (`POST /users`), Perfil (`GET /users/{id}`) y Mi Perfil (`GET /users/me`).\n\n### 3. Límites (Rate Limiting)\nLos límites dependen de tu plan:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Enterprise:** Ilimitado.\n*   *Nota:* Hay un margen de ráfaga (burst allowance) de 20 req/minuto.\n\n### 4. Webhooks\nSi necesitas recibir eventos en tiempo real (como `ticket.created` o `comment.added`), puedes configurar webhooks enviando un `POST /webhooks` con la URL de destino (HTTPS) y los eventos deseados.\n\n**¿Deseas detalles sobre algún endpoint específico o ayuda con un error de conexión?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me deja conectar, me sale un error de que no estoy autorizado.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo un error de falta de autorización al intentar conectar con la API, te recomiendo seguir estos pasos de diagnóstico basados en nuestra documentación técnica:\n\n### 1. Verificar el Método de Autenticación\nAsegúrate de estar utilizando uno de los tres métodos soportados y que el formato sea el correcto:\n*   **API Key:** El header debe ser exactamente `Authorization: Bearer <tu_token>`.\n*   **OAuth 2.0:** Verifica que el flujo (`authorization_code` o `client_credentials`) sea el adecuado para tu aplicación.\n*   **JWT Tokens:** Comprueba si el token ha expirado (la expiración es configurable).\n\n### 2. Revisar Permisos y Roles\nEl sistema utiliza **RBAC (Role-Based Access Control)**. Es posible que tu usuario o el token no tengan los permisos suficientes:\n*   La mayoría de las operaciones de usuarios (`GET /users`, `POST /users`) requieren **permisos de administrador**.\n*   Verifica si tu rol (Admin, Manager, Agent, Viewer) tiene habilitado el permiso específico para la acción que intentas realizar (crear/editar/eliminar).\n\n### 3. Comprobar Configuración de Seguridad\n*   **IPs Permitidas:** Revisa la variable de entorno `ALLOWED_HOSTS` para asegurarte de que el dominio desde el que haces la petición está permitido.\n*   **CORS:** Si haces la petición desde un navegador, verifica la configuración de CORS para peticiones *cross-origin*.\n*   **Estado del Usuario:** Confirma en el panel de administración que el usuario no haya sido deshabilitado.\n\n### 4. Límites de Tasa (Rate Limiting)\nSi has excedido tu cuota, podrías recibir un error (aunque usualmente es el 429). Revisa los headers de respuesta:\n*   `X-RateLimit-Limit`\n*   `X-RateLimit-Remaining`\n\n**Sugerencia técnica:** Puedes intentar realizar una prueba rápida de conexión y ver los detalles del error con el siguiente comando en tu terminal:\n`curl -v https://api.ejemplo.com/v1/users/me -H \"Authorization: Bearer <tu_token>\"`\n\n¿Estás intentando acceder a un endpoint específico o eres el administrador del sistema para revisar los logs en `/var/log/producto/network.log`?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé eso y la clave está bien puesta en el header.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si has confirmado que el header `Authorization: Bearer <token>` es correcto y la clave es válida, el problema de \"no autorizado\" podría deberse a factores de configuración del servidor o restricciones de red.\n\nBasado en la **Documentación Técnica de Solución de Problemas**, te sugiero revisar estos puntos específicos:\n\n### 1. Verificación del Certificado SSL\nA veces, los errores de autenticación en la API son causados por fallos en la cadena de confianza de SSL.\n*   **Comando de diagnóstico:** Ejecuta `openssl s_client -connect api.ejemplo.com:443` para verificar que el certificado no haya expirado y que la cadena sea completa.\n*   **Acción:** Si usas Let's Encrypt, intenta renovar con `certbot renew`.\n\n### 2. Variables de Entorno y Seguridad\nSi eres el administrador del sistema, verifica que el servidor tenga las variables requeridas correctamente configuradas en el entorno de producción:\n*   **`ALLOWED_HOSTS`**: Asegúrate de que el dominio desde el cual realizas la petición esté incluido.\n*   **`SECRET_KEY`**: Si esta clave cambió recientemente, los tokens JWT generados anteriormente dejarán de ser válidos.\n*   **HTTPS**: Recuerda que en producción el uso de **HTTPS es obligatorio**. Las peticiones por HTTP simple serán rechazadas.\n\n### 3. Diagnóstico mediante Logs\nPara identificar la causa exacta (si es un problema de permisos de base de datos o un error de middleware), revisa los siguientes archivos de log en el servidor:\n*   **Errores de red:** `/var/log/producto/network.log`\n*   **Errores de aplicación:** `/var/log/producto/error.log`\n\n### 4. Prueba de Salud (Health Check)\nIntenta realizar una petición al endpoint de salud para descartar problemas de conectividad general:\n`curl -v https://api.ejemplo.com/health`\n\n**¿Qué endpoint estás intentando consultar exactamente?** Algunos, como la gestión de usuarios (`GET /users`), requieren estrictamente el rol de **Admin** según nuestro sistema RBAC. Si tu usuario tiene un rol de **Agent** o **Viewer**, recibirás un error de autorización aunque el token sea válido.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual. ¿Hay que activarla en algún lado especial? Porque la copié tal cual de la consola.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si has copiado la clave directamente de la consola y el header es correcto, es muy probable que el problema esté en un paso de activación o configuración de red que aún no se ha completado.\n\nBasado en la documentación, revisa estos 3 puntos específicos donde se \"activa\" o autoriza el acceso:\n\n### 1. ¿Has configurado las Variables de Entorno?\nPara que la API acepte conexiones externas en producción, es obligatorio que el administrador haya configurado correctamente las variables en el servidor. Si falta alguna de estas, la autenticación fallará sistemáticamente:\n*   **`ALLOWED_HOSTS`**: Debes incluir los dominios o IPs desde los que estás llamando a la API.\n*   **`SECRET_KEY`**: Debe ser una clave única y consistente. Si se generó el token con una clave y el servidor tiene otra, no será validado.\n\n### 2. Verificación de Firewall y Puertos\nAunque tengas la clave, si el tráfico está bloqueado a nivel de red, la autenticación no llegará a procesarse correctamente. Asegúrate de que los siguientes puertos estén abiertos:\n*   **Puerto 443** (HTTPS obligatorio para producción).\n*   **Puerto 8000** (si estás en un entorno de desarrollo o pruebas).\n*   **Comando de diagnóstico:** `curl -v https://api.ejemplo.com/health`\n\n### 3. Roles y Permisos (RBAC)\nNo basta con que la clave sea válida; el **rol asignado** a esa clave debe tener permiso para el endpoint que consultas. \n*   Si la clave pertenece a un usuario con rol **Viewer**, no podrá realizar acciones de escritura (`POST`, `PATCH`, `DELETE`).\n*   Si intentas acceder a `/users` o configuraciones globales, **necesitas obligatoriamente el rol Admin**.\n\n### 4. ¿Es una integración nueva?\nSi estás configurando un **Webhook** o una integración como **Slack** o **Jira**, recuerda que:\n*   Para Webhooks: Debes registrar la URL de destino mediante un `POST /webhooks` primero.\n*   Para integraciones empresariales: Debes generar los tokens específicos en el panel de **Integraciones** de la organización, no solo en tu perfil personal.\n\n**¿Qué comando o herramienta estás usando para probar (Postman, cURL, código)?** Si puedes ver los logs del servidor en `/var/log/producto/error.log`, allí aparecerá la razón exacta por la cual el sistema rechaza tu token.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me urge terminar esto hoy, ¿pueden revisar si mi cuenta tiene algún bloqueo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Como asistente virtual, no tengo acceso directo a tu base de datos en tiempo real ni a la consola de administración para desbloquear cuentas manualmente. Sin embargo, basándome en los protocolos de soporte técnico, aquí te indico cómo puedes verificar y solucionar un posible bloqueo de cuenta o token:\n\n### 1. Causas comunes de bloqueo en el sistema\n*   **Exceso de peticiones (Rate Limit):** Si has superado el límite de tu plan (ej. 100 req/hora en plan Gratis), el sistema bloqueará temporalmente las peticiones. Revisa si en los headers de respuesta recibes un error **HTTP 429**.\n*   **Usuario deshabilitado:** Un administrador de tu organización podría haber revocado tus permisos. Verifica en **Panel de Control > Usuarios** si tu estado aparece como \"Activo\".\n*   **Expiración de Token:** Si usas JWT, el token tiene una expiración configurable. Intenta generar uno nuevo desde tu perfil personal.\n\n### 2. Pasos para \"Desbloquear\" el acceso (Si eres Administrador)\nSi tienes acceso al servidor o rol de Admin, realiza lo siguiente para restablecer la conexión:\n1.  **Limpiar Caché:** Ejecuta el comando `cache-clear` para eliminar sesiones o tokens antiguos que puedan estar causando conflictos.\n2.  **Reiniciar Servicios:** Si el sistema está lento o bloqueado, reinicia el servidor (`producto runserver` o vía Docker con `docker-compose up -d`).\n3.  **Revisar Logs de Seguridad:** Consulta el archivo `/var/log/producto/sync.log` o `error.log` para ver si hay bloqueos por intentos fallidos de autenticación.\n\n### 3. Soporte Directo según tu Plan\nSi no logras solucionarlo y necesitas intervención inmediata, el horario y canal dependen de tu plan:\n*   **Plan Enterprise:** Tienes **línea directa 24/7** y Slack privado. El tiempo de respuesta es de **1 hora**.\n*   **Plan Pro:** Soporte vía chat de Lunes a Viernes (8:00-20:00 GMT).\n*   **Plan Básico:** Soporte vía email/tickets (24h de respuesta).\n\n**¿Qué plan tienes contratado?** Si estás en el plan **Enterprise**, te sugiero llamar a la línea dedicada o escribir por el canal de Slack privado para que un agente humano con acceso a la base de datos revise tu cuenta de inmediato. \n\nSi estás en desarrollo local, asegúrate de que la variable `DEBUG=True` esté activa para ver el detalle exacto del error de autenticación en la respuesta de la API.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Mira, el error exacto es 401 Unauthorized, pero la key es nueva.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error es un **401 Unauthorized** con una **key recién generada**, el problema no es de red (que daría un 404 o 500) ni de permisos de rol (que daría un 403 Forbidden). El error 401 significa específicamente que el sistema **no reconoce la identidad** que proporciona la llave.\n\nBasado en la documentación técnica, revisa estos 4 puntos críticos que causan el error 401 con llaves nuevas:\n\n### 1. Formato exacto del Header\nEl sistema es estricto con el formato. Asegúrate de que no haya espacios extra o caracteres invisibles al copiar la key:\n*   **Correcto:** `Authorization: Bearer <tu_token_aquí>`\n*   **Error común:** Olvidar la palabra `Bearer` o poner dos espacios entre `Bearer` y el token.\n\n### 2. Desajuste de la `SECRET_KEY` (Si eres Admin/Self-hosted)\nSi instalaste el sistema usando **Docker** o manualmente con **pip**, las llaves se validan contra la variable de entorno `SECRET_KEY`.\n*   Si generaste la key, pero luego reiniciaste el contenedor/servidor con una `SECRET_KEY` diferente en el archivo de configuración o variables de entorno, la key antigua (aunque sea \"nueva\") ya no será válida.\n*   **Solución:** Asegúrate de que la `SECRET_KEY` en tu configuración de producción sea persistente y no cambie en cada reinicio.\n\n### 3. Sincronización de Base de Datos\nSi la key se generó pero la base de datos tiene problemas de sincronización, el motor de autenticación no podrá encontrar el registro de esa nueva llave.\n*   **Diagnóstico:** Revisa el log en `/var/log/producto/sync.log`.\n*   **Acción:** Ejecuta el comando `cache-clear` desde la consola para forzar al sistema a leer la base de datos y no una versión cacheada de las llaves válidas.\n\n### 4. Entorno Equivocado (URL de la API)\nVerifica que la key que generaste corresponda al entorno al que estás apuntando:\n*   Las llaves generadas en un entorno de **Staging/Dev** no funcionarán en la API de producción (`https://api.ejemplo.com/v1`).\n*   Asegúrate de que `ALLOWED_HOSTS` incluya el dominio correcto en la configuración del servidor.\n\n**Prueba rápida de descarte:**\nIntenta consultar el endpoint de \"mi perfil\" para ver si la API reconoce quién eres con esa llave:\n`curl -i -X GET https://api.ejemplo.com/v1/users/me -H \"Authorization: Bearer <tu_key>\"`\n\nSi el comando anterior sigue devolviendo 401, te sugiero **generar una nueva API Key** desde el Panel de Control, asegurándote de que tu usuario tenga al menos el rol de **Agent** o **Admin**, ya que los usuarios **Viewer** a veces tienen restricciones de acceso a ciertos flujos de la API.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:51:44.099072"
+}

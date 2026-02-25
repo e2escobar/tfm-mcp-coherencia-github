@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0084",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Paginación de resultados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Tengo un problema con los resultados que me devuelve la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con los resultados de la API. Para poder ayudarte de manera más precisa, ¿podrías darme un poco más de detalle sobre lo que está sucediendo?\n\nBasado en nuestra documentación técnica, aquí hay algunos puntos clave que podrías revisar:\n\n1.  **Endpoints y Filtros:** Si estás consultando tickets o usuarios, asegúrate de estar usando los filtros correctos (como `status`, `priority` o `date_range`). Por ejemplo, para tickets el endpoint es `GET /tickets`.\n2.  **Paginación:** Si sientes que faltan resultados, verifica si estás usando los parámetros de paginación `?page=N&per_page=M`. Por defecto, los resultados suelen estar limitados por página.\n3.  **Límites de Tasa (Rate Limiting):** Si recibes un error **429**, es posible que hayas excedido el límite de peticiones según tu plan (desde 100 hasta 10,000 req/hora).\n4.  **Autenticación:** Asegúrate de que tu token no haya expirado y que el header `Authorization: Bearer <token>` sea correcto.\n\n**Para investigar más a fondo, ¿podrías decirme?:**\n*   ¿Qué endpoint estás consultando? (Ej: `/tickets`, `/users`)\n*   ¿Recibes algún código de error específico (401, 404, 500, etc.)?\n*   ¿Los resultados son incorrectos, están vacíos o el formato no es el esperado?\n\n*(Fuente: Documentación técnica de API y Guía de Troubleshooting)*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que solo me salen unos pocos registros y necesito ver todos.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Lo que estás experimentando es el comportamiento estándar de **paginación** de nuestra API. Por defecto, para optimizar el rendimiento, la API no devuelve todos los registros en una sola consulta, sino que los entrega en \"bloques\" o páginas.\n\nPara ver todos tus registros o aumentar la cantidad que recibes, debes utilizar los parámetros `page` y `per_page` en tu consulta.\n\n### Cómo obtener más registros:\n\n1.  **Aumentar el número de resultados por página:**\n    Utiliza el parámetro `per_page` para definir cuántos registros quieres ver en una sola respuesta.\n    *   *Ejemplo:* `GET /tickets?per_page=100` (esto te devolverá 100 registros en lugar del valor por defecto).\n\n2.  **Navegar por las páginas:**\n    Si tienes más registros de los que caben en una página, usa el parámetro `page` para moverte a la siguiente.\n    *   *Ejemplo:* `GET /tickets?page=2&per_page=100` (esto te mostrará los siguientes 100 registros).\n\n### Ejemplo práctico de consulta:\nSi estás buscando listar tus tickets y quieres ver una lista más extensa, tu URL debería verse así:\n`https://api.ejemplo.com/v1/tickets?page=1&per_page=50`\n\n**Notas importantes:**\n*   **Límites:** Aunque puedes aumentar el `per_page`, existe un límite máximo por petición para asegurar la estabilidad del servicio (generalmente hasta 100 o 250 registros según el endpoint).\n*   **Metadatos:** Revisa el cuerpo de la respuesta JSON. Normalmente incluimos un objeto de metadatos que te indica el `total_count`, `total_pages`, y si hay una `next_page` disponible.\n\n¿Hay algún endpoint específico (como `/tickets`, `/users` o `/customers`) con el que estés trabajando para darte un ejemplo exacto?\n\n*(Fuente: Documentación Técnica - API Endpoints)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy consultando el endpoint de productos, pero se corta en el 25.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. El hecho de que la consulta se detenga exactamente en **25 registros** confirma que estás viendo el límite por defecto de la paginación de nuestra API.\n\nAunque el endpoint específico de `/products` no aparece detallado individualmente en el resumen rápido, sigue el estándar global de nuestra API (al igual que `/tickets` y `/users`).\n\nPara obtener todos tus productos, debes ajustar tu consulta de la siguiente manera:\n\n### 1. Aumentar el número de productos por página\nPuedes usar el parámetro `per_page` para solicitar más de 25 registros en una sola llamada. El límite máximo recomendado suele ser **100**.\n*   **Ejemplo:** `GET /products?per_page=100`\n\n### 2. Navegar por el resto de los productos\nSi tienes más de 100 productos, deberás realizar varias peticiones cambiando el número de página con el parámetro `page`.\n*   **Página 1:** `GET /products?page=1&per_page=100`\n*   **Página 2:** `GET /products?page=2&per_page=100`\n\n### 3. Cómo saber cuántos productos hay en total\nEn la respuesta JSON de la API, busca un objeto llamado `meta` o `pagination`. Allí encontrarás información útil como:\n*   `total_count`: El número total de productos que tienes.\n*   `total_pages`: Cuántas páginas existen en total con el límite actual.\n*   `next_page`: El enlace o número de la siguiente página.\n\n**Sugerencia técnica:**\nSi estás automatizando esto, te recomiendo implementar un bucle que lea el valor de `total_pages` y realice las peticiones necesarias hasta completar el catálogo.\n\n¿Te gustaría que te ayude con un ejemplo de cómo estructurar esta petición en algún lenguaje de programación específico (como Python o JavaScript)?\n\n*(Fuente: Documentación Técnica - API Endpoints & Paginación)*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya intenté lo que dices pero no entiendo bien cómo pasarle el número de página.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, a veces la sintaxis de las URLs puede ser un poco confusa al principio. Los parámetros de página se pasan como **\"Query Parameters\"** al final de la URL, después de un signo de interrogación (`?`).\n\nAquí tienes una guía paso a paso de cómo hacerlo:\n\n### 1. La estructura de la URL\nPara pedir una página específica, añade `?page=` seguido del número de página al final del endpoint:\n\n*   **Página 1:** `https://api.tu-dominio.com/v1/products?page=1`\n*   **Página 2:** `https://api.tu-dominio.com/v1/products?page=2`\n\n### 2. Cómo combinar varios parámetros\nSi quieres cambiar el número de resultados (por ejemplo, a 50) **Y** ver la página 2, usa el símbolo `&` para separar los parámetros:\n\n*   **Ejemplo:** `https://api.tu-dominio.com/v1/products?page=2&per_page=50`\n\n---\n\n### Ejemplos de código (para que sea más fácil)\n\nSi estás usando algún lenguaje de programación, aquí tienes cómo se vería la petición:\n\n#### En Python (usando la librería `requests`):\n```python\nimport requests\n\nurl = \"https://api.tu-dominio.com/v1/products\"\n# Definimos los parámetros en un diccionario\nparams = {\n    'page': 2,\n    'per_page': 50\n}\nheaders = {'Authorization': 'Bearer TU_TOKEN'}\n\nresponse = requests.get(url, params=params, headers=headers)\ndata = response.json()\n\nprint(data) # Aquí verás los productos de la página 2\n```\n\n#### En JavaScript (usando `fetch`):\n```javascript\nconst url = 'https://api.tu-dominio.com/v1/products?page=2&per_page=50';\n\nfetch(url, {\n  headers: {\n    'Authorization': 'Bearer TU_TOKEN'\n  }\n})\n.then(response => response.json())\n.then(data => console.log(data));\n```\n\n### Un consejo útil:\nCuando recibas la respuesta de la API, busca una sección llamada `meta` o `pagination`. Te dirá exactamente cuántas páginas hay en total:\n```json\n\"meta\": {\n    \"current_page\": 2,\n    \"total_pages\": 10,\n    \"total_count\": 500\n}\n```\nSi `current_page` es igual a `total_pages`, ¡ya habrás llegado al final de tu lista de productos!\n\n¿Te funciona mejor intentándolo de esta manera? Si me dices qué herramienta o lenguaje usas (Postman, Python, JS, etc.), puedo darte el ejemplo exacto para tu caso.\n\n*(Fuente: Guía de Integración de API - Parámetros de Consulta)*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me da error de sintaxis en la URL.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo un \"error de sintaxis en la URL\" al intentar añadir los parámetros de paginación, es muy probable que se deba a un detalle en la forma en que se está enviando la petición, especialmente si usas la terminal o alguna herramienta específica.\n\nAquí te detallo las causas más comunes y cómo solucionarlas:\n\n### 1. El problema del símbolo `&` (Si usas Terminal/cURL)\nSi estás usando `curl` en una terminal (Linux, Mac o PowerShell), el símbolo `&` es un carácter especial. Si no pones la URL entre comillas, la terminal corta la URL en el `&` e intenta ejecutar el resto como un comando en segundo plano.\n\n*   **Error:** `curl https://api.ejemplo.com/v1/products?page=2&per_page=50` (Esto fallará)\n*   **Solución:** Pon **siempre** la URL entre comillas dobles:\n    `curl \"https://api.ejemplo.com/v1/products?page=2&per_page=50\"`\n\n### 2. Uso incorrecto de `?` y `&`\nAsegúrate de que solo haya **un** signo de interrogación en toda la URL.\n*   **Correcto:** `/products?page=2&per_page=50`\n*   **Incorrecto:** `/products?page=2?per_page=50` (No uses dos `?`)\n*   **Incorrecto:** `/products&page=2&per_page=50` (Falta el `?` inicial)\n\n### 3. Espacios en blanco\nAsegúrate de que no haya espacios vacíos dentro de la URL. Los espacios deben estar codificados como `%20`, pero en los parámetros de página no debería haber ninguno.\n*   **Incorrecto:** `.../products? page=2`\n\n---\n\n**Para poder darte la solución exacta, ¿podrías decirme?:**\n1.  **¿Qué herramienta estás usando?** (¿Es cURL, Postman, el navegador, o código en Python/JS?)\n2.  **¿Podrías copiar aquí la URL exacta que estás intentando usar?** (Puedes ocultar tu dominio o token por seguridad).\n\nSi me pasas la URL que te da error, podré corregirla por ti de inmediato.\n\n*(Fuente: Guía de Troubleshooting de API - Errores de Sintaxis)*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me puedes dar un ejemplo exacto de cómo poner el limit y el offset?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que el error de sintaxis se deba a que nuestra API **no utiliza los parámetros `limit` y `offset`**, sino que utiliza **`page`** y **`per_page`**. \n\nSi intentas usar `limit` o `offset`, la API podría no reconocerlos o el servidor podría rechazar la petición si la URL no está bien formada. Aquí tienes la equivalencia exacta para que puedas configurarlo:\n\n### Equivalencia de parámetros:\n*   **`limit`** (cuántos registros quieres): En nuestra API es **`per_page`**.\n*   **`offset`** (cuántos registros quieres saltar): En nuestra API se calcula con **`page`**.\n\n### Ejemplo exacto para el endpoint de productos:\n\nSi lo que quieres es ver los productos del **26 al 50** (lo que sería un `limit=25` y `offset=25` en otros sistemas), la URL correcta es:\n\n`https://api.ejemplo.com/v1/products?page=2&per_page=25`\n\n---\n\n### Cómo escribir la URL correctamente (Evita el error de sintaxis):\n\n1.  **Usa comillas (Crucial si usas terminal/cURL):**\n    Si no pones comillas, el símbolo `&` rompe la URL.\n    *   **MAL:** `curl https://api.ejemplo.com/v1/products?page=2&per_page=25`\n    *   **BIEN:** `curl \"https://api.ejemplo.com/v1/products?page=2&per_page=25\"`\n\n2.  **Revisa los símbolos:**\n    *   El **`?`** solo va una vez, justo después de `products`.\n    *   El **`&`** se usa para separar `page` de `per_page`.\n    *   **No dejes espacios** en ninguna parte de la URL.\n\n### Resumen de URLs para navegar:\n*   **Primeros 25 (1-25):** `.../products?page=1&per_page=25`\n*   **Siguientes 25 (26-50):** `.../products?page=2&per_page=25`\n*   **Siguientes 25 (51-75):** `.../products?page=3&per_page=25`\n\n**¿Qué herramienta estás usando para hacer la consulta?** (Postman, cURL, Python...). Si me lo dices, puedo darte el código exacto para copiar y pegar.\n\n*(Fuente: Documentación Técnica - API Endpoints & Paginación)*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:10:29.343557"
+}

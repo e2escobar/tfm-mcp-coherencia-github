@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0038",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar permisos de usuario",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, tengo un problema con los accesos de mi equipo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, entiendo perfectamente. Para poder ayudarte a resolver los problemas de acceso de tu equipo, ¿podrías darme más detalles sobre lo que está ocurriendo?\n\nDependiendo de la situación, aquí te comparto los puntos clave de gestión de accesos según nuestra documentación:\n\n1.  **Verificación de Roles:** Contamos con 4 roles predefinidos que limitan lo que cada usuario puede hacer:\n    *   **Admin:** Acceso total y gestión de usuarios.\n    *   **Manager:** Gestión de equipos y reportes, pero sin acceso a configuración global.\n    *   **Agent:** Operación básica de tickets asignados.\n    *   **Viewer:** Solo lectura.\n\n2.  **Problemas Comunes de Inicio de Sesión:**\n    *   **Credenciales:** Asegúrate de que el usuario esté usando el email correcto.\n    *   **Estado del Usuario:** Un administrador debe verificar en *Configuración > Usuarios* si la cuenta está activa o deshabilitada.\n    *   **2FA (Autenticación de dos factores):** Si está activo, el usuario debe ingresar el código de su app o SMS. Si perdieron el acceso, un Admin puede intervenir.\n    *   **Caché/Cookies:** A veces, limpiar las cookies del navegador o intentar en modo incógnito resuelve errores de sesión.\n\n3.  **Permisos Específicos:** Si el problema es que pueden entrar pero no ven ciertas funciones, recuerda que en el **Plan Pro+** se pueden configurar permisos granulares por módulo.\n\nSi me indicas si el error es al hacer login, o si es un problema de permisos dentro de la plataforma, podré darte los pasos exactos para solucionarlo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero que un empleado nuevo pueda editar los reportes pero no me deja invitarlo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte a resolver esto, debemos abordar dos puntos: por qué no puedes invitarlo y qué rol debe tener para editar reportes.\n\n### 1. ¿Por qué no puedes invitar al empleado?\nSi el sistema no te permite enviar la invitación, verifica lo siguiente según nuestra documentación técnica:\n\n*   **Permisos de tu cuenta:** Solo los usuarios con el rol de **ADMIN** tienen permisos para la \"Gestión de usuarios y permisos\". Si tu rol es *Manager*, no podrás invitar a nuevos integrantes.\n*   **Límites del Plan:** Revisa si has alcanzado el límite de usuarios de tu plan actual.\n*   **Estado del Email:** Asegúrate de que el email no esté ya registrado o que el link de verificación no haya expirado (los links de invitación expiran en **24 horas**).\n\n### 2. Configuración para que pueda editar reportes\nUna vez que logres invitarlo, el rol que le asignes es crucial. Según el **Sistema de Permisos y Roles**:\n\n*   **Rol recomendado: MANAGER.** Este rol tiene acceso específico a la **gestión de equipos y acceso a reportes y analíticas**.\n*   **Evita el rol AGENT o VIEWER:** El *Agent* solo tiene operación básica de tickets y el *Viewer* es de solo lectura; ninguno de los dos puede editar o gestionar reportes.\n*   **Plan Pro+:** Si tienes este plan, puedes incluso crear un **permiso personalizado** granular para el módulo de reportes si no quieres darle todas las facultades de un Manager.\n\n**Pasos para invitarlo (siendo Admin):**\n1. Ve a **Panel de Control > Configuración > Usuarios**.\n2. Haz clic en **Invitar Equipo**.\n3. Ingresa su correo y selecciona el rol (**Manager** para asegurar la edición de reportes).\n4. El empleado recibirá un email para completar su registro.\n\n¿Te aparece algún mensaje de error específico al intentar enviar la invitación?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No me aparece esa opción en el menú lateral, solo veo mi perfil.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si en tu menú lateral solo visualizas las opciones de tu perfil y no tienes acceso al Panel de Control o a la configuración de usuarios, esto se debe a que tu cuenta tiene asignado el rol de **Viewer (Observador)** o **Agent (Agente)**.\n\nDe acuerdo con nuestro **Sistema de Permisos y Roles**:\n\n*   **Viewer:** Es un rol de **solo lectura**. No puede modificar nada ni acceder a la configuración del sistema.\n*   **Agent:** Solo tiene acceso a la **operación básica** de tickets asignados y no tiene permisos para gestionar la configuración o invitar a otros usuarios.\n\n### ¿Cómo solucionar esto?\n\nPara poder invitar al nuevo empleado y otorgarle permisos de edición de reportes, necesitas que un usuario con el rol de **ADMIN** realice los siguientes pasos:\n\n1.  **Elevar tu rango:** El Administrador debe ir a `Panel de Control > Configuración > Usuarios`, buscar tu perfil y cambiar tu rol a **Admin** (acceso completo) o al menos a **Manager** (para que puedas gestionar equipos, aunque el Manager no puede modificar la configuración global).\n2.  **Invitar al nuevo empleado:** Una vez que tengas los permisos correctos, la opción de \"Configuración\" aparecerá en tu panel lateral y podrás seguir la ruta: `Panel de Control > Configuración > Usuarios > Invitar Equipo`.\n\n**Dato importante:** Si no sabes quién es el administrador de tu organización, suele ser la persona que registró la cuenta inicialmente en `https://app.ejemplo.com/signup`. Solo un Admin tiene el poder de modificar los roles de otros integrantes del equipo.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Editor.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, si te refieres a que buscas un rol específico de **\"Editor\"** en el sistema, es importante aclarar que, según nuestra documentación de **Sistema de Permisos y Roles**, ese nombre de rol no existe de forma predeterminada.\n\nPara que un usuario tenga permisos de edición (especialmente en reportes, como mencionaste antes), debes asignarle uno de los siguientes roles disponibles:\n\n*   **Role MANAGER:** Es el rol ideal para un \"editor\" de equipo. Permite la **gestión de equipos, acceso a reportes y analíticas**, y configuración de workflows. No puede tocar la configuración global del sistema, pero sí gestionar la operación.\n*   **Role ADMIN:** Tiene acceso completo a todo, incluyendo la edición de cualquier configuración, reportes y gestión de usuarios.\n*   **Roles Personalizados (Solo Plan Pro+):** Si tu organización cuenta con el **Plan Pro+**, un Administrador puede crear un rol nuevo, ponerle el nombre **\"Editor\"** y asignarle permisos granulares específicos (por ejemplo: solo editar reportes y tickets, pero no borrar usuarios).\n\n**Resumen de lo que debes hacer:**\n1.  Pide a un **Admin** de tu organización que entre a **Panel de Control > Configuración > Usuarios**.\n2.  Si tienen el **Plan Pro+**, pueden crear el rol personalizado \"Editor\".\n3.  Si no, deben asignarle el rol de **Manager** al nuevo empleado para que tenga las facultades de edición que necesitas.\n\n¿Sabes qué plan tiene contratado tu organización? Esto determinará si puedes crear ese rol con el nombre exacto de \"Editor\".",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, me dice que no tengo permisos de administrador.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema te sigue indicando que **no tienes permisos de administrador**, se debe a una de estas tres razones técnicas basadas en nuestra documentación de **Sistema de Permisos y Roles** y **Solución de Problemas**:\n\n### 1. Tu Rol Actual no es \"Admin\"\nAunque hayas intentado realizar cambios, es probable que tu usuario actual tenga asignado el rol de **Manager**, **Agent** o **Viewer**. \n*   **El rol Manager:** Puede gestionar equipos y reportes, pero **no tiene acceso a la configuración global** ni a la gestión de permisos de otros usuarios de alto nivel.\n*   **Solo el rol ADMIN** tiene el \"acceso completo a configuración\" y \"gestión de usuarios y permisos\".\n\n### 2. Sesión Desactualizada (Caché)\nEs posible que el Administrador ya haya cambiado tu rol, pero tu navegador aún conserve los permisos antiguos en la sesión activa.\n*   **Solución:** Cierra sesión completamente y vuelve a ingresar en `https://app.ejemplo.com/login`.\n*   **Alternativa:** Limpia las cookies y el caché del navegador, o intenta acceder desde una ventana de incógnito.\n\n### 3. Verificación de la Interfaz\nSi eres Admin, deberías ver la siguiente ruta en tu menú:\n*   **Panel de Control > Configuración > General / Usuarios**.\nSi el panel lateral sigue apareciendo **colapsado o solo con tu perfil**, el cambio de rol no se aplicó correctamente en la base de datos.\n\n**¿Qué debes hacer ahora?**\n1.  **Contacta al Administrador Principal:** Pídele que verifique en `Configuración > Usuarios` que tu nombre aparezca con el rol exacto de **\"Admin\"**.\n2.  **Revisa el Log de Sincronización:** Si el Admin realizó el cambio y no se refleja, puede haber un problema de sincronización (ver log en `/var/log/producto/sync.log`). En ese caso, el Admin debe ejecutar el comando `cache-clear` si tienen acceso al servidor.\n\nSi después de cerrar sesión y volver a entrar sigues sin ver el menú de \"Configuración\", es definitivo que **tu usuario no tiene el rol de Admin activo**.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Pero cómo? Si yo soy el dueño de la cuenta, esto es desesperante.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente siendo el dueño de la cuenta. Si tú creaste la organización, deberías tener el rol de **ADMIN** por defecto.\n\nSiendo el propietario y no pudiendo ver las opciones de configuración, lo más probable es que esté ocurriendo un error de **sesión o de caché de permisos**. Basado en la **Documentación de Solución de Problemas**, por favor sigue estos pasos técnicos para recuperar el control:\n\n### 1. Forzar la actualización de permisos (Paso Crítico)\nA veces el navegador mantiene una \"foto\" antigua de tus permisos.\n*   **Cierra sesión completamente** en `https://app.ejemplo.com/login`.\n*   **Limpia las cookies y el caché** de tu navegador (esto elimina cualquier sesión corrupta).\n*   Ingresa de nuevo. Al ser el dueño, el sistema debería recargar tu rol de **ADMIN** con acceso completo.\n\n### 2. Verificar el estado del sistema\nSi tras reingresar sigues sin ver el menú \"Panel de Control > Configuración\", puede haber un problema de sincronización de datos:\n*   **Error de Sincronización:** Según el log `/var/log/producto/sync.log`, a veces los cambios de rol no se reflejan por conflictos de concurrencia.\n*   **Solución técnica:** Si tienes acceso a la consola, ejecuta el comando `cache-clear` para forzar al sistema a leer los permisos reales de la base de datos.\n\n### 3. Revisar el Tier de tu Plan\nSi estás intentando configurar roles personalizados como \"Editor\" y no te deja:\n*   Recuerda que los **Permisos Personalizados** y la creación de roles nuevos solo están disponibles en el **Plan Pro+**. \n*   Si estás en el **Plan Básico**, solo puedes asignar los roles predefinidos (Admin, Manager, Agent, Viewer).\n\n### 4. ¿Tienes activado el 2FA?\nComo dueño y Admin, si tu cuenta es **Enterprise**, el **2FA es obligatorio**. Si hay un desajuste en la configuración de seguridad, el sistema podría restringir tus facultades administrativas hasta que la sesión sea validada correctamente en `Configuración > Seguridad > Autenticación de Dos Factores`.\n\n**Si nada de esto funciona:**\nComo eres el dueño, verifica si existe otro usuario con rol **ADMIN** en tu equipo que pueda entrar a `Configuración > Usuarios` y confirmar que tu rol no haya sido cambiado accidentalmente a *Viewer* o *Agent*.\n\n¿Qué opciones ves exactamente en tu menú lateral ahora mismo? (¿Ves \"Reportes\", \"Tickets\" o solo tu nombre?)",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:52:59.995415"
+}

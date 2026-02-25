@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0098",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con los correos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte mejor con los correos, ¿podrías decirme qué es lo que necesitas hacer exactamente?\n\nBasado en la documentación técnica, aquí tienes algunas áreas comunes relacionadas con el correo:\n\n1.  **Configuración de Notificaciones:** Puedes configurar cómo recibes las alertas (inmediatas, resumen diario o semanal) desde el panel de control.\n2.  **Problemas de Recepción/Envío:** Si no estás recibiendo correos, podría ser un problema de autenticación o de configuración de red (firewall/puertos).\n3.  **Integraciones:** ¿Estás intentando conectar el sistema con algún servicio externo como Outlook o Gmail?\n\nSi tienes un **número de ticket (TKT-XXX)** relacionado con este problema, por favor compártelo para que pueda revisar el estado actual.\n\n¿Cuál de estos es tu caso o qué error específico estás viendo?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me llegan las notificaciones de las ventas nuevas y me estoy perdiendo de todo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es no recibir las notificaciones de ventas en tiempo real. Basado en la documentación técnica y las guías de configuración, aquí tienes los pasos para solucionar este problema:\n\n### 1. Verifica la Configuración de Notificaciones\nEs posible que la frecuencia de envío esté configurada como \"resumen\" en lugar de \"inmediata\".\n1. Ve a tu **Perfil Personal** > **Configuración de Cuenta**.\n2. Dirígete a la sección de **Preferencias de Notificaciones**.\n3. En el canal de **Email**, asegúrate de que esté seleccionado **\"Inmediato\"** para los eventos de ventas. Si está en \"Resumen diario\" o \"Semanal\", no recibirás el correo al momento de la venta.\n\n### 2. Revisa los Tipos de Eventos Activos\nAsegúrate de que el evento específico de \"Nuevas Ventas\" esté marcado para enviar correos:\n*   En el mismo panel de notificaciones, busca la lista de **Tipos de Eventos**.\n*   Confirma que la casilla de **Ventas/Transacciones** esté activada para el canal de Email.\n\n### 3. Comprobaciones Técnicas Básicas\n*   **Carpeta de Spam/Promociones:** Revisa si los correos están llegando allí. Si es así, marca el remitente como \"Seguro\" o \"No es spam\".\n*   **Permisos de Usuario:** Según la guía de roles, si tu usuario no tiene permisos de **Admin, Manager o Agent**, es posible que el sistema no te envíe ciertas alertas de métricas o ventas.\n*   **Filtros de Correo:** Verifica que no tengas reglas en tu gestor de correos (Outlook/Gmail) que estén archivando automáticamente estos mensajes.\n\n### 4. ¿Persiste el problema?\nSi tus configuraciones son correctas y sigues sin recibirlos, podría tratarse de un problema de **sincronización de datos** o un **bloqueo de red/firewall** que impide la salida de los correos desde el servidor.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto sobre esto?** Si no, puedo ayudarte a recopilar la información necesaria para escalar este caso al equipo técnico. _(Fuente: Guía de Configuración de Cuenta y Troubleshooting de Autenticación)_",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Obvio que ya miré en spam, no soy tonto. Sigue sin aparecer nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la frustración, entiendo que ya descartaste lo más básico. Si no es spam, el problema suele estar en la **configuración granular de eventos** o en los **permisos de tu rol**.\n\nAquí tienes los pasos técnicos para profundizar en la solución:\n\n### 1. Verifica la activación del evento específico\nNo basta con tener el email activo; cada evento se configura por separado.\n*   Ve a **Panel de Control > Configuración > Notificaciones**.\n*   Busca la sección de **Ventas/Transacciones**.\n*   Asegúrate de que el interruptor de **\"Nuevas Ventas\"** esté en **ON** específicamente para el canal de **Email**. A veces está activo para \"Push\" pero no para \"Email\".\n\n### 2. Revisa tu Rol de Usuario\nSegún la documentación de *Sistema de Permisos y Roles (doc_id: config_general_permisos)*, las notificaciones de ventas suelen estar restringidas:\n*   Confirma que tu usuario tenga rol de **Admin** o **Manager**.\n*   Si tienes rol de **Agent** o **Viewer**, es posible que no tengas permisos para recibir alertas financieras o de ventas, incluso si intentas activarlas.\n\n### 3. Prueba de Envío del Sistema\nPara descartar un fallo en el servidor de correos (SMTP):\n*   Intenta generar una acción que dispare otro tipo de correo (por ejemplo, solicita un \"Cambio de Contraseña\" o una \"Exportación de Datos\").\n*   **Si te llega ese correo:** El problema es la configuración específica de las alertas de ventas.\n*   **Si NO te llega nada:** Es un problema de comunicación del servidor o un bloqueo a nivel de dominio corporativo.\n\n### 4. ¿Usas integraciones externas?\nSi tienes conectado **Slack o Teams**, revisa si las notificaciones están llegando por ahí. A veces, al activar una integración, el sistema prioriza el canal de chat y desactiva el email para evitar duplicidad.\n\n**¿Recibes algún otro tipo de correo del sistema actualmente?** Esto me ayudará a determinar si el problema es general o solo con las ventas. \n\nSi prefieres que lo revisemos internamente, por favor facilítame tu **ID de usuario** o el **nombre de la organización** para escalar el caso con el equipo de infraestructura. _(Fuente: Configuración de Notificaciones y Sistema de Permisos)_",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Dime paso a paso dónde se cambia eso en el panel porque no lo veo por ningún lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Para que no te pierdas ninguna venta más, aquí tienes la ruta exacta paso a paso para configurar esas notificaciones. Dependiendo de tu nivel de acceso, hay dos lugares donde debes revisar:\n\n### Opción A: Tus Notificaciones Personales (Lo más probable)\nSi otros en tu equipo sí las reciben pero tú no, el ajuste está en tu perfil:\n1.  Haz clic en tu **foto de perfil o iniciales** (esquina superior derecha).\n2.  Selecciona **Configuración de Cuenta** (o *Account Setup*).\n3.  En el menú lateral izquierdo, busca la pestaña **Preferencias de Notificaciones**.\n4.  Busca la sección de **Email**.\n5.  Asegúrate de que el evento **\"Ventas\"** o **\"Métricas de Transacción\"** esté marcado como **\"Inmediato\"**. Si dice \"Resumen diario\" o \"Desactivado\", cámbialo.\n6.  No olvides hacer clic en el botón **Guardar Cambios** al final de la página.\n\n### Opción B: Configuración General del Sistema (Si eres Administrador)\nSi nadie en el equipo las está recibiendo, el ajuste es global:\n1.  Ve al **Panel de Control** (icono de engranaje o *Dashboard*).\n2.  Navega a **Configuración > General**.\n3.  Busca la pestaña o sección llamada **Notificaciones del Sistema**.\n4.  Verifica que el interruptor de **\"Alertas de Nuevas Ventas\"** esté en **ON**.\n5.  Revisa que el **Email de Remitente** esté configurado correctamente para que el servidor pueda enviar los correos.\n\n### ¿Qué pasa si sigues sin ver la opción de \"Ventas\"?\nSi al llegar a esos menús no ves la opción de \"Ventas\", puede deberse a dos motivos según nuestros manuales técnicos:\n*   **Permisos de Rol:** Si tu rol es *Agent* o *Viewer*, es posible que no tengas permiso para ver alertas financieras. Necesitarías que un *Admin* te suba el rango a *Manager*.\n*   **Integración Desconectada:** Si usas una plataforma externa (como Shopify o Stripe), verifica en **Configuración > Integraciones** que la conexión esté activa y con el estado \"Sincronizado\".\n\n**¿Lograste ver la pestaña de \"Preferencias de Notificaciones\" con estos pasos?** Si no aparece, dime qué pestañas ves en tu menú lateral para orientarte mejor. _(Fuentes: Configuración General Básica y Guía de Onboarding de Cuenta)_",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy ahí.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, ahora que estás en la pantalla de **Preferencias de Notificaciones**, sigue estos pasos exactos para localizar y activar las alertas de ventas:\n\n### 1. Localiza la sección de \"Eventos de Negocio\" o \"Métricas\"\nEn esa pantalla verás una lista de categorías. Busca una que diga **\"Métricas\"**, **\"Transacciones\"** o **\"Ventas\"**. \n*   **Si la ves:** Asegúrate de que el interruptor en la columna de **Email** esté en verde (ON).\n*   **Si no la ves:** Es muy probable que tu **Rol de Usuario** actual no tenga permisos para ver datos financieros. Según el manual de *Sistema de Permisos (doc_id: config_general_permisos)*, solo los roles de **Admin** y **Manager** pueden activar estas alertas.\n\n### 2. Cambia la Frecuencia a \"Inmediato\"\nAl lado del interruptor de Email, suele haber un menú desplegable:\n*   Asegúrate de que esté seleccionado **\"Inmediato\"**. \n*   Si dice \"Resumen diario\" o \"Semanal\", el sistema agrupa todas las ventas y te envía un solo correo al final del día o la semana, por eso sientes que \"no te llegan\" al momento.\n\n### 3. Revisa la pestaña de \"Integraciones\" (Si usas Stripe, Shopify, etc.)\nSi tus ventas vienen de una plataforma externa:\n1.  Sal de tu perfil y ve a **Panel de Control > Configuración > Integraciones**.\n2.  Haz clic en la integración que uses (ej. Stripe).\n3.  Verifica que la opción **\"Enviar notificaciones de eventos externos\"** esté marcada. A veces el sistema silencia las ventas externas por defecto para no saturar la bandeja de entrada.\n\n### 4. El botón de \"Guardar\"\nParece obvio, pero en este panel los cambios **no siempre se guardan solos**. Baja hasta el final de la página y asegúrate de hacer clic en **\"Guardar Cambios\"** o **\"Actualizar Preferencias\"**.\n\n**¿Ves la opción de \"Ventas\" o \"Métricas\" en la lista?** Si no te aparece ninguna de las dos, confírmame qué rol tienes (puedes verlo en la parte superior de tu perfil) para decirte si necesitas que un administrador te habilite el permiso. _(Fuente: Configuración de Notificaciones y Sistema de Permisos)_",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya marqué la casilla de alertas diarias. ¿Con eso ya queda o tengo que guardar en algún botón?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Cuidado! Si marcaste **\"Alertas diarias\"**, el sistema solo te enviará **un único correo al final del día** con el resumen de todas las ventas. Como me dijiste que te estás \"perdiendo de todo\", esa opción no te servirá para enterarte al momento.\n\nPara recibir el aviso en cuanto ocurra la venta, debes hacer lo siguiente:\n\n1.  **Cambia la frecuencia a \"Inmediato\":** En la misma fila donde marcaste \"Diarias\", selecciona la opción que dice **\"Inmediato\"** (o *Immediate*). Esto disparará el correo en el mismo segundo en que se procese la venta.\n2.  **Busca el botón de Guardar:** Sí, es **obligatorio** guardar. Baja hasta el puro final de esa página y busca un botón que diga **\"Guardar Cambios\"** o **\"Actualizar Preferencias\"**. Si sales de la página sin darle clic, los cambios se perderán y seguirás sin recibir nada.\n3.  **Verifica el evento correcto:** Asegúrate de que la casilla que marcaste sea la de **\"Nuevas Ventas\"** o **\"Transacciones exitosas\"**. Si marcaste \"Alertas de sistema\" o \"Resumen de métricas\", no te llegarán los avisos de ventas individuales.\n\n**Resumen rápido:**\n*   **Frecuencia:** Inmediato (NO diario).\n*   **Evento:** Ventas / Transacciones.\n*   **Acción final:** Clic en el botón **Guardar** al final de la página.\n\n¿Lograste ver el botón de guardar al final? Si no te aparece, dime, porque podría ser un error de carga de la página. _(Fuente: Configuración de Notificaciones y Guía de Onboarding de Cuenta)_",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:38:28.754775"
+}

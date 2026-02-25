@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0093",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas tardes, tengo un problema urgente con mi sitio web.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Buenas tardes. Lamento que estés experimentando inconvenientes. Para poder asistirte de la mejor manera, ¿podrías darme más detalles sobre lo que está sucediendo?\n\nSi el problema está relacionado con alguna de las situaciones comunes documentadas, aquí tienes los primeros pasos para diagnosticarlo:\n\n*   **Si el sistema está lento:** Puedes intentar limpiar la caché desde **Configuración > Sistema > Limpiar Caché** o verificar si el uso de memoria ha excedido los límites (se recomiendan 8GB para performance óptimo).\n*   **Si recibes un Error 500 (Internal Server Error):** Es fundamental revisar los logs en `/var/log/producto/error.log` para identificar la causa raíz.\n*   **Si es un problema de conexión:** Verifica que los puertos 80, 443 y 8000 estén abiertos en tu firewall y que el certificado SSL no haya expirado.\n\nSi ya tienes un **número de ticket** abierto o si el error muestra algún mensaje específico, por favor compártelo conmigo para consultar la documentación técnica o el estado del reporte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de privacidad en el navegador y mis clientes no pueden entrar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, ese tipo de errores suelen estar relacionados con problemas en el **certificado SSL** de tu sitio. Esto impide que los navegadores establezcan una conexión segura, bloqueando el acceso a tus clientes.\n\nDe acuerdo con nuestra documentación técnica, aquí tienes los pasos y comprobaciones que debes realizar para solucionar problemas de **SSL/Certificados**:\n\n1.  **Verificar la fecha de expiración:** Asegúrate de que el certificado no haya caducado.\n2.  **Comprobar la cadena de certificados:** Valida que la cadena completa esté instalada correctamente en tu servidor.\n3.  **Validar el dominio:** Confirma que el nombre de dominio al que intentan acceder tus clientes coincide exactamente con el nombre en el certificado.\n4.  **Renovación (si aplica):** Si utilizas Let's Encrypt, puedes intentar renovarlo manualmente ejecutando el comando: `certbot renew`.\n5.  **Configuración del Servidor Web:** Verifica que tu proxy inverso (Nginx o Apache) esté apuntando a los archivos de certificado correctos.\n\n**Herramientas de diagnóstico rápido:**\n*   Puedes ejecutar este comando desde tu terminal para obtener detalles del error:\n    `openssl s_client -connect tudominio.com:443`\n*   Revisa el log de red en `/var/log/producto/network.log` para ver si hay bloqueos específicos.\n\n¿Has realizado algún cambio reciente en la configuración de tu dominio o servidor que pudiera haber afectado el certificado?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice que el certificado de seguridad ha caducado, pero se supone que se renovaba solo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que la renovación automática haya fallado debido a un problema de configuración o de red. De acuerdo con nuestra documentación técnica, aquí tienes los pasos para solucionar este inconveniente de forma manual y asegurar que no vuelva a ocurrir:\n\n1.  **Renovación Manual Inmediata:**\n    Si utilizas **Let's Encrypt**, puedes forzar la renovación ejecutando el siguiente comando en tu servidor:\n    `certbot renew`\n\n2.  **Verificación del Servidor Web:**\n    Tras renovar, asegúrate de que tu servidor (Nginx o Apache) haya cargado el nuevo certificado. En ocasiones, es necesario reiniciar el servicio para que tome los cambios.\n\n3.  **Causas comunes de fallos en la renovación automática:**\n    *   **Firewall:** Verifica que los puertos **80** y **443** estén abiertos. El proceso de validación de renovación necesita acceso a estos puertos.\n    *   **Configuración de DNS:** Si has cambiado de proveedor de DNS recientemente, es posible que el sistema de renovación no pueda validar la propiedad del dominio.\n    *   **Espacio en disco:** Revisa que el servidor tenga espacio disponible (`df -h`), ya que la falta de espacio puede impedir la escritura de nuevos archivos de certificado.\n\n4.  **Diagnóstico Avanzado:**\n    Puedes usar este comando para ver los detalles técnicos de la conexión y confirmar la fecha exacta que detecta el sistema:\n    `openssl s_client -connect tu-dominio.com:443`\n\nSi después de ejecutar `certbot renew` el error persiste, te recomiendo revisar el log de red en `/var/log/producto/network.log` para identificar si hay un bloqueo específico durante el proceso de validación.\n\n¿Deseas que verifiquemos si hay algún ticket de soporte abierto relacionado con tu infraestructura para escalar este caso?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el panel de control y no veo dónde forzar la renovación.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. De acuerdo con nuestra documentación técnica, la gestión de certificados SSL y su renovación (como el comando `certbot renew`) se realiza directamente a nivel de **servidor (línea de comandos)** y no desde la interfaz gráfica del Panel de Control.\n\nEn el **Panel de Control**, las opciones disponibles están limitadas a la configuración general, usuarios y reportes. Para solucionar el problema de caducidad del certificado, debes seguir estos pasos técnicos:\n\n1.  **Acceso al Servidor:** Debes conectarte a tu servidor mediante SSH.\n2.  **Ejecutar la Renovación:** Una vez dentro, ejecuta el comando:\n    `certbot renew`\n3.  **Reiniciar el Proxy Inverso:** Para que el cambio surta efecto en el navegador de tus clientes, reinicia tu servidor web (Nginx o Apache).\n4.  **Verificación de Red:** Si el comando anterior falla, asegúrate de que el **Firewall** tenga abiertos los puertos **80** y **443**, ya que son necesarios para validar la renovación. Puedes diagnosticar la conexión con:\n    `curl -v https://tu-dominio.com/health`\n\n**Si no tienes acceso a la línea de comandos del servidor:**\nTe sugiero contactar con tu administrador de sistemas (quien tenga el rol de **Admin** en el sistema) para que realice esta operación técnica.\n\nSi prefieres que un agente revise tu configuración específica, puedo verificar si hay algún ticket abierto para tu organización. Por ejemplo, actualmente tenemos el **TKT-001** (Error de conexión) y el **TKT-042** (Configuración de SSO) en curso para otros casos de alta prioridad. ¿Deseas que iniciemos un nuevo reporte técnico para este problema de SSL?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el dominio principal, el que termina en .com. ¿Pueden revisarlo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Como asistente virtual, no tengo acceso directo a tus servidores o dominios para realizar cambios en tiempo real, ya que toda mi información proviene de la documentación estática proporcionada.\n\nSin embargo, basándome en los registros de nuestro **Sistema de Tickets**, puedo confirmar que actualmente no hay un ticket específico abierto para un error de SSL en el dominio principal. Los tickets activos de alta prioridad son:\n\n*   **TKT-001:** Error de conexión a base de datos (Asignado a Ana García).\n*   **TKT-042:** Configuración de SSO con Azure AD (Asignado a Carlos López).\n*   **TKT-015:** Migración de datos legacy (Asignado a Ana García).\n\n**Para que nuestro equipo técnico pueda revisar tu dominio .com de inmediato, te recomiendo seguir estos pasos:**\n\n1.  **Crear un Ticket de Soporte:** Accede a su panel y genera un nuevo ticket con prioridad **High** (Alta), ya que afecta a la producción y el acceso de los clientes.\n2.  **Proporcionar Detalles Críticos:** Incluye en la descripción el mensaje exacto de error de privacidad y confirma si has intentado ejecutar el comando `certbot renew` en el servidor.\n3.  **Verificar Logs:** Si tienes acceso, adjunta el contenido de `/var/log/producto/network.log` para que el agente asignado identifique por qué falló la renovación automática.\n\nSi tu plan es **Enterprise**, recuerda que tienes soporte **24/7** y una línea telefónica dedicada para emergencias críticas como esta. Para los planes **Pro**, el horario de atención es de Lunes a Viernes de 8:00 a 20:00 GMT.\n\n¿Te gustaría que te ayude con los pasos para redactar la información técnica necesaria para este nuevo ticket?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, el error persiste en Chrome y Safari.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has ejecutado la renovación del certificado (por ejemplo, con `certbot renew`) y el error de privacidad persiste en Chrome y Safari, es muy probable que el problema se deba a uno de estos tres factores técnicos detallados en nuestra documentación:\n\n1.  **Reinicio del Servidor Web (Paso Crítico):**\n    Aunque el certificado se haya renovado en el disco del servidor, los servicios de red (Nginx o Apache) no cargarán el nuevo archivo hasta que se reinicien. Debes ejecutar el comando de reinicio correspondiente en tu servidor para que los navegadores reconozcan el cambio.\n\n2.  **Caché del Navegador y DNS:**\n    Los navegadores como Chrome y Safari a menudo guardan en caché la información del certificado antiguo. \n    *   Prueba acceder desde una **ventana de incógnito**.\n    *   Limpia la caché del sistema desde **Configuración > Sistema > Limpiar Caché** (si tienes acceso al panel).\n\n3.  **Cadena de Certificados Incompleta:**\n    Si el error en el navegador menciona \"Autoridad de certificación no confiable\", es posible que falte el certificado intermedio. Verifica la configuración de tu proxy inverso (Nginx/Apache) para asegurar que apunte al archivo que contiene la cadena completa (fullchain).\n\n**Diagnóstico final recomendado:**\nEjecuta este comando desde tu terminal para ver qué fecha de expiración está enviando realmente el servidor hacia afuera:\n`openssl s_client -connect tu-dominio.com:443 | openssl x509 -noout -dates`\n\nSi la fecha que aparece sigue siendo la antigua, el problema es definitivamente que el servidor web no ha recargado los archivos.\n\nDado que esto es una interrupción de servicio en producción, si tu plan es **Enterprise**, puedes solicitar asistencia inmediata por teléfono o Slack privado (disponible 24/7). Si eres plan **Pro**, nuestro equipo técnico revisará el ticket que acabas de abrir en un tiempo de respuesta de aproximadamente 4 horas.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto más va a tardar esto? Estoy perdiendo ventas por este aviso de sitio no seguro.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; un aviso de \"Sitio no seguro\" impacta directamente en la confianza de tus clientes y en tus ventas.\n\nEl tiempo de resolución depende del **Plan de Soporte** que tengas contratado, según nuestra política oficial:\n\n*   **Plan Enterprise:** Tiempo de primera respuesta de **1 hora**. Tienes acceso a una **línea telefónica dedicada 24/7** y un canal de Slack privado para emergencias críticas como esta. Si estás en este plan, te recomiendo llamar ahora mismo para una intervención inmediata.\n*   **Plan Pro:** Tiempo de primera respuesta de **4 horas** (Lunes-Viernes 8:00-20:00 GMT).\n*   **Plan Básico:** Tiempo de primera respuesta de **24 horas**.\n\n**Para acelerar el proceso mientras un agente toma tu ticket:**\nAsegúrate de que el ticket que abriste incluya esta información técnica clave, que es lo primero que pedirá el equipo de soporte:\n1.  Confirmación de si se reinició el servidor web (**Nginx/Apache**) tras la renovación.\n2.  El resultado del comando `openssl s_client -connect tu-dominio.com:443`.\n3.  Si el error persiste incluso en **modo incógnito** (para descartar caché local del navegador).\n\nSi el problema es que el servidor simplemente no ha recargado el nuevo certificado, un administrador con acceso SSH puede resolverlo en **menos de 5 minutos** reiniciando el servicio de red.\n\n¿Deseas que verifique si alguno de los agentes disponibles (como Ana García o Carlos López, que están trabajando en tickets de alta prioridad) ha sido asignado ya a tu caso?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:40:47.156106"
+}

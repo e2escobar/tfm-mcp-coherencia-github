@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0087",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Conectar primera integración",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Sí, aquí estoy. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Puedo asistirte con información sobre:\n\n*   **Configuración y Onboarding:** Pasos iniciales para configurar tu cuenta, roles y permisos.\n*   **Instalación:** Requisitos del sistema y despliegue (incluyendo Docker).\n*   **API y Desarrollo:** Endpoints, autenticación y webhooks.\n*   **Solución de problemas:** Errores de conexión, performance, SSL o errores 500.\n*   **Gestión de Tickets:** Información sobre estados y detalles de tickets específicos.\n\nDime qué necesitas y con gusto te proporcionaré la información detallada.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero conectar mi primera integración y no me sale la opción.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte a conectar tu primera integración, es importante verificar primero tu nivel de acceso y los pasos que estás siguiendo. Según nuestra documentación, la gestión de integraciones requiere permisos específicos.\n\nAquí te detallo los puntos clave para solucionar esto:\n\n### 1. Verifica tu Rol de Usuario\nSolo los usuarios con el rol de **ADMIN (Administrador)** tienen acceso completo a la configuración de integraciones y webhooks. \n*   Si tienes un rol de **Manager**, **Agent** o **Viewer**, no verás las opciones para añadir nuevas integraciones.\n*   Puedes verificar tu rol en **Configuración > Usuarios**.\n\n### 2. Ubicación de las Opciones\nAsegúrate de estar navegando a la ruta correcta según el tipo de integración:\n*   **Integraciones Generales (Slack, Jira, GitHub):** Debes ir al **Panel > Integraciones**.\n*   **Webhooks:** Se configuran en **Panel > Integraciones > Webhooks > Nuevo**.\n*   **Email:** Se configura en el paso 4 del onboarding (Conectar email para soporte automático).\n\n### 3. Pasos para una Integración Común (Ejemplo: Slack)\nSi eres administrador y estás en la sección correcta, los pasos generales son:\n1.  Ve a **Panel > Integraciones > Slack**.\n2.  Haz clic en configurar (necesitarás el OAuth token de tu Slack App).\n3.  Selecciona los canales para las notificaciones.\n\n**¿Qué integración específica estás intentando conectar (Slack, Jira, GitHub, Salesforce)?** Si me indicas cuál es, puedo darte los pasos exactos del manual.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es para Shopify.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento informarte que, según la documentación técnica y la base de conocimiento disponible en mi sistema, **Shopify no se encuentra entre las integraciones soportadas actualmente**.\n\nLas integraciones que el sistema permite configurar son:\n\n*   **Slack:** Notificaciones y comandos de tickets.\n*   **Jira:** Sincronización bidireccional de issues y tickets.\n*   **GitHub:** Conexión de repositorios y commits a tickets.\n*   **Salesforce:** Sincronización de leads y oportunidades (mencionada en el ticket TKT-002 como una solicitud en progreso para clientes Enterprise).\n*   **Azure AD:** Para Single Sign-On (SSO).\n*   **Google Calendar / Outlook:** Integraciones personales.\n*   **Google Drive / Dropbox / OneDrive:** Almacenamiento personal.\n\nSi necesitas conectar datos de una plataforma externa que no está en esta lista, te sugiero utilizar nuestro **Sistema de Webhooks** para eventos en tiempo real o la **API REST** (v1), que permite crear y actualizar tickets de forma programática.\n\n¿Te gustaría que te proporcione los detalles técnicos para configurar un Webhook o los endpoints de la API para intentar una conexión personalizada?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en el panel pero no veo el botón de 'Conectar' por ningún lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas el botón de **'Conectar'** o la opción de **'Nuevo'** dentro del panel de Integraciones, lo más probable es que se deba a una de estas tres razones según nuestra documentación técnica:\n\n### 1. Verificación de Rol (Causa más común)\nPara realizar integraciones, **debes tener el rol de ADMIN**. \n*   Si tu rol es **Manager**, **Agent** o **Viewer**, el sistema oculta los botones de acción para proteger la configuración global.\n*   **Solución:** Contacta al administrador de tu organización para que eleve tus permisos en **Panel de Control > Configuración > Usuarios**.\n\n### 2. Configuración de Plan\nAlgunas integraciones y opciones avanzadas tienen restricciones por nivel de suscripción:\n*   **Webhooks y API avanzada:** Requieren configuración específica que puede estar limitada en el **Plan Básico**.\n*   **Integraciones Enterprise (como Salesforce o SSO):** Solo están disponibles para ese tier específico.\n*   **Exportaciones programadas y automatizaciones:** También dependen del plan (Básico, Pro o Enterprise).\n\n### 3. Ruta de Navegación Correcta\nAsegúrate de seguir esta ruta exacta para encontrar los botones de acción:\n*   **Para Webhooks:** Panel > Integraciones > Webhooks > **Botón \"Nuevo\"**.\n*   **Para Slack:** Panel > Integraciones > Slack > **Botón \"Configurar\"**.\n*   **Para Jira:** Integraciones > Jira > **Botón \"Configurar\"**.\n\n**¿Qué rol tienes asignado actualmente en el sistema?** Si no estás seguro, puedes verificarlo en tu perfil personal o pedirle a un administrador que revise tu configuración de **RBAC (Role-Based Access Control)**.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de permisos ahora, qué raro.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Este error de permisos confirma que tu usuario actual no tiene el nivel de acceso necesario para realizar cambios en las integraciones.\n\nSegún el **Sistema de Permisos y Roles (RBAC)** detallado en nuestra documentación técnica, esto es lo que está sucediendo:\n\n1.  **Restricción de Rol:** Probablemente tienes un rol de **Agent**, **Manager** o **Viewer**. Solo el rol de **Admin (Administrador)** tiene el permiso de \"Acceso completo a configuración\" y \"Gestión de integraciones y webhooks\".\n2.  **Acción Bloqueada:** El sistema detecta que intentas acceder a una función de escritura (como el botón \"Nuevo\" o \"Conectar\") y bloquea la petición por seguridad.\n\n### ¿Cómo solucionarlo?\n\nDebes solicitar a un administrador de tu organización que realice uno de los siguientes ajustes:\n\n*   **Cambio de Rol:** Que navegue a **Panel de Control > Configuración > Usuarios** y actualice tu rol a **Admin**.\n*   **Permisos Personalizados (Si están en Plan Pro+):** Si no quieren darte acceso total, pueden crear un rol customizado que solo tenga activado el permiso de **\"Acceso a configuración de sistema\"** o **\"Gestión de integraciones\"**.\n\n**Un dato importante:** Si estás intentando configurar la integración con **Salesforce** o **Azure AD (SSO)**, recuerda que estas son funciones de nivel **Enterprise** y requieren permisos de administración global adicionales.\n\n¿Sabes quién es el administrador principal de tu cuenta para que pueda ayudarte con el cambio de rol?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja avanzar.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error de permisos persiste después de intentar acceder, es probable que estemos ante una de estas tres situaciones técnicas documentadas:\n\n### 1. Sesión Desactualizada (Caché de Permisos)\nIncluso si un administrador ya cambió tu rol, el sistema puede mantener tus permisos anteriores en la sesión activa.\n*   **Solución:** Cierra sesión completamente y vuelve a ingresar. Según la sección de **Errores de Autenticación**, es necesario \"Limpiar cookies/caché del navegador\" para que los nuevos permisos se carguen correctamente.\n\n### 2. Restricciones del Plan (Tier de Suscripción)\nSi estás intentando acceder a integraciones como **Salesforce** (Ticket TKT-002) o **SSO con Azure AD** (Ticket TKT-042), el sistema bloqueará la acción si tu organización no está en el **Plan Enterprise**. \n*   Estas funciones están restringidas específicamente a ese nivel de suscripción, independientemente de si eres Admin.\n\n### 3. Configuración Granular (Plan Pro+)\nSi tu organización utiliza el **Plan Pro o superior**, es posible que tengas el rol de Admin pero con **Permisos Personalizados** limitados. \n*   Un administrador principal debe verificar en **Configuración > Usuarios** si tu perfil tiene activado específicamente el permiso para **\"Configuración de sistema\"** y **\"Gestión de usuarios\"**.\n\n**¿Qué mensaje de error exacto te aparece en pantalla?** \nSi es un **Error HTTP 403 (Forbidden)**, confirma definitivamente una falta de permisos a nivel de servidor. Si es un **Error 500**, el problema podría ser la base de datos y deberíamos revisar los logs en `/var/log/producto/error.log`.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, pásame el enlace directo porque esto es un lío.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración. Para acceder directamente a las secciones de configuración (asumiendo que los permisos de tu cuenta son los correctos), utiliza estos enlaces directos:\n\n*   **Configuración General (Idioma, Zona Horaria):**\n    [https://app.ejemplo.com/admin/settings/general](https://app.ejemplo.com/admin/settings/general)\n\n*   **Gestión de Usuarios y Roles (Para revisar tus permisos):**\n    [https://app.ejemplo.com/admin/settings/users](https://app.ejemplo.com/admin/settings/users)\n\n*   **Panel de Integraciones (Slack, Jira, GitHub):**\n    [https://app.ejemplo.com/admin/integrations](https://app.ejemplo.com/admin/integrations)\n\n*   **Configuración de Webhooks:**\n    [https://app.ejemplo.com/admin/integrations/webhooks](https://app.ejemplo.com/admin/integrations/webhooks)\n\n*   **Seguridad y 2FA:**\n    [https://app.ejemplo.com/admin/settings/security](https://app.ejemplo.com/admin/settings/security)\n\n**IMPORTANTE:** Si al hacer clic en estos enlaces recibes un **Error 403 (Forbidden)** o te redirige a la página principal, confirma definitivamente que tu usuario **no tiene el rol de ADMIN**. En ese caso, un Administrador deberá seguir esta ruta para habilitarte:\n1.  Navegar a **Configuración > Usuarios**.\n2.  Seleccionar tu perfil.\n3.  Cambiar el Rol a **Admin**.\n\nSi el problema persiste después de que te asignen el rol, recuerda **cerrar sesión y volver a entrar** para refrescar los permisos en el sistema.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:36:45.912083"
+}

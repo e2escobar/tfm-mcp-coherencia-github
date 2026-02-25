@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0024",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Filtrado de datos en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, tengo un problema con los filtros de la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, con gusto te ayudo a revisar el funcionamiento de los filtros en nuestra API REST.\n\nPara obtener una lista de tickets filtrada, debes realizar una petición `GET` al endpoint `/tickets`. Según la documentación técnica, los filtros disponibles que puedes añadir como parámetros de consulta (query params) son:\n\n*   **status**: Para filtrar por el estado del ticket (ej. `open`, `in_progress`, `resolved`).\n*   **priority**: Para filtrar por nivel de importancia (ej. `high`, `medium`, `low`).\n*   **assignee**: Para filtrar por el encargado asignado (ej. Ana García).\n*   **date_range**: Para filtrar por un rango de fechas específico.\n\n**Ejemplo de uso con filtros y paginación:**\n`GET /tickets?status=open&priority=high&page=1&per_page=10`\n\nAdemás, recuerda que puedes ordenar los resultados utilizando:\n*   `sort_by`: (ej. `created_at`)\n*   `order`: (`asc` o `desc`)\n\n¿Podrías indicarme qué error específico estás recibiendo o qué filtro no te está funcionando como esperas? De esta forma podré darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que intento filtrar por fecha y me devuelve todo el JSON completo, no hace caso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente el inconveniente. Si al intentar filtrar por fecha la API te devuelve el JSON completo sin aplicar el filtro, es probable que se deba a un error en el nombre del parámetro o en la estructura de la consulta.\n\nBasado en la **Documentación Técnica de API Endpoints**, aquí tienes los puntos clave para corregir el filtrado:\n\n1.  **Nombre del parámetro:** Asegúrate de estar utilizando exactamente el parámetro **`date_range`**. Si usas otros términos como `date` o `created_at` en el filtro, la API los ignorará y te devolverá la lista completa por defecto.\n2.  **Formato de la Query:** La estructura correcta para listar tickets con filtros es:\n    `GET /tickets?date_range=VALOR`\n3.  **Paginación y Orden:** Si el JSON es muy grande, recuerda que puedes combinar el filtro de fecha con la paginación para manejar mejor los datos:\n    *   `?date_range=...&page=1&per_page=10`\n    *   `?date_range=...&sort_by=created_at&order=desc`\n\n**Nota importante sobre los Logs:**\nSi el problema persiste, te recomiendo verificar los logs de red en `/var/log/producto/network.log` o realizar una prueba de diagnóstico con el siguiente comando para ver la respuesta detallada del servidor:\n`curl -v \"https://api.ejemplo.com/v1/tickets?date_range=TU_RANGO\"`\n\n¿Podrías confirmarme qué formato de fecha estás enviando en el parámetro `date_range`? Así podré verificar si coincide con los estándares del sistema.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya probé con el parámetro 'created_at' y nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Ese es precisamente el motivo del problema. Según la **Documentación Técnica de la API**, el parámetro `created_at` **no es un filtro válido** para realizar búsquedas; ese término solo se utiliza para el ordenamiento (`sort_by=created_at`).\n\nPara filtrar por fecha, debes utilizar obligatoriamente el parámetro **`date_range`**.\n\nAquí tienes cómo debe quedar tu consulta corregida:\n\n1.  **Parámetro correcto:** `date_range`\n2.  **Ejemplo de URL:** `GET /tickets?date_range=tu_rango_de_fechas`\n\nSi además deseas que los resultados aparezcan ordenados por la fecha de creación, entonces sí puedes combinarlo con `created_at` de la siguiente manera:\n`GET /tickets?date_range=tu_rango_de_fechas&sort_by=created_at&order=desc`\n\n**Otros filtros que sí son válidos (por si necesitas combinarlos):**\n*   `status` (ej: `open`, `resolved`)\n*   `priority` (ej: `high`, `medium`)\n*   `assignee` (nombre del encargado)\n\n¿Deseas que te ayude con la estructura de algún otro filtro específico o con la paginación de estos resultados?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el endpoint de /v1/orders.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión, pero revisando la **Documentación Técnica Completa** disponible, nuestro sistema no cuenta con un endpoint denominado `/v1/orders`. Los únicos recursos disponibles en la API v1 son:\n\n*   **Tickets**: `GET /tickets` (con filtros por `status`, `priority`, `assignee` y `date_range`).\n*   **Usuarios**: `GET /users` (para gestión de perfiles y roles).\n*   **Webhooks**: `POST /webhooks` (para suscripción a eventos).\n\nEs muy probable que al intentar realizar una petición a `/v1/orders`, el sistema no reconozca los parámetros de filtrado o incluso te devuelva un error, ya que no es un endpoint documentado en nuestras especificaciones actuales.\n\nSi lo que necesitas es filtrar la lista de **Tickets** (que es el recurso principal de gestión de tareas y errores), te recomiendo cambiar la URL a:\n`GET https://api.ejemplo.com/v1/tickets?date_range=VALOR`\n\n**Nota sobre versiones:**\nTen en cuenta que si estás intentando usar una versión antigua de la API, la **v1 está deprecada** a partir de la versión 3.0 del sistema, y se recomienda el uso de la **v2**.\n\n¿Te gustaría que revisemos los filtros disponibles para el endpoint de `/tickets` o hay algún otro recurso del sistema que estés buscando?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me da error 400 ahora.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El error **HTTP 400 (Bad Request)** indica que el servidor no puede procesar la solicitud debido a un error de sintaxis en la petición. Dado que estás intentando filtrar por fecha, es muy probable que el formato del valor en `date_range` no sea el correcto.\n\nBasado en la **Documentación Técnica**, aquí tienes los puntos a verificar para solucionar el error 400:\n\n1.  **Nombre del Parámetro:** Asegúrate de que estás usando `date_range`. Si sigues usando `created_at` o `orders` como parte de la ruta, el servidor rechazará la petición.\n2.  **Formato de la URL:** La estructura debe ser exactamente:\n    `GET /tickets?date_range=VALOR`\n3.  **Caracteres Especiales:** Si tu rango de fechas incluye espacios o caracteres especiales (como `:` o `/`), asegúrate de que la URL esté correctamente codificada (URL Encoding).\n4.  **Uso de la Versión Correcta:** Recuerda que la **v1 de la API está deprecada** desde la versión 3.0 del sistema. Si tu sistema se actualizó recientemente, intenta usar la ruta base actualizada si está disponible en tu configuración.\n\n**Prueba de diagnóstico recomendada:**\nEjecuta este comando en tu terminal para ver el detalle del error que devuelve el servidor:\n`curl -v \"https://api.ejemplo.com/v1/tickets?date_range=2024-12-01,2024-12-15\"`\n\nSi el error persiste, revisa el log de errores del servidor en:\n`/var/log/producto/error.log`\n\n¿Podrías compartirme exactamente cómo estás escribiendo la URL o qué valor le estás pasando al parámetro `date_range`? Esto me permitiría identificar el error de sintaxis exacto.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Le puse ?filter[created_at]=2023-10-01, ¿está mal?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, esa es la razón del error **400 (Bad Request)**. Estás utilizando una sintaxis de filtrado (`filter[created_at]`) que **no es compatible** con nuestra API según la documentación técnica.\n\nPara que el servidor procese tu solicitud correctamente, debes realizar los siguientes cambios:\n\n1.  **Cambia el nombre del parámetro:** No utilices `filter[created_at]`. El parámetro correcto es **`date_range`**.\n2.  **Elimina los corchetes:** La API utiliza parámetros de consulta directos, no estructuras de arreglos en la URL.\n3.  **Sintaxis correcta:**\n    `GET /tickets?date_range=2023-10-01`\n\n**Ejemplo de cómo debería quedar tu URL:**\n`https://api.ejemplo.com/v1/tickets?date_range=2023-10-01`\n\n**Información adicional relevante:**\n*   **created_at**: Solo se permite como valor para el parámetro de ordenamiento (`?sort_by=created_at`), no como filtro.\n*   **Paginación**: Si esperas muchos resultados de esa fecha, puedes añadir `&page=1&per_page=10`.\n*   **Límites**: Recuerda que si estás en el **Plan Básico**, solo puedes exportar o filtrar datos históricos de hasta **6 meses**. Si la fecha 2023-10-01 excede ese límite en tu plan, podrías tener problemas para visualizar los datos.\n\n¿Deseas que te ayude a estructurar la consulta completa con algún otro filtro como el estado (`status`) o la prioridad (`priority`)?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:44:03.977625"
+}

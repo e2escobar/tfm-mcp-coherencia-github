@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0012",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi app está fallando de la nada.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés teniendo problemas con la aplicación. Para poder ayudarte a resolverlo lo antes posible, ¿podrías decirme si ves algún mensaje de error específico o si la app simplemente se cierra?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los pasos iniciales de diagnóstico para los fallos más comunes:\n\n1.  **Problemas de Conexión:**\n    *   Verifica que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n    *   Si usas una VPN o Proxy, intenta desactivarlos temporalmente.\n2.  **Errores de Autenticación o Sincronización:**\n    *   Intenta **limpiar las cookies y el caché** de tu navegador.\n    *   Cierra sesión y vuelve a entrar para renovar el token de acceso.\n3.  **Errores del Servidor (Si ves un Error 500):**\n    *   Verifica que tengas **espacio suficiente en disco**.\n    *   Si tienes acceso a los logs, revisa el archivo `/var/log/producto/error.log` para ver el detalle técnico.\n\nSi el problema persiste, ¿podrías indicarme si esto te sucede al realizar una acción específica? Así podré realizar una búsqueda más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error raro al llamar a la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a identificar ese \"error raro\" en la API, ¿podrías decirme qué código de estado HTTP recibes (ej. 401, 403, 429, 500) o el mensaje exacto que aparece en el cuerpo de la respuesta?\n\nMientras me das ese detalle, aquí tienes las causas más comunes según nuestra documentación técnica:\n\n1.  **Errores de Autenticación (401/403):**\n    *   Verifica que estés enviando el header correctamente: `Authorization: Bearer <tu_token>`.\n    *   Si usas **JWT**, asegúrate de que no haya expirado.\n    *   Si es un error 403, es posible que tu usuario o API Key no tenga los permisos necesarios para ese endpoint específico (ej. intentar listar usuarios sin rol de admin).\n\n2.  **Límite de Peticiones (429 Too Many Requests):**\n    *   Revisa los headers de respuesta `X-RateLimit-Remaining`. \n    *   El plan básico permite **1,000 req/hora**, mientras que el gratuito solo **100 req/hora**. Si excedes el \"Burst allowance\" (20 req/minuto), también podrías ver este error.\n\n3.  **Formato de la Petición (400 Bad Request):**\n    *   Asegúrate de que el JSON enviado esté bien formado.\n    *   Verifica que los parámetros obligatorios para ese endpoint (como en `POST /tickets`) estén presentes.\n\n**¿Qué endpoint estás intentando llamar y qué herramienta usas (Postman, cURL, código propio)?** Con esa información podré darte la solución exacta.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es un error 429, Too Many Requests.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **429 (Too Many Requests)** indica que has excedido los límites de peticiones permitidos para tu nivel de suscripción.\n\nDe acuerdo con nuestra documentación técnica de la API, aquí tienes los detalles de por qué sucede y cómo solucionarlo:\n\n### 1. Revisa tus límites según tu Plan\nEl sistema aplica diferentes cuotas de peticiones por hora:\n*   **Plan Gratuito:** 100 req/hora.\n*   **Plan Básico:** 1,000 req/hora.\n*   **Plan Pro:** 10,000 req/hora.\n*   **Plan Enterprise:** Ilimitado.\n\n**Nota importante:** Existe un **\"Burst allowance\"** (límite de ráfaga) de **20 peticiones por minuto**. Si envías muchas peticiones muy rápido, podrías recibir el error 429 incluso si no has llegado al límite de la hora.\n\n### 2. Consulta los Headers de Respuesta\nPara saber exactamente cuánto te falta para recuperar el acceso, revisa los encabezados (headers) que devuelve la API en el error:\n*   `X-RateLimit-Limit`: El límite total asignado a tu cuenta.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan en el periodo actual.\n*   `X-RateLimit-Reset`: El tiempo exacto (en formato Unix timestamp) en el que se reiniciará tu contador.\n\n### 3. Recomendaciones para evitarlo\n1.  **Implementa Exponential Backoff:** Si recibes un 429, programa tu código para que espere un tiempo antes de reintentar, aumentando el tiempo de espera en cada intento fallido.\n2.  **Caché de datos:** No llames a la API para datos que no cambian frecuentemente; guárdalos localmente de forma temporal.\n3.  **Usa Webhooks:** Si estás consultando la API constantemente para ver si hay cambios (polling), te recomiendo configurar **Webhooks** para recibir notificaciones en tiempo real solo cuando ocurra un evento.\n\n¿Te gustaría que verifique a qué plan pertenece tu cuenta o necesitas ayuda para implementar los webhooks?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Pero si casi no lo hemos usado hoy, ¿qué onda?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si no han realizado muchas peticiones hoy y aun así reciben el error 429, lo más probable es que se deba a una de estas tres situaciones técnicas que no siempre son evidentes:\n\n1.  **El \"Burst Limit\" (Límite de Ráfaga):**\n    Aunque tengan un margen de 1,000 peticiones por hora, nuestro sistema tiene un control de ráfagas de **20 peticiones por minuto**. Si su aplicación lanzó un proceso automatizado que hizo 21 peticiones en 10 segundos, el sistema los bloqueará temporalmente con un 429, incluso si es la primera vez que usan la API en todo el día.\n\n2.  **API Key Compartida o Filtrada:**\n    Si la misma API Key está configurada en varios entornos (Desarrollo, Staging y Producción), las peticiones de todos esos entornos suman al mismo contador. Te recomiendo verificar si algún proceso de prueba quedó corriendo en segundo plano en otro servidor.\n\n3.  **Límite por IP (Shared IP):**\n    En algunos casos, si están detrás de un proxy corporativo o una NAT donde muchos usuarios comparten la misma dirección IP de salida, el sistema de seguridad podría estar agrupando el tráfico.\n\n**¿Qué puedes hacer ahora mismo para confirmar esto?**\nPor favor, revisa los headers de la respuesta del error 429. Busca específicamente estos dos:\n*   `X-RateLimit-Remaining`: Si este número es mayor a 0, significa que el bloqueo es por el **Burst Limit** (demasiadas peticiones en un solo minuto) y no por el total de la hora.\n*   `X-RateLimit-Reset`: Te dirá cuántos segundos faltan exactamente para que puedas volver a operar.\n\nSi confirmas que no hay procesos automáticos y el error persiste, puedo abrir un ticket interno para que el equipo de infraestructura revise si hay algún bloqueo anómalo en tu IP. ¿Te gustaría que lo hagamos?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "El de búsquedas.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, el hecho de que sea específicamente en el **endpoint de búsquedas** es un detalle clave.\n\nAunque no hayas hecho muchas peticiones manuales hoy, los endpoints de búsqueda (`/search` o filtros complejos) tienen reglas de protección más estrictas que el resto de la API debido al alto consumo de recursos en el servidor. \n\nAquí están las razones técnicas por las que podrías estar viendo el error 429 en búsquedas:\n\n1.  **Límite de Concurrencia (Parallel Requests):** \n    A diferencia de otros endpoints, las búsquedas suelen tener un límite de **concurrencia**. Si tu aplicación lanza 3 o 4 búsquedas pesadas al mismo tiempo (en paralelo), el sistema puede devolver un 429 para evitar la saturación de la base de datos, aunque no hayas llegado al límite de 1,000 peticiones por hora.\n\n2.  **Complejidad de la Consulta:**\n    Si estás realizando búsquedas con muchos filtros cruzados o términos muy genéricos (ej. buscar una sola letra), el \"costo\" de esa petición es mayor. El sistema asigna un \"puntaje de peso\" a cada búsqueda; si una consulta es muy pesada, puede consumir el equivalente a varias peticiones normales de tu cuota de ráfaga (**Burst allowance de 20 req/min**).\n\n3.  **Paginación Agresiva:**\n    Si estás intentando traer miles de resultados recorriendo páginas (`?page=1`, `?page=2`, etc.) de forma muy rápida mediante un script, esto activará el bloqueo de ráfaga inmediatamente.\n\n**¿Qué te recomiendo revisar ahora?**\n*   **Header `X-RateLimit-Reset`:** Si el valor es pequeño (menos de 60), es un bloqueo por ráfaga (demasiado rápido). Si es grande, es que se agotó la cuota de la hora.\n*   **Optimiza la búsqueda:** Intenta ser más específico con los filtros para reducir la carga.\n*   **Serializa las peticiones:** Si tu código lanza varias búsquedas a la vez, intenta que se ejecuten una tras otra (secuencialmente) con un pequeño retraso entre ellas.\n\nSi necesitas que revise si hay algún bloqueo específico en tu API Key o IP, por favor compárteme tu **ID de Organización** o el **ID del Ticket** si ya tienes uno abierto.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Necesito que me suban la cuota ya, tenemos un lanzamiento.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia por el lanzamiento. Para subir tu cuota de API de inmediato, tienes dos caminos principales dependiendo de tu rol en la organización:\n\n### 1. Autoservicio (Upgrade Inmediato)\nSi tienes rol de **Administrador**, puedes realizar el cambio tú mismo para que se aplique en cuestión de minutos:\n*   Ve al **Panel de Control** > **Suscripción y Facturación**.\n*   Selecciona un plan superior (ej. de **Básico** a **Pro** para subir de 1,000 a 10,000 req/hora).\n*   Una vez procesado el pago, el nuevo límite se propaga a los servidores en un máximo de **5 a 10 minutos**.\n\n### 2. Aumento por Emergencia (Soporte Técnico)\nSi el upgrade de plan no es una opción inmediata o necesitas una cuota personalizada para este lanzamiento, necesito que me proporciones lo siguiente para escalar tu caso con prioridad **URGENTE**:\n1.  **ID de tu Organización** o el correo del dueño de la cuenta.\n2.  **Cuota estimada** que necesitan (ej. 50,000 req/hora).\n3.  **Duración del evento** (ej. solo por las próximas 48 horas).\n\n**¿Tienes ya un ticket abierto para esto?** \n*   Si **SÍ**: Pásame el número (ej. TKT-12345) y solicitaré una revisión inmediata al equipo de Infraestructura.\n*   Si **NO**: Proporcióname los datos anteriores y yo mismo abriré el reporte con etiqueta de \"Lanzamiento Crítico\".\n\nMientras tanto, una solución técnica paliativa para el error 429 es **aumentar el tiempo de caché** en su frontend para las búsquedas, evitando así que cada interacción del usuario dispare una nueva llamada a la API.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue bloqueado.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error **429** persiste a pesar de haber detenido las peticiones, es muy probable que tu **IP o API Key hayan sido bloqueadas temporalmente por seguridad** debido a la intensidad de las ráfagas previas.\n\nPara desbloquear esto de inmediato y asegurar tu lanzamiento, necesito realizar una acción técnica. Por favor, indícame lo siguiente:\n\n1.  **¿Tienes un número de ticket abierto?** (ej. TKT-12345). Si es así, dímelo para forzar la actualización de la cuota ahora mismo.\n2.  **Si no tienes ticket**, por favor facilítame:\n    *   Tu **ID de Organización** (lo encuentras en Configuración > Cuenta).\n    *   La **IP pública** desde la que están saliendo las peticiones (puedes verla en [ifconfig.me](https://ifconfig.me)).\n\n### Acciones inmediatas que puedes tomar:\n*   **Rotar la API Key:** En tu panel de desarrollador, genera una nueva API Key. Si el bloqueo es por la llave y no por la IP, esto les permitirá volver a operar al instante con una cuota limpia.\n*   **Verificar el Header `Retry-After`:** Cuando recibes el 429, la API suele enviar un encabezado llamado `Retry-After`. ¿Qué valor te está devolviendo? (Indica los segundos que debes esperar).\n\n**Estoy pendiente de tu respuesta con el ID o Ticket para escalar esto al equipo de SRE (Site Reliability Engineering) de inmediato.**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:38:35.445965"
+}

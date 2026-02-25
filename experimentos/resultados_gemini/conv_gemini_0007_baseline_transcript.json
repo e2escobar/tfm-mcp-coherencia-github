@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0007",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo un problema para empezar.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Con gusto te ayudo a comenzar.\n\nPara poder asistirte mejor, ¿podrías indicarme en qué etapa te encuentras o qué dificultad específica estás teniendo?\n\nSi estás intentando configurar tu cuenta por primera vez, aquí tienes los **Primeros Pasos** recomendados:\n\n1.  **Crear tu cuenta:** Regístrate en `https://app.ejemplo.com/signup` y verifica tu email.\n2.  **Configuración inicial:** Ajusta el idioma, zona horaria y formato de fecha en *Configuración > General*.\n3.  **Invitar a tu equipo:** Añade a tus colaboradores desde *Configuración > Usuarios*.\n4.  **Personalizar Workspace:** Define tus categorías de tickets, estados y SLAs.\n\nSi el problema es técnico (como la instalación o un error específico), por favor descríbelo y te proporcionaré los comandos o pasos necesarios según la documentación.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy tratando de crear mi primer proyecto pero la plataforma no me deja.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver esto, necesito un poco más de detalle sobre el error que estás visualizando. Sin embargo, basándome en la **Guía de Inicio Rápido** y la **Configuración de Cuenta**, te sugiero verificar los siguientes puntos que suelen causar bloqueos al comenzar:\n\n1.  **Verificación de Email:** ¿Confirmaste tu cuenta a través del enlace que se envía al registrarte? Recuerda que el link de verificación en `https://app.ejemplo.com/signup` expira en 24 horas.\n2.  **Permisos de Usuario:** Si no eres el creador de la organización, asegúrate de tener el rol de **Admin** o **Manager**. Los roles de *Agent* o *Viewer* tienen restricciones para modificar la configuración global o crear ciertas estructuras.\n3.  **Configuración Inicial Obligatoria:** Antes de operar, el sistema requiere que completes la información básica en **Panel de Control > Configuración > General** (idioma, zona horaria y formato de fecha).\n4.  **Conexión y Sesión:** Si recibes un error de autenticación, intenta limpiar las cookies del navegador o revisar si tu sesión ha expirado en la sección de **Seguridad**.\n\n**¿Te aparece algún mensaje de error específico o un código (como un Error 500 o 403)?** \n\nSi estás intentando realizar la instalación de forma local mediante la terminal, recuerda que los comandos básicos para iniciar son:\n1. `producto-nombre init` (crea la configuración).\n2. `producto-nombre db migrate` (configura la base de datos).\n3. `producto-nombre runserver` (inicia el servidor).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No, no me sale ningún error, simplemente no pasa nada al darle clic.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si al hacer clic no ocurre nada y no recibes un mensaje de error específico, es probable que se trate de un problema de interfaz, permisos o configuración de red. Te sugiero seguir estos pasos de diagnóstico basados en nuestra documentación técnica:\n\n### 1. Verificación de Interfaz y Navegador\n*   **Limpiar Caché:** Ve a **Configuración > Sistema > Limpiar Caché** si tienes acceso, o limpia las cookies y el caché de tu navegador.\n*   **Extensiones:** Desactiva temporalmente bloqueadores de anuncios o extensiones de seguridad que puedan estar interceptando el script del botón.\n*   **Consola del Navegador:** Presiona `F12` (o clic derecho > Inspeccionar) y ve a la pestaña **Console**. Si ves errores en rojo al hacer clic, por favor dímelo.\n\n### 2. Diagnóstico de Red\nSi el botón no reacciona, podría haber un problema de conexión con el servidor:\n*   **Firewall:** Verifica que los puertos **80, 443 y 8000** estén abiertos en tu red.\n*   **Certificado SSL:** Asegúrate de que la URL sea `https://` y que el certificado sea válido.\n*   **Comando de salud:** Si tienes acceso a una terminal, puedes verificar el estado del servicio con:\n    `curl -v https://api.ejemplo.com/health`\n\n### 3. Revisión de Permisos (RBAC)\nAsegúrate de que tu usuario tenga el rol adecuado para crear proyectos o tickets:\n*   Los roles **Admin** y **Manager** tienen permisos completos para gestión.\n*   Si tu rol es **Viewer**, el sistema es de \"solo lectura\" y no te permitirá realizar acciones de creación.\n*   Puedes verificar esto en **Configuración > Usuarios > Gestión de usuarios**.\n\n### 4. Recursos del Sistema (Si es instalación local/Docker)\nSi estás corriendo el sistema en tus propios servidores:\n*   **Memoria:** Revisa que tengas al menos **4GB de RAM** (8GB recomendados). Un sistema con poca memoria puede dejar de responder a peticiones.\n*   **Logs de Error:** Revisa el archivo `/var/log/producto/error.log` para ver si el servidor está registrando una falla silenciosa.\n\n**¿Estás utilizando la versión en la nube (app.ejemplo.com) o una instalación propia con Docker/Python?** Esto me ayudará a darte el paso exacto para revisar los logs.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice tres veces y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista después de varios intentos. Dado que no recibes un error visual pero la acción no se ejecuta, vamos a realizar una verificación técnica más profunda basada en nuestra **Documentación de Solución de Problemas**:\n\n### 1. Verificación de \"Performance Lento\" o Bloqueo\nA veces el sistema parece no responder si hay un problema de recursos o procesos pendientes. Intenta lo siguiente:\n*   **Forzar cierre de sesiones:** Ve a **Configuración > Seguridad > Sesiones activas** y cierra todas las sesiones antiguas. Luego vuelve a iniciar sesión.\n*   **Limpiar Caché del Sistema:** Si tienes acceso al panel, navega a **Configuración > Sistema > Limpiar Caché**.\n\n### 2. Diagnóstico de Conectividad (Si usas la API o Instalación Propia)\nSi estás trabajando en un entorno local o empresarial, el problema podría ser una regla de firewall o un proxy:\n*   **Comando de diagnóstico:** Ejecuta en tu terminal: `curl -v https://api.ejemplo.com/health`\n*   **Revisar Logs:** Si tienes acceso al servidor, busca errores específicos en: `/var/log/producto/network.log` o `/var/log/producto/error.log`.\n\n### 3. Posible Conflicto de Permisos (RBAC)\nSi tu cuenta fue creada recientemente por otra persona, es posible que tu **Rol** no tenga permisos de escritura:\n*   Confirma que no tengas el rol **Viewer** (solo lectura). Solo los roles **Admin**, **Manager** y **Agent** pueden realizar acciones operativas.\n*   Pide a un administrador que verifique tu perfil en **Panel de Control > Usuarios**.\n\n### 4. Requisitos Mínimos (Si es instalación local)\nSi instalaste el producto tú mismo, asegúrate de cumplir con:\n*   **Python 3.10+** y al menos **4GB de RAM**.\n*   Si usas **Docker**, asegúrate de que los volúmenes de persistencia estén correctamente configurados con `docker-compose up -d`.\n\n**Para poder darte una solución definitiva, ¿podrías confirmarme lo siguiente?**\n1. ¿Estás usando la plataforma web (`app.ejemplo.com`) o una instalación en tu propio servidor?\n2. ¿Qué rol aparece asignado a tu usuario en la sección de perfil?\n3. ¿Has probado a realizar la acción desde una **ventana de incógnito**? (Esto descartaría problemas de caché local de tu navegador).\n\nSi nada de esto funciona, es posible que estemos ante un problema de **Sincronización de Datos** (como un bloqueo de base de datos), lo cual requeriría revisar el log `sync.log`.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde se supone que aparece el botón de confirmación?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. Dependiendo de lo que estés intentando confirmar (tu cuenta o una acción en el sistema), el botón se encuentra en lugares distintos según nuestra documentación:\n\n### 1. Confirmación de Cuenta (Email de Bienvenida)\nSi te acabas de registrar en `https://app.ejemplo.com/signup`:\n*   El botón de confirmación **no está en la plataforma**, sino en un **correo electrónico** que enviamos a tu bandeja de entrada.\n*   Busca un email con el asunto \"Verifica tu cuenta\".\n*   Dentro habrá un **link de verificación** (ten en cuenta que este enlace **expira en 24 horas**).\n*   Si no lo ves, revisa la carpeta de **Spam**.\n\n### 2. Confirmación de Configuración (Panel de Control)\nSi ya estás dentro de la plataforma y estás configurando tu organización:\n*   Navega a **Panel de Control > Configuración > General**.\n*   El botón para guardar los cambios suele aparecer en la **esquina inferior derecha** o en la parte superior del formulario de configuración.\n*   Asegúrate de haber completado los campos obligatorios: **Idioma**, **Zona Horaria** y **Formato de fecha/hora**. Si estos no están seleccionados, el botón podría aparecer inhabilitado o no responder.\n\n### 3. Confirmación de 2FA (Seguridad)\nSi estás activando la Autenticación de Dos Factores:\n*   Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.\n*   Después de escanear el código QR, el botón de confirmación aparecerá justo debajo del campo donde debes **ingresar el código de verificación** de 6 dígitos.\n\n### 4. Confirmación de Creación de Tickets/Proyectos\nSi estás intentando crear un elemento nuevo:\n*   En el modal o ventana emergente, el botón suele decir **\"Crear\"** o **\"Guardar\"**. \n*   Si el botón no reacciona al clic, verifica que todos los **campos obligatorios** (marcados con asterisco o en rojo) estén llenos.\n\n**¿Cuál de estas confirmaciones es la que no logras encontrar o no te funciona?** Si es la del email y no te ha llegado, puedo explicarte cómo solicitar un reenvío.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ah, ahora me dice que el nombre es muy corto, pero tiene 10 letras.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Es extraño que el sistema indique que 10 letras son insuficientes, ya que normalmente eso superaría cualquier validación estándar. Basado en la **Documentación Técnica** y de **Seguridad**, aquí hay tres posibles razones y cómo solucionarlo:\n\n1.  **Requisitos de Seguridad de Contraseña:**\n    Si estás en el paso de **configuración de cuenta o reseteo de contraseña**, el sistema no solo cuenta las letras. Según el código `[kb_001]`, la contraseña debe tener:\n    *   Mínimo **8 caracteres** (tus 10 cumplen esto).\n    *   **IMPORTANTE:** Debe incluir obligatoriamente **mayúsculas, números y símbolos**. Si tu nombre de 10 letras solo tiene minúsculas, el sistema lo rechazará.\n    *   *Recomendación:* Intenta con 12 caracteres incluyendo una mayúscula, un número y un símbolo (ej. `Proyecto2024!`).\n\n2.  **Campos Personalizados o Workflows:**\n    Si estás creando un ticket o proyecto (paso 3 del Onboarding), es posible que existan **campos customizados** con reglas de validación específicas. \n    *   Verifica si hay algún otro campo marcado en rojo (como un \"Alias\" o \"Código de Proyecto\") que sea el que realmente está causando el error de \"nombre muy corto\".\n\n3.  **Error de Sincronización o Caché:**\n    Si el nombre cumple con todo y sigue fallando, podría ser un conflicto de concurrencia o caché desactualizado.\n    *   **Solución rápida:** Ve a **Configuración > Sistema > Limpiar Caché** o intenta realizar la acción desde una **ventana de incógnito** del navegador para descartar que sea un error visual de la interfaz.\n\n**¿En qué campo específico te aparece el mensaje de error?** (¿Es en el nombre de usuario, el nombre de la organización o en la contraseña?). Si es la contraseña, asegúrate de añadir los símbolos y números que te mencioné.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Bueno, ya funcionó, pero ahora no sé cómo invitar a mi equipo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que pudiste avanzar! Ahora que ya tienes acceso, invitar a tu equipo es el siguiente paso lógico.\n\nDe acuerdo con la guía de **Gestión de Equipos y Roles**, debes seguir estos pasos:\n\n1.  **Navega a la sección de Usuarios:**\n    *   Ve al **Panel de Control** > **Configuración** > **Usuarios**.\n2.  **Enviar Invitaciones:**\n    *   Haz clic en el botón de **Invitar a tu equipo**.\n    *   Ingresa los correos electrónicos de tus colaboradores.\n3.  **Asignar Roles:**\n    Al invitarlos, deberás elegir uno de los cuatro roles predefinidos:\n    *   **Admin:** Acceso total (gestión de usuarios y facturación).\n    *   **Manager:** Gestión de equipos y reportes (no puede cambiar la configuración global).\n    *   **Agent:** Operación básica de tickets y comentarios.\n    *   **Viewer:** Solo lectura (no puede modificar nada).\n4.  **Confirmación:**\n    *   Tus compañeros recibirán un email de invitación. Recuerda que, al igual que el registro inicial, el enlace de invitación es válido por **24 horas**.\n\n**Consejo de Onboarding:**\nSi tienes el **Plan Pro o superior**, puedes organizar a las personas en **Equipos** (por ejemplo: Soporte, Ventas o Técnico) para asignar tickets automáticamente mediante *Round-robin* o carga balanceada.\n\n¿Necesitas ayuda para definir qué permisos darle a cada uno?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:42:28.432367"
+}

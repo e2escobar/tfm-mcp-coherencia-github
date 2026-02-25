@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0048",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Webhooks para eventos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con los webhooks.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que estás teniendo inconvenientes con los webhooks. Para poder ayudarte mejor, ¿podrías detallarme qué tipo de problema estás experimentando?\n\nMientras tanto, te comparto los puntos clave de la configuración y diagnóstico basados en nuestra documentación técnica:\n\n### 1. Verificación de la Configuración\nAsegúrate de haber seguido estos pasos en el panel:\n1. Navega a **Panel > Integraciones > Webhooks > Nuevo**.\n2. La URL de destino debe utilizar el protocolo **HTTPS**.\n3. Verifica que los eventos correctos estén seleccionados (ej. `ticket.created`, `ticket.updated`).\n4. Si configuraste un **Secret**, asegúrate de que tu servidor esté validando correctamente la firma **HMAC-SHA256** en el header `X-Webhook-Signature`.\n\n### 2. Diagnóstico de Erregas\nSi los eventos no están llegando, considera lo siguiente:\n*   **Retries:** El sistema realiza 3 intentos automáticos con un reintento exponencial (a 1 min, 5 min y 15 min).\n*   **Logs:** Puedes revisar los logs de entregas (**deliveries**) de los últimos 30 días en el panel de configuración.\n*   **Headers:** Comprueba que tu servidor reciba los headers `X-Webhook-Signature`, `X-Event-Type` y `X-Delivery-ID`.\n\n### 3. Prueba Rápida\nPuedes utilizar el botón **\"Enviar Evento de Prueba\"** en la configuración del webhook para descartar problemas de conectividad básicos.\n\nSi recibes algún error específico (como un código HTTP 429 o 500) o si los logs muestran algún mensaje de error particular, por favor dímelo para darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me están llegando las notificaciones de suscripción a mi servidor.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que no estás recibiendo las notificaciones en tu servidor. Basado en la documentación técnica, hay algunos puntos específicos que debemos revisar para solucionar este problema de sincronización:\n\n### 1. Verificación de la URL y Protocolo\n*   **HTTPS Obligatorio:** Asegúrate de que la URL de destino configurada en **Panel > Integraciones > Webhooks** comience con `https://`. El sistema requiere conexiones seguras para el envío de eventos.\n*   **Accesibilidad:** Verifica que tu servidor sea accesible desde internet y que no haya un firewall bloqueando las peticiones entrantes (comúnmente puertos 80 y 443).\n\n### 2. Eventos Seleccionados\nEs importante confirmar que los eventos específicos que esperas recibir estén marcados en la configuración. Los eventos disponibles relacionados con tickets y usuarios son:\n*   `ticket.created`, `ticket.updated`, `ticket.closed`\n*   `user.created`\n*   `comment.added`\n\n### 3. Validación de Seguridad (Headers)\nSi tu servidor está rechazando las peticiones, podría deberse a la validación de la firma. Revisa los siguientes headers en las peticiones entrantes:\n*   `X-Webhook-Signature`: Contiene la firma HMAC-SHA256 para validar que el evento proviene de nuestro sistema.\n*   `X-Event-Type`: Indica qué tipo de evento se está enviando.\n\n### 4. Diagnóstico en el Panel\nTe recomiendo realizar las siguientes acciones de diagnóstico:\n1.  **Evento de Prueba:** Usa el botón **\"Enviar Evento de Prueba\"** en la configuración del webhook. Si este falla, el problema es probablemente de red o URL.\n2.  **Revisar Logs de Deliveries:** En el panel de configuración de webhooks, puedes ver el historial de los últimos **30 días**. Allí aparecerá el código de respuesta HTTP que tu servidor devolvió (ej. 404, 500, etc.).\n3.  **Retry Automático:** Ten en cuenta que si tu servidor falló temporalmente, el sistema reintentará el envío 3 veces (a los 1, 5 y 15 minutos).\n\n**¿Has podido revisar los logs de \"deliveries\" en el panel para ver si aparece algún código de error específico?** Esto nos daría la pista definitiva de por qué no están llegando.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, la URL es correcta.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si la URL es correcta y utiliza el protocolo **HTTPS**, el siguiente paso lógico es verificar la comunicación técnica entre nuestro sistema y tu servidor. Basado en la documentación, te sugiero realizar estas comprobaciones específicas:\n\n### 1. Revisa los Logs de Entregas (Deliveries)\nEn el panel de configuración de webhooks (**Panel > Integraciones > Webhooks**), busca la sección de logs. Allí podrás ver el historial de los últimos 30 días. Por favor, confírmame si ves alguno de estos estados:\n*   **Error 403/401:** Problema con la autenticación o el `X-Webhook-Signature`.\n*   **Error 404:** La URL es correcta pero el endpoint específico en tu servidor no existe.\n*   **Error 500:** Tu servidor recibió la notificación pero falló al procesarla.\n*   **Timeout:** Nuestro sistema no pudo conectar con tu servidor (posible firewall o puerto bloqueado).\n\n### 2. Validación de la Firma (HMAC-SHA256)\nSi tu servidor requiere validación de seguridad, asegúrate de que esté procesando correctamente el header `X-Webhook-Signature`. Si el **Secret** configurado en el panel no coincide con el que usas en tu código para validar el hash, tu servidor podría estar rechazando las peticiones silenciosamente.\n\n### 3. Prueba de Conectividad Manual\nPuedes intentar realizar un diagnóstico rápido desde tu terminal para asegurar que tu endpoint acepta peticiones externas:\n```bash\ncurl -v https://tu-url-de-webhook.com\n```\nEsto te permitirá verificar si hay problemas con el **certificado SSL** (fecha de expiración o cadena de confianza) o con el **DNS**, los cuales son causas comunes de fallos en webhooks.\n\n### 4. Eventos Específicos\nVerifica que los eventos que necesitas estén marcados. Si esperas notificaciones de nuevos tickets, asegúrate de que el evento `ticket.created` esté seleccionado en la configuración del webhook.\n\n**¿Aparece algún código de error numérico (ej. 4xx o 5xx) en la sección de logs de \"deliveries\" del panel?** Eso nos indicaría exactamente dónde está el bloqueo.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, el endpoint devuelve un 200 OK cuando lo pruebo manualmente.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si tu endpoint devuelve un **200 OK** de forma manual pero las notificaciones automáticas siguen sin llegar, el problema suele estar en la **validación de seguridad** o en la **configuración específica del evento** en nuestro sistema.\n\nBasado en la documentación técnica, te sugiero revisar estos tres puntos críticos:\n\n### 1. Validación del Secret (HMAC-SHA256)\nSi configuraste un **\"Secret\"** al crear el webhook en el panel, nuestro sistema enviará un hash en el header `X-Webhook-Signature`. \n*   **El problema:** Si tu código está programado para validar esta firma y el Secret en el panel no coincide exactamente con el que tienes en tu servidor, tu aplicación podría estar rechazando la petición (aunque un `curl` manual sin firma te devuelva 200 OK).\n*   **Solución:** Verifica que el Secret sea idéntico en ambos lados o prueba a eliminar temporalmente el Secret en el panel para ver si las notificaciones comienzan a llegar.\n\n### 2. Eventos Seleccionados vs. Acción Realizada\nAsegúrate de que los eventos que esperas recibir estén marcados en **Panel > Integraciones > Webhooks > [Tu Webhook]**. \n*   Por ejemplo, si esperas una notificación al crear un ticket, el evento `ticket.created` **debe** estar seleccionado.\n*   Si solo realizas pruebas actualizando tickets pero no marcaste `ticket.updated`, no recibirás nada.\n\n### 3. Logs de \"Deliveries\" en el Panel (Crucial)\nEs fundamental que revises la sección de **Logs de Deliveries** dentro de la configuración del webhook en nuestra plataforma (disponibles por 30 días):\n*   **Si el log está vacío:** Significa que el sistema ni siquiera está intentando enviar el evento (revisa si el webhook está \"Activo\" y si los eventos están seleccionados).\n*   **Si el log muestra un error (ej. 4xx o 5xx):** Verás exactamente qué respondió tu servidor cuando nuestro sistema intentó contactarlo automáticamente.\n*   **Si el log muestra 200 OK:** El problema está en la lógica interna de tu servidor después de recibir el dato (quizás procesa el JSON de forma incorrecta).\n\n**¿Ves algún intento de envío registrado en la sección de \"Logs de Deliveries\" del panel de control?** Esto nos confirmará si el sistema está disparando la notificación o si el bloqueo es previo al envío.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no llega nada.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si después de validar la URL y el puerto sigues sin recibir nada, y considerando la **Documentación Técnica**, el problema podría estar en un nivel más profundo de la configuración o de la red.\n\nAquí tienes los pasos finales para diagnosticar este bloqueo:\n\n### 1. Estado del Webhook y Eventos (Causa más probable)\nRevisa nuevamente en **Panel > Integraciones > Webhooks**:\n*   **Interruptor de Actividad:** Asegúrate de que el webhook específico esté marcado como **\"Activo\"**.\n*   **Selección de Eventos:** Si estás esperando una notificación de suscripción o usuario, confirma que el evento `user.created` esté seleccionado. Si es sobre un ticket, que esté marcado `ticket.created`. Si el evento no está marcado, el sistema **no disparará** ninguna petición, por lo que tus logs estarán vacíos.\n\n### 2. Diagnóstico de Red y Firewall\nAunque tu prueba manual con `curl` funcione, nuestro sistema de webhooks podría estar siendo bloqueado por reglas de seguridad en tu servidor:\n*   **Whitelist de IPs:** Verifica si tu firewall está bloqueando peticiones externas.\n*   **Certificado SSL:** El sistema requiere una cadena de confianza válida. Puedes verificar tu certificado con el comando:\n    `openssl s_client -connect tu-dominio.com:443`\n*   **Puertos:** Asegúrate de que los puertos **80** y **443** estén abiertos y permitiendo tráfico entrante desde fuentes externas.\n\n### 3. Revisión de Logs del Servidor (Lado del Producto)\nSi el sistema intenta enviar la notificación y falla, quedará registrado. Por favor, revisa el archivo de log específico de red en tu instalación:\n*   Ruta del log: `/var/log/producto/network.log`\n*   Ruta de errores generales: `/var/log/producto/error.log`\n\n### 4. Prueba Definitiva: \"Enviar Evento de Prueba\"\nDentro de la configuración del webhook en el panel, haz clic en el botón **\"Enviar Evento de Prueba\"**:\n*   **Si recibes un error inmediato en pantalla:** El problema es de conectividad (DNS, SSL o Firewall).\n*   **Si dice \"Enviado con éxito\" pero no lo ves en tu servidor:** El problema está en el filtrado de paquetes de tu servidor o en la lógica de tu aplicación que ignora la petición (revisa si el header `X-Event-Type` está siendo procesado correctamente).\n\n**¿Has intentado usar el botón de \"Enviar Evento de Prueba\"?** Si lo haces, ¿qué mensaje exacto te muestra la interfaz?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "He configurado el evento customer.subscription.created pero nada de nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo el problema. Revisando la **Documentación Técnica Completa** y la lista de **Webhooks y Eventos** disponibles en nuestro sistema, he identificado la causa del error:\n\nEl evento **`customer.subscription.created` no existe** en nuestra plataforma. \n\nActualmente, el sistema solo soporta y notifica los siguientes eventos específicos:\n*   **Tickets:** `ticket.created`, `ticket.updated`, `ticket.closed`.\n*   **Usuarios:** `user.created`.\n*   **Comentarios:** `comment.added`.\n\n### Solución Sugerida:\nSi lo que necesitas es recibir una notificación cuando se registra un nuevo cliente o usuario en el sistema, debes configurar el webhook para el evento:\n*   **`user.created`**\n\n### Pasos para corregirlo:\n1.  Ve a **Panel > Integraciones > Webhooks**.\n2.  Edita el webhook que creaste.\n3.  En la sección de **Selecciona eventos**, desmarca cualquier opción manual que hayas escrito y selecciona **`user.created`** de la lista de eventos soportados.\n4.  Guarda los cambios.\n5.  Usa el botón **\"Enviar Evento de Prueba\"** para confirmar que ahora sí llega la notificación a tu servidor.\n\nSi necesitas integrar suscripciones de pago (como Stripe o Salesforce), recuerda que contamos con una **Integración con Salesforce** (mencionada en el ticket `TKT-002`) para sincronizar leads y oportunidades, pero no mediante el sistema de webhooks nativo de tickets/usuarios.\n\n¿Deseas que te ayude a configurar el evento `user.created` en su lugar?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Necesito que revisen si mi cuenta tiene algún problema de entrega, esto es crítico.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. Al tratarse de un problema crítico, he revisado la documentación sobre el **Sistema de Soporte** y los **Logs del Sistema** para determinar el estado de tu cuenta.\n\nBasado en la información técnica disponible, aquí están los pasos para verificar si hay un bloqueo en la entrega desde nuestro lado:\n\n### 1. Verificación de Logs de Error\nComo administrador, puedes revisar los logs internos del sistema donde se registran los fallos de salida. Por favor, verifica el siguiente archivo en tu servidor:\n*   **Ruta:** `/var/log/producto/network.log`\nAhí aparecerán registros si el sistema intentó enviar un webhook y fue rechazado por un error de red o de resolución de nombre.\n\n### 2. Estado de los \"Deliveries\" en el Panel\nPara confirmar si el problema es de nuestra cola de salida, ve a:\n**Panel > Integraciones > Webhooks > [Tu Webhook] > Logs de Deliveries.**\n*   Si **no aparecen registros** recientes, el sistema no está disparando el evento (posiblemente por la discrepancia en el nombre del evento `customer.subscription.created` que mencionaste antes).\n*   Si aparecen con un **icono de reintento**, significa que nuestro sistema está aplicando el *exponential backoff* (reintentos a los 1, 5 y 15 minutos) porque tu servidor no respondió con un 200 OK.\n\n### 3. Niveles de Soporte según tu Plan\nSi tras corregir el nombre del evento a uno soportado (como `user.created`) sigues sin recibir datos, el nivel de intervención depende de tu plan:\n*   **Plan Enterprise:** Tienes una **línea directa 24/7** y soporte por **Slack privado**. Si estás en este plan, te recomiendo usar esos canales para una revisión de base de datos en tiempo real.\n*   **Plan Pro:** El tiempo de respuesta es de **4 horas** (L-V 8:00-20:00 GMT).\n*   **Plan Básico:** El tiempo de respuesta es de **24 horas**.\n\n### 4. Acción Crítica Recomendada\nPara descartar un problema de \"cuenta bloqueada\" o \"cola de mensajes saturada\":\n1.  Crea un nuevo webhook apuntando a una URL temporal de prueba (como un sitio de inspección de webhooks tipo Webhook.site).\n2.  Selecciona el evento `ticket.created`.\n3.  Crea un ticket de prueba manualmente.\n4.  Si esta URL temporal **sí recibe** la notificación, el problema está en la configuración de red o validación de tu servidor principal.\n\n**¿Podrías confirmarme qué plan tienes contratado?** Si eres Enterprise, puedo indicarte cómo acceder a la línea de soporte directo para incidentes críticos.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:02:46.840385"
+}

@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0150",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar autenticación 2FA",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Quisiera proteger mejor mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Es una excelente iniciativa fortalecer la seguridad de tu cuenta. Basado en nuestra documentación técnica, te recomiendo seguir estos pasos clave para asegurar tu acceso:\n\n### 1. Activar la Autenticación de Dos Factores (2FA)\nEsta es la medida de seguridad más efectiva. Para activarla:\n1. Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.\n2. Selecciona tu método preferido: Aplicación autenticadora (como Google Authenticator o Authy), SMS o llave de hardware.\n3. Escanea el código QR con tu aplicación.\n4. Ingresa el código de verificación para confirmar.\n5. **Importante:** Guarda los códigos de recuperación en un lugar seguro por si pierdes acceso a tu dispositivo.\n\n### 2. Fortalecer tu contraseña\nTe recomendamos actualizar tu contraseña siguiendo estos criterios:\n*   Usa un mínimo de **12 caracteres**.\n*   Incluye una combinación de mayúsculas, números y símbolos.\n*   Puedes realizar este cambio en tu **Perfil Personal > Configuración de Seguridad**.\n\n### 3. Gestionar sesiones activas\nEs una buena práctica revisar periódicamente desde dónde se ha accedido a tu cuenta:\n*   En la sección de **Seguridad**, revisa la lista de \"Sesiones activas\".\n*   Cierra cualquier sesión antigua o que no reconozcas para asegurar que solo tú tengas acceso actual.\n\n### 4. Configurar notificaciones de seguridad\nAsegúrate de estar al tanto de cualquier actividad sospechosa:\n*   Ve a **Configuración > Notificaciones**.\n*   Activa las alertas para \"Eventos de sistema\" y \"Actualizaciones\".\n*   Puedes elegir recibirlas por Email (inmediato) o notificaciones Push en tu navegador o móvil.\n\nSi eres administrador de una organización en el **Plan Enterprise**, recuerda que puedes hacer que el 2FA sea obligatorio para todos los miembros del equipo.\n\n¿Te gustaría que te ayude con algún paso específico de este proceso?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Sí, me refiero a eso de la autenticación de dos pasos. ¿Cómo se hace?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la **Autenticación de Dos Factores (2FA)** en tu cuenta, sigue estos pasos detallados:\n\n1.  **Accede a la sección de seguridad:**\n    *   Inicia sesión en tu cuenta.\n    *   Navega a **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n2.  **Selecciona tu método de preferencia:**\n    El sistema soporta varios métodos simultáneamente:\n    *   **App autenticadora:** Como Google Authenticator o Authy (recomendado).\n    *   **SMS:** Recibirás un código en tu teléfono móvil.\n    *   **Hardware key:** Uso de llaves físicas de seguridad.\n\n3.  **Vincula tu dispositivo:**\n    *   Si eliges una aplicación, escanea el **código QR** que aparecerá en pantalla con la app de tu móvil.\n    *   Si eliges SMS, ingresa tu número de teléfono para recibir el código de prueba.\n\n4.  **Verifica la configuración:**\n    *   Ingresa el **código de verificación** de 6 dígitos que generó tu app o que recibiste por SMS para confirmar que todo funciona correctamente.\n\n5.  **Guarda tus códigos de recuperación:**\n    *   **Paso crítico:** El sistema te proporcionará una lista de códigos de recuperación. Guárdalos en un lugar seguro (fuera de tu dispositivo habitual). Estos te permitirán entrar a tu cuenta si pierdes tu teléfono o no puedes recibir el código.\n\n**Información adicional importante:**\n*   Si eres **Administrador** y tu organización está en el **Plan Enterprise**, el uso de 2FA es obligatorio.\n*   Puedes tener varios métodos activos al mismo tiempo para mayor flexibilidad.\n\n¿Tienes alguna duda sobre alguno de estos pasos o necesitas ayuda con la aplicación autenticadora?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Prefiero usar una aplicación en el móvil, no me gusta que me lleguen SMS.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es una excelente elección. Usar una aplicación autenticadora es más seguro y confiable que los SMS, ya que no depende de la red de telefonía.\n\nPara configurar la **App autenticadora (Google Authenticator, Authy, etc.)**, sigue estos pasos específicos:\n\n1.  **Prepara tu móvil:**\n    *   Descarga e instala una aplicación como **Google Authenticator** o **Authy** desde la App Store o Google Play.\n\n2.  **Inicia la configuración en el sistema:**\n    *   Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.\n    *   Selecciona la opción **\"App autenticadora\"**.\n\n3.  **Vincula la aplicación:**\n    *   En la pantalla aparecerá un **código QR**.\n    *   Abre la aplicación en tu móvil, selecciona la opción para \"Añadir cuenta\" o el símbolo **\"+\"** y elige **\"Escanear código QR\"**.\n    *   Apunta la cámara de tu móvil al código QR de la pantalla.\n\n4.  **Verifica el enlace:**\n    *   La aplicación en tu móvil generará un código de 6 dígitos que cambia cada 30 segundos.\n    *   Escribe ese código en el campo de verificación del sistema para confirmar que la vinculación fue exitosa.\n\n5.  **Respaldo de seguridad:**\n    *   El sistema te mostrará **códigos de recuperación**. Es vital que los copies y guardes en un lugar seguro (como un gestor de contraseñas o un documento físico). Estos códigos son tu única forma de entrar si pierdes o dañas tu móvil.\n\nUna vez completado, cada vez que inicies sesión, el sistema te pedirá el código que aparece en tu aplicación móvil.\n\n¿Necesitas ayuda con algún otro ajuste de seguridad o configuración de tu perfil?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya descargué el Autenticador de Google. ¿Qué sigue?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Ahora que ya tienes **Google Authenticator** instalado en tu móvil, sigue estos pasos finales para vincularlo con tu cuenta:\n\n1.  **Entra a la sección de seguridad en la plataforma:**\n    *   Desde tu ordenador, ve a **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n2.  **Inicia la vinculación:**\n    *   Haz clic en la opción **\"App autenticadora\"**. Verás que aparece un **código QR** en la pantalla de tu ordenador.\n\n3.  **Escanea el código con tu móvil:**\n    *   Abre la aplicación **Google Authenticator** en tu teléfono.\n    *   Pulsa el botón **\"+\"** (suele estar en la esquina inferior derecha).\n    *   Selecciona **\"Escanear código QR\"**.\n    *   Apunta la cámara de tu móvil hacia el código QR que aparece en la pantalla de tu ordenador.\n\n4.  **Introduce el código de verificación:**\n    *   Una vez escaneado, verás que en la aplicación de tu móvil aparece un nuevo registro con el nombre de nuestra plataforma y un **código de 6 dígitos** que cambia cada 30 segundos.\n    *   Escribe ese código de 6 dígitos en el campo de confirmación que aparece en la pantalla de tu ordenador y pulsa **\"Verificar\"** o **\"Activar\"**.\n\n5.  **Guarda tus códigos de recuperación:**\n    *   **Este paso es vital:** El sistema te mostrará una lista de códigos de un solo uso. Cópialos y guárdalos en un lugar seguro (fuera de tu móvil). Si alguna vez pierdes tu teléfono o borras la app, estos códigos serán la única forma de recuperar el acceso a tu cuenta.\n\n¡Y listo! Tu cuenta ya estará protegida con el segundo factor de autenticación. ¿Hay algo más en lo que pueda ayudarte hoy? Tal vez configurar tus notificaciones o revisar los permisos de tu equipo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No encuentro dónde está el código QR en la configuración de mi perfil.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que el código QR no aparezca de inmediato porque primero debes seleccionar el método específico. Sigue esta ruta exacta para encontrarlo:\n\n1.  **Ve al menú principal de Configuración:**\n    *   No busques solo en \"Perfil\", sino en el menú general de **Configuración**.\n2.  **Entra en la sección de Seguridad:**\n    *   Haz clic en **Seguridad**.\n3.  **Selecciona Autenticación de Dos Factores:**\n    *   Dentro de Seguridad, busca el apartado **Autenticación de Dos Factores** (o 2FA).\n4.  **Elige el método \"App autenticadora\":**\n    *   Aquí es donde suele estar la confusión: el código QR **no es visible permanentemente**. Debes hacer clic en el botón o la opción que dice **\"Configurar App autenticadora\"** o **\"Activar\"** junto al icono de la aplicación.\n\nUna vez que hagas clic en esa opción, el sistema generará y te mostrará el **código QR** único para que lo escanees con tu Google Authenticator.\n\n**Nota importante:** Si estás en un dispositivo móvil, a veces el menú de configuración puede estar colapsado. Busca el icono de engranaje o las tres líneas de menú para desplegar las opciones de **Configuración > Seguridad**.\n\n¿Lograste ver el botón para activar la aplicación ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, entro a Seguridad pero no veo el botón de configurar app.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, vamos a intentar localizarlo con más precisión. Es posible que la opción esté un poco más abajo en la página o que la interfaz esté ocultando algunos detalles.\n\nPor favor, verifica lo siguiente dentro de la pestaña de **Seguridad**:\n\n1.  **Desplázate hacia abajo:** La opción de **Autenticación de Dos Factores (2FA)** suele aparecer debajo de la sección de \"Cambio de Contraseña\" y justo antes o después de la lista de \"Sesiones activas\".\n2.  **Busca el título exacto:** Deberías ver un recuadro o sección titulada específicamente **\"Autenticación de Dos Factores\"** o **\"MFA\"**.\n3.  **Revisa el Layout:** Si tienes configurado el **layout \"compacto\"** (puedes verificar esto en *Personalización de Interfaz*), es posible que las opciones estén agrupadas. Busca un botón que diga **\"Configurar\"**, **\"Activar\"** o un icono de un **\"+\"**.\n4.  **API Keys:** Si logras ver una sección llamada **\"API keys personales\"**, la configuración de 2FA debería estar en esa misma pantalla, ya que ambas forman parte del \"Paso 2: Configuración de Seguridad\".\n\n**Si sigues sin verlo, ¿podrías decirme qué opciones sí te aparecen en la pantalla de Seguridad?** Por ejemplo, ¿ves \"Cambiar contraseña\", \"Sesiones activas\" o \"API keys\"? Esto me ayudará a saber exactamente en qué parte del menú te encuentras.\n\n*Nota: Si tu cuenta tiene el rol de **Viewer (Observador)**, es posible que algunas opciones de configuración estén limitadas, aunque el 2FA normalmente está disponible para todos los niveles de acceso.*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya lo vi, estaba escondido abajo. ¿Es obligatorio guardar los códigos de respaldo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que lo encontraste! Respecto a tu pregunta: **No es técnicamente obligatorio para que el sistema funcione, pero es fundamental para tu seguridad.**\n\nAquí te explico por qué es tan importante guardarlos:\n\n1.  **Única vía de recuperación:** Si pierdes tu móvil, se rompe o borras accidentalmente la aplicación Google Authenticator, **no podrás generar el código de 6 dígitos**. Los códigos de respaldo son la única forma de entrar a tu cuenta en ese caso.\n2.  **Evitar el bloqueo de cuenta:** Sin el 2FA y sin los códigos de respaldo, podrías quedar fuera de tu cuenta de forma permanente o tendrías que pasar por un proceso de soporte manual muy riguroso para verificar tu identidad.\n3.  **Uso único:** Cada código de la lista sirve para una sola vez. Una vez que lo usas para entrar, ese código queda invalidado.\n\n**Mi recomendación:**\n*   **Cópialos y pégalos** en un gestor de contraseñas si usas uno.\n*   **Imprímelos o escríbelos** en un papel y guárdalos en un lugar físico seguro (como donde guardas tus documentos importantes).\n*   **No los guardes solo en tu móvil**, ya que si pierdes el teléfono, también perderás los códigos de acceso.\n\nUna vez que hayas guardado los códigos en un lugar seguro, puedes finalizar la configuración con total tranquilidad. ¿Hay algo más en lo que pueda asistirte?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya quedó activado. Gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente noticia! Me alegra mucho que hayas podido completar la activación. Ahora tu cuenta cuenta con una capa de seguridad adicional muy importante y está mucho más protegida.\n\nRecuerda tener a buen recaudo esos **códigos de recuperación** que guardaste, ya que son tu \"llave maestra\" en caso de emergencia.\n\nComo ya has asegurado tu acceso, quizás te interese continuar con el siguiente paso de la **Configuración de tu Cuenta**:\n\n*   **Preferencias de Notificaciones:** Puedes elegir si prefieres recibir alertas por Email (resumen diario o inmediato), notificaciones Push en tu navegador o incluso integrarlas con Slack si tu equipo lo utiliza.\n*   **Personalizar tu Perfil:** Añadir tu foto, ajustar tu zona horaria o configurar tu idioma preferido (soportamos 15 idiomas).\n\n¿Te gustaría que te ayude con alguna de estas configuraciones o tienes alguna otra consulta sobre el sistema?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:07:13.580733"
+}

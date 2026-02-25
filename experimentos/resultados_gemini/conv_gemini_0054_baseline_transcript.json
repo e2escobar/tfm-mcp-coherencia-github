@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0054",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar autenticación 2FA",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, ¿en qué puedo ayudarte hoy? Soy tu asistente virtual de soporte técnico y atención al cliente.\n\nPuedo asistirte con información sobre:\n*   **Configuración y Onboarding:** Primeros pasos, gestión de roles y personalización.\n*   **Instalación:** Requisitos del sistema, Docker y despliegue.\n*   **API y Desarrollo:** Endpoints, autenticación y webhooks.\n*   **Solución de problemas:** Errores de conexión, performance, SSL y más.\n*   **Gestión de Tickets:** Información sobre estados y asignaciones de tickets actuales.\n\n¿Tienes alguna duda específica o hay algún problema técnico que necesites resolver?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero poner lo de la seguridad esa de dos pasos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la autenticación de dos factores (2FA/MFA) en tu cuenta, debes seguir estos pasos:\n\n1.  Navega a **Configuración** > **Seguridad** > **Autenticación de Dos Factores**.\n2.  Selecciona el método que prefieras:\n    *   **App autenticadora:** Como Google Authenticator o Authy (recomendado).\n    *   **SMS:** Solo para notificaciones urgentes.\n    *   **Hardware key:** Llave física de seguridad.\n3.  Si eliges la app, escanea el **código QR** que aparecerá en pantalla con tu dispositivo móvil.\n4.  Ingresa el **código de verificación** generado por la aplicación para confirmar el enlace.\n5.  **IMPORTANTE:** Guarda los **códigos de recuperación** que se te proporcionarán en un lugar seguro. Te servirán para acceder si pierdes tu dispositivo.\n\n**Información adicional:**\n*   En el Plan Enterprise, el uso de 2FA es obligatorio para todos los administradores.\n*   El sistema permite tener configurados múltiples métodos simultáneamente.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No encuentro la opción en mi perfil.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas la opción directamente en tu perfil personal, es posible que estés buscando en el lugar equivocado o que dependa de los permisos de tu rol. Según la documentación, debes seguir esta ruta específica:\n\n1.  Asegúrate de ir a **Configuración** (menú general) > **Seguridad** > **Autenticación de Dos Factores**.\n\nSi aun así no aparece, considera lo siguiente:\n*   **Permisos de Rol:** Solo los roles de **Admin**, **Manager** y **Agent** tienen acceso a configuraciones de seguridad avanzadas. Si tu rol es **Viewer**, es posible que tengas restricciones de solo lectura.\n*   **Configuración de Organización:** En algunos casos, el Administrador debe habilitar primero las opciones de seguridad global en **Panel de Control > Configuración > General**.\n\nSi confirmas que tienes los permisos adecuados y sigues sin ver la opción, por favor indícame qué rol tienes asignado para darte una respuesta más precisa.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando la aplicación del móvil.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás utilizando la aplicación móvil, asegúrate de tener configurado lo siguiente para que las opciones de seguridad y notificaciones funcionen correctamente:\n\n1.  **Ruta de acceso:** Dentro de la app, busca el apartado de **Configuración > Seguridad > Autenticación de Dos Factores**.\n2.  **Notificaciones Push:** Para que la seguridad y las alertas funcionen en tu móvil, verifica en **Configuración > Preferencias de Notificaciones** que las notificaciones **Push** estén activadas para el dispositivo móvil.\n3.  **Método de Verificación:** Al estar en el móvil, puedes usar aplicaciones como **Google Authenticator** o **Authy** en el mismo dispositivo para escanear el código QR o ingresar la clave manual que te proporcione el sistema.\n\n**Nota importante sobre requisitos:**\nRecuerda que para el correcto funcionamiento de la aplicación, se recomienda contar con un dispositivo con **Android 10+** o **iOS equivalente**, y al menos **8GB de RAM** en el servidor donde corre la instancia para un performance ideal (< 200ms por request).\n\nSi la opción sigue sin aparecer en la interfaz móvil, intenta acceder una vez desde un navegador (web) en **https://app.ejemplo.com/login** para completar la configuración inicial de seguridad, ya que algunas opciones de administración avanzada pueden estar optimizadas para la versión de escritorio.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya llegué a seguridad, ¿ahora qué elijo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Una vez que estás en el apartado de **Seguridad**, tienes tres opciones principales para activar la autenticación de dos pasos. Elige la que mejor se adapte a tus necesidades:\n\n1.  **App Autenticadora (Recomendado):**\n    *   Utiliza aplicaciones como **Google Authenticator** o **Authy**.\n    *   Deberás escanear un código QR con la cámara de tu móvil e ingresar el código de 6 dígitos que genere la app. Es el método más seguro y estándar.\n\n2.  **SMS:**\n    *   Recibirás un código de texto en tu teléfono registrado.\n    *   *Nota:* Según la configuración del sistema, el SMS suele reservarse para notificaciones urgentes, pero está disponible como método de respaldo.\n\n3.  **Hardware Key (Llave física):**\n    *   Si tienes una llave de seguridad física (como una YubiKey), puedes vincularla directamente.\n\n**Pasos finales tras elegir el método:**\n*   Ingresa el **código de verificación** que te pida el sistema para confirmar que todo funciona.\n*   **MUY IMPORTANTE:** Descarga o anota los **códigos de recuperación** que aparecerán al finalizar. Guárdalos en un lugar seguro (fuera de tu móvil), ya que serán tu única forma de entrar si pierdes el teléfono o la app.\n\n¿Cuál de estos métodos prefieres configurar ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me pide un código de una app, pero yo quiero que me llegue al SMS.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar el acceso mediante **SMS** en lugar de una aplicación, debes seleccionar esa opción específica en el menú de configuración. Sigue estos pasos:\n\n1.  En la pantalla de **Autenticación de Dos Factores**, busca y selecciona la opción **SMS**.\n2.  Asegúrate de tener un número de teléfono válido registrado en tu **Perfil Personal** (Información básica).\n3.  El sistema te enviará un código de prueba a ese número.\n4.  Ingresa el código recibido en la plataforma para confirmar la vinculación.\n\n**Ten en cuenta lo siguiente:**\n*   El sistema utiliza el canal de **SMS prioritariamente para notificaciones urgentes**, por lo que es un método confiable para la seguridad.\n*   Si en algún momento no recibes el mensaje, verifica que no tengas restricciones de red o que el número coincida con el de tu registro.\n*   Recuerda que, independientemente del método (SMS o App), es vital que guardes los **códigos de recuperación** que el sistema te entregará al finalizar el proceso. Estos te permitirán entrar si no tienes señal o pierdes el acceso a tu línea telefónica.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Por qué no me deja por SMS? Es más fácil.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no te permita configurar el **SMS** por alguna de las siguientes razones basadas en la documentación técnica:\n\n1.  **Restricción del Plan:** El sistema de notificaciones por **SMS** está configurado **\"solo para urgentes\"**. Para funciones de autenticación estándar, el sistema prioriza el uso de aplicaciones autenticadoras (como Google Authenticator) o llaves de hardware.\n2.  **Configuración de la Organización:** Si tu empresa está en el **Plan Enterprise**, es posible que el administrador haya establecido el uso de **2FA obligatorio mediante App o Hardware Key** por motivos de mayor seguridad, ya que el SMS es menos seguro.\n3.  **Falta de Teléfono en el Perfil:** Verifica en tu **Perfil Personal** (Paso 1 de la configuración de cuenta) que tu número de teléfono esté correctamente ingresado y guardado. Sin un número vinculado, la opción de SMS no se habilitará.\n4.  **Problemas de Red:** Si el sistema intenta enviar el código y falla, puede deberse a un error de conexión. Según el diagnóstico técnico, deberías verificar si hay bloqueos de firewall o problemas de red en los logs del sistema (`/var/log/producto/network.log`).\n\n**Mi recomendación:**\nIntenta usar una **App autenticadora**. Aunque parezca más complejo al principio, es el método recomendado por el sistema, funciona sin necesidad de señal telefónica y es más rápido para recibir el código de 6 dígitos que te solicita la pantalla actual.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Bueno, ya lo configuré con la app esa. Gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente elección! Al configurar la **App autenticadora**, has añadido la capa de seguridad más recomendada por el sistema.\n\nSolo un recordatorio final muy importante:\n*   **Guarda tus códigos de recuperación:** Si aún los tienes en pantalla, asegúrate de copiarlos en un lugar seguro (fuera de tu móvil). Te servirán para acceder a tu cuenta si pierdes o cambias de teléfono.\n*   **Sesiones activas:** Si alguna vez sospechas de un acceso no autorizado, recuerda que en **Configuración > Seguridad > Sesiones activas** puedes revisar y cerrar sesiones antiguas.\n\n¿Hay algo más en lo que pueda ayudarte hoy? ¿Alguna duda sobre tus tickets o la configuración de tu equipo?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T05:43:47.629748"
+}

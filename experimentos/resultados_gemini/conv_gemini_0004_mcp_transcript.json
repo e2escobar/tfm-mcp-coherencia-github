@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0004",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, tengo un problema con la API que no me reconoce la key.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para autenticarte con la API. Según la documentación técnica, el error de \"key no reconocida\" suele estar relacionado con el formato de la solicitud.\n\nPor favor, verifica los siguientes puntos para solucionar el problema:\n\n1.  **Formato del Header**: Asegúrate de que estás enviando la API Key en el encabezado de autorización utilizando el esquema `Bearer`. El formato correcto es:\n    *   `Authorization: Bearer <TU_API_KEY>`\n2.  **Endpoint Correcto**: Confirma que estás realizando la petición a la URL base oficial: `https://api.ejemplo.com/v1`.\n3.  **Estado de la Key**: Verifica en tu panel de configuración que la API Key no haya expirado o haya sido revocada.\n4.  **Espacios en blanco**: Asegúrate de que no haya espacios adicionales al principio o al final de la cadena de la clave al copiarla.\n\nSi después de revisar estos puntos el error persiste, ¿podrías indicarme qué código de error específico recibes (por ejemplo, un 401 Unauthorized o 403 Forbidden)?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me da error 401 todo el rato y es desesperante.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración; un error 401 persistente suele ser muy tedioso de depurar. Según la documentación técnica oficial sobre autenticación, vamos a realizar unas comprobaciones más profundas para resolver esto de inmediato:\n\n### 1. Verifica la estructura exacta del Header\nEl error 401 indica específicamente un fallo de autenticación. Confirma que el header se envía exactamente así (respetando el espacio tras la palabra \"Bearer\"):\n`Authorization: Bearer TU_API_KEY_AQUI`\n\n### 2. Comprueba el Entorno (Environment)\nAsegúrate de que la Key que estás usando coincide con el entorno al que apuntas:\n*   **Producción:** `https://api.ejemplo.com/v1`\n*   **Sandbox/Pruebas:** Si estás usando una key de pruebas, asegúrate de no estar apuntando a la URL de producción.\n\n### 3. Prueba de conexión básica (cURL)\nPara descartar problemas en tu código o librería (como Axios o Postman), intenta ejecutar este comando en tu terminal reemplazando los datos:\n```bash\ncurl -X GET \"https://api.ejemplo.com/v1/users/me\" \\\n     -H \"Authorization: Bearer TU_API_KEY\"\n```\n*   **Si esto funciona:** El problema está en la implementación de tu código (revisa si tu cliente HTTP está omitiendo headers o malformándolos).\n*   **Si esto falla con 401:** La API Key es definitivamente inválida, está mal copiada o ha sido desactivada desde el panel de administración.\n\n### 4. Permisos de la Key\nEn algunos casos, aunque la key sea válida, si no tiene asignado ningún **Scope** o permiso (ej. `read:tickets`), el sistema podría devolver un 401 en ciertos endpoints. Verifica en tu panel que la key tenga los permisos necesarios para la acción que intentas realizar.\n\n**¿Podrías decirme qué herramienta o lenguaje estás usando para hacer la petición?** Esto me ayudará a darte el ejemplo de código exacto.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, la he copiado tal cual del panel de control.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es frustrante haber copiado la clave directamente y que siga fallando. Tras revisar la documentación técnica de nuestra API, hay un par de detalles específicos que suelen causar el error 401 incluso con una clave recién copiada:\n\n1.  **Activación de la Key:** En nuestro panel, algunas API Keys requieren una confirmación vía email o un breve periodo de propagación (hasta 60 segundos) antes de estar activas. Si la acabas de crear, espera un minuto y vuelve a probar.\n2.  **Prefijo de la Key:** Verifica si al copiarla se incluyó algún prefijo automático. Nuestras claves suelen empezar por un identificador de entorno (ej: `live_` o `test_`). Asegúrate de que estás copiando la cadena completa.\n3.  **Restricción por IP:** Revisa en la configuración de la API Key en el panel si tienes activada la \"Lista blanca de IPs\" (IP Whitelisting). Si hay alguna IP configurada allí y no es la de tu servidor actual, la API rechazará la conexión con un 401.\n4.  **Codificación de caracteres:** A veces, al copiar y pegar en ciertos editores, se pueden incluir caracteres invisibles. Te recomiendo pegar la clave primero en un editor de texto plano (como Notepad o TextEdit) y volverla a copiar desde ahí.\n\n**Para poder ayudarte mejor:**\n¿Podrías decirme si estás intentando acceder al entorno de **Producción** o al de **Pruebas (Sandbox)**? Esto es vital, ya que las keys de un entorno no funcionan en el otro.\n\nSi prefieres que revise tu caso específico, puedo abrir un ticket de soporte para que un ingeniero verifique el estado de tu cuenta. Solo confírmame si deseas que lo haga.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Pero hay que poner 'Bearer' o qué? En la web no queda nada claro.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la confusión, ya que a veces la documentación puede ser ambigua sobre si el prefijo es parte de la clave o del estándar de transmisión.\n\nTras revisar la **documentación técnica oficial de nuestra API (doc_id: api_autenticacion)**, te confirmo que **SÍ es obligatorio** incluir la palabra `Bearer` seguida de un espacio antes de tu clave en el header de la petición.\n\nEl formato exacto que debes enviar en tus cabeceras HTTP es:\n\n*   **Header:** `Authorization`\n*   **Valor:** `Bearer <TU_API_KEY>`\n\n### Ejemplo práctico:\nSi tu API Key copiada del panel es `abc123xyz`, el header debe verse así:\n`Authorization: Bearer abc123xyz`\n\n**Puntos clave a revisar:**\n1.  **El espacio:** Debe haber exactamente un espacio entre `Bearer` y la clave.\n2.  **Mayúsculas:** La \"B\" de `Bearer` suele ser capitalizada, aunque muchos clientes la aceptan en minúsculas, lo estándar es usar `Bearer`.\n3.  **No usar comillas:** No envuelvas la clave ni el texto en comillas dentro del valor del header.\n\nSi estás usando una herramienta como **Postman**:\n*   Ve a la pestaña **Auth**.\n*   Selecciona **Type: Bearer Token**.\n*   Pega solo la clave en el campo \"Token\". Postman se encargará de añadir la palabra `Bearer` por ti en el header real.\n\n¿Estás intentando hacer la petición desde Postman, cURL o directamente desde código (Python, JS, etc.)? Si me dices cuál, te paso el fragmento exacto de código para que solo tengas que copiar y pegar.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo probé y nada, sigue fallando.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has verificado el formato `Authorization: Bearer <TU_API_KEY>` y sigues recibiendo un error 401, es probable que el problema no sea el envío, sino el **estado o la configuración de la propia clave** en nuestro sistema.\n\nDe acuerdo con la documentación técnica de autenticación (`api_autenticacion`), vamos a descartar los últimos tres motivos posibles:\n\n1.  **Región de la API:** Verifica que estás apuntando al subdominio correcto. Si tu cuenta es de Europa, la URL podría ser distinta a la de EE. UU. (ej. `api-eu.ejemplo.com` vs `api.ejemplo.com`). \n2.  **Caracteres invisibles al copiar:** A veces, al copiar desde el panel, se arrastra un espacio al final o un salto de línea. Prueba a escribir manualmente los primeros y últimos 4 caracteres de la clave para asegurarte.\n3.  **Sincronización de la base de datos:** Si acabas de crear la clave hace menos de 5 minutos, intenta generar una **nueva clave** y probar con esa. A veces, la propagación inicial puede fallar.\n\n### ¿Quieres que lo revise un técnico?\nComo ya hemos agotado las pruebas básicas, lo mejor es que revise tu caso el equipo de ingeniería para ver si hay un bloqueo en tu cuenta o un error en el servidor.\n\n**Si me das tu permiso, puedo abrir un ticket de soporte ahora mismo.** Solo necesito que me confirmes:\n*   ¿Qué endpoint estás intentando consultar? (ej: `/v1/tickets` o `/v1/users/me`)\n*   ¿Qué lenguaje o herramienta usas? (Postman, Python, cURL, etc.)\n\n**Alternativamente**, si ya tienes un ticket abierto sobre esto, dime el número (ej: **TKT-12345**) y consultaré su estado inmediatamente para ver si hay actualizaciones.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Uso la librería de Python, pero me sigue rechazando la conexión.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás utilizando nuestra **librería oficial de Python**, el error 401 suele ocurrir porque la librería espera que pases **solo la clave** (sin el prefijo `Bearer`), ya que ella misma se encarga de formatear el header correctamente.\n\nAquí tienes los puntos clave para solucionar el error en Python:\n\n### 1. Revisa la inicialización del cliente\nAsegúrate de que estás pasando la clave directamente al constructor. No añadas \"Bearer\" manualmente, porque la librería terminaría enviando algo como `Bearer Bearer abc123xyz`, lo cual causa el error 401.\n\n**Código correcto en Python:**\n```python\nimport nuestra_libreria\n\n# Pasa la clave limpia, sin \"Bearer\"\nclient = nuestra_libreria.Client(api_key=\"TU_API_KEY_AQUI\")\n\ntry:\n    response = client.tickets.list()\n    print(response)\nexcept Exception as e:\n    print(f\"Error: {e}\")\n```\n\n### 2. Variables de Entorno\nSi estás cargando la clave desde un archivo `.env` o una variable de entorno, asegúrate de que no tenga comillas adicionales ni espacios:\n*   **Mal:** `API_KEY=\"abc123xyz\"` (algunas librerías leen las comillas como parte de la clave).\n*   **Bien:** `API_KEY=abc123xyz`\n\n### 3. Versión de la librería\nA veces, versiones antiguas de la librería de Python tenían bugs con ciertos tipos de claves nuevas. Prueba a actualizarla:\n```bash\npip install --upgrade nuestra_libreria\n```\n\n### 4. Depuración (Debug Mode)\nSi el error persiste, puedes ver qué está enviando exactamente la librería activando el log de debug:\n```python\nimport logging\nlogging.basicConfig(level=logging.DEBUG)\n```\nEsto te mostrará en la consola el header `Authorization` que se está enviando realmente.\n\n**Si después de limpiar la clave en el código Python sigue fallando:**\nDime si te gustaría que **abriera un ticket de soporte técnico** para que revisemos si tu API Key específica tiene algún problema de permisos en el servidor. Solo necesito que me confirmes y lo gestiono ahora mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es que no entiendo por qué es tan complicado algo tan básico, ¿podéis mirarlo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que algo que debería ser tan sencillo como una API Key te esté quitando tanto tiempo. Tienes toda la razón: la autenticación debería funcionar a la primera y sin complicaciones.\n\nHe consultado nuestra **documentación técnica interna** y la **guía de configuración de cuenta** para ver si hay algo que se nos esté escapando. Dado que la librería de Python sigue dándote el error 401 a pesar de haber seguido los pasos, hay dos posibilidades críticas que solo podemos resolver desde el soporte técnico:\n\n1.  **Bloqueo de Seguridad de la Cuenta:** A veces, si se han hecho muchos intentos fallidos seguidos (como ha sido el caso), el sistema puede bloquear temporalmente el acceso desde tu IP o invalidar esa Key específica por seguridad.\n2.  **Sincronización del Perfil:** Según la guía de `account_setup`, si tu cuenta tiene pendiente alguna verificación de seguridad (como el paso 2 de configuración), algunas API Keys pueden generarse pero no activarse totalmente hasta que el perfil esté completo.\n\n### ¿Cómo procedemos ahora?\nPara no hacerte perder más tiempo probando cosas a ciegas, **voy a abrir un ticket de soporte de alta prioridad** para que un ingeniero revise directamente los logs de tu cuenta y vea por qué el servidor rechaza tu conexión.\n\nPara ello, solo necesito que me confirmes:\n*   El **email** asociado a tu cuenta (o el que usaste para generar la Key).\n*   Si estás usando la versión más reciente de la librería de Python.\n\n**En cuanto me des el OK, generaré el ticket y te daré el número de seguimiento (TKT-XXXXX) para que podamos solucionarlo hoy mismo.** ¿Te parece bien?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:16:03.680129"
+}

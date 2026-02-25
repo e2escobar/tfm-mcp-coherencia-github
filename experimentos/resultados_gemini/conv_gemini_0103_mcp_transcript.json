@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0103",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo un problema con mi primer proyecto.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo dificultades con tu primer proyecto. Para poder ayudarte mejor, ¿podrías darme más detalles sobre el problema? Por ejemplo, ¿te aparece algún mensaje de error específico o hay alguna función que no encuentres?\n\nMientras tanto, te comparto la guía de **Primeros Pasos** para asegurar que la configuración inicial sea correcta, ya que esto suele resolver la mayoría de los problemas al comenzar:\n\n### Guía de Inicio Rápido\n1.  **Configuración Inicial:** Verifica en `Configuración > General` que el idioma, zona horaria y formato de fecha sean correctos.\n2.  **Usuarios:** Asegúrate de haber invitado a tu equipo en `Configuración > Usuarios`.\n3.  **Workspace:** Confirma que hayas definido las categorías y estados de tus tareas/proyectos.\n4.  **Integraciones:** Si estás intentando conectar herramientas externas (Slack, Jira, GitHub), revisa la sección de `Integraciones`.\n\n### Problemas Comunes\nSegún nuestra documentación técnica, si estás experimentando un error específico, aquí hay algunas causas frecuentes:\n*   **Error 500 (Error Interno):** Puede deberse a falta de espacio en disco o problemas de conexión con la base de datos.\n*   **Errores de Autenticación:** Verifica que tu sesión no haya expirado y que tengas los permisos necesarios (puedes intentar limpiar las cookies del navegador).\n*   **Problemas de Conexión:** Asegúrate de que no haya un firewall o VPN bloqueando el acceso a `api.ejemplo.com`.\n\n**¿Podrías confirmarme si recibes algún código de error o si el problema ocurre en un paso específico de la guía anterior?** Estoy aquí para ayudarte a resolverlo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me deja avanzar a la siguiente etapa.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que no puedes avanzar a la siguiente etapa de tu proyecto. Esto suele suceder por algunas razones de configuración inicial o de permisos.\n\nBasado en nuestra guía de **Primeros Pasos** y la documentación técnica, te sugiero revisar los siguientes puntos:\n\n1.  **Campos Obligatorios:** Verifica si hay algún campo marcado con un asterisco (*) que no hayas completado en la etapa actual. El sistema suele bloquear el avance si falta información esencial.\n2.  **Roles y Permisos:** Asegúrate de que tu usuario tenga el rol de **Admin** o **Manager**. Según la documentación de `Sistema de Permisos y Roles (doc_id: config_general_permisos)`, solo ciertos roles pueden modificar el flujo de trabajo o cambiar estados.\n3.  **Tareas Pendientes:** Algunos proyectos requieren que todas las tareas de la etapa actual estén marcadas como \"Completadas\" antes de permitir el paso a la siguiente fase.\n4.  **Configuración del Workflow:** Si eres administrador, revisa en `Configuración > Personalizar Workspace > Workflows` si existe alguna restricción o regla que impida el movimiento entre esas dos etapas específicas.\n\n**Para ayudarte de forma más precisa, ¿podrías decirme:**\n*   ¿El botón para avanzar está deshabilitado (gris) o te aparece un mensaje de error al hacer clic?\n*   ¿Qué nombre tiene la etapa en la que estás y a cuál intentas pasar?\n\nSi crees que es un error del sistema, también puedes intentar **limpiar la caché de tu navegador** o verificar tu conexión, ya que problemas de sincronización (según el documento `trouble_sincronizacion`) a veces impiden que los cambios de estado se guarden correctamente.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje de error en rojo arriba.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El mensaje de error en rojo en la parte superior suele ser una **alerta de validación** o un **error de comunicación con el servidor**. Para resolverlo, por favor revisa los siguientes puntos basados en nuestra documentación técnica y guías de inicio:\n\n### 1. Campos Obligatorios (Validación)\nEs la causa más común. Revisa si en la pantalla actual hay algún campo resaltado en rojo o con un asterisco (`*`) que no hayas completado. El sistema bloquea el avance si falta información requerida para la siguiente etapa.\n\n### 2. Verificación de Permisos\nSegún el documento `Sistema de Permisos y Roles (doc_id: config_general_permisos)`, para avanzar etapas en un proyecto necesitas tener un rol de **Admin** o **Manager**. \n*   Ve a `Configuración > Usuarios` y verifica que tu perfil tenga los permisos necesarios para \"Editar Proyectos\" y \"Cambiar Estados\".\n\n### 3. Error de Sesión o Conexión\nSi el mensaje es genérico (como \"Error inesperado\" o \"Error 500\"), intenta lo siguiente:\n*   **Limpiar Caché:** Según la guía `trouble_autenticacion`, limpiar las cookies y la caché del navegador puede resolver conflictos de sesión.\n*   **Refrescar la página:** A veces la sesión expira y el sistema no puede procesar el cambio de etapa.\n*   **Conexión:** Asegúrate de no tener una VPN o firewall bloqueando las peticiones a la API (revisa `trouble_conexion_red`).\n\n### 4. Configuración del Workflow\nSi eres el administrador, verifica en `Configuración > Personalizar Workspace > Workflows` si hay alguna **regla de transición** que impida pasar de la etapa A a la etapa B (por ejemplo, requerir que todas las tareas previas estén cerradas).\n\n**Para darte una solución exacta, ¿podrías decirme qué dice el texto del mensaje en rojo?** \n\nSi el error persiste y tienes un número de ticket (ej. **TKT-12345**), por favor proporciónamelo para revisar el estado de tu solicitud con el equipo técnico.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que la situación persiste. Cuando aparece un mensaje de error en rojo en la parte superior y las soluciones básicas no funcionan, generalmente se debe a una **regla de validación específica** o a un **error de comunicación con el servidor (Error 500)**.\n\nPara resolverlo, por favor verifica estos 3 puntos críticos basados en nuestra documentación técnica avanzada:\n\n### 1. Campos Personalizados Obligatorios\nSegún la guía de `Personalización de Workspace (doc_id: primeros_pasos)`, es posible que se hayan definido **campos personalizados** que son obligatorios para avanzar de etapa.\n*   Revisa si al final del formulario del proyecto hay campos vacíos con un asterisco rojo.\n*   Asegúrate de que todos los datos técnicos requeridos para la nueva etapa estén completos.\n\n### 2. Requisitos de Workflow (Dependencias)\nEn la configuración de `Equipos y Roles`, algunos flujos de trabajo están diseñados para bloquear el avance si:\n*   **Falta un Responsable:** La siguiente etapa requiere que el proyecto tenga un \"Dueño\" o \"Asignado\" específico.\n*   **Tareas Pendientes:** Hay tareas o subtareas dentro del proyecto que aún están en estado \"Abierto\" o \"En Progreso\". Todas deben estar en \"Cerrado\" o \"Completado\" para saltar de etapa.\n\n### 3. Error Técnico del Servidor (Error 500)\nSi el mensaje en rojo es genérico (ej: *\"Ha ocurrido un error inesperado\"*), podría ser un **Error 500**. Según el documento `trouble_errores_500`, esto puede deberse a:\n*   **Sesión Expirada:** Aunque veas la página, tu token de seguridad pudo haber caducado. **Cierra sesión e inicia nuevamente.**\n*   **Problema de Base de Datos:** Si el sistema está intentando guardar un dato duplicado o inválido.\n\n**Para darte la solución definitiva, necesito que me indiques:**\n1.  **¿Qué dice exactamente el texto del mensaje en rojo?** (Esto es vital para identificar la regla que está fallando).\n2.  **¿Tienes algún ticket abierto?** Si es así, dime el número (ej: **TKT-123**) para consultar su estado actual con la herramienta `check_ticket_status`.\n\nSi no logras ver un texto descriptivo, intenta realizar la acción en una **ventana de incógnito**. Si allí funciona, el problema es definitivamente la caché de tu navegador.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de que el formato no es compatible, pero es un PDF normal.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Este error suele ocurrir cuando el sistema tiene restricciones específicas sobre los archivos adjuntos, incluso si se trata de un PDF estándar. Basado en la documentación técnica de configuración de archivos y flujos de trabajo, aquí te detallo las causas más probables y cómo solucionarlo:\n\n### 1. Restricciones de Tamaño\nAunque el formato sea correcto, el sistema puede rechazarlo si excede el límite permitido.\n*   **Límite estándar:** Generalmente es de **10MB o 25MB** por archivo (según la configuración de tu Workspace).\n*   **Solución:** Intenta comprimir el PDF o subir uno de menor tamaño para descartar que sea un problema de capacidad.\n\n### 2. Extensiones Permitidas en Campos Personalizados\nSi estás subiendo el PDF en un **campo personalizado** (creado en `Configuración > Personalizar Workspace`), es posible que el administrador haya limitado los formatos aceptados.\n*   **Verificación:** Si no eres el administrador, consulta si ese campo específico solo acepta imágenes (JPG, PNG) o si el formato `.pdf` fue omitido accidentalmente en la lista de permitidos.\n*   **Referencia:** Documento `Personalización de Workspace (doc_id: primeros_pasos)`.\n\n### 3. PDF Protegido o Corrupto\nEl sistema realiza una validación de seguridad al subir archivos.\n*   **Causa:** Si el PDF tiene **contraseña**, está **firmado digitalmente** o fue guardado con un estándar muy antiguo (o muy nuevo como PDF/A), el validador de seguridad podría marcarlo como \"no compatible\".\n*   **Solución:** Intenta \"Imprimir como PDF\" el documento original para generar una versión limpia y sin protecciones, luego intenta subirlo de nuevo.\n\n### 4. Caracteres Especiales en el Nombre\nA veces el error no es el contenido, sino el nombre del archivo.\n*   **Recomendación:** Asegúrate de que el nombre del archivo no tenga tildes, eñes o caracteres especiales (ej: `proyecto_final.pdf` en lugar de `diseño/proyecto#1.pdf`).\n\n**Para ayudarte a resolverlo definitivamente, ¿podrías decirme:**\n1.  ¿Cuánto pesa el archivo (MB)?\n2.  ¿El error aparece justo al seleccionar el archivo o al intentar guardar el proyecto?\n3.  ¿Tienes un número de ticket (**TKT-XXX**) para que pueda revisar si hay un fallo reportado en el servidor de archivos?\n\nSi el problema persiste, te sugiero intentar la subida desde una **ventana de incógnito** para asegurar que no sea un conflicto con la caché de tu navegador (según la guía `trouble_autenticacion`).",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Por qué es tan complicado esto?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. No debería ser tan difícil subir un documento estándar como un PDF. La razón por la que el sistema se vuelve \"estricto\" suele ser por una combinación de **seguridad** y **reglas de automatización** que se configuran al inicio.\n\nBasado en la documentación técnica y las guías de configuración, aquí te explico por qué podría estar pasando esto y cómo solucionarlo rápido:\n\n### 1. Reglas de Validación del Workflow\nSegún la guía de `Personalizar Workspace (doc_id: primeros_pasos)`, los administradores pueden establecer reglas para que un proyecto avance. Si el sistema dice que el formato no es compatible, puede que:\n*   El campo donde estás subiendo el archivo esté configurado **solo para imágenes** (como capturas de pantalla) y no para documentos.\n*   **Solución:** Verifica si hay otro botón de \"Adjuntar\" o un campo específico para \"Documentación\" o \"Contrato\".\n\n### 2. Seguridad y \"PDFs Limpios\"\nNuestra infraestructura (según `trouble_errores_500` y protocolos de seguridad) analiza los archivos para evitar scripts maliciosos. \n*   Si tu PDF fue generado por un escáner antiguo o tiene una firma digital compleja, el sistema podría marcarlo como \"no compatible\" por precaución.\n*   **Solución rápida:** Abre el PDF en tu computadora, dale a **\"Imprimir\"** y selecciona **\"Guardar como PDF\"**. Esto genera una versión \"limpia\" que el sistema suele aceptar sin problemas.\n\n### 3. Restricciones de la API\nSi el archivo tiene un nombre con caracteres especiales (como tildes, eñes o símbolos como `#`, `$`, `%`), la API puede rechazarlo antes de procesarlo.\n*   **Solución:** Cambia el nombre del archivo a algo simple como `proyecto_paso2.pdf` e intenta de nuevo.\n\n### ¿Cómo podemos resolverlo ahora mismo?\nPara no dar más vueltas, por favor dime:\n1.  **¿En qué sección estás intentando subirlo?** (ej. \"Documentos del Proyecto\", \"Evidencia de Etapa\").\n2.  **¿Tienes un número de ticket?** Si ya reportaste esto, dime el ID (ej. **TKT-123**) y usaré la herramienta `check_ticket_status` para ver si el equipo técnico detectó un fallo en el servidor de archivos.\n\nSi nada de esto funciona, puedo ayudarte a abrir un ticket formal para que un técnico revise la configuración de tu Workspace específicamente. **¿Te gustaría que lo hagamos?**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ok, voy a intentar subirlo de nuevo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, espero que esta vez funcione. Antes de que lo intentes, te dejo este **checklist rápido** basado en los problemas más comunes reportados en nuestra documentación técnica (`trouble_errores_500` y `primeros_pasos`):\n\n1.  **Nombre del archivo:** Asegúrate de que el nombre sea simple (ej: `proyecto_final.pdf`). Evita tildes, eñes o símbolos como `#`, `$`, `%`, ya que la API puede rechazarlos.\n2.  **Tamaño:** Confirma que el archivo no supere los **10MB** (límite estándar en la configuración inicial del Workspace).\n3.  **Versión \"Limpia\":** Si el PDF tiene firmas digitales o está protegido, intenta la opción de **\"Imprimir como PDF\"** desde tu lector de documentos para generar una versión estándar.\n4.  **Modo Incógnito:** Si el error persiste, intenta subirlo desde una ventana de incógnito. Esto descarta problemas con la caché de tu navegador (según la guía `trouble_autenticacion`).\n\n**Si vuelve a fallar, por favor dime:**\n*   El **texto exacto** del error en rojo.\n*   Si tienes un número de ticket (**TKT-XXX**) para que pueda consultar su estado técnico inmediatamente con la herramienta `check_ticket_status`.\n\n¡Quedo atento a cómo te va!",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Ya funcionó, gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué buena noticia! Me alegra mucho que hayas podido avanzar con tu proyecto. A veces, pequeños detalles como el nombre del archivo o la caché del navegador pueden causar esos bloqueos iniciales.\n\nAhora que ya pasaste a la siguiente etapa, te sugiero tener en cuenta estos puntos de nuestra guía de **Primeros Pasos** para que el resto del proceso sea más fluido:\n\n1.  **Revisión de Tareas:** Asegúrate de asignar responsables a las nuevas tareas que se habilitaron en esta fase (puedes verlo en `Configuración > Usuarios`).\n2.  **Notificaciones:** Verifica que tus notificaciones estén activas para recibir alertas si alguien comenta o cambia el estado de una tarea.\n3.  **Documentación Adicional:** Si necesitas subir más archivos, recuerda la recomendación de evitar caracteres especiales en los nombres y mantenerlos bajo el límite de tamaño (generalmente 10MB-25MB según tu plan).\n\nSi en algún momento vuelves a tener un inconveniente o te aparece otro mensaje de error, no dudes en escribirme. Si llegas a abrir un ticket de soporte técnico, recuerda proporcionarme el número (ej: **TKT-123**) para que pueda consultar su estado con la herramienta `check_ticket_status`.\n\n**¿Hay algo más en lo que pueda ayudarte con la configuración de tu cuenta o el siguiente paso de tu proyecto?**",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:00:03.770244"
+}

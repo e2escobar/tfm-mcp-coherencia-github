@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0055",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Conectar primera integración",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Buenas tardes! ¿En qué puedo ayudarte hoy?\n\nComo asistente de soporte técnico, puedo ayudarte con la configuración de tu cuenta, problemas de instalación, uso de la API, gestión de tickets o cualquier otra duda relacionada con nuestra plataforma.\n\nSi tienes algún problema específico o alguna consulta sobre el sistema, no dudes en decírmelo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero conectar mi cuenta pero no me deja pasar del primer paso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte mejor, ¿podrías confirmarme si te refieres al **Paso 1 del Onboarding (Crear tu cuenta)** o si estás teniendo problemas con el **Paso 1 de la Configuración del Perfil Personal**?\n\nSi te encuentras en el proceso inicial de registro y no puedes avanzar, te sugiero verificar lo siguiente según nuestra guía de inicio rápido:\n\n1.  **Registro de Organización:** Asegúrate de estar realizando el registro en la URL oficial: `https://app.ejemplo.com/signup`.\n2.  **Verificación de Email:** Revisa tu bandeja de entrada (y la carpeta de spam). Debes hacer clic en el enlace de verificación, el cual tiene una **validez de 24 horas**.\n3.  **Información Básica:** Comprueba que todos los campos de información de la organización estén completos.\n\nSi el problema es un **error de autenticación** al intentar iniciar sesión, puedes intentar lo siguiente:\n*   Verificar que las credenciales sean correctas.\n*   Limpiar las cookies y el caché de tu navegador.\n*   Si has olvidado la contraseña, puedes resetearla en `https://app.ejemplo.com/login` haciendo clic en \"¿Olvidaste tu contraseña?\".\n\n¿Te aparece algún mensaje de error específico o se queda la pantalla en blanco? Quedo atento para darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es la de HubSpot, no me aparece el botón de autorizar.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento informarte que, revisando la **documentación técnica de integraciones** disponible, actualmente no contamos con información sobre una integración nativa con **HubSpot**.\n\nLas integraciones que el sistema soporta oficialmente y para las cuales tengo procedimientos detallados son:\n*   **Slack:** Configuración mediante `api.slack.com` y OAuth token.\n*   **Jira:** Sincronización bidireccional mediante API token.\n*   **GitHub:** Conexión de repositorios mediante GitHub App.\n*   **Salesforce:** Mencionada en el ticket de ejemplo `TKT-002` como una solicitud en progreso para clientes Enterprise.\n\nSi estás intentando realizar esta conexión a través de nuestra **API**, te sugiero verificar:\n1.  **Autenticación:** Asegúrate de estar usando un Bearer token válido en el header `Authorization`.\n2.  **Permisos:** Debes tener un rol de **Admin** para gestionar integraciones y webhooks.\n3.  **Rate Limiting:** Si has excedido las peticiones (1000 req/hora en tier básico), podrías recibir un error 429.\n\nSi el botón de autorizar no aparece en una de las integraciones soportadas (como Slack o GitHub), por favor confírmamelo para darte los pasos de resolución de problemas de interfaz o permisos.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje en rojo arriba, pero no entiendo qué dice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Como no puedo ver tu pantalla, basándome en nuestra **documentación de solución de problemas**, los mensajes de error en rojo suelen estar relacionados con los siguientes casos. Por favor, verifica si alguno de estos coincide con lo que ves:\n\n1.  **Error de Autenticación (401/403):** Si el mensaje menciona credenciales, tokens expirados o falta de permisos. Asegúrate de que tu sesión no haya caducado y que tengas rol de **Admin**, ya que es el único que puede gestionar integraciones.\n2.  **Límite de Peticiones (Error 429):** Si has intentado muchas veces en poco tiempo, el sistema bloquea la acción. El límite para el tier básico es de **1000 req/hora** con un margen de **20 req/minuto**.\n3.  **Error de Conexión o Red:** Si el mensaje menciona problemas de conectividad. Puedes verificarlo intentando un comando de diagnóstico como `curl -v https://api.ejemplo.com/health` o revisando si tu **Firewall** bloquea los puertos 80, 443 o 8000.\n4.  **Error Interno (500):** Si el sistema tiene un fallo general. En este caso, se recomienda revisar los logs en `/var/log/producto/error.log` o activar temporalmente `DEBUG=True` (solo en ambiente de desarrollo).\n\n**¿El mensaje contiene alguna palabra como \"Unauthorized\", \"Rate Limit\", \"Connection Refused\" o un código numérico?**\n\nSi me proporcionas el texto exacto o el código, podré decirte exactamente qué configuración debes ajustar en el Panel de Control o en tus variables de entorno.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dice 'invalid_request_uri' o algo parecido.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Ese mensaje de error (**`invalid_request_uri`**) suele estar relacionado con la configuración de la **Autenticación API** o de **Webhooks**. Indica que la URL a la que el sistema intenta enviar o recibir información no es válida o no está permitida.\n\nBasado en la documentación técnica, aquí tienes los pasos para solucionarlo:\n\n1.  **Verifica el Protocolo HTTPS:**\n    Si estás configurando un **Webhook**, la documentación exige que la **URL de destino debe ser HTTPS**. Las URLs con `http://` normal suelen ser rechazadas y generan este error.\n    *   Ve a **Panel > Integraciones > Webhooks**.\n    *   Revisa que la URL de destino comience con `https://`.\n\n2.  **Revisa los dominios permitidos (ALLOWED_HOSTS):**\n    Si eres el administrador del sistema y estás realizando la instalación, verifica el archivo de configuración de **Variables de Entorno**.\n    *   Asegúrate de que el dominio desde el que accedes esté incluido en la variable `ALLOWED_HOSTS`.\n\n3.  **Configuración de OAuth 2.0:**\n    Si estás intentando conectar una aplicación externa (como las integraciones de Slack o GitHub), este error ocurre cuando la **Redirect URI** configurada en la aplicación externa no coincide exactamente con la de nuestro sistema.\n    *   Copia la URL exacta que te proporciona nuestro panel en **Integraciones**.\n    *   Pégala en el campo \"Redirect URI\" de la configuración de tu App (en el portal de desarrolladores de Slack o GitHub).\n\n4.  **Caracteres Especiales:**\n    Asegúrate de que la URL no tenga espacios al final o caracteres no válidos.\n\n**¿Estás intentando configurar un Webhook manual o estás conectando una de las aplicaciones predefinidas (Slack, Jira, GitHub)?** Si me confirmas cuál, puedo darte la URL exacta que deberías estar usando.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error **`invalid_request_uri`** persiste después de verificar el HTTPS y las URLs de redirección, es probable que el problema esté en la configuración del servidor o en un conflicto de red.\n\nDado que los pasos básicos no funcionaron, te sugiero realizar las siguientes comprobaciones técnicas basadas en nuestra documentación de **Solución de Problemas**:\n\n1.  **Verifica la configuración de Nginx/Apache:**\n    Si estás usando un proxy inverso, asegúrate de que esté pasando correctamente los headers. Un error en la URI a menudo ocurre porque el servidor no reconoce el dominio. Revisa que el archivo de configuración coincida con tu `ALLOWED_HOSTS`.\n\n2.  **Limpia el Caché del Sistema:**\n    A veces el sistema mantiene configuraciones antiguas en memoria. Ejecuta el comando:\n    `producto-nombre cache-clear` (o desde la interfaz en **Configuración > Sistema > Limpiar Caché**).\n\n3.  **Revisa los Logs de Red:**\n    Para ver exactamente qué URI está fallando, revisa el archivo de log específico:\n    `/var/log/producto/network.log`\n\n4.  **Validación de Certificado SSL:**\n    Si la URI es HTTPS pero el certificado está vencido o la cadena de confianza es incompleta, el sistema rechazará la petición. Puedes validarlo con el comando:\n    `openssl s_client -connect tu-dominio.com:443`\n\n5.  **Variables de Entorno:**\n    Asegúrate de que la variable `DATABASE_URL` y `SECRET_KEY` estén correctamente configuradas en tu archivo `.env`, ya que errores en la inicialización del entorno pueden corromper las rutas internas.\n\n**¿Tienes acceso a los logs del servidor o eres el administrador de la instalación?** Si puedes ver el log de errores (`/var/log/producto/error.log`), allí aparecerá el motivo exacto por el cual la URI se considera inválida.\n\nSi no tienes acceso al servidor, ¿podrías decirme si esto te sucede en la versión de escritorio o en el navegador?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me pueden ayudar de una vez? Llevo media hora con esto.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente cuando llevas tiempo intentando configurar algo que debería ser sencillo. Para resolverlo de inmediato, necesito determinar tu nivel de acceso al sistema, ya que la solución depende de tu rol:\n\n**1. Si eres el Administrador del sistema (Instalación propia):**\nEl error `invalid_request_uri` suele ser un problema de configuración en el servidor. Haz lo siguiente ahora mismo:\n*   **Revisa el archivo de configuración:** Asegúrate de que la variable `ALLOWED_HOSTS` incluya el dominio exacto desde el que estás accediendo.\n*   **Verifica el Proxy:** Si usas **Nginx**, asegúrate de que esté configurado como proxy inverso correctamente.\n*   **Comando de reinicio:** Ejecuta `producto-nombre runserver` tras limpiar el caché con `cache-clear`.\n\n**2. Si eres un Usuario/Agente de una organización:**\nNo podrás arreglarlo tú mismo porque es un error de permisos o de la configuración global que hizo tu empresa.\n*   **Contacta a tu Admin:** Pídele que verifique si tu **Rol** (Agent/Manager) tiene permisos para \"gestión de sistema\" o \"integraciones\".\n*   **Verificación de URL:** Asegúrate de que la URL en tu navegador sea la oficial (`https://app.ejemplo.com/`) y no una IP directa o una dirección local, ya que esto dispara el error de URI inválida.\n\n**¿Qué plan de soporte tiene tu empresa?**\n*   **Plan Pro:** Tienes acceso a **Chat en vivo** (Lunes-Viernes 8:00-20:00 GMT).\n*   **Plan Enterprise:** Tienes una **línea telefónica dedicada 24/7** y un canal de **Slack privado** para soporte inmediato.\n\nSi me confirmas en qué plan estás o si tienes acceso a los logs del servidor (`/var/log/producto/error.log`), puedo darte el comando exacto para corregir la base de datos o la variable que está fallando.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T06:45:04.272557"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0221",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Datos no sincronizando entre sistemas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la sincronización.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento el inconveniente técnico. Mientras se resuelve el error en el sistema, ¿podría proporcionar más detalles sobre el problema de sincronización que está experimentando? Por ejemplo:\n- ¿Qué tipo de dispositivo o aplicación está usando?\n- ¿Ha recibido algún mensaje de error específico?\n- ¿Desde cuándo ocurre este problema?\n- ¿Ha intentado reiniciar la aplicación o dispositivo?\n\nEstos detalles me ayudarán a asistirlo mejor mientras se soluciona el problema técnico.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Los datos de ventas no están apareciendo en el panel de control.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré información directa sobre datos de ventas en el panel de control en la base de conocimiento. Sin embargo, puedo sugerir los siguientes pasos basados en información disponible:\n\n1. **Verificar configuración de permisos** (según kb_004):\n   - Asegúrese de que su rol de usuario tenga permisos para ver datos de ventas.\n   - Verifique en *Configuración > Permisos* si hay restricciones en el acceso a métricas.\n\n2. **Limpiar caché del sistema** (kb_004):\n   - Vaya a *Configuración > Sistema > Limpiar Caché* para eliminar datos temporales que podrían estar causando el problema.\n\n3. **Verificar integraciones** (kb_008):\n   - Si usa integraciones externas (ej: CRM), asegúrese de que las configuraciones de webhooks estén correctamente establecidas.\n\n4. **Exportar datos manualmente** (kb_006):\n   - Intente exportar datos de ventas a través de *Panel > Reportes > Exportar Datos* para confirmar si los datos existen en el sistema.\n\n¿Tiene un ticket abierto relacionado con este problema (ej: TKT-1234)? Si es así, puedo revisar su estado. También, ¿puede confirmar si está usando el plan Básico, Pro o Enterprise?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé internet y todo está bien, ese no es el problema.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento el error técnico al acceder a la documentación. Dado que no puedo recuperar información específica de soporte, le sugiero los siguientes pasos alternativos basados en escenarios comunes:\n\n1. **Verificar estado de la cuenta**  \n   - Asegúrese de que su cuenta no esté en modo \"Prueba\" o con límites de uso (verifique en *Perfil > Suscripción*).\n\n2. **Comprobar actualizaciones pendientes**  \n   - Si el sistema está en modo \"Actualización en curso\", podría haber retrasos temporales en la sincronización (consulte *Ayuda > Notificaciones del sistema*).\n\n3. **Revisar filtros del panel**  \n   - En el panel de control, confirme que no haya filtros activos (ej: rango de fechas, categorías) que excluyan los datos de ventas.\n\n4. **Contactar soporte directamente**  \n   - Si tiene un ticket abierto (ej: TKT-1234), comparta el número para revisar su estado. Si no, le recomiendo abrir un nuevo ticket con:  \n     - Capturas de pantalla del panel vacío.  \n     - Detalles de la última acción antes del problema.  \n\n¿Podría confirmar si ha realizado alguna modificación reciente en la configuración de su cuenta o en los permisos de acceso? Esto podría ayudar a identificar la causa raíz.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es entre el CRM y la plataforma de facturación.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamentablemente, no puedo acceder a la documentación ni a la base de conocimiento en este momento. Sin embargo, le sugiero verificar lo siguiente manualmente para el problema de integración entre CRM y plataforma de facturación:\n\n**Pasos para verificar la integración:**\n1. **Estado de la conexión**  \n   - En la sección de *Integraciones > CRM* verifique si muestra \"Conectado\" o \"Desconectado\". Si está desconectado, haga clic en \"Reconectar\".\n\n2. **Configuración de sincronización**  \n   - Asegúrese de que estén activas las opciones:  \n     - [ ] Sincronizar datos de ventas automáticamente  \n     - [ ] Actualizar facturas en tiempo real  \n\n3. **Última sincronización**  \n   - Revise la fecha y hora de la última sincronización exitosa. Si es anterior a 24 horas, podría haber un retraso.\n\n4. **Errores de autenticación**  \n   - Si usa API, confirme que:  \n     - La clave de API esté vigente (ver *Configuración > API Keys*)  \n     - Los permisos de la cuenta incluyan \"Acceso a datos de facturación\"  \n\n5. **Logs de integración**  \n   - En *Ayuda > Logs* busque entradas con \"CRM\" o \"Facturación\" en los últimos 7 días. Si encuentra errores, anote el código de error.\n\n¿Ha visto algún mensaje de error específico en estos logs? Si no tiene acceso a los logs, le recomiendo abrir un ticket técnico con:  \n- Nombre de la integración usada  \n- Fecha exacta en que empezó el problema  \n- Captura de pantalla del panel vacío  \n\nEstos datos ayudarán a nuestros especialistas a diagnosticar el problema.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no se actualiza nada desde hace dos horas.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que no se encontró el ticket TKT-XXX, le recomiendo crear un nuevo ticket técnico con los siguientes detalles:  \n\n### **Pasos para crear un ticket técnico:**  \n1. **Acceda a la sección de soporte**:  \n   - Navegue a *Ayuda > Soporte > Nueva Solicitud*.  \n\n2. **Describa el problema con claridad**:  \n   - **Título**: \"Problema de sincronización entre CRM y plataforma de facturación\".  \n   - **Descripción**:  \n     - Especifique que **no hay actualización de datos desde hace 2 horas**.  \n     - Mencione que **ya revisó la configuración de la integración** (paso 1 y 2 de la guía anterior).  \n     - Incluya **capturas de pantalla** del panel de control vacío y la sección de integraciones.  \n     - Indique **la hora exacta** en que empezó el problema.  \n\n3. **Asigne prioridad**:  \n   - Seleccione **alta prioridad** si el problema afecta operaciones críticas (ej: facturación pendiente).  \n\n4. **Adjunte logs (si los tiene)**:  \n   - Si accedió a *Ayuda > Logs*, adjunte los registros relacionados con \"CRM\" o \"Facturación\".  \n\n---\n\n### **Mientras espera la solución:**  \n- **Verifique la disponibilidad del servicio**:  \n  - Visite [status.example.com](https://status.example.com) (reemplace con el dominio real) para confirmar si hay interrupciones en la plataforma.  \n- **Compruebe permisos de API**:  \n  - Asegúrese de que la clave de API usada en el CRM tenga permisos para acceder a datos de facturación (*Configuración > API Keys*).  \n\nSi necesita ayuda para encontrar el dominio del servicio de status o tiene otros detalles adicionales, avíseme.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, la versión 4.2.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Basado en la información disponible, le propongo los siguientes pasos para resolver el problema de sincronización en la versión 4.2:\n\n---\n\n### **1. Verificar compatibilidad de la versión 4.2**\n- **Revisar notas de la versión**: Aunque no se encontraron documentos específicos sobre sincronización, las [notas de actualización](#) mencionan un proceso de rollback si la actualización falla. Esto sugiere que podría haber problemas de compatibilidad con integraciones externas (como CRM).\n- **Comprobar dependencias**: Asegúrese de que el CRM y la plataforma de facturación estén actualizados a versiones compatibles con 4.2 (ver *Ayuda > Integraciones > Requisitos*).\n\n---\n\n### **2. Probar rollback de la actualización**\nSi sospecha que la versión 4.2 causó el problema:\n1. **Haga un backup de la base de datos** (ver *Configuración > Backup*).\n2. **Revertir la actualización** usando los pasos del documento `update_rollback`:\n   - Restaurar backup de BD.\n   - Ejecutar: `pip install producto==VERSION_ANTERIOR`.\n   - Revertir migraciones: `producto migrate APP MIGRATION_NAME`.\n   - Reiniciar servicios.\n   - **Nota**: Pruebe esto en un entorno de staging primero.\n\n---\n\n### **3. Verificar logs de integración**\n- Acceda a *Ayuda > Logs* y busque entradas con:\n  - `Error: CRM synchronization failed` (en los últimos 2 horas).\n  - `Version mismatch: 4.2 vs X.X`.\n- Si encuentra errores, anote el código de error para reportarlo al soporte.\n\n---\n\n### **4. Crear un ticket técnico**\nSi el problema persiste, cree un ticket con:\n- **Título**: \"Error de sincronización CRM en versión 4.2\".\n- **Descripción**:\n  - Detalle que el problema empezó tras la actualización a 4.2.\n  - Incluya capturas de pantalla del panel vacío y logs relevantes.\n  - Mencione si intentó el rollback (y su resultado).\n- **Prioridad**: Alta (si afecta facturación).\n\n¿Desea que le ayude a redactar el ticket o necesita orientación para realizar el rollback?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me pueden dar una solución real? Esto me está retrasando el trabajo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Dado que no puedo acceder a información técnica en tiempo real, le proporciono una **solución alternativa inmediata** basada en escenarios comunes de integración:\n\n---\n\n### **Solución de emergencia: Forzar actualización manual**\n1. **Acceda a la sección de integraciones**:  \n   - Vaya a *Configuración > Integraciones > CRM*.\n   - Haga clic en **\"Forzar sincronización\"** (si está disponible). Esto intentará actualizar los datos sin esperar al proceso automático.\n\n2. **Reiniciar el servicio de sincronización**:  \n   - En *Configuración > Servicios > Reiniciar sincronización*.  \n   - Esto puede resolver problemas temporales de bloqueo en la versión 4.2.\n\n3. **Verificar compatibilidad de API**:  \n   - Si usa una API externa, asegúrese de que esté configurada para la versión 4.2.  \n   - En *Configuración > API > Versiones compatibles*, active la opción **\"Versión 4.2\"** si no lo está.\n\n---\n\n### **Si no funciona: Desactivar la versión 4.2 temporalmente**\n1. **Revertir a una versión anterior**:  \n   - Si tiene acceso a una versión previa (ej: 4.1), siga estos pasos:  \n     - **Backup de datos**: *Configuración > Backup > Crear copia*.  \n     - **Descargar la versión 4.1**: Use el enlace de descarga en *Ayuda > Actualizaciones > Historial de versiones*.  \n     - **Instalar manualmente**: Siga las instrucciones en el archivo `README_v4.1.txt`.  \n\n2. **Notificar al equipo técnico**:  \n   - Si no puede revertir, **notifique inmediatamente al soporte** con:  \n     - **Título**: \"Fallo crítico en sincronización con versión 4.2\".  \n     - **Descripción**:  \n       - \"El panel de control no muestra datos de ventas desde hace 2 horas. El problema empezó tras la actualización a 4.2. Ya intenté forzar la sincronización y reiniciar servicios, pero no funcionó.\"  \n       - Incluya capturas de pantalla del panel vacío y logs de error (si los tiene).  \n\n---\n\n### **Precaución urgente**\n- **Evite usar la versión 4.2** si el problema persiste.  \n- Si no puede desactivarla, **use la versión 4.1 en un entorno temporal** hasta que se resuelva.  \n\n¿Desea que le ayude a redactar el mensaje para el soporte o necesita orientación para la instalación manual de una versión anterior?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T21:50:25.613224"
+}

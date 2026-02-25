@@ -1,0 +1,93 @@
+{
+  "conversation_id": "conv_gemini_0054",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar autenticación 2FA",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Muy buen día. Soy tu asistente de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas ayuda con un problema técnico, quieres consultar el estado de un ticket (TKT-XXX) o estás dando tus primeros pasos con nosotros, estoy aquí para asistirte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero poner lo de la seguridad esa de dos pasos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la autenticación de dos pasos (también conocida como 2FA) en tu cuenta, sigue estos pasos detallados:\n\n1. **Accede a la configuración:** Dirígete al menú de **Configuración** y selecciona la sección de **Seguridad**.\n2. **Activa la opción:** Busca el apartado de **Autenticación de Dos Factores** (o 2FA).\n3. **Elige tu método:** Puedes seleccionar entre varias opciones:\n   *   **App de autenticación:** (Recomendado) Como Google Authenticator o Authy. Deberás escanear el código QR que aparecerá en pantalla.\n   *   **SMS:** Recibirás un código en tu teléfono móvil.\n   *   **Hardware key:** Uso de llaves físicas de seguridad.\n4. **Verificación:** Ingresa el código que te proporcione el método elegido para confirmar la vinculación.\n5. **Respaldo:** **¡Muy importante!** Guarda los códigos de recuperación que se generarán al final en un lugar seguro. Estos te permitirán acceder si pierdes tu dispositivo.\n\n**Nota adicional:** Si tienes un Plan Enterprise, recuerda que el uso de 2FA es obligatorio para todos los administradores.\n\n¿Necesitas ayuda con algún paso específico o con la aplicación de autenticación?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No encuentro la opción en mi perfil.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que no la encuentres a simple vista. Según nuestra guía de configuración de cuenta, la opción de **Autenticación de dos factores (2FA/MFA)** se encuentra específicamente en el **Paso 2: Configuración de Seguridad**.\n\nPara llegar allí, asegúrate de seguir esta ruta exacta:\n\n1. Haz clic en tu **foto de perfil** o iniciales en la esquina superior derecha.\n2. Selecciona **Mi Perfil** o **Cuenta**.\n3. En el menú lateral izquierdo o en las pestañas superiores, busca la sección que dice **Seguridad** (está justo después de la información básica).\n4. Allí deberías ver el apartado de **Autenticación de dos factores**.\n\n**Si sigues sin verla, podría deberse a dos razones:**\n*   **Permisos:** Dependiendo de tu rol (Admin, Manager, Agent, etc.), algunas opciones de seguridad podrían estar gestionadas globalmente por tu administrador.\n*   **Interfaz:** Asegúrate de que el panel lateral no esté colapsado (puedes expandirlo con el icono de tres líneas o flecha).\n\n¿Te aparece la pestaña de \"Seguridad\" o esa sección completa está ausente?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando la aplicación del móvil.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por la aclaración. Es importante mencionar que, en la versión actual de nuestra **aplicación móvil**, la configuración de seguridad avanzada (como la activación de la autenticación de dos pasos) suele estar restringida o redirigida a la versión web por motivos de seguridad.\n\nPara activarlo desde tu móvil, te recomiendo lo siguiente:\n\n1.  **Usa el navegador del móvil:** En lugar de la app, abre Chrome o Safari e inicia sesión en nuestra plataforma.\n2.  **Solicita el sitio para escritorio:** Si la interfaz se ve limitada, en las opciones de tu navegador selecciona **\"Sitio para computadora\"** o **\"Vista de escritorio\"**.\n3.  **Ruta de acceso:** Una vez dentro:\n    *   Pulsa en tu **Avatar/Perfil** (esquina superior derecha).\n    *   Ve a **Configuración** > **Seguridad**.\n    *   Allí encontrarás la sección de **Autenticación de dos factores**.\n\n**Un detalle importante:** Si eliges el método de \"App de autenticación\" (como Google Authenticator), al estar en el mismo móvil no podrás \"escanear\" el código QR. En ese caso, busca la opción que dice **\"Ingresar código manualmente\"** o **\"No puedo escanear el QR\"** para copiar y pegar la clave secreta en tu app de autenticación.\n\n¿Logras ver la pestaña de \"Seguridad\" entrando desde el navegador?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya llegué a seguridad, ¿ahora qué elijo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Ahora que estás en la sección de **Seguridad**, deberías ver tres opciones principales para activar la autenticación de dos factores (2FA). Aquí te explico qué hace cada una para que elijas la que mejor te convenga:\n\n1.  **App de Autenticación (Recomendada):**\n    *   **Cómo funciona:** Usas una aplicación como *Google Authenticator*, *Authy* o *Microsoft Authenticator* en tu móvil.\n    *   **Ventaja:** Es la más segura y no depende de que tengas señal de celular o recibas un SMS; funciona incluso sin internet una vez configurada.\n    *   **Configuración en móvil:** Como estás usando el navegador del mismo móvil, elige esta opción y busca el enlace que dice **\"Ingresar código manualmente\"** (en lugar de escanear el QR). Copia esa clave y pégala en tu app de autenticador.\n\n2.  **Mensaje de Texto (SMS):**\n    *   **Cómo funciona:** Te enviamos un código de 6 dígitos por SMS cada vez que intentes iniciar sesión.\n    *   **Ventaja:** Es muy sencillo porque no necesitas instalar ninguna aplicación extra.\n    *   **Desventaja:** Dependes de la cobertura de tu operadora telefónica y es ligeramente menos seguro que una app dedicada.\n\n3.  **Llave de Seguridad (Hardware Key):**\n    *   **Cómo funciona:** Usas un dispositivo físico (como una YubiKey) que conectas al puerto USB o vinculas por NFC.\n    *   **Uso:** Generalmente se usa en entornos corporativos de alta seguridad.\n\n**Mi recomendación:** Elige **App de Autenticación**. Es el equilibrio perfecto entre seguridad y comodidad.\n\n**¿Cuál prefieres activar?** Si eliges la App, avísame si necesitas que te explique cómo pasar el código manual de una pantalla a otra.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me pide un código de una app, pero yo quiero que me llegue al SMS.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Si prefieres recibir el código por **SMS** en lugar de usar una aplicación, debes cambiar el método de verificación en la pantalla donde te encuentras.\n\nSigue estos pasos para cambiarlo:\n\n1.  **Busca el botón \"Atrás\" o \"Cambiar método\":** En la pantalla donde te pide el código de la app, debería haber una opción que diga **\"Elegir otro método\"** o simplemente regresa un paso atrás en la configuración de 2FA.\n2.  **Selecciona \"Mensaje de texto (SMS)\":** Verás una lista con las opciones (App, SMS, Llave). Toca la que dice **SMS**.\n3.  **Ingresa tu número:** \n    *   Selecciona el código de tu país (ej. +34 para España, +52 para México, +1 para USA).\n    *   Escribe tu número de teléfono móvil completo.\n4.  **Verifica el número:** Te llegará un mensaje de texto con un código de 6 dígitos en ese mismo instante. Escríbelo en la página web para confirmar que el número es correcto.\n5.  **Finaliza:** Una vez que el sistema acepte el código del SMS, la seguridad de dos pasos quedará activa para tu teléfono.\n\n**Importante:** Asegúrate de descargar o anotar los **\"Códigos de recuperación\"** que te mostrarán al final. Si alguna vez te quedas sin señal o pierdes el móvil, esos códigos serán la única forma de entrar a tu cuenta.\n\n¿Ya te llegó el mensaje de texto de prueba?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Por qué no me deja por SMS? Es más fácil.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy frustrante cuando intentas configurar algo para que sea más fácil y el sistema no te deja. Hay tres razones principales por las que la opción de **SMS** podría no estar disponible o no estar funcionando en este momento:\n\n1.  **Restricción del Plan:** En algunos de nuestros planes básicos, la opción de SMS está limitada debido a los costos de envío internacional. La **App de Autenticación** siempre es gratuita y está disponible en todos los planes.\n2.  **Región o País:** Dependiendo de tu ubicación, algunos operadores de telefonía bloquean los mensajes de texto automáticos (códigos de verificación). Si el sistema detecta que tu prefijo telefónico tiene baja tasa de entrega, es posible que oculte la opción para evitar que te quedes fuera de tu cuenta.\n3.  **Configuración de la Empresa:** Si tu cuenta pertenece a una organización (empresa), tu administrador puede haber desactivado el SMS como método por ser menos seguro que una aplicación, obligando a todos a usar *Google Authenticator* o *Authy*.\n\n### ¿Qué puedes hacer ahora?\n\n*   **Si la opción de SMS directamente no aparece:** Lo más probable es que tu plan o la política de tu empresa no lo permitan. En ese caso, la única vía es usar la **App de Autenticación**.\n*   **Si la opción aparece pero te da error:** Intenta limpiar la caché de tu navegador móvil o asegúrate de haber puesto el código de país correctamente (ejemplo: +34 para España, +52 para México).\n\n**Mi consejo:** Aunque el SMS parece más fácil, la **App de Autenticación** (como Google Authenticator) te evitará problemas si viajas al extranjero o si no tienes cobertura móvil, ya que el código se genera dentro de tu teléfono sin necesidad de recibir nada.\n\nSi me dices si la opción de SMS te sale \"gris\" (deshabilitada) o si simplemente no aparece en la lista, puedo confirmarte cuál de estas razones es la tuya.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Bueno, ya lo configuré con la app esa. Gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "[ERROR: No se pudo obtener respuesta del servidor]",
+      "turn_number": 8,
+      "error": true
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 1,
+  "timestamp": "2026-02-24T05:43:07.784569"
+}

@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0130",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con los avisos por correo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Siento que estés teniendo problemas con las notificaciones por correo. Para poder ayudarte a resolverlo, me sería útil saber si no estás recibiendo ningún correo en absoluto o si el problema es con algún tipo de aviso específico.\n\nMientras tanto, te sugiero revisar los siguientes puntos de configuración basados en nuestra documentación técnica:\n\n### 1. Verificar la Configuración de Notificaciones\nAsegúrate de que el canal de email esté correctamente configurado:\n1. Ve al **Panel de Control > Configuración > Notificaciones**.\n2. Comprueba el estado del canal **Email**. El sistema permite configurar la frecuencia como:\n   * Inmediato.\n   * Resumen diario.\n   * Resumen semanal.\n\n### 2. Revisar tus Preferencias Personales\nEs posible que las notificaciones estén activas para la organización pero no para tu perfil de usuario:\n1. Ve a tu **Perfil > Preferencias de notificaciones**.\n2. Verifica que los eventos que te interesan (tickets asignados, menciones, actualizaciones o comentarios) tengan marcada la opción de **Email**.\n\n### 3. Comprobaciones Técnicas (Si eres Administrador)\nSi el problema es general para toda la organización, verifica lo siguiente:\n* **Variables de Entorno:** Asegúrate de que las variables `EMAIL_HOST` y `EMAIL_PORT` estén correctamente configuradas en el servidor.\n* **Carpeta de Spam:** Como se indica en nuestra base de conocimientos, a veces los correos pueden ser filtrados. Por favor, revisa la carpeta de correo no deseado.\n* **Logs del Sistema:** Puedes revisar el archivo de registro en `/var/log/producto/network.log` para ver si hay errores de conexión con el servidor de correo.\n\n¿Has podido verificar si los correos están llegando a la carpeta de spam o si la configuración en tu perfil aparece como activa?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me llega nada de lo que pasa en mi cuenta y es un lío.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente lo frustrante que es no recibir los avisos importantes de tu cuenta. Vamos a intentar solucionar esto revisando los puntos clave de tu configuración personal y del sistema:\n\n### 1. Revisa tus Preferencias de Notificación\nEs posible que las notificaciones estén desactivadas o configuradas como un resumen. Sigue estos pasos:\n1. Ve a tu **Perfil > Preferencias de notificaciones**.\n2. Asegúrate de que el canal de **Email** no esté en \"desactivado\".\n3. Para recibir avisos al momento, selecciona la opción **\"inmediato\"**. Si está en \"resumen diario\" o \"semanal\", no recibirás correos individuales por cada evento.\n4. Verifica que los **Tipos de eventos** (como \"tickets asignados\", \"menciones\" o \"comentarios\") estén marcados para el canal de email.\n\n### 2. Comprobaciones de Correo\n* **Carpeta de Spam:** Como se menciona en nuestra base de conocimientos (KB_001), es fundamental revisar la carpeta de correo no deseado o spam.\n* **Filtros:** Asegúrate de que no tengas reglas en tu gestor de correo que estén moviendo o eliminando mensajes de `ejemplo.com`.\n\n### 3. Configuración de la Organización (Si eres Administrador)\nSi eres el administrador, el problema podría ser a nivel global:\n1. Navega a **Panel de Control > Configuración > Notificaciones**.\n2. Confirma que el canal de **Email** esté habilitado para toda la organización.\n3. Si el sistema es una instalación propia, verifica que las variables de entorno `EMAIL_HOST` y `EMAIL_PORT` estén correctamente configuradas en el servidor.\n\n**¿Podrías confirmarme si eres el administrador de la cuenta o si tienes un rol de agente/usuario?** Esto me ayudará a determinar si el problema es de tu perfil individual o de la configuración técnica del servidor.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya miré en la carpeta de spam y tampoco hay nada ahí.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has descartado la carpeta de spam, el problema probablemente se encuentre en la configuración de salida del servidor o en los ajustes específicos de tu perfil.\n\nPara avanzar, te sugiero realizar las siguientes comprobaciones técnicas:\n\n### 1. Verificación de Preferencias de Notificación (Nivel Usuario)\nAsegúrate de que no solo el canal esté activo, sino que los eventos específicos lo estén:\n1. Ve a **Perfil > Preferencias de notificaciones**.\n2. Comprueba que en la sección **Tipos de eventos**, las casillas de **Email** estén marcadas para:\n   * Tickets asignados.\n   * Menciones.\n   * Updates y comentarios.\n3. Asegúrate de que la frecuencia esté en **\"Inmediato\"**. Si está en \"Resumen diario\", no recibirás nada hasta el final del día.\n\n### 2. Verificación Técnica (Si tienes acceso de Administrador)\nSi eres administrador o tienes acceso al servidor, el problema podría ser la conexión con el servidor de correo:\n* **Variables de Entorno:** Revisa que las variables `EMAIL_HOST` y `EMAIL_PORT` estén correctamente definidas en tu archivo de configuración.\n* **Logs de Red:** Revisa el archivo `/var/log/producto/network.log`. Allí quedarán registrados los intentos de envío y cualquier error de conexión con el servidor SMTP.\n* **Firewall:** Verifica que los puertos de salida para el correo (habitualmente 25, 465 o 587) no estén bloqueados por un firewall.\n\n### 3. Soporte Técnico Directo\nSi tras estas revisiones sigues sin recibir nada, recuerda que dependiendo de tu plan, tienes tiempos de respuesta específicos (según **[kb_002]**):\n* **Plan Básico:** Soporte por email/tickets (L-V 9:00-18:00 GMT).\n* **Plan Pro:** Soporte por email/tickets/chat (L-V 8:00-20:00 GMT).\n* **Plan Enterprise:** Soporte 24/7 por todos los canales, incluyendo teléfono y Slack privado.\n\n**¿Podrías decirme si eres el Administrador del sistema?** Si lo eres, puedo darte más detalles sobre cómo revisar los logs del servidor para identificar el error exacto.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿En qué parte de los ajustes se supone que está eso? No lo veo claro.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para que no haya pérdida, aquí tienes las rutas exactas dependiendo de lo que necesites configurar:\n\n### 1. Para tus avisos personales (Nivel Usuario)\nSi el problema es solo con tu cuenta, debes ir a:\n1. Haz clic en tu **Perfil** (normalmente en la esquina superior derecha).\n2. Selecciona la opción **Preferencias de notificaciones**.\n3. Busca la sección de **Email**.\n4. Asegúrate de que la frecuencia esté en **\"Inmediato\"** y que los eventos (como \"tickets asignados\" o \"menciones\") tengan la casilla de email marcada.\n\n### 2. Para la configuración global (Nivel Administrador)\nSi eres administrador y quieres revisar si el sistema de correos está activo para todos:\n1. Inicia sesión como **Administrador**.\n2. Ve al **Panel de Control**.\n3. Navega a **Configuración**.\n4. Selecciona **Notificaciones**.\n5. Aquí verás los canales disponibles (Email, SMS, Push, Slack/Teams). Verifica que el canal de **Email** esté habilitado.\n\n### 3. Configuración General (Idioma y Zona Horaria)\nA veces, si la zona horaria está mal configurada, los avisos pueden parecer que no llegan o llegan a deshora. Puedes revisarlo en:\n* **Panel de Control > Configuración > General**.\n\n**¿Has podido localizar la sección de \"Preferencias de notificaciones\" en tu perfil?** Si estás ahí y todo parece correcto (frecuencia \"inmediata\" y eventos marcados), entonces el problema podría ser técnico del servidor (como las variables de entorno `EMAIL_HOST` o `EMAIL_PORT`).",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Solo quiero que me avise cuando haya una compra, lo demás me da igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Quieres reducir el ruido y recibir únicamente los avisos que consideras críticos (en este caso, relacionados con compras o transacciones).\n\nDebo aclararte que, según nuestra documentación técnica, el sistema está centrado en la gestión de **tickets y soporte**. Si las \"compras\" entran en tu sistema como **tickets nuevos** (por ejemplo, a través de una integración o un formulario), puedes filtrar tus avisos de la siguiente manera:\n\n### Cómo dejar solo los avisos importantes:\n\n1.  Ve a tu **Perfil > Preferencias de notificaciones**.\n2.  En la lista de **Tipos de eventos**, **desmarca** todas las casillas de la columna de Email, excepto la que te interese. Normalmente sería:\n    *   **Tickets asignados:** Si las compras se te asignan automáticamente.\n    *   **Nuevos tickets:** (Si tu rol te permite ver todos los eventos de la organización).\n3.  **Desactiva** las opciones de \"Menciones\", \"Updates\" y \"Comentarios\" si no quieres saber nada más de la actividad interna.\n4.  Asegúrate de que la frecuencia esté en **\"Inmediato\"** para que el aviso de la compra te llegue al instante.\n\n### Nota sobre Integraciones:\nSi gestionas las compras a través de una herramienta externa conectada:\n*   **Salesforce:** Como se menciona en el ticket **TKT-002**, tenemos integración para sincronizar leads y oportunidades. Si este es tu caso, la configuración de qué se notifica podría depender de cómo se mapearon los estados entre Salesforce y nuestro sistema.\n*   **Webhooks:** Si eres un usuario técnico, podrías configurar un **Webhook** (en Panel > Integraciones > Webhooks) específicamente para el evento `ticket.created` y filtrar por una categoría o tag como \"compra\" o \"venta\" (según **[kb_008]**).\n\n**¿Las compras te llegan actualmente como tickets con algún asunto o etiqueta (tag) específica?** Si me confirmas esto, puedo decirte cómo ser aún más preciso con tus alertas.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo marqué pero sigue sin llegarme el email de confirmación.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has configurado correctamente tus preferencias en el perfil y has verificado que no están en la carpeta de spam, el problema es de carácter técnico y reside en la configuración del servidor de correo (SMTP).\n\nAquí tienes los pasos para diagnosticar y solucionar este fallo, dependiendo de si eres el administrador del sistema o si necesitas escalar el problema:\n\n### 1. Verificación de Variables de Entorno (Solo Administradores)\nEl sistema no podrá enviar ningún correo si las credenciales del servidor de salida no están definidas. Debes revisar que las siguientes variables de entorno estén configuradas correctamente en el servidor:\n*   `EMAIL_HOST`: La dirección de tu servidor de correo (ej. smtp.gmail.com).\n*   `EMAIL_PORT`: El puerto (habitualmente 587 para TLS o 465 para SSL).\n*   **Importante:** Si estas variables no están presentes o son incorrectas, el sistema fallará silenciosamente o generará un error interno.\n\n### 2. Revisión de Logs de Error\nPara saber exactamente por qué falla el envío, debes consultar los registros del sistema en el servidor:\n*   **Errores de red:** Revisa `/var/log/producto/network.log`. Aquí verás si hay bloqueos de firewall o fallos de DNS al intentar conectar con el servidor de correo.\n*   **Errores del servidor:** Revisa `/var/log/producto/error.log`. Si el sistema intenta enviar el correo y falla por un error de código o permisos, aparecerá aquí.\n\n### 3. Comprobación de Firewall y Puertos\nAsegúrate de que el servidor donde está instalado el producto tenga abiertos los puertos de salida necesarios. Según nuestra documentación de \"Problemas de conexión a red\", debes verificar:\n*   Puertos estándar: 80, 443.\n*   Puertos de correo: Verifica con tu proveedor si necesitas abrir el 25, 587 o 465.\n*   Comando de prueba: Puedes ejecutar `curl -v https://api.ejemplo.com/health` para verificar la conectividad general.\n\n### 4. Expiración del enlace (Si es un correo de registro)\nSi el \"email de confirmación\" al que te refieres es el de **creación de cuenta**, ten en cuenta que, según nuestra Guía de Inicio Rápido, el link de verificación **expira en 24 horas**. Si ha pasado ese tiempo, deberás solicitar un nuevo envío.\n\n### 5. Tiempos de Soporte (KB_002)\nSi no tienes acceso al servidor para revisar los logs, deberás contactar con tu equipo técnico o con nuestro soporte según tu plan:\n*   **Plan Básico:** Respuesta en 24h (L-V).\n*   **Plan Pro:** Respuesta en 4h (L-V).\n*   **Plan Enterprise:** Soporte 24/7 y línea directa.\n\n**¿Tienes acceso a los archivos de configuración del servidor o prefieres que te indique cómo abrir un ticket de soporte técnico para que lo revisemos nosotros?**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿tarda mucho en actualizarse o qué pasa?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Normalmente, los cambios en la configuración de notificaciones son **inmediatos**. Sin embargo, si has guardado los cambios y sigues sin recibir nada, puede haber un par de razones por las que parece que \"no se actualiza\":\n\n### 1. Problemas de Caché\nA veces el sistema mantiene la configuración antigua en la memoria temporal. Para solucionarlo:\n*   **Desde la interfaz:** Ve a **Configuración > Sistema > Limpiar Caché** (según la guía de optimización [kb_004]).\n*   **Desde la terminal:** Si tienes acceso técnico, puedes ejecutar el comando `cache-clear`.\n\n### 2. Tareas en segundo plano (Colas)\nEl envío de correos no es instantáneo en el código; se gestiona a través de tareas asíncronas (usando herramientas como **Celery**, mencionada en los requisitos del sistema). \n*   Si hay muchos procesos acumulados (por ejemplo, una exportación de datos grande o muchos tickets entrando a la vez), el correo puede tardar unos minutos en salir de la cola.\n*   Puedes revisar el estado del sistema en **Panel > Métricas** para ver si hay una carga inusual de CPU o memoria.\n\n### 3. Rendimiento del Sistema\nSi el sistema está funcionando con lentitud (más de 200ms por request), los procesos de notificación podrían verse afectados. La documentación recomienda:\n*   Verificar que el servidor tenga al menos **8GB de RAM**.\n*   Asegurarse de que **Redis** esté habilitado para gestionar la caché y las colas de forma eficiente.\n\n### 4. ¿Es un problema de \"Confirmación de Cuenta\"?\nSi lo que estás esperando es el **email de verificación** tras registrarte:\n*   Recuerda que ese link tiene una validez de **24 horas**.\n*   Si el servidor de correo (SMTP) está mal configurado en las variables de entorno (`EMAIL_HOST`), el sistema intentará enviarlo pero nunca llegará a salir, sin importar cuánto tiempo esperes.\n\n**Mi recomendación:** Si después de 5-10 minutos de haber guardado los cambios y limpiar la caché sigues sin recibir nada, lo más probable es que no sea un retraso, sino un **error de conexión con el servidor de correo**. \n\n¿Eres el administrador para revisar si las variables `EMAIL_HOST` y `EMAIL_PORT` están puestas? Si no, te sugiero contactar con tu soporte interno para que revisen el log `/var/log/producto/error.log`.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, ahora sí me llegó. Gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Me alegra mucho saber que ya te están llegando los correos. \n\nA veces, como mencionamos, puede haber un pequeño retraso de unos minutos debido al procesamiento en las colas de tareas (Celery) o a la actualización de la caché del sistema. \n\nDado que ajustaste tus preferencias para recibir solo lo que te interesa, a partir de ahora deberías tener una bandeja de entrada mucho más limpia. \n\nSi necesitas ayuda con cualquier otra cosa, como la configuración de algún ticket (por ejemplo, el **TKT-001** de base de datos o el **TKT-042** de SSO que están abiertos) o cualquier otra duda técnica, aquí estaré.\n\n¡Que tengas un buen día!",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:46:19.107837"
+}

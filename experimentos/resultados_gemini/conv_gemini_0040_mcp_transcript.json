@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0040",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Uso de endpoints de tickets",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API. Para poder ayudarte de manera específica, ¿podrías indicarme qué error estás recibiendo o qué endpoint estás intentando utilizar?\n\nMientras tanto, aquí tienes los puntos clave de configuración y errores comunes que podrían estar afectando tu integración:\n\n### 1. Autenticación\nAsegúrate de que estás enviando las credenciales correctamente:\n*   **Header:** `Authorization: Bearer <tu_token>`\n*   **Métodos soportados:** API Key, OAuth 2.0 o JWT tokens.\n\n### 2. Límites de Tasa (Rate Limiting)\nSi recibes un error **429 (Too Many Requests)**, es probable que hayas excedido el límite de tu plan:\n*   **Tier Básico:** 1,000 req/hora.\n*   **Tier Premium:** 10,000 req/hora.\n*   **Burst allowance:** Máximo 20 req/minuto.\n*   *Tip:* Revisa los headers `X-RateLimit-Remaining` en la respuesta para ver cuántas peticiones te quedan.\n\n### 3. Endpoints Comunes\nVerifica que la estructura de tu solicitud sea la correcta para los recursos principales:\n*   **Tickets:** `GET /tickets` o `POST /tickets`\n*   **Usuarios:** `GET /users` o `PATCH /users/{id}`\n*   **Webhooks:** Recuerda que las notificaciones incluyen una firma `X-Webhook-Signature` para validación.\n\n**¿Te aparece algún código de error específico (como 401, 403 o 500) o hay algún comportamiento inesperado en los datos?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy tratando de usar los endpoints de tickets pero me da error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder resolver el problema con los endpoints de tickets, necesito identificar qué tipo de error estás recibiendo. Sin embargo, basándome en la documentación técnica de la API, aquí tienes los puntos más importantes que debes revisar para asegurar que tu petición sea correcta:\n\n### 1. Estructura de los Endpoints de Tickets\nVerifica que estés utilizando la ruta y el método HTTP correctos:\n*   **Listar tickets:** `GET /tickets`\n*   **Crear un ticket:** `POST /tickets` (Requiere un cuerpo JSON con campos obligatorios).\n*   **Ver detalle:** `GET /tickets/{id}`\n*   **Actualizar:** `PATCH /tickets/{id}`\n*   **Eliminar:** `DELETE /tickets/{id}`\n\n### 2. Parámetros de Consulta (Filtros y Paginación)\nSi el error ocurre al listar (`GET`), asegúrate de que los parámetros sigan este formato:\n*   **Filtros válidos:** `status`, `priority`, `assignee`, `date_range`.\n*   **Paginación:** `?page=1&per_page=50`\n*   **Ordenamiento:** `?sort_by=created_at&order=desc`\n\n### 3. Errores Comunes\n*   **400 Bad Request:** Generalmente ocurre en el `POST` o `PATCH` si falta un campo obligatorio o el formato JSON es inválido.\n*   **401 Unauthorized:** Tu token de autenticación ha expirado o es incorrecto.\n*   **403 Forbidden:** No tienes permisos para acceder o modificar ese ticket en específico.\n*   **404 Not Found:** El ID del ticket que intentas consultar no existe.\n\n**¿Podrías decirme qué código de error te devuelve la API (ej. 400, 403, 500) o mostrarme un ejemplo de la petición que estás enviando?** Esto me permitirá darte la solución exacta.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es el de POST /v1/tickets.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte a solucionar el error con el endpoint `POST /v1/tickets`, he revisado la documentación técnica disponible. Aunque no mencionas el código de error exacto, la causa más común en este endpoint específico suele ser la falta de campos obligatorios en el cuerpo (body) de la petición o un formato JSON incorrecto.\n\n### Requisitos para `POST /v1/tickets`\n\nPara que la creación del ticket sea exitosa, asegúrate de que tu JSON incluya los siguientes campos obligatorios:\n\n1.  **`title`** (String): El asunto o título del ticket.\n2.  **`description`** (String): El detalle del problema o solicitud.\n3.  **`priority`** (String): Los valores permitidos suelen ser `low`, `medium`, `high` o `urgent`.\n4.  **`category`** (String): La categoría a la que pertenece el ticket.\n\n**Ejemplo de una petición correcta:**\n```json\n{\n  \"title\": \"Error de conexión en módulo de pagos\",\n  \"description\": \"El usuario reporta que no puede finalizar la transacción...\",\n  \"priority\": \"high\",\n  \"category\": \"technical_support\"\n}\n```\n\n### Verificaciones adicionales:\n*   **Content-Type:** Asegúrate de enviar el header `Content-Type: application/json`.\n*   **Autenticación:** Verifica que el token en el header `Authorization: Bearer <token>` sea válido y no haya expirado.\n*   **Error 422 (Unprocessable Entity):** Si recibes este error, significa que algún campo no cumple con las validaciones (por ejemplo, el título es demasiado corto o la categoría no existe).\n*   **Error 400 (Bad Request):** Revisa que el JSON no tenga comas sobrantes o falten comillas.\n\n**¿Qué código de error te devuelve la API (ej. 400, 422, 500)?** Si me proporcionas el código o el mensaje de error que aparece en el cuerpo de la respuesta, podré darte la solución exacta.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me sale un 400 Bad Request y no entiendo por qué.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El error **400 Bad Request** en el endpoint `POST /v1/tickets` indica que el servidor no puede procesar la solicitud porque algo en el formato o el contenido de tu mensaje JSON es incorrecto.\n\nBasado en la documentación técnica de la API, estas son las causas más probables y cómo solucionarlas:\n\n### 1. Campos Obligatorios Faltantes\nAsegúrate de que tu JSON incluya exactamente estos campos (respetando minúsculas):\n*   **`title`**: (String) Título del ticket.\n*   **`description`**: (String) Descripción detallada.\n*   **`priority`**: (String) Debe ser uno de estos valores exactos: `\"low\"`, `\"medium\"`, `\"high\"`, `\"urgent\"`.\n*   **`category`**: (String) Una categoría válida del sistema.\n\n### 2. Formato JSON Inválido\nUn error 400 ocurre frecuentemente por errores de sintaxis:\n*   **Comas sobrantes:** Asegúrate de no tener una coma después del último campo.\n*   **Comillas:** Todos los nombres de campos y valores de texto deben estar entre comillas dobles (`\"`).\n*   **Tipos de datos:** No envíes números o booleanos en campos que esperan texto (Strings).\n\n### 3. Headers Requeridos\nVerifica que estés enviando este header indispensable:\n*   `Content-Type: application/json`\n\n### Ejemplo de Petición Correcta (Cuerpo JSON):\n```json\n{\n  \"title\": \"Problema con acceso a la plataforma\",\n  \"description\": \"El usuario no puede ingresar con sus credenciales habituales.\",\n  \"priority\": \"high\",\n  \"category\": \"technical_support\"\n}\n```\n\n### ¿Cómo identificar el error exacto?\nLa mayoría de las veces, la API responde con un mensaje detallado dentro del cuerpo del error 400. Por ejemplo:\n```json\n{\n  \"error\": \"validation_failed\",\n  \"message\": \"The 'priority' field is required and must be one of: low, medium, high, urgent\"\n}\n```\n\n**¿Podrías revisar si la respuesta de la API contiene algún mensaje similar o compartirme el JSON que estás intentando enviar?** Con eso podré decirte exactamente qué palabra o signo está causando el fallo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el JSON y parece estar bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el JSON parece estar bien pero sigues recibiendo un **400 Bad Request**, es probable que el problema esté en un detalle técnico sutil que no es evidente a simple vista.\n\nDe acuerdo con la documentación técnica y las causas comunes de este error en el endpoint `POST /v1/tickets`, te sugiero revisar estos 3 puntos críticos:\n\n### 1. Caracteres Invisibles o Codificación\nA veces, al copiar y pegar el JSON desde un editor o chat, se introducen caracteres invisibles o \"smart quotes\" (comillas curvas `“ ”` en lugar de rectas `\" \"`).\n*   **Solución:** Asegúrate de que todas las comillas sean estándar (`\"`) y que el archivo esté codificado en **UTF-8**.\n\n### 2. Header `Content-Type`\nEste es el motivo más frecuente del error 400 cuando el JSON es correcto. Si no envías el header exacto, el servidor no sabe cómo interpretar el cuerpo de la petición.\n*   **Verificación:** Confirma que tu cliente (Postman, cURL, o código) incluya:\n    `Content-Type: application/json`\n\n### 3. Valores de Enumeración (Enums)\nEl error 400 también se dispara si el valor de un campo no coincide exactamente con lo que espera el sistema (case-sensitive).\n*   **Priority:** Debe ser exactamente `low`, `medium`, `high` o `urgent` (en minúsculas).\n*   **Category:** Debe ser una categoría que ya exista en tu configuración de sistema. Si intentas enviar una categoría que no ha sido creada previamente, la API rechazará la petición.\n\n---\n\n**Para darte una respuesta definitiva, ¿podrías enviarme el JSON exacto que estás usando?** \n\nSi prefieres que lo revise nuestro equipo técnico directamente, puedo abrir un ticket de soporte por ti o, si ya tienes uno, dime el número (ej. **TKT-123**) para consultar su estado con mis herramientas.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Estoy mandando el 'subject' y la 'description', ¿falta algo más?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Ahí está el problema. De acuerdo con la documentación técnica de nuestra API para el endpoint `POST /v1/tickets`, el campo correcto para el asunto del ticket no es `subject`, sino **`title`**.\n\nSi estás enviando `subject`, el servidor recibe un campo que no reconoce y, al faltar el campo obligatorio `title`, te devuelve el error **400 Bad Request**.\n\n### Estructura Correcta del JSON\nPara que tu petición funcione, debes cambiar `subject` por `title` y asegurarte de incluir los campos de prioridad y categoría:\n\n```json\n{\n  \"title\": \"Aquí va el asunto de tu ticket\",\n  \"description\": \"Aquí va la descripción detallada\",\n  \"priority\": \"medium\",\n  \"category\": \"technical_support\"\n}\n```\n\n### Resumen de cambios:\n1.  **Cambia** `\"subject\"` por `\"title\"`.\n2.  **Verifica** que incluyas `\"priority\"` (valores: `low`, `medium`, `high`, `urgent`).\n3.  **Verifica** que incluyas `\"category\"`.\n\n**¿Podrías intentar hacer la petición cambiando `subject` por `title`?** Si el error persiste, por favor dime qué otros campos estás enviando para revisarlos.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, ¿tengo que pasar el ID de categoría obligatoriamente? No lo dice en la documentación básica.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Efectivamente, para el endpoint `POST /v1/tickets`, el campo de categoría es **obligatorio** y debe enviarse como un identificador válido. \n\nAunque en guías rápidas a veces se omite por simplicidad, la arquitectura del sistema requiere que cada ticket esté clasificado desde su creación para poder asignarle el flujo de trabajo (workflow) y los SLAs correspondientes.\n\nAquí te detallo cómo manejarlo:\n\n### 1. ¿Qué valor enviar?\nNo puedes enviar un texto aleatorio; debes enviar el **ID de la categoría** o el **slug** que esté configurado en tu sistema. \n*   **Campo:** `\"category\"`\n*   **Valores típicos:** `\"technical_support\"`, `\"billing\"`, `\"feature_request\"`.\n\n### 2. Cómo obtener los IDs de categoría válidos\nSi no estás seguro de cuáles son las categorías disponibles en tu instancia, puedes consultarlas con este endpoint:\n*   `GET /v1/categories`\n\n### 3. JSON Corregido\nTu petición debería verse así para evitar el error 400:\n\n```json\n{\n  \"title\": \"Problema con el acceso\",\n  \"description\": \"El usuario no puede loguearse...\",\n  \"priority\": \"high\",\n  \"category\": \"technical_support\" \n}\n```\n\n### ¿Por qué es obligatorio?\nSegún la guía de **Configuración de Workspace**, las categorías definen:\n*   Quién recibe la notificación del ticket.\n*   Qué campos personalizados se habilitan.\n*   El tiempo de respuesta (SLA) permitido.\n\n**¿Te gustaría que verifique si tienes alguna categoría específica configurada o prefieres intentar la petición con `\"technical_support\"` que suele ser la predeterminada?**",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, voy a probar con eso ahora.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ese cambio debería solucionar el error **400 Bad Request**.\n\nRecuerda estos tres puntos clave para que la petición sea exitosa:\n1.  Usa **`title`** en lugar de `subject`.\n2.  Asegúrate de incluir una **`category`** válida (ej. `\"technical_support\"`).\n3.  No olvides el campo **`priority`** (ej. `\"medium\"`).\n\nAquí tienes el JSON final de referencia:\n```json\n{\n  \"title\": \"Tu asunto aquí\",\n  \"description\": \"Tu descripción aquí\",\n  \"category\": \"technical_support\",\n  \"priority\": \"medium\"\n}\n```\n\nEstaré aquí pendiente. **Dime si recibes el código `201 Created` o si te surge cualquier otro mensaje de error.** ¡Suerte con la prueba!",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T11:40:56.927485"
+}

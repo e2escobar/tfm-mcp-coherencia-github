@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0015",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, acabo de entrar y no entiendo nada.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! No te preocupes, es normal al principio. Para ayudarte a orientarte, he preparado una guía rápida basada en nuestro proceso de **Primeros Pasos**.\n\nCompletar la configuración inicial te tomará aproximadamente **55 minutos**. Aquí tienes el orden recomendado:\n\n1.  **Configuración Inicial (10 min):**\n    *   Ve a **Configuración > General** para ajustar el idioma, la zona horaria y el formato de fecha.\n    *   En **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Te sugiero activar la **2FA** en el apartado de Seguridad.\n\n2.  **Personalizar tu Workspace (15 min):**\n    *   Define las categorías de tus tickets.\n    *   Configura los flujos de trabajo (workflows), estados y prioridades.\n\n3.  **Integraciones (20 min):**\n    *   Conecta tu correo electrónico para que los mensajes se conviertan en tickets automáticamente.\n    *   Configura Slack o Teams para recibir notificaciones.\n\n4.  **Tu primer Ticket (5 min):**\n    *   Crea un ticket de prueba, asígnalo a alguien y prueba a añadir comentarios para familiarizarte con la interfaz.\n\n**Recursos útiles:**\n*   Puedes ver videos tutoriales en: `https://ejemplo.com/tutorials`\n*   Si necesitas ayuda con la cuenta, puedes ir a `https://app.ejemplo.com/login` y revisar tu perfil.\n\n¿Te gustaría que te explique más a fondo alguno de estos pasos o tienes alguna duda específica sobre los roles de usuario?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "¿Qué es lo primero que tengo que hacer para configurar mi cuenta?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar tu cuenta correctamente, lo primero que debes hacer es completar el **Perfil Personal** y la **Configuración de Seguridad**. Aquí tienes los pasos detallados:\n\n1.  **Perfil Personal:**\n    *   Sube una foto de perfil (formato JPG/PNG, máximo 2MB).\n    *   Completa tu información básica: nombre, email y teléfono.\n    *   Ajusta tu **zona horaria personal** si es distinta a la de tu organización.\n    *   Define tus preferencias de notificación (Email, Push, Slack/Teams).\n\n2.  **Configuración de Seguridad (Muy recomendado):**\n    *   Establece una contraseña segura (mínimo 12 caracteres).\n    *   **Activa la Autenticación de dos factores (2FA):** Ve a *Configuración > Seguridad > Autenticación de Dos Factores*. Puedes usar Google Authenticator, Authy, SMS o una llave de hardware.\n    *   Asegúrate de guardar los códigos de recuperación en un lugar seguro.\n\n3.  **Configuración General de la Organización:**\n    *   Si eres administrador, ve a *Panel de Control > Configuración > General* para establecer el idioma (soportamos 15 idiomas) y el formato de fecha/hora para todo el equipo.\n\nUna vez hecho esto, estarás listo para invitar a tu equipo y empezar a gestionar tickets. ¿Deseas que te explique cómo invitar a otros usuarios o qué roles puedes asignarles?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje de 'paso 1' pero no veo dónde hacer clic.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para completar el **Paso 1** de la configuración de tu cuenta y perfil, debes dirigirte a las siguientes secciones dentro de la plataforma:\n\n1.  **Perfil Personal:** Haz clic en tu nombre o icono de usuario (generalmente en la esquina superior o en una sección de \"Mi Cuenta\") para acceder a:\n    *   **Foto de perfil:** Sube una imagen en formato JPG o PNG (máximo 2MB).\n    *   **Información básica:** Aquí puedes editar tu nombre, email y teléfono.\n    *   **Zona horaria:** Ajusta tu zona horaria personal si no coincide con la de la organización.\n\n2.  **Configuración General (Si eres Administrador):**\n    *   Navega a **Panel de Control > Configuración > General**.\n    *   Desde aquí podrás establecer el **Idioma** (tenemos 15 opciones disponibles), la **Zona horaria** global y el **Formato de fecha/hora**.\n\n3.  **Seguridad:**\n    *   Ve a **Configuración > Seguridad > Autenticación de Dos Factores** para activar la protección de tu cuenta (2FA).\n\nSi lo que buscas es registrar tu organización por primera vez, el punto de partida es: `https://app.ejemplo.com/signup`. Una vez allí, recuerda verificar tu email mediante el enlace que recibirás (ten en cuenta que este enlace expira en **24 horas**).\n\n¿Lograste localizar el menú de \"Configuración\" en tu panel?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, ¿ahora qué sigue?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Una vez que has configurado tu perfil y la configuración general, el siguiente paso lógico es el **Paso 2: Gestión de Usuarios y Seguridad**, seguido de la personalización de tu espacio de trabajo.\n\nAquí tienes lo que te recomiendo hacer a continuación:\n\n1.  **Invita a tu equipo (10 min):**\n    *   Ve a **Configuración > Usuarios**.\n    *   Envía invitaciones por correo electrónico.\n    *   **Importante:** Asigna el rol adecuado a cada persona:\n        *   **Admin:** Acceso total.\n        *   **Manager:** Gestión de equipos y reportes.\n        *   **Agent:** Operación diaria de tickets.\n        *   **Viewer:** Solo lectura (ideal para observadores).\n\n2.  **Personaliza tu Workspace (15 min):**\n    *   Define las **categorías de tickets** que usarás (ej. Soporte Técnico, Ventas, Facturación).\n    *   Configura los **Workflows y Estados** (ej. Abierto, En Progreso, Esperando Cliente, Resuelto).\n    *   Establece las **Prioridades y SLAs** para saber qué tickets atender primero.\n\n3.  **Configura tus Notificaciones:**\n    *   Ve a tu perfil y elige cómo quieres recibir avisos:\n        *   **Email:** Inmediato, resumen diario o semanal.\n        *   **Push:** Navegador o móvil.\n        *   **Slack/Teams:** Si ya tienes la integración lista.\n\n**¿Qué te gustaría configurar primero?** Puedo explicarte cómo crear los roles para tu equipo o cómo conectar herramientas externas como Slack o Jira.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es que no me aparece esa opción de 'importar contactos' que dices.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Disculpa la confusión. En nuestro sistema no existe una opción llamada **\"Importar contactos\"** de forma directa para el onboarding inicial.\n\nPara añadir a tu equipo, debes utilizar la función de **invitación manual** o la **gestión de usuarios**. Aquí tienes los pasos exactos según la documentación:\n\n1.  **Invitar a tu equipo:**\n    *   Navega a **Panel de Control > Configuración > Usuarios**.\n    *   Allí encontrarás la opción para **Invitar a tu equipo** ingresando sus correos electrónicos.\n    *   Al invitarlos, deberás asignarles uno de los **Roles Predefinidos** (Admin, Manager, Agent o Viewer).\n\n2.  **Si lo que necesitas es traer datos masivos (Migración):**\n    *   Si te refieres a importar una lista grande de usuarios o tickets antiguos, esto se maneja a través de un proceso de **Migración de datos**.\n    *   Por ejemplo, tenemos registrado el ticket **TKT-015** que trata precisamente sobre la \"Migración de 50,000 tickets y 500 usuarios desde un sistema legacy\". Este tipo de procesos requiere un mapeo de campos personalizados.\n\n3.  **Sincronización externa:**\n    *   Si buscas traer contactos de otras plataformas, disponemos de integraciones con **Salesforce** (Ticket TKT-002) o **Jira**, que permiten sincronizar datos entre sistemas.\n\nSi lo que quieres es simplemente que tus compañeros entren al sistema, ve a **Configuración > Usuarios** e introduce sus emails uno a uno para enviarles la invitación. ¿Te aparece esa opción ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no carga esa sección.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si la sección de **Configuración > Usuarios** no carga, es probable que estemos ante un problema técnico. Basado en nuestra guía de **Solución de Problemas**, te recomiendo seguir estos pasos de diagnóstico:\n\n1.  **Verifica tus Permisos:**\n    *   Para acceder a la gestión de usuarios, debes tener el rol de **Admin**. Si tu rol es *Agent* o *Viewer*, no tendrás acceso a esta configuración.\n\n2.  **Diagnóstico de Conexión:**\n    *   **Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos.\n    *   **Certificado SSL:** Verifica que el certificado no haya expirado (puedes verlo en el candado de la barra de direcciones).\n    *   **Caché:** Intenta limpiar las cookies y el caché de tu navegador, o prueba a abrir la sección en una **ventana de incógnito**.\n\n3.  **Problemas de Performance:**\n    *   Si el sistema está lento o no carga, puede deberse a la falta de recursos. Recomendamos un mínimo de **8GB de RAM** y haber habilitado **Redis** para el caché.\n\n4.  **Revisión de Logs (Si tienes acceso al servidor):**\n    *   Revisa el archivo de errores en: `/var/log/producto/error.log`.\n    *   Si ves un **Error HTTP 500**, comprueba que la base de datos esté accesible y que las variables de entorno (`DATABASE_URL`, `SECRET_KEY`) estén correctamente configuradas.\n\n**¿Qué error específico te aparece en pantalla?** (Ejemplo: una pantalla en blanco, un error 404, o un mensaje de \"Acceso denegado\"). Esto me ayudará a darte la solución exacta.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me estoy desesperando un poco, ¿puedes darme un paso a paso más claro?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho la frustración. Vamos a simplificarlo al máximo. Si la sección no carga, es probable que sea un problema de **permisos** o de **conexión**.\n\nSigue este **paso a paso técnico** para desbloquear la situación:\n\n1.  **Verifica tu Identidad (Rol):**\n    *   Solo el rol **ADMIN** puede ver la gestión de usuarios. Si te invitaron como *Agent* o *Viewer*, la sección de configuración de usuarios no te aparecerá o no cargará.\n    *   Confirma con quien creó la cuenta que tienes permisos de **Admin**.\n\n2.  **Limpieza Rápida de Errores (Caché):**\n    *   Presiona `Ctrl + F5` (Windows) o `Cmd + Shift + R` (Mac) para forzar la recarga de la página sin usar archivos guardados antiguos.\n    *   Si persiste, intenta abrir la URL directamente: `https://app.ejemplo.com/settings/users` (o la dirección de tu servidor).\n\n3.  **Diagnóstico de Red (Si ves la pantalla en blanco):**\n    *   Revisa si tienes un **Firewall** o **VPN** activo que bloquee los puertos **8000** o **443**.\n    *   Prueba a entrar desde una **ventana de incógnito** en tu navegador para descartar extensiones que bloqueen el contenido.\n\n4.  **Verificación del Servidor (Si eres el instalador):**\n    *   Asegúrate de que el servicio está corriendo: ejecuta `producto-nombre runserver`.\n    *   Revisa que la base de datos esté conectada (PostgreSQL 12+ o MySQL 8+).\n    *   Si el sistema está muy lento, verifica que tengas al menos **4GB de RAM** (8GB recomendado).\n\n**¿Qué ves exactamente en la pantalla ahora mismo?**\n*   ¿Un mensaje de \"Error 500\"?\n*   ¿Una página que dice \"Acceso Denegado\"?\n*   ¿O simplemente se queda el icono de carga dando vueltas?\n\nDime cuál de estos es para darte el comando o la solución exacta de la documentación.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:08:26.183878"
+}

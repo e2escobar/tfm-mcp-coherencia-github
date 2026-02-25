@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0081",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error de conexión a base de datos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas. Tengo un problema crítico con la base de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, lamento escuchar que estás teniendo problemas críticos. Para poder ayudarte de la mejor manera, ¿podrías confirmarme si te refieres al error de conexión que estamos rastreando en el **Ticket TKT-001**?\n\nSi el problema es el mismo que reportan otros usuarios (timeouts de conexión a PostgreSQL en producción), te sugiero realizar las siguientes comprobaciones de diagnóstico basadas en nuestra documentación técnica:\n\n1.  **Verificar el Firewall:** Asegúrate de que los puertos necesarios (80, 443, 8000) estén abiertos.\n2.  **Revisar Logs:** Consulta el archivo de log específico en `/var/log/producto/network.log` para identificar fallos de red o en `/var/log/producto/error.log` para errores internos.\n3.  **Conectividad de DB:** Verifica el *connection pool* y asegúrate de que la base de datos externa esté accesible.\n4.  **Variables de Entorno:** Confirma que la variable `DATABASE_URL` esté correctamente configurada.\n\nSi el sistema está respondiendo con lentitud extrema debido a esto, algunas soluciones de performance incluyen:\n*   Incrementar la memoria asignada (mínimo 8GB recomendado).\n*   Habilitar el caché con **Redis**.\n*   Escalar el número de workers en la configuración (`WORKERS=4`).\n\n¿Es este el problema que estás experimentando o se trata de una incidencia nueva? Quedo atento a tus detalles para asistirte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error de conexión todo el rato y no puedo trabajar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración, un error de conexión persistente es un problema crítico que impide la operación normal.\n\nBasado en nuestra documentación técnica para **Problemas de Conexión a Red**, te recomiendo seguir este diagnóstico paso a paso para identificar la causa raíz:\n\n1.  **Verificación de Puertos y Firewall:**\n    *   Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu configuración de red.\n2.  **Diagnóstico de DNS y Conectividad:**\n    *   Ejecuta un `ping api.ejemplo.com` para descartar problemas de resolución de nombres.\n    *   Utiliza el comando: `curl -v https://api.ejemplo.com/health` para verificar el estado del servicio.\n3.  **Revisión de Logs de Red:**\n    *   Consulta el archivo de registro en: `/var/log/producto/network.log`. Allí verás si hay rechazos de conexión específicos.\n4.  **Configuración de Base de Datos:**\n    *   Si el error es interno hacia la base de datos (como el reportado en el **Ticket TKT-001**), verifica que la variable de entorno `DATABASE_URL` sea correcta y que el *connection pool* no esté saturado.\n5.  **Certificados SSL:**\n    *   Si usas HTTPS, verifica que el certificado no haya expirado. Puedes usar: `openssl s_client -connect dominio.com:443`.\n\n**Información Adicional:**\nSi este error está relacionado con una lentitud extrema del sistema, recuerda que el performance ideal debe ser **< 200ms por request**. Si los logs muestran *timeouts*, considera incrementar la memoria asignada (`MEMORY_LIMIT=8G`) o habilitar el caché con **Redis**.\n\n¿Has podido revisar alguno de los logs mencionados o el comando `curl` te devuelve algún código de error específico (como un 500 o 403)?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya reinicié el servicio y nada, sigue igual de muerto.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el reinicio del servicio no ha solucionado el problema, es probable que la causa sea externa a la aplicación o un fallo de configuración persistente. Dado que el sistema sigue \"muerto\", debemos realizar un diagnóstico más profundo siguiendo estos pasos:\n\n1.  **Verificar el Estado de la Base de Datos:**\n    *   Si utilizas una base de datos externa (PostgreSQL o MySQL), confirma que el servicio de la base de datos esté corriendo independientemente de la aplicación.\n    *   Revisa si hay **bloqueos de concurrencia** (locks) o si el pool de conexiones está saturado.\n\n2.  **Revisar Logs de Error Crítico:**\n    *   Ejecuta `tail -n 50 /var/log/producto/error.log` para ver los últimos mensajes. Si el sistema no inicia, busca errores de tipo **HTTP 500** o fallos en las **Variables de Entorno** (`DATABASE_URL`, `SECRET_KEY`).\n\n3.  **Comprobar Recursos del Sistema:**\n    *   Usa el comando `df -h` para verificar que no te hayas quedado sin **espacio en disco** (mínimo 2GB requeridos, 5GB recomendados).\n    *   Usa `htop` o `top` para ver si la **RAM** está agotada (mínimo 4GB, recomendado 8GB).\n\n4.  **Validar Conectividad de Red y Firewall:**\n    *   Asegúrate de que no haya un firewall bloqueando la comunicación interna. Prueba la salud de la API con: `curl -v https://api.ejemplo.com/health`.\n\n5.  **Activar Modo Debug (Solo si estás en entorno de desarrollo):**\n    *   Cambia temporalmente la variable de entorno a `DEBUG=True` para obtener detalles específicos del error en la salida del terminal o navegador.\n\n**¿Ves algún mensaje específico de \"Connection Timeout\" o \"Connection Refused\" en los logs?** Esto nos indicaría si el problema es el firewall o si el servicio de la base de datos simplemente no está respondiendo.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es el error 'Connection refused' en el puerto 5432, pero el firewall parece estar bien.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error es **'Connection refused'** específicamente en el puerto **5432**, el problema está localizado en la comunicación directa con **PostgreSQL**. Dado que ya verificaste el firewall, el problema suele reducirse a tres causas posibles según nuestra documentación técnica:\n\n### 1. El servicio de PostgreSQL no está corriendo\nAunque hayas reiniciado el servicio de la aplicación, es posible que el motor de la base de datos se haya detenido.\n*   **Acción:** Verifica el estado del servicio de base de datos en tu servidor (ej. `systemctl status postgresql` o similar según tu SO).\n*   **Requisito:** Asegúrate de que PostgreSQL 12+ esté activo.\n\n### 2. Configuración de escucha (Listen Addresses)\nPor defecto, PostgreSQL a veces solo escucha en `localhost`. Si tu aplicación intenta conectar a una IP externa o mediante Docker, rechazará la conexión.\n*   **Acción:** Revisa el archivo `postgresql.conf` y asegúrate de que `listen_addresses` incluya la IP correcta o `*`.\n*   **Acción:** Revisa el archivo `pg_hba.conf` para permitir la conexión desde el host de la aplicación.\n\n### 3. Variable de entorno incorrecta\nVerifica que la variable **`DATABASE_URL`** en tu configuración no haya cambiado.\n*   **Formato esperado:** `postgres://usuario:password@host:5432/nombre_db`\n*   Si estás usando **Docker**, asegúrate de que el contenedor de la base de datos esté en la misma red que la aplicación y que el nombre del host coincida con el definido en el `docker-compose.yml`.\n\n### Diagnóstico rápido adicional:\n*   **Logs de DB:** Revisa `/var/log/producto/error.log` para ver si hay mensajes de \"Database is not accessible\".\n*   **Prueba de socket:** Intenta conectar manualmente desde la terminal del servidor de aplicaciones usando `psql -h <host> -p 5432`.\n\nEste comportamiento es similar al reportado en el **Ticket TKT-001** (Timeouts/errores de conexión a PostgreSQL). Si confirmas que el servicio de DB está caído y no inicia, podría deberse a falta de **espacio en disco** (`df -h`) o **memoria RAM** insuficiente (se recomiendan 8GB para performance óptimo).\n\n¿Has verificado si el proceso de PostgreSQL aparece activo en el monitor de sistema (`htop`)?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¡Es que necesito esto para ya! ¿No podéis mirar los logs de vuestro lado?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo perfectamente la urgencia, especialmente tratándose de un problema que bloquea tu trabajo.\n\nSin embargo, como asistente virtual de soporte técnico, **no tengo acceso directo a tus servidores, bases de datos o archivos de logs en tiempo real** por razones de seguridad y privacidad. Mi capacidad se limita a guiarte a través de la documentación técnica y los procedimientos de resolución de problemas proporcionados.\n\nPara resolver esto lo antes posible, te sugiero las siguientes rutas de acción inmediata según tu **Plan de Soporte**:\n\n1.  **Si tienes el Plan Enterprise:**\n    *   Tienes acceso a una **línea telefónica dedicada 24/7** y un canal de **Slack privado**. Te recomiendo contactar por esas vías para que un ingeniero humano revise tu instancia directamente (tiempo de respuesta de 1h).\n2.  **Si tienes el Plan Pro o Básico:**\n    *   Debes abrir un ticket formal o escribir a soporte indicando tu ID de organización. El tiempo de respuesta es de 4h (Pro) o 24h (Básico).\n\n**Lo que puedes revisar tú mismo ahora mismo (30 segundos):**\nDado que el error es `Connection refused` en el puerto `5432` y el firewall está bien, es casi seguro que el **proceso de la base de datos se ha detenido**. Ejecuta este comando en tu terminal para confirmar si el servicio está arriba:\n*   `sudo systemctl status postgresql` (en Linux)\n*   O si usas Docker: `docker ps` (verifica si el contenedor de la base de datos aparece como \"Up\").\n\nSi el servicio no arranca, revisa el espacio en disco con `df -h`. Si el disco está al 100%, PostgreSQL no podrá iniciar y seguirá rechazando conexiones.\n\n¿Deseas que te ayude a redactar la información técnica necesaria para que la envíes al equipo de soporte humano y agilizar el proceso?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no veo nada raro, solo el timeout.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya verificaste que el servicio de la base de datos está activo y el firewall está correcto, pero el **timeout** persiste en el puerto **5432**, nos encontramos ante un escenario de saturación o mala configuración de red profunda.\n\nBasado en la **Documentación Técnica de Solución de Problemas**, estas son las últimas comprobaciones críticas que puedes realizar tú mismo para desbloquear la situación:\n\n1.  **Saturación del Connection Pool:**\n    Si el sistema está lento o da timeout, es posible que se hayan agotado las conexiones disponibles.\n    *   **Acción:** Intenta limpiar el caché del sistema ejecutando el comando `cache-clear` o desde el Panel de Control > Configuración > Sistema > Limpiar Caché.\n    *   **Optimización:** Si esto sucede a menudo, la recomendación técnica es habilitar **Redis** para manejar el caché y reducir la carga directa a PostgreSQL.\n\n2.  **Verificación de Recursos (RAM/CPU):**\n    Un timeout ocurre frecuentemente cuando el servidor no tiene recursos para procesar la solicitud.\n    *   **Acción:** Revisa con `htop`. Si la memoria está al límite, intenta incrementar el **MEMORY_LIMIT** a **8G** en tu archivo de configuración.\n    *   **Workers:** Verifica si tienes demasiados workers intentando conectar simultáneamente. La configuración recomendada es `WORKERS=4`.\n\n3.  **Conflictos de Concurrencia (Locks):**\n    *   Revisa el log específico de sincronización en `/var/log/producto/sync.log` para ver si hay bloqueos de base de datos que estén dejando las peticiones en espera hasta que expiran (timeout).\n\n4.  **Diagnóstico de Red Externo:**\n    *   Ejecuta `curl -v https://api.ejemplo.com/health`. Si este comando también te da timeout, el problema es el **Proxy Inverso (Nginx/Apache)** o el certificado SSL.\n    *   Comando útil para red: `openssl s_client -connect dominio.com:443` para descartar que el apretón de manos (handshake) SSL sea lo que está tardando.\n\n**¿Qué plan de soporte tienes activo?**\n*   Si eres **Enterprise**, te sugiero llamar a la **línea directa 24/7** ahora mismo, ya que ellos sí pueden entrar a tu instancia y ver por qué el puerto 5432 no responde a pesar de que el servicio parece estar \"bien\".\n*   Si eres **Pro**, el tiempo de respuesta es de **4h** vía chat/email.\n\nSi decides abrir un ticket formal, menciona que ya descartaste el firewall y el estado del servicio, y que el error específico es un **timeout en el puerto 5432** a pesar de tener el servicio activo. Esto les ahorrará mucho tiempo de diagnóstico.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue fallando. Pásame con un humano o alguien de soporte técnico de verdad.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia. Como asistente virtual, mi capacidad para intervenir directamente en tu servidor es limitada y, dado que hemos agotado las pruebas de diagnóstico iniciales (firewall, estado del servicio y recursos), es momento de escalar esto a nuestro equipo de ingenieros.\n\nPara que te atiendan de inmediato, por favor utiliza el canal correspondiente a tu plan de soporte:\n\n*   **Plan Enterprise:** Llama ahora mismo a tu **línea telefónica dedicada 24/7** o escribe por tu canal de **Slack privado**. Tienen un tiempo de respuesta de **1 hora** para casos críticos como este.\n*   **Plan Pro:** Accede al **Chat en vivo** en tu panel de control (disponible de 8:00 a 20:00 GMT). El tiempo de respuesta es de **4 horas**.\n*   **Plan Básico:** Envía un correo a soporte o abre un ticket en `https://app.ejemplo.com/tickets`. El tiempo de respuesta es de **24 horas**.\n\n**Para agilizar tu atención, cópiales este resumen técnico de lo que ya revisamos:**\n\n> **ASUNTO:** Error Crítico de Conexión - Puerto 5432\n> **DETALLES:**\n> *   **Error:** Connection refused / Timeout en puerto 5432 (PostgreSQL).\n> *   **Diagnóstico realizado:** El servicio de la base de datos parece estar activo y el firewall está configurado correctamente (puertos 80, 443, 8000 abiertos).\n> *   **Acciones tomadas:** Reinicio de servicios realizado sin éxito.\n> *   **Sospecha:** Posible saturación del connection pool, falta de memoria RAM o bloqueo de concurrencia en la base de datos.\n\nLamento no poder realizar la intervención directa yo mismo, pero el equipo técnico humano tiene las herramientas necesarias para acceder a los logs internos y restaurar tu servicio. ¿Hay algo más en lo que pueda asistirte mientras te pones en contacto con ellos?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:17:44.616086"
+}

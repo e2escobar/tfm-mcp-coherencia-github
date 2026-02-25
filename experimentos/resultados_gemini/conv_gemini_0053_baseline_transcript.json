@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0053",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda urgente con mi sitio web.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que la situación es urgente. Para poder asistirte de la mejor manera, ¿podrías indicarme qué tipo de problema estás experimentando?\n\nBasado en nuestra documentación técnica, puedo ayudarte con los siguientes temas comunes:\n\n*   **Problemas de conexión o errores 500:** Si el sistema no carga o muestra errores de servidor.\n*   **Rendimiento lento:** Si los dashboards o procesos tardan demasiado en responder.\n*   **Errores de autenticación:** Si tienes problemas para acceder a tu cuenta o configurar el 2FA.\n*   **Problemas con certificados SSL:** Si aparece un error de conexión no segura.\n\nSi ya tienes un ticket de soporte abierto, por favor facilítame el número (por ejemplo, **TKT-001**) para revisar su estado actual. Si es un problema de instalación, recuerda que los logs suelen encontrarse en `/var/log/producto/`.\n\n¿Qué es lo que está ocurriendo exactamente?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de seguridad y nadie puede entrar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error indica que es de **seguridad** y esto impide el acceso a todos los usuarios, lo más probable es que se trate de un problema con los **certificados SSL** o un **Error de Autenticación** a nivel de servidor.\n\nAquí tienes los pasos de diagnóstico y solución según nuestra documentación técnica:\n\n### 1. Verificar Certificados SSL\nSi el navegador muestra un mensaje de \"Conexión no segura\":\n*   **Comprobar expiración:** Verifica si el certificado ha caducado.\n*   **Validar dominio:** Asegúrate de que el dominio coincida exactamente con el certificado instalado.\n*   **Comando de diagnóstico:** Puedes ejecutar este comando en tu servidor para ver los detalles:\n    `openssl s_client -connect tu-dominio.com:443`\n*   **Solución:** Si usas Let's Encrypt, intenta renovar con: `certbot renew`.\n\n### 2. Revisar Errores de Autenticación y CORS\nSi el error de seguridad aparece al intentar iniciar sesión:\n*   **Configuración CORS:** Verifica que los dominios permitidos estén correctamente configurados en la variable de entorno `ALLOWED_HOSTS`.\n*   **Certificado SSL intermedio:** Asegúrate de que la cadena de confianza esté completa en la configuración de tu proxy inverso (Nginx o Apache).\n\n### 3. Diagnóstico de Red\nSi el problema persiste, te recomiendo realizar estas comprobaciones rápidas:\n1.  **Firewall:** Verifica que los puertos **80** y **443** estén abiertos.\n2.  **Logs del sistema:** Revisa el archivo de registro de red para encontrar el error específico: `/var/log/producto/network.log`.\n3.  **Prueba de salud:** Ejecuta `curl -v https://tu-api-o-sitio.com/health` para ver el detalle del apretón de manos (handshake) SSL.\n\n**¿Podrías confirmarme si el error menciona específicamente \"Certificado inválido\", \"SSL_ERROR\" o si se trata de un problema con las credenciales de acceso?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice que la conexión no es privada, algo de un certificado vencido.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmado: el problema es que el **certificado SSL ha expirado**. Cuando esto sucede, los navegadores bloquean el acceso por seguridad mostrando el mensaje \"La conexión no es privada\".\n\nPara solucionar esto de inmediato, sigue estos pasos según nuestra documentación técnica:\n\n### 1. Renovación del Certificado (Solución Rápida)\nSi utilizas **Let's Encrypt** (el estándar más común), ejecuta el siguiente comando en tu servidor para renovarlo:\n*   `certbot renew`\n\nSi utilizas un proveedor externo, deberás descargar el nuevo archivo del certificado (.crt) y la clave privada (.key) e instalarlos manualmente.\n\n### 2. Verificación del Diagnóstico\nPuedes verificar la fecha exacta de expiración y la cadena de confianza con este comando:\n*   `openssl s_client -connect tu-dominio.com:443`\n\n### 3. Reiniciar Servicios\nUna vez renovado o actualizado el certificado, es **indispensable** reiniciar tu servidor web o proxy inverso para que los cambios surtan efecto:\n*   **Si usas Nginx:** `sudo systemctl restart nginx`\n*   **Si usas Apache:** `sudo systemctl restart apache2`\n\n### 4. Puntos de Revisión Adicionales\n*   **Dominio coincidente:** Asegúrate de que el certificado sea para el dominio exacto que están usando los usuarios.\n*   **Cadena completa:** Verifica que el archivo de certificado incluya los certificados intermedios (Full Chain).\n*   **Logs:** Si el error persiste tras renovar, revisa el log de errores en `/var/log/producto/network.log`.\n\n**¿Tienes acceso a la terminal de tu servidor para ejecutar el comando de renovación o prefieres que revisemos si hay un ticket previo sobre este tema de infraestructura?**",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es el dominio principal, el que termina en .com",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para el dominio principal, el proceso es crítico ya que afecta a todos los usuarios de la organización. Dado que confirmas que es un problema de **certificado vencido**, estas son las acciones definitivas que debes tomar según nuestra documentación de **Solución de Problemas con SSL**:\n\n### 1. Renovación Inmediata\nSi tu servidor utiliza **Let's Encrypt** (la opción estándar recomendada), ejecuta este comando para renovar todos los certificados del dominio `.com`:\n```bash\nsudo certbot renew\n```\n\n### 2. Verificación de la Cadena de Confianza\nSi has comprado el certificado con un proveedor externo, asegúrate de haber cargado el archivo de **cadena completa (Full Chain)**. Un error común es instalar solo el certificado del dominio y no los certificados intermedios.\n*   **Comando de validación:** `openssl s_client -connect tu-dominio.com:443`\n*   Revisa que el campo `Verification` devuelva `OK`.\n\n### 3. Reinicio del Proxy Inverso\nEl servidor web (Nginx o Apache) no reconocerá el nuevo certificado hasta que se reinicie. Es un paso obligatorio:\n*   **Nginx:** `sudo systemctl reload nginx`\n*   **Apache:** `sudo systemctl reload apache2`\n\n### 4. Configuración de Producción (Checklist)\nAsegúrate de que en tu archivo de configuración de variables de entorno:\n*   `HTTPS=True` esté habilitado.\n*   `ALLOWED_HOSTS` incluya tu dominio `.com` exacto.\n\n**Nota de seguridad:** Una vez que logres entrar, te recomiendo encarecidamente revisar la **Configuración de Notificaciones** en el Panel de Control. Puedes activar alertas de \"Sistema\" para recibir avisos por **Email o Slack** antes de que los certificados expiren en el futuro.\n\nSi tras reiniciar el servicio el error persiste, por favor revisa el log de errores en: `/var/log/producto/error.log` para ver si hay un conflicto con la ruta de los archivos `.crt` o `.key`.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has renovado el certificado y reiniciado los servicios pero el error persiste, es probable que el servidor web siga apuntando a los archivos antiguos o que haya un problema en la **cadena de confianza**.\n\nDe acuerdo con nuestra **Documentación Técnica de Solución de Problemas con SSL**, sigue estos pasos de diagnóstico avanzado:\n\n### 1. Verificar la ruta de los certificados\nEs posible que el certificado se haya renovado en una carpeta, pero tu servidor web (Nginx/Apache) esté configurado para leer otra.\n*   **Acción:** Abre tu archivo de configuración de Nginx o Apache.\n*   **Busca las líneas:** `ssl_certificate` y `ssl_certificate_key`.\n*   **Comprueba:** Que las rutas apunten a los archivos recién generados (comúnmente en `/etc/letsencrypt/live/tu-dominio.com/fullchain.pem`).\n\n### 2. Validar la cadena completa (Full Chain)\nEl error \"La conexión no es privada\" a veces ocurre porque falta el certificado intermedio.\n*   Asegúrate de estar usando el archivo **fullchain.pem** (que incluye el certificado del dominio + intermedios) y no solo el `cert.pem`.\n\n### 3. Diagnóstico con el comando OpenSSL\nEjecuta este comando exacto y busca la línea que dice **\"verify error\"**:\n```bash\nopenssl s_client -connect tu-dominio.com:443 -showcerts\n```\n*   Si el comando muestra una fecha de expiración pasada, el servidor **no ha cargado** el nuevo certificado.\n*   Si el comando muestra la fecha correcta pero el navegador no, limpia la **caché de tu navegador** o prueba en una ventana de incógnito.\n\n### 4. Revisar Logs de Error\nSi hay un conflicto de configuración, el servidor web podría estar fallando silenciosamente al recargar. Revisa el log específico:\n*   `/var/log/producto/error.log`\n*   O el log de Nginx/Apache: `/var/log/nginx/error.log` o `/var/log/apache2/error.log`.\n\n### 5. Verificar Firewall y Puertos\nAsegúrate de que el tráfico HTTPS no esté siendo bloqueado o interceptado:\n*   Verifica que el puerto **443** esté abierto: `sudo ufw status` o revisa tu firewall externo.\n\n**¿Qué mensaje te devuelve el comando `openssl` en la sección \"Validity\"?** Esto nos dirá si el problema es el archivo del certificado o la configuración del servidor.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto va a tardar? Estoy perdiendo ventas ahora mismo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; una caída del dominio principal por SSL detiene las transacciones de inmediato. Según nuestra documentación técnica, el **tiempo estimado de resolución** para problemas de certificados es de **5 a 10 minutos** una vez identificada la causa raíz.\n\nPara restablecer las ventas **ahora mismo**, sigue este procedimiento crítico de 3 pasos:\n\n### 1. Forzar la carga del nuevo certificado (2 min)\nEs probable que el servicio no haya tomado los cambios. Ejecuta un reinicio completo (no solo un reload):\n*   **Si usas Nginx:** `sudo systemctl restart nginx`\n*   **Si usas Apache:** `sudo systemctl restart apache2`\n\n### 2. Verificar la ruta en la configuración (3 min)\nSi el reinicio no funcionó, el servidor web está apuntando a un archivo viejo. Revisa tu archivo de configuración (`/etc/nginx/sites-available/default` o similar) y asegúrate de que estas rutas sean correctas:\n*   `ssl_certificate /etc/letsencrypt/live/tu-dominio.com/fullchain.pem;`\n*   `ssl_certificate_key /etc/letsencrypt/live/tu-dominio.com/privkey.pem;`\n*(Si las rutas son distintas, corrígelas y reinicia el servicio).*\n\n### 3. Limpiar Caché de Red (1 min)\nSi el comando `openssl s_client -connect tu-dominio.com:443` ya muestra la fecha correcta pero el navegador sigue bloqueando:\n*   El problema es la **caché de tu navegador o de tu CDN** (como Cloudflare). Prueba entrar desde una **ventana de incógnito** o desde un dispositivo con una red distinta (datos móviles).\n\n**Resumen de tiempos:**\n*   **Downtime estimado por actualización:** 5-10 minutos.\n*   **Soporte Plan Enterprise:** Si cuentas con este plan, tienes una **línea directa 24/7** y tiempo de respuesta de **1 hora** para emergencias críticas.\n\nSi tras el reinicio completo (`restart`) el error persiste en el comando `openssl`, por favor dime qué dice la línea **\"notAfter\"** de ese comando para confirmarte si el certificado realmente se actualizó en el sistema.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "No entiendo por qué no se renovó solo si tengo el pago automático.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Es importante aclarar que el **pago automático** de tu suscripción o del dominio es independiente de la **renovación técnica del certificado SSL** en tu servidor.\n\nSegún nuestra documentación técnica, la renovación automática del SSL puede fallar por varias razones técnicas, incluso si tu cuenta está al día:\n\n### 1. Fallo en el Cron Job (Tarea Programada)\nPara que el certificado se renueve solo, debe haber una tarea automática (como un *cron job*) ejecutándose en tu servidor. Si el servidor estuvo apagado, se quedó sin espacio en disco o se cambiaron permisos de carpetas, el proceso automático de `certbot` o el script de renovación pudo fallar.\n\n### 2. Desafío de Validación Fallido\nPara renovar el SSL, la entidad emisora (como Let's Encrypt) debe \"validar\" que el dominio te pertenece:\n*   **HTTP-01 Challenge:** Si hiciste cambios en el Firewall o en la configuración de Nginx/Apache que bloquean el acceso a la carpeta `.well-known`, la renovación automática fallará.\n*   **DNS Challenge:** Si hubo cambios en los registros DNS de tu dominio recientemente, la validación no podrá completarse.\n\n### 3. Falta de Configuración de Auto-Renovación\nLa renovación automática no siempre viene configurada por defecto en todas las instalaciones. Según nuestra **Guía de Instalación y Setup**, se recomienda verificarlo con:\n*   `sudo certbot renew --dry-run` (Esto simula una renovación para ver si fallará en el futuro).\n\n### 4. Limitaciones del Plan\n*   **Plan Básico/Pro:** La gestión de la infraestructura y certificados recae en el administrador del sistema (tú o tu equipo técnico).\n*   **Plan Enterprise:** Este plan ofrece **actualizaciones automáticas gestionadas** y monitoreo 24/7, donde nuestro equipo interviene antes de que el certificado expire.\n\n**¿Qué puedes hacer ahora para recuperar las ventas?**\nComo el pago no garantiza la renovación técnica, la solución sigue siendo ejecutar manualmente `sudo certbot renew` y **reiniciar el servicio web** (`sudo systemctl restart nginx` o `apache2`). \n\nSi el comando de renovación te da un error específico (como \"Unauthorized\" o \"Timeout\"), por favor dímelo para indicarte cómo corregir la validación.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:40:14.974457"
+}

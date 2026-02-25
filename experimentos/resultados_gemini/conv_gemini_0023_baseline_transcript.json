@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0023",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Conectar primera integración",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda para conectar mi primera integración.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a conectar tu primera integración. El proceso general toma unos 20 minutos y puedes realizarlo siguiendo estos pasos:\n\n### Pasos para configurar una integración:\n1. **Conectar el Email:** Esto permite que el soporte vía email sea automático.\n2. **Notificaciones de equipo:** Integra **Slack** o **Microsoft Teams** para recibir alertas en tiempo real.\n3. **Herramientas de desarrollo (Opcional):** Puedes conectar **Jira** o **GitHub** si tu equipo las utiliza.\n\n### Ejemplo: Configuración de Slack\nSi deseas comenzar con Slack (una de las integraciones más comunes), sigue este procedimiento:\n1. Crea una \"Slack App\" en `api.slack.com`.\n2. Obtén el **OAuth token**.\n3. Ve al **Panel de Control > Integraciones > Slack**.\n4. Selecciona los canales donde deseas recibir notificaciones.\n5. Los eventos soportados incluyen nuevos tickets, actualizaciones y menciones. Podrás usar comandos como `/ticket` o `/status` directamente en Slack.\n\n### Otras integraciones disponibles:\n*   **Jira:** Permite sincronización bidireccional de tickets, comentarios y estados. Requiere un API token de Jira.\n*   **GitHub:** Permite enlazar commits a tickets usando el formato `#TKT-123` y crear tickets de revisión automáticamente mediante Pull Requests.\n*   **Webhooks:** Si necesitas una integración personalizada, puedes configurar webhooks en **Panel > Integraciones > Webhooks > Nuevo** (requiere una URL HTTPS).\n\n¿Tienes alguna herramienta específica en mente que quieras conectar ahora?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es con Shopify.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, pero no tengo información sobre una integración específica con **Shopify** en mi documentación técnica actual.\n\nLas integraciones que tengo documentadas y que puedes configurar ahora mismo son:\n\n*   **Slack:** Para notificaciones y comandos en canales.\n*   **Jira:** Para sincronización bidireccional de incidencias (tickets <-> issues).\n*   **GitHub:** Para conectar repositorios, commits y pull requests.\n*   **Salesforce:** Mencionado en el ticket `TKT-002` como una solicitud para clientes Enterprise.\n*   **Azure AD:** Para configuración de Single Sign-On (SSO).\n\n**Alternativa para Shopify:**\nSi Shopify ofrece la posibilidad de enviar datos mediante **Webhooks**, podrías conectarlo utilizando nuestro sistema de webhooks genérico:\n1. Ve a **Panel > Integraciones > Webhooks > Nuevo**.\n2. Configura una URL de destino HTTPS.\n3. Selecciona los eventos que deseas capturar (como `ticket.created` o `user.created`).\n\nSi necesitas ayuda para configurar alguna de las integraciones de la lista anterior o quieres detalles sobre cómo usar la **API REST** para conectar un sistema externo, dímelo y te proporcionaré los pasos.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error que dice que las credenciales no son válidas.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo un error de **\"credenciales no válidas\"** al intentar configurar una de las integraciones soportadas (como Slack, Jira o GitHub) o al iniciar sesión en el sistema, te recomiendo seguir estos pasos de solución de problemas basados en nuestra documentación de **Errores de Autenticación**:\n\n1.  **Verificar Credenciales:** Asegúrate de que el usuario, contraseña o el API Token/OAuth Token que estás ingresando sea el correcto y no tenga espacios adicionales al inicio o al final.\n2.  **Revisar Expiración:** Si estás usando un token de API o JWT, verifica que no haya expirado. Si es necesario, genera uno nuevo desde la configuración de la herramienta que intentas conectar (ej. Jira o Slack).\n3.  **Comprobar Permisos:** Asegúrate de que tu usuario tenga el rol de **Admin** (Administrador), ya que es el único nivel de acceso que permite gestionar integraciones y webhooks.\n4.  **Limpiar Caché:** Intenta limpiar las cookies y el caché de tu navegador, ya que pueden causar conflictos en las solicitudes de autenticación.\n5.  **Configuración 2FA:** Si tienes activada la Autenticación de Dos Factores (2FA), asegúrate de que el método de verificación (App, SMS o Hardware key) esté funcionando correctamente.\n\n**Comando de diagnóstico útil (para conexiones API):**\nSi el error persiste en una integración vía API, puedes probar la conectividad con este comando:\n`curl -v https://api.ejemplo.com/health`\n\nSi el problema es con una integración específica como **Jira**, recuerda que debes generar el **API Token** directamente en tu cuenta de Atlassian/Jira antes de configurarlo en nuestro panel de **Integraciones > Jira**.\n\n¿En cuál de las integraciones te está apareciendo este error específicamente?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya verificaste las credenciales y el error persiste, el problema podría estar relacionado con la configuración de red o el estado del servidor. Te sugiero realizar los siguientes diagnósticos técnicos basados en nuestra documentación de **Solución de Problemas**:\n\n1. **Verificación de Red y Firewall:**\n   * Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n   * Si estás usando una **VPN o Proxy**, intenta desactivarlos temporalmente, ya que pueden interferir con la validación de certificados SSL.\n   * Ejecuta este comando en tu terminal para verificar la conectividad directa con nuestra API:\n     `curl -v https://api.ejemplo.com/health`\n\n2. **Revisión de Logs del Servidor (Error 500):**\n   Si el sistema te devuelve un error interno al intentar validar las credenciales, revisa el archivo de logs en tu servidor para identificar la causa exacta:\n   * Ubicación del log: `/var/log/producto/error.log`\n   * Si estás en un entorno de desarrollo, cambia temporalmente la variable de entorno a `DEBUG=True` para obtener un detalle más preciso del fallo.\n\n3. **Configuración de Variables de Entorno:**\n   Si estás instalando el sistema por primera vez, asegúrate de que estas variables en tu archivo de configuración sean correctas:\n   * `ALLOWED_HOSTS`: Debe incluir el dominio desde el cual estás operando.\n   * `SECRET_KEY`: Debe ser un valor único y seguro.\n\n4. **Sincronización de Base de Datos:**\n   Si el error ocurre al intentar loguearte con un usuario recién creado, es posible que los datos no se hayan sincronizado. Intenta limpiar el caché ejecutando el comando:\n   `cache-clear`\n\n**¿Podrías decirme si el error te aparece en una ventana emergente del navegador o si es un mensaje que recibes al ejecutar un comando en la terminal?** Esto me ayudará a darte el paso exacto para resolverlo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde se supone que saco la clave API exactamente?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "La ubicación de la clave API depende de si necesitas una para **autenticarte en nuestra API** o si estás configurando una **integración externa** (como Jira o Slack). Aquí te detallo ambas opciones según la documentación:\n\n### 1. Para obtener TU API Key personal (Nuestra plataforma):\nSi lo que necesitas es la clave para realizar peticiones a nuestra API (`https://api.ejemplo.com/v1`):\n1. Inicia sesión en tu cuenta.\n2. Ve a **Configuración > Perfil Personal**.\n3. Busca la sección **API Keys personales**.\n4. Genera una nueva clave. \n   * *Nota: Recuerda guardarla en un lugar seguro, ya que solo se muestra una vez.*\n\n### 2. Para obtener la clave de una INTEGRACIÓN externa:\nSi estás intentando conectar otra herramienta a nuestra plataforma, debes obtener la clave desde el panel de esa herramienta:\n\n*   **Jira:** Debes entrar a tu cuenta de Atlassian, ir a la configuración de seguridad de tu cuenta y buscar **\"Generar API token\"**. Luego lo pegas en nuestro panel de **Integraciones > Jira**.\n*   **Slack:** Debes crear una App en `api.slack.com` y obtener el **OAuth token**.\n*   **GitHub:** Se realiza instalando la **GitHub App** directamente y autorizando los repositorios, no suele requerir una clave manual si usas el flujo de la App.\n\n### 3. Si eres Administrador y configuras el sistema (Variables de Entorno):\nSi estás en el proceso de **instalación técnica**, la `SECRET_KEY` y otras credenciales se definen en el archivo de configuración del servidor (variables de entorno):\n*   `DATABASE_URL`\n*   `SECRET_KEY` (Esta la defines tú para la seguridad del sistema).\n\n**Importante:** Si el error de \"credenciales no válidas\" persiste al usar una API Key, asegúrate de incluirla correctamente en el header de tu petición de esta forma:\n`Authorization: Bearer <tu_token_aquí>`\n\n¿Cuál de estas opciones es la que estás intentando configurar?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale. Ya la encontré. La acabo de poner pero ahora se queda cargando.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema se queda cargando indefinidamente después de ingresar la clave, lo más probable es que estemos ante un problema de **performance** o de **conectividad de red**.\n\nTe sugiero realizar estas comprobaciones rápidas siguiendo nuestra guía de solución de problemas:\n\n### 1. Diagnóstico de Red (Inmediato)\nEs posible que la conexión esté bloqueada o sea inestable:\n*   **Verifica el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos.\n*   **Prueba de Conexión:** Abre una terminal y ejecuta:\n    `curl -v https://api.ejemplo.com/health`\n    Si no recibes respuesta, el problema es de red o DNS.\n*   **Certificado SSL:** Verifica que la fecha de tu certificado no haya expirado, ya que esto detiene la validación de la clave.\n\n### 2. Optimización de Performance\nSi la red está bien, el servidor podría estar saturado procesando la solicitud:\n*   **Limpiar Caché:** Ve a **Configuración > Sistema > Limpiar Caché** (si tienes acceso a la interfaz) o ejecuta el comando `cache-clear`.\n*   **Revisar Memoria:** El sistema requiere un mínimo de **4GB de RAM** (8GB recomendado). Si estás en un servidor con pocos recursos, el proceso podría quedar en espera.\n*   **Escalar Workers:** Si eres administrador, revisa en tu configuración que el número de workers sea adecuado (ej. `WORKERS=4`).\n\n### 3. Revisión de Logs (Para saber qué pasa \"detrás\")\nPara identificar por qué se queda \"colgado\", revisa el log de errores en tiempo real:\n*   **Ruta del log:** `/var/log/producto/error.log`\n*   **Log de Sincronización:** Si es una integración, revisa `/var/log/producto/sync.log`.\n\n### 4. Conflictos de Sesión\nA veces las cookies antiguas causan este comportamiento:\n*   Intenta realizar la acción en una **ventana de incógnito** del navegador.\n*   Cierra otras sesiones inactivas en **Configuración > Seguridad > Sesiones activas**.\n\n**Dato adicional:** Si estás intentando cargar una integración con muchos datos (como el ticket `TKT-015` de migración de 50,000 registros), el proceso puede tardar varios minutos. ¿Es una integración con muchos datos o una configuración simple?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue sin pasar nada, ¿tengo que refrescar la página?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, te recomiendo **refrescar la página**, pero antes de hacerlo, asegúrate de seguir estos pasos para evitar perder el progreso o que el error se repita:\n\n1.  **Refresco forzado:** En lugar de un refresco normal, usa `Ctrl + F5` (Windows/Linux) o `Cmd + Shift + R` (Mac). Esto forzará al navegador a descargar la versión más reciente del sitio y limpiar el caché local que podría estar bloqueando la carga.\n2.  **Verifica el estado de la sesión:** Después de refrescar, ve a **Configuración > Seguridad > Sesiones activas**. A veces, si la sesión expiró mientras la página \"cargaba\", el sistema no procesará la clave API correctamente.\n3.  **Comprueba si la integración se guardó:** Antes de volver a ingresar la clave, ve a **Panel > Integraciones** y revisa si la herramienta (Slack, Jira, etc.) ya aparece como \"Conectada\" o \"En proceso\". Es posible que la acción se haya completado en el servidor aunque la interfaz se haya quedado colgada.\n\n### Si después de refrescar sigue igual:\nEs muy probable que sea un problema de **recursos del sistema** o **conectividad**:\n\n*   **Límite de memoria:** Si eres el administrador del sistema, verifica que el servidor tenga al menos **4GB de RAM** libres. Si el sistema está lento, nuestra documentación recomienda incrementar la memoria asignada en la configuración (`MEMORY_LIMIT=8G`).\n*   **Logs en tiempo real:** Si tienes acceso a la terminal, ejecuta este comando para ver qué sucede exactamente cuando intentas conectar:\n    `tail -f /var/log/producto/error.log`\n*   **Timeout de Red:** Si estás detrás de un proxy o VPN, el servidor podría estar devolviendo un timeout. Verifica que el puerto **8000** esté accesible.\n\n**¿Qué integración estás intentando conectar exactamente?** (Si es una carga pesada como la del ticket `TKT-015` con 50,000 registros, el sistema puede tardar entre 5 y 10 minutos en responder y refrescar la interfaz).",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:43:34.026777"
+}

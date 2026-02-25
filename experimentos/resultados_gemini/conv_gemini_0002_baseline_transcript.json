@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0002",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con la gestión de tu cuenta.\n\nPara poder brindarte la información exacta, ¿podrías decirme qué necesitas hacer específicamente? Aquí te presento las opciones de soporte más comunes basadas en nuestra documentación:\n\n1.  **Recuperación de acceso:** Si olvidaste tu contraseña, puedo explicarte el proceso de reseteo.\n2.  **Configuración del perfil:** Actualización de foto, nombre, zona horaria o preferencias de idioma (soportamos 15 idiomas).\n3.  **Seguridad:** Configuración de la autenticación de dos factores (2FA) o revisión de sesiones activas.\n4.  **Notificaciones:** Ajustar las alertas que recibes por Email, SMS, Push o Slack/Teams.\n5.  **Roles y Permisos:** Si tienes dudas sobre lo que puedes hacer según tu rol (Admin, Manager, Agent o Viewer).\n6.  **Onboarding:** Si eres un usuario nuevo y necesitas la guía de inicio rápido.\n\nDime cuál de estos temas te interesa o descríbeme tu problema y te guiaré paso a paso.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me llegan los correos de aviso cuando alguien me escribe.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, es frustrante no recibir los avisos a tiempo. Para solucionar el problema con las notificaciones por correo electrónico, te recomiendo seguir estos pasos de verificación en tu configuración:\n\n1.  **Revisa tus Preferencias de Notificación:**\n    *   Ve a **Configuración de tu Perfil**.\n    *   Accede a la sección de **Preferencias de Notificaciones**.\n    *   Asegúrate de que el canal de **Email** no esté en \"desactivado\". Puedes elegir entre: *inmediato*, *resumen diario* o *semanal*. Para recibir avisos al momento, selecciona **inmediato**.\n\n2.  **Verifica los Tipos de Eventos:**\n    *   En la misma sección de notificaciones, comprueba que tienes marcados los eventos específicos por los que deseas ser avisado, como:\n        *   **Tickets asignados**\n        *   **Menciones**\n        *   **Comentarios** (este es el que suele activarse cuando alguien te escribe en un ticket).\n\n3.  **Comprobaciones Externas:**\n    *   **Carpeta de Spam:** Revisa tu bandeja de correo no deseado o spam.\n    *   **Filtros de Correo:** Asegúrate de que no haya reglas en tu gestor de correo (Outlook, Gmail, etc.) que estén moviendo estos mensajes a otra carpeta.\n\n4.  **Configuración de la Organización (Solo si eres Administrador):**\n    *   Si eres el administrador, verifica en **Panel de Control > Configuración > Notificaciones** que el sistema de correo esté correctamente configurado a nivel global.\n\nSi después de revisar que la configuración está en \"Inmediato\" y los \"Comentarios/Menciones\" están marcados sigues sin recibirlos, por favor confírmame si recibes otros correos del sistema (como el de reseteo de contraseña) para descartar un problema de conexión con el servidor de correos.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya miré en spam y no hay nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya revisaste la carpeta de spam y no hay nada, el siguiente paso es descartar un problema de configuración interna o de sincronización del sistema. Aquí tienes los pasos a seguir:\n\n1.  **Verifica la Frecuencia de Envío:**\n    *   Asegúrate de que en **Configuración > Perfil Personal > Preferencias de Notificaciones**, la opción de **Email** esté marcada como **\"Inmediato\"**. \n    *   Si está configurada como *\"Resumen diario\"* o *\"Semanal\"*, el sistema agrupará todos los mensajes y te los enviará más tarde, por lo que no verás el aviso en el momento en que te escriben.\n\n2.  **Limpiar Caché del Sistema:**\n    *   A veces, los cambios en la configuración no se aplican de inmediato por problemas de caché.\n    *   Si tienes acceso, ve a **Configuración > Sistema > Limpiar Caché**. Esto puede forzar al sistema a reconocer tus preferencias actuales.\n\n3.  **Comprobación de Roles y Permisos:**\n    *   Si eres un **Viewer (Observador)**, es posible que tus permisos de notificación estén limitados. Solo los roles **Admin, Manager y Agent** tienen gestión activa de tickets y comentarios. Verifica con tu administrador",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "En la configuración no veo dónde se activa eso, está todo muy liado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, a veces tantas opciones pueden resultar confusas. Vamos a simplificarlo. Para que te lleguen los avisos cuando alguien te escribe, sigue esta ruta exacta paso a paso:\n\n1.  **Entra en tu Perfil:** Haz clic en tu nombre o foto de usuario (normalmente en la esquina superior) y selecciona **Perfil Personal** o **Configuración de Cuenta**.\n2.  **Busca la sección de Notificaciones:** Ve directamente al apartado llamado **Preferencias de Notificaciones** (es el paso 3 de la configuración detallada).\n3.  **Configura el canal de Email:**\n    *   Busca la opción que dice **Email**.\n    *   Asegúrate de que esté seleccionado **\"Inmediato\"**. Si dice \"Resumen diario\" o \"Desactivado\", no te llegarán los avisos al momento.\n4.  **Selecciona qué avisos quieres recibir:**\n    *   Justo debajo verás una lista de eventos.\n    *   Asegúrate de que las casillas de **\"Comentarios\"** y **\"Menciones\"** estén marcadas. Estos son los avisos que se disparan cuando alguien te escribe en un ticket.\n\n**Un detalle importante:** Si eres un usuario con el rol de **Viewer (Observador)**, recuerda que solo tienes acceso de lectura y es posible que no recibas ciertas notificaciones de",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dime paso a paso qué tengo que pulsar porque no lo encuentro.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, vamos a hacerlo de la manera más sencilla posible. Sigue estos pasos exactos:\n\n1.  **Entra en tu Perfil:** Haz clic en tu nombre o foto que aparece en la esquina superior de la pantalla y selecciona **Perfil Personal**.\n2.  **Busca las Notificaciones:** Dentro de tu perfil, busca la pestaña o sección que se llama **Preferencias de Notificaciones**.\n3.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya estoy en notificaciones. ¿Y ahora?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Ahora que estás en la sección de **Preferencias de Notificaciones**, sigue estos pasos finales para activar los avisos por correo:\n\n1.  **Localiza la fila de \"Email\":**\n    *   Verás un menú desplegable o una lista de opciones al lado de **Email**.\n    *   Selecciona la opción **\"Inmediato\"**. (Asegúrate de que no esté en \"Resumen diario\", \"Semanal\" o \"Desactivado\").\n\n2.  **Activa los eventos específicos:**\n    *   Debajo de la configuración de Email, verás una lista de casillas de verificación (Checkboxes) para diferentes tipos de eventos.\n    *   Marca la casilla que dice **\"Comentarios\"** (esto es lo que te avisará cuando alguien escriba en un ticket).\n    *   Marca también la casilla que dice **\"Menciones\"** (por si alguien te etiqueta directamente usando @tu-nombre).\n    *   Opcionalmente, marca **\"Tickets asignados\"** para saber cuando te pasan un caso nuevo.\n\n3.  **Guarda los cambios:**\n    *   Busca el botón de **\"Guardar\"** o **\"Actualizar\"** al final de la página para que el sistema registre los cambios.\n\n**Nota importante:** Si después de hacer esto sigues sin recibir nada, comprueba en tu perfil que el **Email** que aparece escrito sea el correcto y no tenga ninguna errata.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue sin dejarme marcar la casilla de Email.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si la casilla de **Email** no te permite marcarla (aparece bloqueada o en gris), lo más probable es que se deba a una de estas tres razones según nuestra documentación técnica:\n\n1.  **Tu Rol de Usuario (Causa más probable):**\n    *   Si tienes asignado el rol de **Viewer (Observador)**, tu acceso es de **solo lectura**. Esto significa que no puedes modificar ninguna configuración del sistema, incluyendo tus propias preferencias de notificación.\n    *   **Solución:** Debes contactar con un **Admin** de tu organización para que cambie tu rol a **Agent** o **Manager** en la sección de *Configuración > Usuarios*.\n\n2.  **Email no verificado:**\n    *   Al crear la cuenta, el sistema envía un correo de verificación que **expira en 24 horas**. Si no hiciste clic en ese enlace, es posible que las funciones de notificación por correo estén desactivadas por seguridad.\n    *   **Solución:** Revisa tu bandeja de entrada (o spam) buscando el correo de bienvenida inicial para verificar tu cuenta.\n\n3.  **Configuración Global del Administrador:**\n    *   Un administrador puede haber desactivado las notificaciones por email a nivel de toda la organización o para ciertos equipos.\n    *   **Solución:** Consulta con tu administrador si el canal de Email está habilitado en el **Panel de Control > Configuración > Notificaciones**.\n\n**¿Sabes qué rol tienes asignado actualmente?** Si no lo sabes, puedes",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T01:46:03.380134"
+}

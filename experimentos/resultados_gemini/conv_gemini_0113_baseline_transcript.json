@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0113",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Pantalla en blanco al iniciar sesión",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Lamento que estés teniendo problemas con tu cuenta. Para poder ayudarte de la mejor manera, ¿podrías decirme qué tipo de inconveniente estás experimentando?\n\nAquí te menciono algunos de los temas más comunes relacionados con la cuenta que puedo ayudarte a resolver basándome en nuestra documentación:\n\n1.  **Acceso y Contraseña:** Si no puedes ingresar o necesitas restablecer tu clave.\n2.  **Autenticación de Dos Factores (2FA):** Si tienes problemas para configurar o usar Google Authenticator, SMS o llaves de hardware.\n3.  **Configuración de Perfil:** Cambios en tu nombre, foto, zona horaria o preferencias de notificación.\n4.  **Roles y Permisos:** Si no puedes realizar ciertas acciones (como crear tickets o acceder a reportes) y necesitas revisar tu rol (Admin, Manager, Agent, Viewer).\n5.  **Verificación:** Problemas con el email de registro o activación de la organización.\n\nSi me das más detalles sobre el error o lo que intentas hacer, podré darte los pasos exactos para solucionarlo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que entro con mi usuario y contraseña y no carga nada, se queda la pantalla en blanco.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, una pantalla en blanco después de iniciar sesión suele estar relacionada con problemas de caché, permisos o configuración de red. Para solucionar este inconveniente, te sugiero seguir estos pasos basados en nuestra documentación técnica:\n\n1.  **Limpiar cookies y caché del navegador:** Esta es la solución principal para errores de autenticación y carga de interfaz. Intenta limpiar los datos de navegación y vuelve a intentar el acceso.\n2.  **Verificar permisos de usuario:** Si tu cuenta ha sido deshabilitada o si tus permisos han cambiado recientemente (por ejemplo, si pasaste a un rol de **Viewer** con restricciones), es posible que no veas ciertos módulos. Contacta a un administrador de tu organización para confirmar que tu rol sea correcto.\n3.  **Revisar la configuración de red:**\n    *   Asegúrate de no tener un **Proxy o VPN** activo que pueda estar bloqueando la carga de los recursos del sistema.\n    *   Verifica que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n4.  **Limpiar la caché del sistema:** Si tienes acceso desde otro dispositivo o si un administrador puede ayudarte, se recomienda ir a **Configuración > Sistema > Limpiar Caché** para forzar la actualización de los datos.\n5.  **Probar en modo incógnito:** Esto ayuda a descartar conflictos con extensiones del navegador que podrían estar interfiriendo con la carga de la página.\n\nSi después de estos pasos el problema persiste, ¿podrías confirmarme si recibes algún código de error específico (como un Error 500 o 429) o si esto le sucede a otros miembros de tu equipo?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya probé a refrescar y nada, sigue igual de mal.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el refresco de página no haya sido suficiente. Dado que la pantalla sigue en blanco, es probable que haya un conflicto con los datos almacenados en tu navegador o una restricción de acceso.\n\nTe sugiero intentar los siguientes pasos técnicos en este orden:\n\n1.  **Prueba en Modo Incógnito:** Abre una ventana privada en tu navegador e intenta iniciar sesión. Si aquí funciona, el problema es definitivamente una extensión del navegador o cookies corruptas que un simple \"refrescar\" no elimina.\n2.  **Borrado de Cookies y Datos del Sitio:** En lugar de solo refrescar, ve a la configuración de tu navegador y borra específicamente las cookies y la caché de `app.ejemplo.com`.\n3.  **Verifica tu Conexión y Proxy:** Si estás en una red corporativa, asegúrate de que no haya un **Proxy o VPN** bloqueando la carga de scripts. Los puertos **80, 443 y 8000** deben estar abiertos para que el sistema funcione correctamente.\n4.  **Consulta con tu Administrador:**\n    *   Pide que verifiquen tu **Rol de Usuario** (Admin, Manager, Agent, Viewer). Si tu rol fue modificado o eliminado, podrías ver una pantalla vacía por falta de permisos.\n    *   Si tienes acceso al servidor, revisa el log de errores en `/var/log/producto/error.log` para ver si aparece un **Error 500 (Internal Server Error)**, lo cual indicaría un problema con la base de datos o variables de entorno.\n\n**¿Tienes acceso a las herramientas de desarrollador de tu navegador (tecla F12)?** Si es así, podrías decirme si en la pestaña \"Console\" aparece algún mensaje de error en rojo (como un error 401, 403 o 500). Esto me ayudaría a darte una solución mucho más precisa.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya borré las cookies esas y sigue sin funcionar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya borraste las cookies y el problema persiste, es probable que el inconveniente no sea local de tu navegador, sino que esté relacionado con tu **cuenta específica** o con un **error en el servidor**.\n\nPara avanzar, te sugiero realizar estas comprobaciones técnicas basadas en nuestra documentación:\n\n1.  **Verificar el estado de tu cuenta con un Administrador:**\n    *   Pide a un administrador que entre a **Panel de Control > Configuración > Usuarios**.\n    *   Debe confirmar que tu usuario no esté **deshabilitado**.\n    *   Debe verificar que tengas asignado un **Rol** válido (Admin, Manager, Agent o Viewer). Si no tienes un rol asignado correctamente, el sistema no sabrá qué interfaz mostrarte.\n\n2.  **Identificar errores HTTP (Consola del navegador):**\n    *   Presiona la tecla **F12** (o clic derecho > Inspeccionar) y ve a la pestaña **\"Console\"** o **\"Network\"**.\n    *   Si ves un **Error 401 o 403**, significa que hay un problema de permisos o que tu token de acceso ha expirado.\n    *   Si ves un **Error 500 (Internal Server Error)**, el problema es del servidor. En este caso, se debe revisar el log en `/var/log/producto/error.log` y verificar que la base de datos esté accesible.\n\n3.  **Revisar restricciones de Red/Firewall:**\n    *   Asegúrate de que tu red permita el tráfico a través de los puertos **80, 443 y 8000**.\n    *   Si usas una VPN, intenta desactivarla momentáneamente para descartar que esté bloqueando la carga de los módulos de la interfaz.\n\n4.  **Comprobar si le sucede a otros:**\n    *   ¿Hay otros compañeros en tu organización que puedan entrar sin problemas? Si a todos les pasa lo mismo, es probable que el servicio necesite un reinicio (`producto runserver`) o que haya un problema con las variables de entorno (`DATABASE_URL`, `ALLOWED_HOSTS`).\n\n**¿Tienes acceso al servidor donde está instalado el sistema o eres un usuario final?** Si eres usuario final, lo más rápido será que un administrador revise tu perfil de usuario.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy desde el Chrome en la compu, pero me urge entrar ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Si ya borraste cookies y el problema persiste en Chrome, intentemos estas alternativas rápidas para que puedas entrar de inmediato:\n\n1.  **Prueba con otro navegador o dispositivo:** Intenta acceder desde Firefox, Edge o incluso desde el navegador de tu teléfono móvil. Esto nos confirmará si el problema es específico de tu instalación de Chrome o de tu red local.\n2.  **Desactiva extensiones (AdBlockers):** Algunos bloqueadores de anuncios o extensiones de seguridad pueden impedir que carguen los scripts de la interfaz. Prueba entrando en **Modo Incógnito** (Ctrl+Shift+N), ya que esto desactiva las extensiones por defecto.\n3.  **Posible error de servidor (TKT-001):** Tenemos documentado un caso (**TKT-001**) donde errores de conexión a la base de datos (PostgreSQL) causan que los dashboards no carguen. Si este es el problema, un administrador debe:\n    *   Revisar los logs en `/var/log/producto/error.log`.\n    *   Verificar que el servicio de la base de datos esté corriendo.\n4.  **Verifica el estado de tu red:** Asegúrate de que no haya un firewall bloqueando los puertos **80, 443 o 8000**. Si estás en una oficina, intenta conectar tu computadora a una red distinta (como los datos de tu celular) para descartar bloqueos corporativos.\n5.  **Contacta a Soporte según tu plan:** Si no logras entrar, recuerda que dependiendo de tu plan tienes tiempos de respuesta prioritarios:\n    *   **Plan Pro:** Soporte por chat disponible de 8:00 a 20:00 GMT.\n    *   **Plan Enterprise:** Soporte 24/7 por teléfono y Slack privado.\n\n**¿Hay algún administrador de tu equipo cerca?** Ellos podrían revisar rápidamente en el Panel de Control si tu usuario tiene los permisos correctos o si hay una alerta de sistema activa.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "O sea, ¿me vas a ayudar o no? Necesito ver mis facturas.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente tratándose de temas de facturación. Mi objetivo es que puedas acceder a esa información lo antes posible.\n\nPara ver tus facturas, debes saber que, según nuestra configuración de seguridad, **solo los usuarios con el rol de ADMIN (Administrador)** tienen acceso a la sección de **\"Facturación y plan\"**.\n\nSi tu pantalla sigue en blanco y no puedes llegar a esa sección, intentemos estas tres acciones definitivas ahora mismo:\n\n1.  **Prueba en Modo Incógnito (Ctrl + Shift + N):** Esto es vital. Si en modo incógnito la página carga, el problema es una extensión de Chrome (como un bloqueador de anuncios) que está impidiendo que veas el panel de facturación.\n2.  **Cambia de Navegador:** Si Chrome está fallando, intenta abrir la cuenta en **Firefox o Edge**. Esto descartará cualquier error específico de la versión de Chrome que estás usando.\n3.  **Verifica tu Rol:** Si logras entrar pero no ves la opción de facturas, es posible que tu usuario esté configurado como **Manager, Agent o Viewer**. En ese caso, no verás la sección de facturación por restricciones de permisos (RBAC). Necesitarás que otro Administrador de tu organización te otorgue permisos de Admin.\n\n**Si eres el Administrador principal y nada de lo anterior funciona:**\nEs posible que haya un error en el servidor (Error 500). Si tienes acceso técnico, revisa el log en `/var/log/producto/error.log` para ver si hay un fallo en la conexión a la base de datos o en las variables de entorno.\n\n**Tiempos de respuesta de Soporte:**\nSi no logras resolverlo con estos pasos, recuerda que dependiendo de tu plan, puedes contactarnos directamente para una intervención manual:\n*   **Plan Enterprise:** Respuesta en **1 hora** (Teléfono/Slack/Chat).\n*   **Plan Pro:** Respuesta en **4 horas** (Chat/Email).\n*   **Plan Básico:** Respuesta en **24 horas** (Email).\n\n¿Has podido intentar el acceso desde una ventana de incógnito o desde otro navegador para ver si la pantalla deja de estar en blanco?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:10:01.834867"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0061",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Datos no sincronizando entre sistemas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema serio con la integración de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento escuchar que estás teniendo problemas con la integración de datos. Para poder ayudarte de la mejor manera, ¿podrías indicarme si te refieres a una de las integraciones nativas (como Slack, Jira, GitHub o Salesforce) o si estás trabajando directamente con nuestra API?\n\nBasado en nuestra documentación técnica, aquí te comparto los pasos generales para diagnosticar problemas de sincronización de datos:\n\n1.  **Verificar Permisos:** Asegúrate de que el usuario que configuró la integración tenga los roles necesarios (normalmente Admin o Manager).\n2.  **Revisar Conectividad:** Comprueba la conexión al pool de la base de datos.\n3.  **Limpiar Caché:** A veces los datos están desactualizados en la interfaz. Puedes ejecutar el comando `cache-clear` o ir a **Panel > Configuración > Sistema > Limpiar Caché**.\n4.  **Consultar Logs:** Revisa el archivo de registro específico en `/var/log/producto/sync.log` para identificar errores de concurrencia o bloqueos.\n\nSi el problema está relacionado con un ticket específico, actualmente tenemos en curso la **migración de datos desde un sistema legacy (TKT-015)** y la **integración con Salesforce (TKT-002)**. Si tu caso es distinto, por favor bríndame más detalles sobre el error que visualizas o el servicio afectado.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Los contactos que subo al CRM no están apareciendo en la plataforma de facturación.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo el problema. Según nuestra documentación técnica sobre **Sincronización de Datos**, cuando la información no aparece reflejada entre sistemas, las causas más comunes y sus soluciones son:\n\n1.  **Caché desactualizado:** Es posible que los datos ya se hayan sincronizado pero no se visualicen por la caché del sistema.\n    *   **Solución:** Ve a **Configuración > Sistema > Limpiar Caché** o ejecuta el comando `cache-clear`.\n2.  **Conflictos de Concurrencia:** Si se están subiendo grandes volúmenes de contactos, pueden ocurrir bloqueos (locks) temporales.\n    *   **Diagnóstico:** Revisa el archivo de log en `/var/log/producto/sync.log` para identificar si hay errores de escritura.\n3.  **Permisos de Usuario:** Verifica que el usuario que realiza la carga tenga los roles adecuados (Admin o Manager) para que la sincronización se dispare correctamente.\n4.  **Límites de la API (si usas integración personalizada):** Si la subida de contactos se hace vía API, podrías haber excedido el **Rate Limit**.\n    *   El Tier Básico permite **1000 req/hora**. Si recibes un error **429**, has excedido el límite. Revisa los headers `X-RateLimit-Remaining` en la respuesta de la API.\n\n**Nota importante:** Si estás trabajando específicamente en la **Integración con Salesforce (TKT-002)** que tenemos registrada en el sistema, esta se encuentra actualmente en estado `in_progress` (en progreso) para sincronizar leads y oportunidades.\n\n¿Estás utilizando alguna de nuestras integraciones nativas (como Salesforce o Jira) o una conexión personalizada mediante nuestra API REST?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya verifiqué que la cuenta está vinculada, pero no se mueve nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si la cuenta ya está vinculada pero no hay movimiento de datos, el problema suele residir en la comunicación entre servicios o en la configuración de los disparadores (triggers). Basado en la documentación técnica, te sugiero realizar las siguientes comprobaciones:\n\n1.  **Verificar el Estado de la Conexión (Health Check):**\n    Ejecuta el siguiente comando para confirmar que los servicios externos son alcanzables:\n    `curl -v https://api.ejemplo.com/health`\n\n2.  **Revisar los Webhooks:**\n    Si la integración depende de eventos automáticos, verifica en **Panel > Integraciones > Webhooks**:\n    *   Que la URL de destino sea **HTTPS**.\n    *   Que los eventos necesarios (como `user.created` o `ticket.updated`) estén seleccionados.\n    *   Revisa los **Logs de deliveries** (disponibles por 30 días) para ver si hay intentos fallidos. El sistema reintenta 3 veces con *exponential backoff*.\n\n3.  **Diagnóstico de Red y Firewall:**\n    Asegúrate de que no haya un bloqueo de red impidiendo la salida de datos:\n    *   Verifica que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n    *   Revisa el log de red en: `/var/log/producto/network.log`.\n\n4.  **Mapeo de Campos (Específico para Integraciones Pro/Enterprise):**\n    Si estás usando la integración con **Jira** o **Salesforce**, asegúrate de que el **mapeo de estados y prioridades** esté configurado en **Integraciones > [Nombre del Servicio]**. Si los campos obligatorios no coinciden, la sincronización fallará silenciosamente o generará un error de validación.\n\n5.  **Revisar Errores 500:**\n    Si el sistema intenta mover los datos pero encuentra un error interno, consulta el log del servidor en: `/var/log/producto/error.log`.\n\n¿Aparece algún mensaje de error específico en los logs o algún código de estado HTTP (como 429 o 500) cuando intentas forzar la sincronización?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no ha cambiado nada después de refrescar la página.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el problema persiste después de refrescar la página, es probable que no sea un error visual de la interfaz, sino una interrupción en el flujo de datos del servidor o la base de datos.\n\nDe acuerdo con la **Documentación Técnica de Performance y Sincronización**, te sugiero realizar estas tres acciones críticas de diagnóstico:\n\n1.  **Verificar el Estado de la Base de Datos:**\n    Si los datos \"no se mueven\", podría haber un bloqueo de concurrencia.\n    *   **Acción:** Revisa el archivo `/var/log/producto/sync.log` para buscar errores de tipo *locks* o fallos en el *connection pool*.\n    *   **Comando de verificación:** Si tienes acceso a la terminal, ejecuta `producto-nombre db migrate` para asegurar que el esquema de la base de datos esté actualizado (esto es crítico si hubo una actualización reciente).\n\n2.  **Revisar el Espacio en Disco y Recursos:**\n    Un sistema lento o que no procesa registros nuevos puede deberse a falta de recursos.\n    *   **Acción:** Ejecuta `df -h` para verificar el espacio en disco (se requieren al menos 2GB libres, 5GB recomendados).\n    *   **Memoria:** Si el sistema tiene menos de **4GB de RAM** (mínimo requerido), los procesos de sincronización pesados pueden fallar.\n\n3.  **Comprobar los Workers (Tareas Asíncronas):**\n    La sincronización de datos entre CRM y facturación suele depender de tareas en segundo plano.\n    *   **Acción:** Verifica si los procesos de **Celery** (usados para tareas asíncronas según la config. de variables de entorno `CELERY_BROKER_URL`) están activos. Si los workers están detenidos, los datos se encolan pero nunca se procesan.\n    *   **Solución:** Intenta escalar o reiniciar los workers (configuración recomendada: `WORKERS=4`).\n\n**¿Podrías confirmar si tienes acceso a los logs del servidor?** Específicamente el archivo `/var/log/producto/error.log` nos daría la razón exacta (como un Error 500) de por qué la comunicación entre el CRM y el módulo de facturación está interrumpida.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Desde ayer a mediodía, y necesito emitir esas facturas hoy mismo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia, especialmente teniendo facturas pendientes para hoy. Dado que el problema comenzó ayer a mediodía, es probable que se trate de un bloqueo en la cola de procesamiento o un error de comunicación persistente.\n\nPara intentar resolverlo de inmediato y que puedas emitir tus facturas, sigue estos pasos técnicos prioritarios:\n\n1.  **Reiniciar los Workers de Tareas (Prioridad Alta):**\n    La sincronización de datos entre el CRM y Facturación depende de tareas asíncronas. Si el servicio se detuvo ayer, los datos están encolados pero no se procesan.\n    *   **Acción:** Reinicia el servidor o los workers. Asegúrate de que la variable `WORKERS` esté configurada en **4** para manejar la carga.\n    *   **Verificación:** Revisa si el `CELERY_BROKER_URL` (Redis) está conectado y funcionando.\n\n2.  **Limpieza Forzada de Caché de Sistema:**\n    A veces el refresco del navegador no es suficiente si la caché del servidor está corrupta.\n    *   **Acción:** Ve a **Panel > Configuración > Sistema > Limpiar Caché** o ejecuta el comando `cache-clear`.\n\n3.  **Revisar el Log de Sincronización Crítico:**\n    Busca errores registrados desde ayer a mediodía en:\n    *   `/var/log/producto/sync.log`\n    *   `/var/log/producto/error.log`\n    *   Si ves un **Error 500**, verifica que la base de datos (PostgreSQL/MySQL) no haya alcanzado su límite de conexiones.\n\n4.  **Verificar el Tier de API y Cuotas:**\n    Si la integración es vía API, verifica si alcanzaste el límite de tu plan:\n    *   **Plan Básico:** 1,000 req/hora.\n    *   **Plan Pro:** 10,000 req/hora.\n    *   Si excediste el límite ayer, el sistema podría haber bloqueado las peticiones (Error 429).\n\n**Si necesitas una solución manual inmediata mientras se repara el flujo:**\nPuedes intentar la **Exportación de Datos** (Panel > Reportes > Exportar Datos) en formato Excel o CSV de los contactos del CRM para cargarlos manualmente en el sistema de facturación, cumpliendo así con tus plazos de hoy.\n\n¿Tienes acceso a la terminal del servidor para ejecutar el comando de limpieza de caché o revisar los logs de error de ayer?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice mil veces y no funciona, esto me está haciendo perder tiempo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente con la presión de emitir las facturas hoy mismo. Si los pasos estándar de limpieza de caché y reinicio no han funcionado, es probable que estemos ante un problema de **infraestructura o de base de datos** que requiere una revisión más profunda.\n\nBasado en la documentación técnica para casos críticos donde las soluciones básicas fallan, estas son las únicas causas restantes que podrían estar bloqueando tus datos desde ayer:\n\n1.  **Bloqueo de Base de Datos (Database Locks):**\n    Si hubo una carga masiva de contactos ayer a mediodía, la base de datos puede tener un \"lock\" (bloqueo) que impide que el módulo de facturación lea los nuevos registros.\n    *   **Acción:** Revisa `/var/log/producto/sync.log`. Si ves errores de \"concurrency\" o \"deadlock\", es necesario reiniciar el servicio de la base de datos (PostgreSQL/MySQL).\n\n2.  **Falta de Espacio en Disco:**\n    Si el disco se llenó ayer, el sistema deja de escribir nuevos datos pero la interfaz sigue \"funcionando\" (aunque no muestra nada nuevo).\n    *   **Acción:** Ejecuta `df -h` en el servidor. El sistema requiere al menos **2GB libres** (5GB recomendados) para operar.\n\n3.  **Error de Conexión a Redis (Caché/Tareas):**\n    Si el broker de tareas (`REDIS_URL`) se cayó ayer, los contactos se quedan en el CRM y nunca \"viajan\" a facturación.\n    *   **Acción:** Verifica que el servicio de Redis esté corriendo. Sin esto, la sincronización es imposible.\n\n4.  **Inconsistencia tras Actualización:**\n    ¿Se realizó alguna actualización ayer? La **v2.5** introdujo cambios en el esquema de BD y la **v2.0** hizo que Redis fuera obligatorio. Si se actualizó sin ejecutar `producto-nombre db migrate`, los datos no se moverán entre tablas.\n\n**Solución de emergencia para tus facturas de hoy:**\nDado que el tiempo apremia, te sugiero el camino más rápido:\n*   Ve a **Panel > Reportes > Exportar Datos**.\n*   Selecciona los contactos creados desde ayer.\n*   Expórtalos a **Excel/CSV**.\n*   Intenta la carga manual en el módulo de facturación.\n\nSi esto también falla, por favor confírmame si ves algún **Error 500** en el log `/var/log/producto/error.log`, ya que eso indicaría un fallo total del servidor que requiere intervención técnica inmediata.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje que dice algo de 'API Error 403', pero no entiendo qué es.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "El error **HTTP 403 (Forbidden)** significa que el sistema está rechazando la comunicación por un problema de **permisos o seguridad**, no por un fallo técnico del servidor. Básicamente, el módulo de facturación está bloqueando el acceso al CRM.\n\nBasado en la documentación, aquí están las razones exactas de por qué te aparece esto desde ayer:\n\n1.  **API Key Inválida o Expirada:**\n    Si la conexión se realiza mediante un token, este pudo haber expirado o sido revocado.\n    *   **Solución:** Ve a **Configuración > Seguridad > API Keys** y verifica si tu token sigue activo. Si es necesario, genera uno nuevo y actualízalo en la configuración de la integración.\n\n2.  **Permisos del Rol de Usuario:**\n    El usuario que vinculó la cuenta podría haber perdido permisos de \"Admin\" o \"Manager\".\n    *   **Solución:** Asegúrate de que tu usuario tenga asignado el rol de **Admin** o **Manager** en **Configuración > Usuarios**. Un rol de \"Agent\" o \"Viewer\" no tiene permiso para mover datos entre módulos.\n\n3.  **Configuración de dominios (ALLOWED_HOSTS):**\n    Si hubo un cambio en la red o el dominio ayer a mediodía, el sistema podría estar rechazando la petición por seguridad.\n    *   **Solución:** Verifica en las variables de entorno que el dominio desde el que intentas la conexión esté incluido en `ALLOWED_HOSTS`.\n\n4.  **Restricción por IP o VPN:**\n    Si tu organización implementa seguridad por IP, y tu conexión cambió ayer, el servidor devolverá un Error 403.\n    *   **Solución:** Revisa si estás bajo una VPN o si la IP de tu oficina ha cambiado.\n\n**¿Qué puedes hacer ahora mismo?**\nPide a un usuario con rol de **Administrador** que revise el estado de la integración en el **Panel de Control > Configuración > Seguridad**. Si los permisos están correctos, es muy probable que solo necesites **generar un nuevo API Key** para restablecer el flujo de datos y poder emitir tus facturas.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:13:58.775002"
+}

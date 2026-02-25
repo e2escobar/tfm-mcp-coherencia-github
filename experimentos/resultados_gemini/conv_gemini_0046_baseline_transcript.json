@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0046",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar webhooks",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo un problema técnico.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, buenas tardes. Con gusto te ayudaré a resolver el inconveniente que estás presentando.\n\nPara poder brindarte la asistencia más precisa, ¿podrías indicarme de qué se trata el problema? Por ejemplo, si está relacionado con:\n\n*   **Instalación o Setup:** Errores al configurar el servidor, base de datos o variables de entorno.\n*   **Conectividad o Performance:** El sistema está lento o tienes errores de conexión (como errores 500 o fallos de red).\n*   **API o Integraciones:** Problemas con webhooks, autenticación de tokens o sincronización con herramientas como Slack, Jira o GitHub.\n*   **Acceso a la cuenta:** Dificultades con el inicio de sesión, contraseñas o configuración de 2FA.\n\nSi ya tienes un número de ticket (como el **TKT-001** o similares), por favor compártelo conmigo para revisar su estado actual. Quedo atento a tus detalles.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero configurar las alertas automáticas para mi sistema.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar las alertas y notificaciones automáticas en el sistema, puedes hacerlo de manera granular según el canal y el tipo de evento. Aquí tienes los pasos y opciones disponibles:\n\n### 1. Canales de Notificación Disponibles\nPuedes configurar las alertas a través de los siguientes medios:\n*   **Email:** Configurable como envío inmediato, resumen diario o resumen semanal.\n*   **SMS:** Reservado exclusivamente para alertas urgentes.\n*   **Push:** Notificaciones directas al navegador o al dispositivo móvil.\n*   **Integraciones Empresariales:** Slack o Microsoft Teams.\n\n### 2. Pasos para la Configuración\nPara gestionar estas alertas, debes seguir esta ruta:\n1.  Inicia sesión con tu cuenta.\n2.  Navega a **Configuración > Perfil > Preferencias de Notificaciones**.\n3.  Selecciona el canal deseado (Email, Push, Slack/Teams).\n4.  Define qué eventos activarán una alerta:\n    *   Asignación de tickets.\n    *   Menciones.\n    *   Actualizaciones de estado.\n    *   Nuevos comentarios.\n    *   Alertas de sistema o métricas.\n\n### 3. Configuración de Webhooks (Para alertas externas)\nSi necesitas que el sistema envíe alertas automáticas a una aplicación propia o un servicio externo:\n1.  Ve a **Panel > Integraciones > Webhooks > Nuevo**.\n2.  Ingresa la **URL de destino** (debe ser HTTPS).\n3.  Selecciona los eventos que dispararán la alerta (ej: `ticket.created`, `ticket.updated`).\n4.  Opcionalmente, configura un *Secret* para validar la firma HMAC-SHA256.\n\n### 4. Integración con Slack (Recomendado para equipos)\nSi deseas alertas automáticas en canales grupales:\n1.  Crea una Slack App en `api.slack.com` y obtén el OAuth token.\n2.  Configura la integración en **Panel > Integraciones > Slack**.\n3.  Mapea los canales específicos donde quieres recibir las notificaciones de tickets o menciones.\n\n¿Te gustaría configurar algún canal en específico o necesitas ayuda con las alertas de un evento particular?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, me refiero a los webhooks. No sé por qué no recibo nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no estás recibiendo las notificaciones de los webhooks, existen varios puntos de diagnóstico que podemos revisar basándonos en nuestra documentación técnica. Te sugiero seguir estos pasos para identificar la causa:\n\n### 1. Verificación de la Configuración\nAsegúrate de que la configuración en **Panel > Integraciones > Webhooks** sea correcta:\n*   **URL de destino:** Debe ser una dirección **HTTPS** válida. El sistema no enviará datos a URLs no seguras (HTTP).\n*   **Eventos seleccionados:** Confirma que has marcado los eventos específicos que esperas recibir (por ejemplo, `ticket.created` o `ticket.updated`).\n*   **Estado del Webhook:** Verifica que esté activo.\n\n### 2. Diagnóstico de Red y Conectividad\nEl problema podría estar en la comunicación entre el servidor y tu endpoint:\n*   **Firewall:** Asegúrate de que tu servidor permita tráfico entrante en los puertos **80** y **443**.\n*   **Certificado SSL:** Revisa que el certificado de tu URL de destino no esté expirado y tenga una cadena de confianza válida. Puedes usar el comando `openssl s_client -connect tu-dominio.com:443` para verificarlo.\n*   **Logs de entrega:** El sistema guarda un registro de las entregas (*deliveries*) durante **30 días**. Revisa en el panel si el envío aparece como \"fallido\".\n\n### 3. Reintentos y Firmas\n*   **Retry Automático:** Ten en cuenta que si tu servidor falla, el sistema realizará **3 reintentos** con un retraso exponencial (1 min, 5 min y 15 min).\n*   **Validación de Firma:** Si configuraste un *Secret*, asegúrate de que tu aplicación esté validando correctamente el header `X-Webhook-Signature` usando **HMAC-SHA256**. Si la validación falla en tu lado, podrías estar descartando los paquetes sin procesarlos.\n\n### 4. Prueba de Funcionamiento\nTe recomiendo realizar una prueba manual para descartar errores de configuración:\n1.  Ve a la configuración de tu Webhook en el panel.\n2.  Haz clic en el botón **\"Enviar Evento de Prueba\"**.\n3.  Revisa los headers de respuesta en tu servidor. Deberías ver:\n    *   `X-Webhook-Signature`\n    *   `X-Event-Type`\n    *   `X-Delivery-ID`\n\nSi después de estas pruebas sigues sin recibir datos, ¿podrías confirmarme si recibes algún código de error específico (como un 4xx o 5xx) en los logs de tu servidor?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "La URL es correcta, ya la revisé mil veces.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Si la URL es correcta y ya la has verificado, el problema suele estar en capas más profundas de la comunicación o en la validación del receptor.\n\nPara descartar fallos técnicos específicos, te sugiero revisar estos **4 puntos críticos** basados en nuestra documentación de solución de problemas:\n\n1.  **Protocolo HTTPS Obligatorio:**\n    *   Confirma que tu URL comienza estrictamente con `https://`. El sistema **no envía eventos a URLs `http://`** por motivos de seguridad.\n\n2.  **Certificado SSL y Cadena de Confianza:**\n    *   Si tu certificado SSL es auto-firmado o la cadena de confianza está incompleta, el webhook fallará silenciosamente o dará error de handshake.\n    *   Puedes verificarlo con este comando: `openssl s_client -connect tu-dominio.com:443`.\n    *   Asegúrate de que no esté expirado.\n\n3.  **Logs de Entrega (Deliveries):**\n    *   Ve a **Panel > Integraciones > Webhooks**.\n    *   Busca la sección de **Logs de deliveries** (disponibles por 30 días).\n    *   Aquí verás exactamente qué intentó enviar el sistema y qué código de respuesta devolvió tu servidor. Si ves un error **429**, es que estás excediendo el *rate limit* (burst allowance de 20 req/minuto).\n\n4.  **Validación de Firma (HMAC-SHA256):**\n    *   Si configuraste un **Secret** al crear el webhook, el sistema enviará el header `X-Webhook-Signature`.\n    *   Si tu servidor está configurado para rechazar peticiones que no pasen esta validación y hay un error en tu código de verificación, las peticiones serán descartadas antes de que las veas en tu aplicación.\n\n**¿Qué puedes hacer ahora mismo?**\nUtiliza el botón **\"Enviar Evento de Prueba\"** dentro de la configuración del webhook. Si después de presionarlo no ves ninguna entrada en tus logs locales, el problema es casi seguro un **bloqueo de Firewall** (puertos 80/443) o un problema con el certificado SSL de tu servidor.\n\n¿Tienes acceso a los logs de tu servidor para ver si llega alguna petición con el header `X-Delivery-ID`?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es un endpoint HTTPS. ¿Tengo que configurar algún token de seguridad?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para asegurar la comunicación de tus webhooks, el sistema utiliza un mecanismo de **firma HMAC-SHA256** en lugar de un token estático tradicional. Aquí te explico cómo configurarlo:\n\n### 1. Configuración del Secret\nNo es obligatorio, pero es altamente recomendado para validar que la petición proviene realmente de nuestro sistema:\n1.  Ve a **Panel > Integraciones > Webhooks**.\n2.  Al crear o editar tu webhook, verás un campo opcional llamado **\"Secret\"**.\n3.  Ingresa una cadena de texto segura (tu \"clave secreta\").\n4.  Guarda los cambios.\n\n### 2. Cómo validar la seguridad en tu servidor\nUna vez configurado el Secret, cada petición que enviemos incluirá los siguientes headers de seguridad:\n*   **X-Webhook-Signature:** Contiene la firma **HMAC-SHA256** del cuerpo de la petición (payload), generada usando el Secret que configuraste.\n*   **X-Event-Type:** Indica qué evento se está enviando (ej. `ticket.created`).\n*   **X-Delivery-ID:** Un identificador único para cada intento de envío.\n\n### 3. Autenticación de la API (Si el endpoint es de nuestra API)\nSi por el contrario te refieres a autenticarte para realizar peticiones a **nuestra API** (y no a recibir webhooks), tienes tres opciones:\n1.  **API Key:** Enviando el header `Authorization: Bearer <tu_token>`.\n2.  **OAuth 2.0:** Usando flujos como `authorization_code` o `client_credentials`.\n3.  **JWT Tokens:** Con expiración configurable.\n\n**Nota importante sobre límites:** \nSi tu servidor está recibiendo muchas peticiones de webhooks en poco tiempo, recuerda que el sistema tiene un **Burst allowance de 20 req/minuto**. Si excedes este límite, podrías recibir un error **429 (Too Many Requests)**.\n\n¿Deseas que te ayude con los pasos para verificar la firma HMAC en tu código o prefieres revisar primero si los headers están llegando a tu servidor?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue sin funcionar.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si tras configurar el **HTTPS**, el **Secret** y verificar la URL el problema persiste, debemos pasar a un diagnóstico de infraestructura técnica basado en nuestra documentación de **Solución de Problemas**.\n\nAquí están los 3 puntos críticos finales que podrían estar bloqueando la recepción:\n\n### 1. Verificación de Firewall y Puertos\nEs posible que tu servidor esté rechazando las peticiones entrantes de nuestro sistema.\n*   **Puertos:** Asegúrate de que los puertos **80** y **443** estén abiertos en tu firewall para recibir tráfico externo.\n*   **Comando de prueba:** Ejecuta `curl -v https://tu-endpoint.com/webhook` desde una red externa para confirmar que el endpoint es accesible públicamente.\n\n### 2. Diagnóstico de Errores SSL (Handshake)\nSi el certificado SSL tiene algún problema de configuración, el sistema cancelará el envío por seguridad.\n*   **Cadena de confianza:** Verifica que no falte ningún certificado intermedio.\n*   **Herramienta:** Usa `openssl s_client -connect tu-dominio.com:443` y busca errores de \"verify error\". Si el certificado no es válido, el webhook fallará silenciosamente en el envío.\n\n### 3. Revisión de Logs de Entrega (Crucial)\nPara saber exactamente qué está pasando, ve a **Panel > Integraciones > Webhooks** y busca la sección de **Logs de deliveries**. El sistema registra cada intento durante 30 días. \n\nDime, ¿qué código de estado HTTP aparece en esos logs para los intentos fallidos?\n*   **403 Forbidden:** Problema con la firma HMAC o permisos de carpeta en tu servidor.\n*   **404 Not Found:** La ruta del endpoint en tu servidor no existe.\n*   **429 Too Many Requests:** Estás excediendo el límite de ráfaga (20 req/minuto).\n*   **500 Internal Server Error:** Tu servidor recibe la petición pero falla al procesarla.\n*   **Timeout/Error de conexión:** El sistema ni siquiera puede llegar a tu servidor (posible firewall o DNS).\n\n**¿Podrías revisar esos logs en el Panel y confirmarme el código de error que aparece?** Sin ese dato, no podemos determinar si el problema es de salida (nuestro sistema) o de entrada (tu servidor).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dime paso a paso qué más debo tocar porque me urge esto.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Si la configuración básica es correcta pero no recibes datos, vamos a realizar un diagnóstico técnico exhaustivo paso a paso basándonos en los protocolos de soporte:\n\n### Paso 1: Inspección de los Logs de Entrega (Acción Inmediata)\nEste es el paso más importante para saber qué está fallando.\n1. Ve a **Panel > Integraciones > Webhooks**.\n2. Selecciona tu webhook y busca la sección **Logs de deliveries** (disponibles por 30 días).\n3. Identifica el código de error en la columna de respuesta:\n   * **Si no hay logs:** El evento no se está disparando (revisa si seleccionaste los eventos correctos como `ticket.created`).\n   * **Si el error es 4xx o 5xx:** Tu servidor está rechazando la petición.\n   * **Si hay un error de \"Connection Timeout\":** Nuestro sistema no puede ver tu servidor (Firewall/DNS).\n\n### Paso 2: Verificación de Accesibilidad Externa\nEl sistema debe poder llegar a tu URL desde internet.\n1. Abre una terminal y ejecuta: `curl -v https://tu-url-del-webhook.com`\n2. Verifica que el **puerto 443** esté abierto en tu infraestructura.\n3. Si usas una VPN o un proxy, asegúrate de que no esté bloqueando las peticiones entrantes de nuestra IP.\n\n### Paso 3: Diagnóstico del Certificado SSL\nUn certificado mal configurado es la causa número uno de fallos en webhooks HTTPS.\n1. Ejecuta este comando: `openssl s_client -connect tu-dominio.com:443`\n2. Revisa si aparece el mensaje `Verify return code: 0 (ok)`.\n3. Si aparece un error de \"cadena de certificados\" o \"expirado\", el sistema abortará la conexión por seguridad. Si usas Let's Encrypt, intenta renovar con `certbot renew`.\n\n### Paso 4: Revisión de Límites (Rate Limiting)\nSi tu sistema recibe muchos eventos de golpe:\n1. Verifica si estás superando el **Burst allowance de 20 req/minuto**.\n2. Si recibes un error **429**, el sistema aplicará un **retry automático** (3 intentos: a los 1, 5 y 15 minutos).\n\n### Paso 5: Desactivar Temporalmente la Firma HMAC\nPara descartar que el problema sea tu código de validación:\n1. Ve a la configuración del Webhook y **borra el valor del campo \"Secret\"**.\n2. Guarda los cambios.\n3. Intenta disparar un evento (ej. crea un ticket nuevo).\n4. Si ahora recibes la petición, el error estaba en cómo tu servidor procesaba el header `X-Webhook-Signature`.\n\n### Paso 6: Prueba de Fuerza Bruta (Botón de Test)\n1. En la configuración del webhook, presiona el botón **\"Enviar Evento de Prueba\"**.\n2. Inmediatamente después, revisa los logs de tu servidor (ej. `/var/log/nginx/access.log` o el log de tu aplicación). \n3. Busca una petición con el header `X-Event-Type: test`.\n\n**¿Qué código de error específico viste en el Paso 1 (Logs de deliveries)?** Con ese número podré decirte exactamente qué archivo o configuración de tu servidor debes modificar.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:01:28.259986"
+}

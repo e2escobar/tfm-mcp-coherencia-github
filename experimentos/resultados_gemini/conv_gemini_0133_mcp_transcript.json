@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0133",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi página web no carga y me urge.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés teniendo problemas con tu página web. Para poder ayudarte a resolverlo lo antes posible, he consultado nuestra documentación técnica y base de conocimientos.\n\nBasado en los problemas más comunes, te sugiero revisar los siguientes puntos:\n\n1.  **Verifica el tipo de error:** ¿Aparece algún código específico en el navegador (ej. Error 500, 404, Error de SSL)?\n2.  **Problemas de Servidor (Error 500):** Según nuestra guía de `troubleshooting`, si ves un error 500, te recomendamos:\n    *   Revisar los logs del servidor en `/var/log/producto/error.log`.\n    *   Verificar que la base de datos esté accesible.\n    *   Comprobar si hay espacio suficiente en el disco (`df -h`).\n3.  **Certificados SSL:** Si el navegador indica que la conexión no es segura, verifica la fecha de expiración de tu certificado y que el dominio coincida.\n4.  **Caché y Cookies:** Intenta cargar la página en una ventana de incógnito o limpia la caché de tu navegador, ya que a veces los datos antiguos pueden causar conflictos.\n\n**¿Podrías decirme si te aparece algún mensaje de error específico o si la página se queda totalmente en blanco?** Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un cartel rojo gigante que dice que la conexión no es privada.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Ese mensaje indica un problema con el **certificado SSL** de tu sitio web, lo que impide que la conexión sea segura. Según nuestra documentación técnica sobre **Problemas con SSL/Certificados (Ref: trouble_ssl_certificados)**, las causas más comunes y sus soluciones son:\n\n1.  **Certificado Expirado:** Es la causa más frecuente. Debes verificar la fecha de validez de tu certificado.\n    *   *Solución:* Si usas Let's Encrypt, intenta ejecutar el comando `certbot renew` en tu servidor.\n2.  **Dominio no coincide:** El certificado instalado podría estar emitido para un dominio diferente (ej. para `tusitio.com` pero estás entrando a `www.tusitio.com`).\n    *   *Solución:* Asegúrate de que el certificado cubra todas las variantes de tu dominio.\n3.  **Cadena de certificados incompleta:** A veces falta el certificado intermedio en la configuración del servidor.\n    *   *Solución:* Verifica la configuración de tu servidor web (Nginx o Apache) para asegurarte de que apunte al archivo de cadena completa (*fullchain*).\n4.  **Error de Red/Firewall:** Verifica que los puertos **80** y **443** estén abiertos en tu firewall.\n\n**Acción recomendada para diagnóstico rápido:**\nSi tienes acceso a una terminal, puedes ejecutar este comando para ver el detalle exacto del error:\n`openssl s_client -connect tudominio.com:443`\n\n**¿Sabes qué proveedor de certificados utilizas o si has realizado algún cambio reciente en la configuración del servidor?** Esto me ayudará a darte el paso a paso exacto para renovarlo.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, pone algo de NET::ERR_CERT_DATE_INVALID.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error `NET::ERR_CERT_DATE_INVALID` confirma que el certificado de seguridad de tu sitio **ha caducado** (su fecha de validez ha vencido).\n\nDe acuerdo con nuestra guía técnica de **Problemas con SSL (Ref: trouble_ssl_certificados)**, aquí tienes los pasos para solucionarlo de inmediato:\n\n### 1. Renovación del Certificado\nDependiendo de cómo gestiones tu servidor, realiza una de estas acciones:\n*   **Si usas Let's Encrypt (lo más común):** Accede a tu servidor por terminal y ejecuta:\n    ```bash\n    sudo certbot renew\n    ```\n    Luego reinicia tu servidor web:\n    *   *Nginx:* `sudo systemctl restart nginx`\n    *   *Apache:* `sudo systemctl restart apache2`\n*   **Si usas un Panel de Control (cPanel, Plesk, etc.):** Busca la sección \"SSL/TLS Status\" y haz clic en el botón de \"Run AutoSSL\" o \"Reissue\".\n*   **Si compraste el certificado manualmente:** Deberás descargar el nuevo archivo `.crt` desde tu proveedor (GoDaddy, Namecheap, etc.) y reemplazar el archivo antiguo en tu servidor.\n\n### 2. Verificación de la Hora del Servidor\nA veces el certificado es válido, pero el servidor tiene la fecha incorrecta. Verifica la hora de tu servidor con el comando:\n```bash\ndate\n```\nSi la fecha es incorrecta, el certificado se marcará como inválido.\n\n### 3. Comprobación de Puertos\nAsegúrate de que el puerto **80** esté abierto en tu firewall, ya que muchos procesos de renovación automática (como Certbot) lo necesitan para validar el dominio antes de emitir el nuevo certificado.\n\n**¿Tienes acceso a la terminal de tu servidor o utilizas algún panel de administración como cPanel?** Si me indicas cuál usas, puedo darte los comandos exactos.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es el certificado SSL, creo que se venció ayer y no se renovó solo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy común que la renovación automática falle por pequeños cambios en la configuración del servidor o del firewall. Según nuestra documentación técnica sobre **Problemas con SSL (Ref: trouble_ssl_certificados)**, aquí tienes los pasos para forzar la renovación y diagnosticar por qué falló el proceso automático:\n\n### 1. Intenta la renovación manual inmediata\nSi usas **Certbot (Let's Encrypt)**, ejecuta este comando en tu terminal para ver el error exacto:\n```bash\nsudo certbot renew --dry-run\n```\n*   **Si el \"dry-run\" falla:** Te mostrará un mensaje de error específico (ej. \"Timeout\", \"Unauthorized\").\n*   **Si el \"dry-run\" funciona:** Ejecuta el comando real para renovar: `sudo certbot renew`.\n\n### 2. Causas comunes de falla en la renovación automática\nSi no se renovó solo, lo más probable es que sea por uno de estos motivos:\n\n*   **Puerto 80 cerrado:** Let's Encrypt necesita el puerto **80 (HTTP)** abierto para validar que eres el dueño del dominio, incluso si tu sitio solo usa el 443 (HTTPS). Verifica que tu firewall no lo esté bloqueando.\n*   **Cambios en el DNS:** Si recientemente cambiaste de proveedor de DNS o de IP, el proceso de validación fallará.\n*   **Falla en el Cron Job:** El proceso automático depende de una tarea programada. Puedes verificar si el temporizador de Certbot está activo con:\n    `systemctl list-timers | grep certbot`\n*   **Conflicto con el Servidor Web:** A veces el servidor (Nginx/Apache) bloquea la carpeta oculta `.well-known` donde se realiza la validación.\n\n### 3. Reinicia tu servidor web\nUna vez que logres renovarlo, es **imprescindible** reiniciar el servicio para que cargue el nuevo certificado:\n*   **Nginx:** `sudo systemctl reload nginx`\n*   **Apache:** `sudo systemctl reload apache2`\n\n**¿Te aparece algún error específico al intentar el comando `certbot renew`?** Si me pasas el mensaje de error, puedo decirte exactamente qué línea de tu configuración debes corregir.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no me digas lo de siempre.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si ya ejecutaste la renovación y el navegador sigue mostrando el error, es porque **el servidor web sigue \"sirviendo\" el certificado viejo que tiene en memoria o en su configuración**, aunque el nuevo ya esté en el disco.\n\nVamos a ir más allá de \"lo de siempre\" con estos 4 puntos críticos que suelen ser la causa real:\n\n### 1. El servidor web no se ha enterado del cambio\nAunque el certificado se haya renovado en la carpeta, Nginx o Apache no lo cargan automáticamente. **No basta con que el comando diga \"success\"**, tienes que forzar al servicio a leer los archivos nuevos:\n*   **Si usas Nginx:** `sudo nginx -t` (para verificar que no hay errores) y luego `sudo systemctl reload nginx`.\n*   **Si usas Apache:** `sudo apachectl configtest` y luego `sudo systemctl reload apache2`.\n*   *Nota:* Usa `reload` en lugar de `restart` para no cortar las conexiones activas.\n\n### 2. Archivos duplicados o rutas estáticas (El error más común)\nMuchos usuarios, al configurar el SSL por primera vez, **copian** los archivos `.pem` a una carpeta personalizada (ej. `/etc/nginx/ssl/`) en lugar de usar los enlaces simbólicos de Certbot.\n*   **El problema:** Certbot renueva los archivos en `/etc/letsencrypt/live/`, pero tu servidor sigue apuntando a las copias viejas en tu carpeta personalizada.\n*   **Solución:** Revisa tu archivo de configuración (`/etc/nginx/sites-enabled/tu-sitio` o `/etc/apache2/sites-enabled/000-default.conf`) y asegúrate de que las rutas `ssl_certificate` apunten directamente a la carpeta `/etc/letsencrypt/live/tudominio.com/fullchain.pem`.\n\n### 3. ¿Usas Cloudflare o algún CDN?\nSi usas Cloudflare, Sucuri o un balanceador de carga:\n*   El certificado que ves en el navegador es el del CDN, no el de tu servidor.\n*   **Solución:** Entra al panel de Cloudflare y verifica si el certificado \"Edge\" está activo o si necesitas purgar la caché de SSL. Si tienes el modo \"Full (Strict)\", Cloudflare rechazará la conexión si tu servidor de origen tiene el certificado vencido, incluso si el de Cloudflare está bien.\n\n### 4. El \"Fantasma\" del IPv6\nA veces el DNS tiene un registro **AAAA** (IPv6) apuntando a un servidor viejo o a una IP distinta que no tiene el certificado actualizado, mientras que el registro **A** (IPv4) sí está bien.\n*   **Prueba esto:** Entra en [https://www.ssllabs.com/ssltest/](https://www.ssllabs.com/ssltest/), pon tu dominio y mira si te da resultados distintos para diferentes IPs.\n\n**Para darte el tiro de gracia al problema:**\nEjecuta este comando en tu terminal y dime qué fecha te sale en `notAfter`:\n`echo | openssl s_client -connect localhost:443 2>/dev/null | openssl x509 -noout -dates`\n\nEsto nos dirá qué certificado está entregando **realmente** tu servidor ahora mismo.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Pero cuánto va a tardar esto? Estoy perdiendo clientes por un error vuestro.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la gravedad de la situación y el impacto que esto tiene en tu negocio. Si ya ejecutaste la renovación y el error persiste, no es un problema de \"renovación\" sino de **desincronización entre el certificado nuevo y lo que el servidor está entregando**.\n\nPara resolverlo **ahora mismo**, vamos a saltarnos los pasos básicos e ir a las 3 causas críticas que bloquean la actualización:\n\n### 1. El \"Certificado Fantasma\" (Configuración estática)\nEs muy probable que tu servidor web (Nginx o Apache) esté apuntando a una **copia vieja** del certificado en lugar de al archivo que acabas de renovar.\n*   **Acción:** Abre tu archivo de configuración (ej. `/etc/nginx/sites-enabled/tu-sitio`) y busca la línea `ssl_certificate`.\n*   **Verificación:** Asegúrate de que apunte a `/etc/letsencrypt/live/tudominio.com/fullchain.pem` y **NO** a una carpeta local como `/etc/nginx/ssl/` o similar. Si apunta a una carpeta local, el comando `renew` actualiza los archivos de Let's Encrypt, pero tu servidor sigue leyendo los archivos viejos que copiaste manualmente hace meses.\n\n### 2. Procesos \"Zombies\" del Servidor\nA veces, aunque reinicies el servicio, queda un proceso antiguo en memoria que mantiene el certificado viejo bloqueado.\n*   **Acción:** Fuerza un reinicio total del proceso:\n    *   `sudo fuser -k 443/tcp` (Esto matará cualquier proceso usando el puerto SSL)\n    *   `sudo systemctl restart nginx` (o apache2)\n\n### 3. ¿Tienes un Ticket abierto?\nSi esto es un servicio gestionado por nosotros y crees que el error es de nuestra infraestructura, **necesito tu número de ticket (TKT-XXX)** para escalarlo de inmediato con el equipo de infraestructura de guardia. Si no tienes uno, dímelo y te indicaré cómo abrirlo como \"Emergencia Nivel 1\".\n\n**Para darte la solución definitiva en el siguiente mensaje, por favor dime:**\n1. ¿Qué ves si ejecutas este comando?: `ls -l /etc/letsencrypt/live/tudominio.com/` (Quiero ver las fechas de los archivos).\n2. ¿Tienes algún balanceador de carga o usas Cloudflare delante de tu servidor?\n\nEstoy aquí hasta que tu página vuelva a estar en línea.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dime los pasos para forzar la renovación desde el panel de control ahora mismo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para forzar la renovación del certificado SSL desde el panel de control de forma inmediata, sigue estos pasos según el tipo de panel que utilices (los más comunes en nuestra infraestructura):\n\n### Si utilizas nuestro Panel de Control Estándar:\n1.  **Inicia sesión** como Administrador.\n2.  Ve a **Panel de Control > Configuración > Seguridad** (o en algunos casos bajo **Dominios**).\n3.  Busca la sección **Certificados SSL / HTTPS**.\n4.  Selecciona tu dominio de la lista.\n5.  Haz clic en el botón **\"Renovar Certificado\"** o **\"Re-emitir (Reissue)\"**.\n6.  **Importante:** Una vez finalizado, busca el botón **\"Reiniciar Servidor Web\"** o **\"Aplicar Cambios\"** en el mismo panel para que el nuevo certificado se active.\n\n### Si utilizas cPanel:\n1.  Busca la herramienta **SSL/TLS Status**.\n2.  Selecciona los dominios que tienen el error (aparecerán con un candado rojo).\n3.  Haz clic en el botón azul **\"Run AutoSSL\"**. Esto forzará la validación y renovación en ese instante.\n\n### Si utilizas Plesk:\n1.  Ve a **Sitios web y dominios**.\n2.  Haz clic en **Certificados SSL/TLS** para el dominio afectado.\n3.  Haz clic en **Reemitir certificado** (o \"Renew\").\n\n---\n\n### ¿Por qué podría fallar desde el panel?\nSi al darle a \"Renovar\" te sale un error, lo más probable es:\n*   **Bloqueo de Firewall:** El puerto 80 debe estar abierto temporalmente para la validación.\n*   **Conflicto de DNS:** Si el dominio no apunta correctamente a la IP del servidor, el panel no podrá validar la propiedad y fallará.\n\n**Si después de hacer esto el error persiste:**\nEs posible que el panel haya renovado el archivo pero no haya reiniciado el servicio web. Si tienes acceso a la terminal, ejecuta:\n`sudo systemctl reload nginx` o `sudo systemctl reload apache2`.\n\n**¿Te ha salido algún mensaje de error al intentar renovarlo desde el panel?** Si me lo dices, puedo decirte exactamente qué lo está bloqueando. Si prefieres que lo haga un técnico por ti, facilítame un número de ticket o dime \"Abrir ticket urgente\" y lo gestionaré ahora mismo.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:56:15.157719"
+}

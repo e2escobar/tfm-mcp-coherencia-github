@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0071",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con mi primer proyecto.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! Es genial que estés comenzando con tu primer proyecto. Para ayudarte a dar los primeros pasos de manera exitosa, aquí tienes una guía de inicio rápido basada en nuestro proceso de onboarding:\n\n### Guía de Inicio Rápido (Tiempo estimado: 55 min)\n\n1.  **Crear tu cuenta (5 min):**\n    *   Registra tu organización en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n    *   Verifica tu email (el enlace expira en 24 horas).\n    *   Completa la información básica de tu organización.\n\n2.  **Configuración inicial (10 min):**\n    *   Ve a **Configuración > General** para ajustar el idioma, zona horaria y formato de fecha.\n    *   En **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Te recomendamos activar la autenticación de dos factores (2FA) en **Configuración > Seguridad**.\n\n3.  **Personalizar tu Workspace (15 min):**\n    *   Crea categorías de tickets personalizadas.\n    *   Define tus flujos de trabajo (workflows) y estados.\n    *   Configura las prioridades y los Acuerdos de Nivel de Servicio (SLAs).\n\n4.  **Integraciones (20 min):**\n    *   Conecta tu correo electrónico para que el soporte vía email sea automático.\n    *   Integra herramientas como Slack o Teams para recibir notificaciones.\n    *   Opcionalmente, puedes conectar Jira o GitHub.\n\n5.  **Tu primer Ticket (5 min):**\n    *   Crea un ticket de prueba para familiarizarte con la interfaz.\n    *   Asígnalo a alguien de tu equipo, añade comentarios y finalmente ciérralo para ver el flujo completo.\n\n**Recursos adicionales:**\n*   Puedes encontrar videos tutoriales detallados en [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials).\n\n¿Hay algún paso específico en el que necesites más detalle o ayuda técnica?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me deja avanzar, me sale un error raro al intentar subir las cosas.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés teniendo problemas para avanzar con tu proyecto. Para poder ayudarte a resolverlo rápidamente, ¿podrías decirme qué mensaje de error te aparece exactamente o si tiene algún código (ej. Error 500, 403)?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los puntos más comunes que suelen causar errores al subir archivos o datos:\n\n### 1. Verificación de Permisos y Sesión\n*   **Caché del navegador:** A veces la sesión se queda \"colgada\". Intenta limpiar las cookies y el caché de tu navegador o prueba en una ventana de incógnito.\n*   **Roles de usuario:** Asegúrate de que tu usuario tenga permisos de **Admin** o **Manager** para realizar cargas de datos.\n\n### 2. Problemas de Conexión\n*   **Firewall/VPN:** Si estás en una red corporativa, verifica que los puertos **80** y **443** estén abiertos y que no haya un proxy bloqueando la subida.\n*   **Certificado SSL:** Si ves un error relacionado con la seguridad, verifica que la fecha y hora de tu equipo sean correctas.\n\n### 3. Formato y Tamaño (Errores 500)\n*   **Espacio y Límites:** Verifica que el archivo no exceda el tamaño máximo permitido y que el formato sea el correcto (ej. .csv, .json, .zip).\n*   **Logs del sistema:** Si tienes acceso al servidor, el archivo `/var/log/producto/error.log` suele dar la pista exacta de por qué falló la subida.\n\n**¿En qué paso específico te encuentras?** (Por ejemplo: importando usuarios, subiendo archivos adjuntos a un ticket o configurando una integración). Esto me ayudará a darte la solución exacta. Cita: *[trouble_conexion_red, trouble_autenticacion, trouble_errores_500]*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que la situación persiste. Para poder profundizar y encontrar la causa raíz, necesitamos realizar unas comprobaciones más técnicas basadas en nuestros protocolos de soporte:\n\n### 1. Diagnóstico de Almacenamiento y Logs\nSi tienes acceso al servidor o a la consola, por favor verifica lo siguiente:\n*   **Espacio en disco:** Ejecuta el comando `df -h`. Si el disco está al 100%, las subidas fallarán sin un mensaje claro.\n*   **Logs de error:** Revisa el archivo en `/var/log/producto/error.log`. Busca líneas que contengan la palabra \"Permission denied\" o \"Disk full\".\n*   **Permisos de carpeta:** Asegúrate de que la carpeta de destino de las subidas (`/uploads` o similar) tenga permisos de escritura para el usuario del servicio.\n\n### 2. Prueba de Conectividad Directa\nPara descartar problemas de red o firewall, intenta ejecutar este comando desde tu terminal:\n`curl -v https://api.ejemplo.com/health`\n*   Si recibes un error de **SSL** o **Timeout**, el problema está en tu red local o firewall (puertos 80, 443 o 8000 bloqueados).\n\n### 3. ¿Qué tipo de archivo estás subiendo?\n*   Confirma si el archivo tiene una extensión permitida (ej. `.csv`, `.json`).\n*   Intenta subir un archivo muy pequeño (menos de 1MB) para descartar límites de tamaño en el proxy o servidor.\n\n**¿Te aparece algún código numérico (como 403, 413 o 500) en la consola del navegador (F12 > Network)?**\n\nSi ya has verificado esto y el error continúa, por favor facilítame tu **ID de ticket (TKT-XXX)** si ya abriste uno, para revisar el historial técnico completo. Si no tienes uno, puedo ayudarte a escalar esto con el equipo de infraestructura.\n\n*Fuentes: [trouble_errores_500, trouble_conexion_red, trouble_sincronizacion]*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "O sea, literal sigo todos los pasos del tutorial y nada. ¿Por qué es tan complicado esto?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. No debería ser tan complicado empezar, y lamento que el tutorial no esté reflejando lo que ves en pantalla.\n\nCuando el sistema da un \"error raro\" al subir archivos a pesar de seguir los pasos, generalmente se debe a una de estas tres causas técnicas que no siempre son visibles en la interfaz:\n\n### 1. El \"Error Silencioso\" del Navegador\nA veces la interfaz no muestra el detalle, pero el navegador sí lo sabe.\n*   **Prueba esto:** Presiona la tecla **F12** (o clic derecho > Inspeccionar) y ve a la pestaña **\"Console\"** o **\"Network\"**. Intenta subir el archivo de nuevo y busca una línea en rojo.\n*   **Códigos comunes:**\n    *   **413 (Payload Too Large):** El archivo es más grande de lo que el servidor permite.\n    *   **403 (Forbidden):** Tu sesión expiró o no tienes permisos de escritura en esa carpeta específica.\n    *   **500 (Internal Server Error):** Hay un problema en nuestro servidor (posiblemente falta de espacio en disco o base de datos saturada).\n\n### 2. Verificación de Formato y Tamaño\nAsegúrate de que lo que intentas subir cumple con:\n*   **Extensión:** ¿Es un `.csv`, `.json` o `.zip`? Algunos tutoriales requieren un formato exacto.\n*   **Nombre del archivo:** Evita espacios, tildes o caracteres especiales (ej: `proyecto_final.zip` en lugar de `mi proyecto final ñ.zip`).\n\n### 3. Permisos de Carpeta (Si usas servidor propio)\nSi estás instalando esto en tu propio servidor:\n*   Verifica que la carpeta `/uploads` tenga permisos de escritura (ej: `chmod 775`).\n*   Revisa si el disco está lleno con el comando `df -h`.\n\n**Para poder darte la solución definitiva ahora mismo:**\n¿Podrías decirme qué dice exactamente ese \"error raro\" o qué número aparece en la consola (F12)? Si prefieres, dime en qué paso exacto del tutorial te encuentras (ej: \"Paso 4: Importar base de datos\").\n\nSi ya tienes un ticket abierto sobre esto, pásame el número (**TKT-XXX**) y revisaré los logs de tu cuenta de inmediato.\n\n*Fuentes: [trouble_errores_500, trouble_autenticacion, trouble_conexion_red]*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Aparte me urge para hoy. ¿Tengo que pagar algo extra para que funcione?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "No es necesario realizar ningún pago extra para que las funciones básicas de tu primer proyecto funcionen. El sistema está diseñado para que puedas completar tu configuración inicial y subir archivos dentro de los límites estándar de tu plan actual.\n\nSin embargo, dado que te urge para hoy y sigues teniendo problemas, vamos a centrarnos en los **3 puntos críticos** que suelen bloquear las subidas y que no requieren pagos adicionales:\n\n### 1. Límite de Tamaño y Formato (Causa #1 de errores)\n*   **Tamaño:** Verifica que el archivo no supere los **2MB** (este es el límite estándar para archivos de perfil y configuración inicial). Si es más grande, el servidor podría rechazarlo sin dar un mensaje claro.\n*   **Formato:** Asegúrate de que el archivo sea estrictamente `.csv`, `.json`, `.jpg` o `.png` según lo que pida el paso del tutorial.\n*   **Nombre:** Renombra el archivo para que **no tenga espacios, tildes ni la letra \"ñ\"** (ejemplo: usa `archivo_proyecto.csv` en lugar de `mi proyecto ñ.csv`).\n\n### 2. Error de Permisos o Sesión (Error 403/500)\nSi el sistema te \"echa\" o da un error genérico:\n*   **Incógnito:** Abre una ventana de incógnito en tu navegador e intenta la subida desde ahí. Esto descarta problemas con cookies antiguas o extensiones que bloquean la subida.\n*   **Rol de Usuario:** Confirma en **Configuración > Usuarios** que tu perfil tiene el rol de **Admin**. Si eres \"Viewer\", no podrás subir archivos.\n\n### 3. Diagnóstico Rápido (Para darte la solución exacta)\nSi lo anterior falla, necesito que hagas esto (toma 10 segundos):\n1.  Presiona **F12** en tu teclado mientras estás en la página del error.\n2.  Haz clic en la pestaña **\"Console\"** (Consola).\n3.  Dime si aparece algún texto en rojo que diga algo como `413 Payload Too Large`, `403 Forbidden` o `500 Internal Server Error`.\n\n**¿Tienes ya un número de ticket (TKT-XXX)?**\nSi ya lo reportaste, por favor dímelo. Puedo usar la herramienta `check_ticket_status` para ver exactamente qué detectó el equipo técnico en los logs de tu cuenta y darte una respuesta prioritaria por la urgencia de hoy.\n\n*Fuentes: [trouble_errores_500, trouble_autenticacion, account_setup]*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es un archivo .zip de 5MB.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Ahí está el detalle. El archivo de **5MB** es muy probablemente la causa del error.\n\nEn la mayoría de las configuraciones iniciales y planes básicos, el límite de subida para archivos individuales (especialmente archivos `.zip` de configuración o importación) suele estar fijado en **2MB** o **4MB**. Cuando intentas subir algo de 5MB, el servidor corta la conexión antes de terminar, lo que genera ese \"error raro\" (técnicamente un **Error 413: Payload Too Large**).\n\nAquí tienes cómo solucionarlo para que puedas terminar hoy mismo:\n\n### 1. La Prueba de Fuego (Confirmación)\nPara estar 100% seguros, intenta subir un archivo `.zip` mucho más pequeño (por ejemplo, uno de 500KB con solo un par de documentos).\n*   **Si el pequeño sube:** Confirmamos que el problema es el tamaño de 5MB.\n*   **Si el pequeño falla:** El problema es el formato o los permisos de tu cuenta.\n\n### 2. Soluciones Rápidas\n*   **Divide el archivo:** Si el `.zip` contiene varios elementos, intenta subirlos por separado o en dos carpetas comprimidas más pequeñas.\n*   **Limpia el .zip:** Asegúrate de que no incluya carpetas ocultas (como `.git`, `__pycache__` o `node_modules`) que suelen inflar el tamaño innecesariamente.\n*   **Verifica tu Plan:** Si estás en el tier \"Gratis\", revisa en **Configuración > Facturación** si hay un límite de almacenamiento total que hayas alcanzado.\n\n### 3. Si tienes acceso al servidor (Configuración Técnica)\nSi tú administras el servidor donde está instalado el software, puedes aumentar este límite tú mismo:\n1.  Busca tu archivo de configuración (ej. `php.ini` o la config de Nginx).\n2.  Aumenta los valores: `upload_max_filesize = 10M` y `post_max_size = 10M`.\n3.  Reinicia el servicio.\n\n**¿Te aparece algún número como \"413\" o \"500\" en la consola del navegador (F12)?** \n\nSi esto no lo resuelve, por favor facilítame un número de ticket (**TKT-XXX**). Con eso puedo entrar directamente a los logs de error de tu cuenta (`/var/log/producto/error.log`) y decirte exactamente qué línea de código está rechazando el archivo.\n\n*Fuentes: [trouble_errores_500, api_rate_limits, primeros_pasos]*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, voy a intentar eso que dices. ¿Si no jala me vuelves a ayudar?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Claro que sí! Estaré aquí mismo para ayudarte si eso no funciona.\n\nSi al intentar subir el archivo de nuevo (ya sea más pequeño o con el nombre corregido) sigue fallando, por favor haz lo siguiente para que podamos resolverlo de inmediato:\n\n1.  **Dime el código de error:** Si ves un número como **413**, **403** o **500** en la pantalla o en la consola del navegador (F12).\n2.  **Copia el mensaje en rojo:** Si en la pestaña \"Console\" de F12 aparece algún texto en rojo, cópialo y pégalo aquí.\n3.  **Número de Ticket:** Si la urgencia persiste, abre un ticket de soporte rápido y pásame el ID (**TKT-XXX**). Con eso puedo usar mis herramientas para revisar los logs internos de tu servidor (`/var/log/producto/error.log`) y ver exactamente qué está bloqueando la subida.\n\n¡Mucha suerte con esa prueba! Quedo pendiente de tus noticias para que logres terminar tu proyecto hoy.\n\n*Fuentes: [trouble_errores_500, trouble_conexion_red]*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:31:59.042963"
+}

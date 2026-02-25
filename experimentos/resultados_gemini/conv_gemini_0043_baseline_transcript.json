@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0043",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, no encuentro dónde se invita a la gente del equipo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para invitar a nuevos miembros de tu equipo al sistema, debes seguir estos pasos:\n\n1. Inicia sesión con una cuenta que tenga rol de **Admin** (Administrador).\n2. Navega a **Configuración**.\n3. Selecciona la opción **Usuarios**.\n4. Desde allí podrás enviar las invitaciones a tu equipo.\n\nRecuerda que, dependiendo de las funciones que vayan a realizar, puedes asignarles uno de los roles predefinidos: **Manager** (gestión), **Agent** (operación de tickets) o **Viewer** (solo lectura). En el Plan Pro o superior, también puedes configurar permisos granulares.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Ya miré en ajustes y no me aparece esa opción por ningún lado.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que la opción no te aparezca debido a tu nivel de acceso actual. Para poder gestionar y añadir nuevos usuarios, se requieren permisos específicos:\n\n1.  **Verifica tu Rol:** Solo los usuarios con el rol de **Admin** (Administrador) tienen acceso completo a la gestión de usuarios y permisos. Si tu rol es *Manager*, *Agent* o *Viewer*, la opción de invitar personas no estará visible para ti.\n2.  **Ruta Exacta:** Asegúrate de estar navegando a la ruta correcta: **Panel de Control > Configuración > Usuarios**.\n\nSi estás seguro de que deberías ser administrador y aun así no visualizas la opción, te recomiendo contactar al administrador principal de tu organización para que verifique tus permisos en el sistema de **RBAC (Role-Based Access Control)**.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que necesito meter a 4 personas y que tengan permisos distintos, ¿cómo se hace eso?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para gestionar los permisos de las 4 personas que necesitas añadir, el sistema utiliza un modelo de **Roles Predefinidos** o **Permisos Personalizados** (si tienes el Plan Pro o superior).\n\nAquí tienes cómo configurarlos:\n\n### 1. Roles Predefinidos\nAl invitarlos desde **Configuración > Usuarios**, puedes asignarles uno de estos roles según lo que necesiten hacer:\n\n*   **ADMIN (Administrador):** Para quien necesite acceso total a la configuración, facturación y gestión de otros usuarios.\n*   **MANAGER (Gerente):** Para quien deba gestionar equipos, asignaciones y ver reportes, pero no deba tocar la configuración global del sistema.\n*   **AGENT (Agente):** Para el personal operativo que solo necesita gestionar, comentar y actualizar los tickets que tengan asignados.\n*   **VIEWER (Observador):** Para personas que solo necesiten leer tickets y ver reportes básicos sin modificar nada (ideal para stakeholders).\n\n### 2. Organización por Equipos\nSi estas personas pertenecen a departamentos distintos, puedes organizarlas así:\n1.  Crea **Equipos** (ej. Soporte, Ventas, Técnico).\n2.  Configura la asignación automática (Round-robin o carga balanceada).\n3.  Esto te permitirá obtener métricas específicas por cada grupo.\n\n### 3. Permisos Personalizados (Plan Pro+)\nSi los roles predefinidos no son suficientes, puedes:\n*   Crear roles customizados con configuración granular por módulo.\n*   Definir si los permisos son temporales o permanentes.\n*   Delegar permisos específicos de edición o borrado.\n\n**Nota:** Recuerda que para realizar estas acciones es indispensable que tu usuario actual tenga el rol de **Admin**.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Tengo el plan Pro, se supone que puedo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Al contar con el **Plan Pro**, efectivamente tienes acceso a funciones avanzadas de gestión. Para configurar a estas 4 personas con permisos distintos, puedes utilizar el sistema de **Permisos Personalizados (RBAC)** que ofrece tu plan.\n\nAquí tienes los pasos específicos para hacerlo:\n\n1.  **Crear Roles Customizados:**\n    *   Ve a **Configuración > Usuarios > Roles**.\n    *   Al tener el Plan Pro, puedes crear roles nuevos más allá de los predefinidos (Admin, Manager, Agent, Viewer).\n    *   Define la configuración granular por módulo (por ejemplo: alguien que pueda crear tickets pero no eliminarlos, o alguien que solo acceda a reportes específicos).\n\n2.  **Invitar y Asignar:**\n    *   Navega a **Configuración > Usuarios > Invitar**.\n    *   Ingresa los correos de las 4 personas.\n    *   Asigna a cada uno el rol personalizado que creaste o uno de los predefinidos según su función.\n\n3.  **Configuración de Equipos:**\n    *   Si estas personas trabajarán en áreas distintas, puedes agruparlas en **Equipos** (Soporte, Ventas, Técnico).\n    *   Esto te permitirá usar la función de **carga balanceada** o **round-robin** para que los tickets se distribuyan automáticamente entre ellos.\n\n4.  **Verificación de Acceso:**\n    *   Asegúrate de que tu propio usuario tenga el rol de **Admin**. Si no visualizas estas opciones en el menú de Configuración, es posible que tu usuario actual esté configurado como *Manager* o *Agent*, los cuales no tienen permisos para gestionar la configuración global ni crear roles nuevos.\n\n**Dato importante:** Con el Plan Pro también puedes configurar permisos temporales o delegados si necesitas que alguien tenga acceso especial solo por un tiempo determinado.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me sale un aviso de que no tengo permisos para asignar roles, qué raro.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si te aparece ese aviso, la razón es clara según el **Sistema de Permisos y Roles** documentado: **tu usuario actual no tiene el rol de \"Admin\"**.\n\nAunque tu organización tenga contratado el **Plan Pro**, los permisos dentro de la plataforma son granulares y se basan en el modelo **RBAC (Role-Based Access Control)**. Aquí te explico por qué te sucede esto:\n\n1.  **Diferencia de Roles:** Probablemente tengas el rol de **Manager** (Gerente). El Manager puede gestionar equipos, asignaciones y ver reportes, pero **no puede modificar la configuración global ni gestionar usuarios y permisos**. Esa es una facultad exclusiva del **Admin**.\n2.  **Jerarquía de Seguridad:** Solo un usuario con rol de **Admin** puede entrar a *Panel de Control > Configuración > Usuarios* para invitar a las 4 personas y asignarles sus respectivos roles.\n\n### ¿Cómo solucionarlo?\n*   **Identifica al Administrador:** Debes contactar a la persona que creó la cuenta de la organización o al administrador principal.\n*   **Solicita el Cambio:** Pide que editen tu perfil en **Configuración > Usuarios** y cambien tu rol de *Manager* (o el que tengas) a **Admin**.\n*   **Acceso Completo:** Una vez que seas Admin, el aviso de \"permisos insuficientes\" desaparecerá y podrás:\n    *   Invitar a los 4 nuevos integrantes.\n    *   Crear los **Permisos Personalizados** que permite tu Plan Pro.\n    *   Configurar los equipos y reglas de asignación.\n\nSi no sabes quién es el administrador, revisa quién tiene acceso a la sección de **Facturación y Plan**, ya que esa es otra área restringida solo para administradores.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "O sea, ¿tengo que ser el dueño de la cuenta para hacerlo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "No necesariamente tienes que ser el \"dueño\" (quien registró la organización), pero sí debes tener asignado el **rol de Admin**.\n\nEn el sistema existen 4 roles predefinidos y la diferencia es clave para lo que intentas hacer:\n\n*   **ADMIN (Administrador):** Es el único que tiene **acceso completo** a la configuración, gestión de usuarios, permisos, facturación y webhooks. Solo alguien con este rol puede invitar a las 4 personas y asignarles permisos distintos.\n*   **MANAGER (Gerente):** Puede gestionar equipos y ver reportes, pero **no tiene permiso** para modificar la configuración global ni gestionar otros usuarios. Por eso te aparece el aviso de falta de permisos.\n\n**¿Qué debes hacer?**\nNo necesitas ser el titular de la cuenta, pero sí necesitas que el administrador actual entre a **Panel de Control > Configuración > Usuarios**, busque tu perfil y cambie tu rol de *Manager* (o el que tengas) a **Admin**. \n\nUna vez que tengas ese rol, podrás:\n1.  Invitar a los 4 nuevos integrantes.\n2.  Crear los **Permisos Personalizados** que te permite tu **Plan Pro**.\n3.  Asignarles roles específicos a cada uno (por ejemplo, dejar a dos como *Agents* y a otros dos con un rol customizado).\n\nSi no puedes contactar al administrador, recuerda que solo el rol **Admin** tiene la facultad de delegar estos permisos mediante el sistema **RBAC** (Role-Based Access Control).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo vi. ¿Y para poner a uno como editor nada más?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar a un usuario con un rol de **\"editor\"** (que pueda modificar contenido pero no administrar el sistema), tienes dos opciones principales dependiendo de lo que necesites que edite:\n\n### 1. Usar el Rol de Manager (Gerente)\nSi quieres que esta persona gestione el equipo y los tickets sin tocar la configuración global:\n*   **Permisos:** Puede gestionar equipos, realizar asignaciones y ver reportes.\n*   **Limitación:** No puede modificar la configuración del sistema ni gestionar usuarios (que es lo que te pasaba a ti anteriormente).\n\n### 2. Crear un Rol Personalizado (Plan Pro)\nComo tienes el **Plan Pro**, puedes crear un rol específico de \"Editor\" con permisos granulares. Para hacerlo:\n1.  Ve a **Configuración > Usuarios > Roles**.\n2.  Crea un nuevo rol (ej. \"Editor de Tickets\").\n3.  En la **Configuración Granular**, activa solo los permisos de:\n    *   **Crear/Editar tickets.**\n    *   **Comentar y actualizar.**\n4.  Deja **desactivadas** las opciones de:\n    *   Eliminar tickets.\n    *   Acceso a configuración de sistema.\n    *   Gestión de usuarios.\n\n### 3. Rol de Agent (Agente)\nSi lo que buscas es un \"editor\" operativo básico:\n*   El rol de **Agent** permite comentar y actualizar los tickets que tiene asignados o los de su equipo, pero tiene una operación básica y no accede a la configuración.\n\n**Resumen de pasos para asignarlo:**\n1.  Ve a **Configuración > Usuarios**.\n2.  Busca al usuario o invítalo.\n3.  En el desplegable de **Roles**, selecciona el que hayas creado o el rol de **Manager/Agent** según el nivel de \"edición\" que requieras.\n\nRecuerda que ahora que ya tienes el rol de **Admin**, estas opciones te aparecerán habilitadas en el panel.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:59:16.688603"
+}

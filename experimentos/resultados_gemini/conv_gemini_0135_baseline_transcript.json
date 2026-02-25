@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0135",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con mi primer proyecto.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Es un gusto saludarte. Para ayudarte a comenzar con tu primer proyecto, te recomiendo seguir nuestra **Guía de Inicio Rápido**, diseñada para que tengas todo configurado en aproximadamente 55 minutos.\n\nAquí tienes los pasos esenciales:\n\n1.  **Crear tu cuenta (5 min):**\n    *   Registra tu organización en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n    *   Verifica tu email (el enlace expira en 24 horas).\n    *   Completa la información básica de tu organización.\n\n2.  **Configuración inicial (10 min):**\n    *   Ve a **Configuración > General** para establecer el idioma, zona horaria y formato de fecha.\n    *   En **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Te recomendamos activar la autenticación de dos factores (2FA) en **Configuración > Seguridad**.\n\n3.  **Personalizar tu Workspace (15 min):**\n    *   Crea categorías de tickets personalizadas.\n    *   Define tus flujos de trabajo (workflows), estados y prioridades (SLAs).\n    *   Configura campos personalizados si los necesitas.\n\n4.  **Integraciones (20 min):**\n    *   Conecta tu email para que el soporte sea automático.\n    *   Integra herramientas como Slack o Teams para recibir notificaciones.\n    *   Opcionalmente, puedes conectar Jira o GitHub si tu equipo de desarrollo lo requiere.\n\n5.  **Tu primer Ticket (5 min):**\n    *   Crea un ticket de prueba y asígnalo a alguien de tu equipo.\n    *   Prueba las funciones de comentarios y actualizaciones.\n    *   Finalmente, ciérralo para completar el ciclo.\n\nSi necesitas profundizar en algún paso, puedes consultar nuestros videos tutoriales en [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials). ¿Hay algún paso específico en el que necesites más detalle?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No entiendo qué tengo que hacer ahora.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, puede ser mucha información de golpe. Vamos a dar el **primer paso concreto** dependiendo de lo que necesites hacer en este momento:\n\n### Opción A: Si vas a usar nuestra plataforma en la nube (Web)\nLo primero que debes hacer es crear tu espacio de trabajo. Sigue estos 3 pasos:\n1.  Entra a [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n2.  Registra tu organización con tu correo electrónico.\n3.  Revisa tu bandeja de entrada y haz clic en el enlace de verificación que te enviamos (tienes 24 horas antes de que expire).\n\n### Opción B: Si vas a instalar el software en tu propio servidor/computadora\nSi eres del equipo técnico y necesitas hacer la instalación local, abre tu terminal y ejecuta estos comandos en orden:\n1.  `pip install producto-nombre` (Instala el programa).\n2.  `producto-nombre init` (Crea los archivos de configuración).\n3.  `producto-nombre db migrate` (Prepara la base de datos).\n4.  `producto-nombre runserver` (Inicia el sistema).\n\n**¿En cuál de estas dos situaciones te encuentras?** Así podré decirte exactamente qué sigue después de eso.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya entré al panel pero no veo ninguna opción para crear nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya estás dentro del panel y no ves opciones para crear elementos, puede deberse a dos motivos principales: tu **rol de usuario** o la **ubicación en el menú**.\n\nAquí te indico qué revisar para avanzar:\n\n### 1. Revisa tu Rol de Usuario\nSi fuiste invitado por otra persona, es posible que tengas el rol de **Viewer (Observador)**. Este rol es de \"solo lectura\" y no permite crear ni modificar nada. \n*   **Cómo saberlo:** Ve a tu perfil y verifica si tienes permisos de **Admin**, **Manager** o **Agent**. Solo estos roles pueden crear tickets o configuraciones.\n\n### 2. Dónde encontrar las opciones de creación\nDependiendo de lo que quieras crear, las opciones están en lugares distintos:\n\n*   **Para crear tu primer Ticket (Prueba):**\n    Busca la sección de **Tickets** en el menú lateral. Allí deberías ver un botón para \"Nuevo Ticket\" o un icono de \"+\". (Este es el paso 5 de nuestra guía de inicio).\n\n*   **Para crear Categorías o Workflows:**\n    Debes ir a **Panel de Control > Configuración > General**. Si no ves la opción \"Configuración\", es probable que no tengas permisos de Administrador.\n\n*   **Para invitar a tu Equipo:**\n    Navega a **Configuración > Usuarios**. Desde aquí puedes empezar a añadir a tus colaboradores.\n\n### 3. Revisa la Interfaz\nA veces el panel lateral puede estar oculto. Verifica si tienes un icono de menú (tres líneas) para desplegar el panel. En la configuración de interfaz, el panel puede estar como:\n*   Fijo\n*   Colapsable\n*   Oculto\n\n**¿Qué es exactamente lo que intentas crear en este momento?** (Un ticket, un usuario, una categoría...). Si me lo indicas, puedo darte la ruta exacta.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No, no me sale ningún botón azul.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si no ves el botón azul (que suele ser el de **\"Nuevo Ticket\"** o **\"Crear\"**), lo más probable es que se deba a una de estas tres razones basadas en nuestra documentación técnica:\n\n### 1. Tu Rol de Usuario (La causa más común)\nEs muy probable que tengas asignado el rol de **Viewer (Observador)**. \n*   **El problema:** Los usuarios con este rol tienen acceso de **solo lectura**. No pueden crear, editar ni eliminar nada. Por eso no te aparece ningún botón de acción.\n*   **Cómo solucionarlo:** Debes contactar al administrador que te invitó y pedirle que cambie tu rol a **Agent** (para gestionar tickets) o **Manager/Admin** (para configurar el sistema).\n\n### 2. El Panel Lateral está oculto o colapsado\nNuestra interfaz permite personalizar el layout. Es posible que las opciones de navegación estén escondidas:\n*   **Revisa el Panel Lateral:** Puede estar configurado como **\"Colapsable\"** o **\"Oculto\"**. \n*   Busca un icono de tres líneas horizontales (menú hamburguesa) en la esquina superior para desplegar las opciones de **Tickets** o **Configuración**.\n\n### 3. No has completado la Configuración Inicial\nSi eres el Administrador y acabas de crear la cuenta, asegúrate de haber completado el **Paso 1 del Onboarding**:\n*   **Verificación de Email:** ¿Hiciste clic en el enlace que te enviamos al correo? Si la cuenta no está verificada, algunas funciones de creación pueden estar restringidas. El link expira en 24 horas.\n\n**Para ayudarte mejor, ¿podrías decirme qué ves en la parte superior de tu pantalla?** \nSi ves una opción que dice **\"Perfil\"**, entra ahí y dime qué dice en el apartado de **\"Rol\"**. Si dice **Viewer**, esa es la razón por la que no ves el botón azul.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿por qué es tan difícil configurar esto?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Configurar una herramienta nueva puede ser abrumador cuando las opciones no aparecen donde deberían.\n\nPara resolver esto de una vez, vamos a descartar los **3 motivos técnicos** por los cuales el sistema oculta los botones de acción, según nuestra documentación:\n\n1.  **Tu Rol es \"Viewer\" (Observador):**\n    Esta es la causa en el 90% de los casos. Si tienes este rol, el sistema es de **solo lectura** para ti.\n    *   **Qué hacer:** Haz clic en tu nombre o foto (esquina superior derecha) > **Perfil**. Busca donde dice **\"Rol\"**. Si dice **Viewer**, no verás ningún botón azul. Necesitas que un Administrador te cambie a **Agent** o **Manager**.\n\n2.  **Falta la Verificación de Email:**\n    Si eres el dueño de la cuenta y acabas de registrarte, el sistema bloquea funciones de creación hasta que confirmes tu correo.\n    *   **Qué hacer:** Busca en tu bandeja de entrada un correo de nuestra plataforma. El enlace de verificación **expira en 24 horas**. Si no lo ves, revisa la carpeta de Spam.\n\n3.  **Error de Carga del Navegador (Caché):**\n    A veces, la interfaz no carga correctamente los elementos visuales (como los botones) debido a archivos temporales antiguos.\n    *   **Qué hacer:** Limpia las cookies y el caché de tu navegador (esto se recomienda en nuestra sección de **Solución de Problemas** y en la **FAQ [kb_004]**). Luego, refresca la página con `Ctrl + F5`.\n\n**Si después de revisar esto sigues sin ver nada:**\nDime qué plan tienes contratado (Básico, Pro o Enterprise). Esto es importante porque, según la **FAQ [kb_002]**, los tiempos y canales de respuesta varían:\n*   **Plan Pro:** Tienes acceso a **Chat en vivo** (Lunes-Viernes 8:00-20:00 GMT).\n*   **Plan Enterprise:** Tienes soporte **24/7** y línea telefónica dedicada.\n\n¿Podrías confirmarme qué **Rol** te aparece en tu perfil? Eso nos dará la respuesta definitiva.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "A ver, ahora sí me apareció un mensaje de verificación.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente noticia! Ese era precisamente el paso que faltaba para activar todas las funciones de tu cuenta.\n\nUna vez que hagas clic en el enlace de ese correo, el sistema te reconocerá como usuario activo y **deberían aparecerte los botones azules** de creación que buscabas.\n\n**Ten en cuenta estos detalles importantes:**\n1.  **Expiración:** El enlace de verificación es válido por **24 horas**. Si no haces clic pronto, tendrás que solicitar uno nuevo.\n2.  **Siguiente paso (Configuración Inicial):** Una vez verificado, te recomiendo dedicar unos 10 minutos a lo siguiente:\n    *   Ve a **Panel de Control > Configuración > General**.\n    *   Ajusta el **Idioma** (soportamos 15 idiomas, incluyendo español), la **Zona Horaria** y el **Formato de fecha**.\n    *   En **Configuración > Usuarios**, ya podrás empezar a invitar a tu equipo.\n\n**¿Ya lograste hacer clic en el enlace?** Si es así, refresca la página del panel (`F5`) y confírmame si ya ves las opciones para crear tu primer ticket o invitar a alguien.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, ¿ya puedo empezar?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que tu cuenta está verificada, ya tienes acceso total a todas las funciones. \n\nPara que empieces con el pie derecho, te recomiendo seguir estos **3 pasos inmediatos** (te tomarán unos 20 minutos):\n\n1.  **Configuración General (10 min):**\n    *   Ve a **Panel de Control > Configuración > General**.\n    *   Ajusta el **Idioma** (tenemos 15 disponibles), la **Zona Horaria** (UTC o local) y el **Formato de fecha/hora**. Esto es vital para que los reportes y tickets salgan con la hora correcta.\n\n2.  **Invita a tu Equipo (5 min):**\n    *   Navega a **Configuración > Usuarios**.\n    *   Haz clic en el botón para invitar y asigna los roles:\n        *   **Admin:** Acceso total.\n        *   **Manager:** Gestión de equipos y reportes.\n        *   **Agent:** Para quienes atenderán los tickets.\n\n3.  **Crea tu primer Ticket de prueba (5 min):**\n    *   Busca el botón azul de **\"Nuevo Ticket\"** (ahora ya debería aparecerte).\n    *   Crea uno, asígnalo a un miembro del equipo y prueba a escribir un comentario. Esto te servirá para familiarizarte con la interfaz.\n\n**Un consejo de seguridad:**\nTe recomiendo mucho ir a **Configuración > Seguridad > Autenticación de Dos Factores (2FA)** y activarla (puedes usar Google Authenticator o Authy). Es el paso 2 de nuestra guía de seguridad para proteger tu cuenta.\n\n¿Quieres que te ayude a configurar algo específico de esto, como los **Workflows** o las **Categorías**?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:51:11.485063"
+}

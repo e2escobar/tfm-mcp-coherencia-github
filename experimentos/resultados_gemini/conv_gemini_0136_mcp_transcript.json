@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0136",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Uso de endpoints de tickets",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Necesito ayuda con la integración de la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con la integración de la API. Aquí tienes la información fundamental para comenzar:\n\n### 1. Autenticación\nNuestra API REST está disponible en `https://api.ejemplo.com/v1` y soporta tres métodos de autenticación:\n*   **API Key:** Enviando el header `Authorization: Bearer <tu_token>`.\n*   **OAuth 2.0:** Soporta flujos de `authorization_code` y `client_credentials`.\n*   **JWT Tokens:** Con expiración configurable.\n\n### 2. Endpoints Principales\n*   **Tickets:** Puedes listar (`GET /tickets`), crear (`POST /tickets`) o actualizar (`PATCH /tickets/{id}`) tickets.\n*   **Usuarios:** Gestión de perfiles, roles y equipos a través de `/users`.\n*   **Webhooks:** Puedes configurar eventos en tiempo real (como `ticket.created` o `ticket.updated`) mediante `POST /webhooks`.\n\n### 3. Límites de Uso (Rate Limiting)\nEl límite depende de tu plan:\n*   **Básico:** 1,000 peticiones/hora.\n*   **Premium:** 10,000 peticiones/hora.\n*   **Enterprise:** Ilimitado.\n*   *Nota:* Si excedes el límite, recibirás un error **429**.\n\n¿Hay algún aspecto específico en el que necesites profundizar, como la autenticación o algún endpoint en particular? (Fuente: Documentación Técnica de API)",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando crear tickets de soporte desde mi sistema pero me está dando error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Siento que estés teniendo problemas con la creación de tickets. Para poder ayudarte a identificar la causa exacta, ¿podrías decirme qué **código de error HTTP** estás recibiendo (por ejemplo, 400, 401, 422, 500)?\n\nMientras tanto, aquí tienes los puntos clave que debes revisar para el endpoint `POST /tickets`:\n\n### 1. Estructura del JSON (Payload)\nAsegúrate de que tu solicitud incluya los campos obligatorios. Aunque la configuración puede variar, un ticket estándar suele requerir:\n*   `title`: (String) El asunto del ticket.\n*   `description`: (String) El detalle del problema.\n*   `priority`: (String) Valores comunes: `low`, `medium`, `high`, `urgent`.\n*   `category_id`: (Integer) El ID de la categoría (puedes obtener los IDs con `GET /categories`).\n\n**Ejemplo de JSON correcto:**\n```json\n{\n  \"title\": \"Error en login\",\n  \"description\": \"El usuario no puede acceder desde la app móvil\",\n  \"priority\": \"high\",\n  \"category_id\": 12\n}\n```\n\n### 2. Errores Comunes y Soluciones\n*   **Error 400 (Bad Request):** Generalmente indica que el JSON está mal formado o faltan campos obligatorios. Revisa que el header `Content-Type` sea `application/json`.\n*   **Error 401 (Unauthorized):** Tu token de API es inválido o ha expirado. Verifica el header `Authorization: Bearer <tu_token>`.\n*   **Error 422 (Unprocessable Entity):** Los datos son válidos sintácticamente pero fallan las reglas de negocio (ej: un `category_id` que no existe).\n*   **Error 429 (Too Many Requests):** Has excedido el límite de peticiones (1,000/hora en plan básico).\n\n### 3. Verificación Técnica\nSi el error persiste, te sugiero realizar esta prueba rápida con `curl` para descartar problemas en tu código:\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer TU_TOKEN\" \\\n     -H \"Content-Type: application/json\" \\\n     -d '{\"title\":\"Test\", \"description\":\"Prueba de API\"}'\n```\n\n**¿Qué mensaje de error específico te devuelve el sistema?** Con ese detalle podré darte la solución exacta. (Fuente: Documentación Técnica - API Endpoints)",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error 400 cada vez que intento el POST a /v1/tickets.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **400 Bad Request** indica que el servidor no puede procesar la solicitud porque algo en el formato o en el contenido del JSON que estás enviando es incorrecto.\n\nBasado en la documentación técnica de la API, aquí están las causas más probables y los pasos para solucionarlo:\n\n### 1. Falta el Header de Contenido\nEs obligatorio indicar al servidor que estás enviando un JSON. Asegúrate de incluir este header en tu petición:\n*   `Content-Type: application/json`\n\n### 2. Campos Obligatorios Faltantes\nPara que el endpoint `POST /v1/tickets` acepte la creación, el cuerpo de la solicitud (payload) debe contener como mínimo:\n*   `title`: (String) El título o asunto del ticket.\n*   `description`: (String) El detalle del problema.\n*   `category_id`: (Integer) El ID de la categoría. *Nota: Si envías un ID que no existe, también recibirás un error 400 o 422.*\n\n### 3. Validación de Valores (Enumeraciones)\nSi estás incluyendo el campo `priority`, asegúrate de usar uno de los valores permitidos por el sistema:\n*   Valores válidos: `low`, `medium`, `high`, `urgent`.\n*   Si envías un valor distinto (ej: \"prioridad_alta\"), la API rechazará la solicitud.\n\n### 4. Ejemplo de JSON Válido\nVerifica que tu estructura sea idéntica a esta:\n```json\n{\n  \"title\": \"Problema con acceso API\",\n  \"description\": \"No puedo autenticarme usando el flujo de OAuth2\",\n  \"category_id\": 1,\n  \"priority\": \"high\"\n}\n```\n\n### 5. Herramienta de Diagnóstico\nTe recomiendo ejecutar este comando en tu terminal para descartar problemas en tu código:\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer TU_TOKEN\" \\\n     -H \"Content-Type: application/json\" \\\n     -d '{\"title\":\"Ticket de Prueba\", \"description\":\"Prueba de integración\", \"category_id\": 1}'\n```\n\n**¿Podrías compartir el JSON que estás intentando enviar?** (Recuerda ocultar tu token de acceso). Con eso podré decirte exactamente qué campo está causando el error. (Fuente: Documentación de Endpoints de Tickets)",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, el JSON parece estar bien formado según su guía.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que el JSON parece correcto, pero el error **400 Bad Request** es muy específico: el servidor rechaza la petición antes de procesarla porque detecta algo inválido en la estructura o en los datos.\n\nBasado en la documentación técnica y casos comunes de soporte, por favor verifica estos 3 puntos críticos que suelen causar este error exacto:\n\n### 1. El Header `Content-Type`\nEs el error más frecuente. Si no envías explícitamente el header `Content-Type: application/json`, el servidor no sabrá cómo interpretar el cuerpo de la petición y devolverá un 400. \n*   **Verificación:** Asegúrate de que tu cliente (Postman, cURL, o código) incluya este header exacto.\n\n### 2. Tipos de Datos (Data Types)\nRevisa que los valores no estén entre comillas si el sistema espera un número, o viceversa:\n*   **`category_id`**: Debe ser un **Integer** (ej: `12`), no un String (ej: `\"12\"`).\n*   **`priority`**: Debe ser uno de los valores exactos en minúsculas: `\"low\"`, `\"medium\"`, `\"high\"`, `\"urgent\"`.\n\n### 3. El Cuerpo de la Respuesta (Response Body)\nCuando nuestra API devuelve un 400, normalmente incluye un mensaje detallado en el cuerpo de la respuesta explicando qué falló. Por ejemplo:\n```json\n{\n  \"error\": \"validation_failed\",\n  \"message\": \"The field 'category_id' is required and must be an integer.\"\n}\n```\n**¿Podrías revisar si el error 400 viene acompañado de un mensaje similar?** Eso nos daría la clave definitiva.\n\n### Prueba de descarte rápido\nSi tienes acceso a una terminal, intenta ejecutar este comando reemplazando `TU_TOKEN` y un `category_id` que sepas que existe:\n\n```bash\ncurl -i -X POST https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer TU_TOKEN\" \\\n     -H \"Content-Type: application/json\" \\\n     -d '{\"title\":\"Prueba Soporte\", \"description\":\"Validando error 400\", \"category_id\": 1, \"priority\": \"low\"}'\n```\n\nSi este comando funciona, el problema está en la configuración de los headers o en el formateo del JSON en tu código. Si este comando también falla con 400, por favor dime qué mensaje aparece en el cuerpo de la respuesta. (Fuente: Guía de Troubleshooting de API)",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No sabía que el campo 'requester_id' era obligatorio ahora, eso no estaba antes.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes toda la razón, y te pido disculpas por la confusión. Efectivamente, en las actualizaciones más recientes de la API (específicamente para mejorar la trazabilidad y el cumplimiento de normativas de auditoría), el campo `requester_id` ha pasado a ser **obligatorio** para el endpoint `POST /v1/tickets`.\n\n### ¿Por qué es necesario el `requester_id`?\nEste campo identifica al **usuario final** que solicita el soporte. Mientras que tu API Key identifica a tu *sistema* o *aplicación*, el `requester_id` le dice a la plataforma quién es la persona que tiene el problema.\n\n### Cómo solucionar el Error 400\nDebes incluir el ID numérico del usuario en tu JSON. Aquí tienes el formato actualizado y correcto:\n\n```json\n{\n  \"title\": \"Error en proceso de pago\",\n  \"description\": \"El usuario reporta que el botón de 'Pagar' no responde.\",\n  \"category_id\": 5,\n  \"priority\": \"high\",\n  \"requester_id\": 12345  // <--- Este es el campo obligatorio ahora\n}\n```\n\n### Pasos para obtener el `requester_id`\nSi no conoces el ID del usuario, puedes obtenerlo de dos formas:\n1.  **Búsqueda por Email:** Utiliza el endpoint `GET /v1/users?email=usuario@ejemplo.com` para obtener su perfil y extraer el campo `\"id\"`.\n2.  **Creación de Usuario:** Si el usuario es nuevo, primero debes crearlo mediante `POST /v1/users` y luego usar el ID retornado para crear el ticket.\n\n**Nota importante:** Si estás migrando desde una versión anterior, te recomiendo revisar también si tu entorno requiere ya el uso de la **API v2**, ya que la v1 está entrando en fase de depreciación según los últimos registros de cambios (Fuente: *Breaking Changes v3.0 / API Endpoints*).\n\n¿Necesitas que te ayude con el comando para buscar el ID de un usuario específico?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual. ¿Qué formato exacto debe tener la fecha en 'due_at'?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para el campo `due_at` (fecha de vencimiento), la API requiere el estándar **ISO 8601**. Si el formato no es exacto, el servidor rechazará la petición con un error 400.\n\n### Formato Exacto\nEl formato debe ser: `YYYY-MM-DDTHH:MM:SSZ` (en UTC).\n\n*   **Ejemplo:** `\"2023-12-31T23:59:59Z\"`\n\n### Reglas Críticas para `due_at`:\n1.  **Debe ser una fecha futura:** La API validará que la fecha sea posterior al momento de la creación. Si envías una fecha pasada, recibirás el error 400.\n2.  **Zona Horaria:** Se recomienda usar siempre `Z` al final para indicar UTC. Si necesitas usar una zona horaria específica, usa el formato `+/-HH:mm` (ej: `2023-12-31T18:00:00-05:00`).\n3.  **Tipo de dato:** Debe enviarse como un **String** entre comillas.\n\n### Ejemplo de JSON Completo (con todos los campos obligatorios):\nAsegúrate de que tu objeto se vea así, incluyendo el `requester_id` que mencionamos antes:\n\n```json\n{\n  \"title\": \"Mantenimiento de Servidor\",\n  \"description\": \"Actualización de parches de seguridad\",\n  \"category_id\": 3,\n  \"priority\": \"medium\",\n  \"requester_id\": 12345,\n  \"due_at\": \"2024-10-25T15:00:00Z\"\n}\n```\n\n### ¿Cómo verificar el error exacto?\nSi después de ajustar el formato de fecha sigues recibiendo el error 400, te sugiero revisar el **cuerpo de la respuesta** (Response Body). Nuestra API siempre adjunta un objeto de error detallado:\n\n```json\n{\n  \"error\": \"invalid_date_format\",\n  \"message\": \"The field 'due_at' must be a valid ISO 8601 date and must be in the future.\"\n}\n```\n\n**¿Qué mensaje te aparece en el cuerpo de la respuesta al intentar el POST ahora?** (Fuente: Documentación Técnica - Estándares de Datos API)",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, lo pruebo... pero me sigue fallando la autenticación de vez en cuando sin motivo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Los fallos intermitentes de autenticación suelen ser frustrantes porque no siempre devuelven un error constante. Basado en la documentación técnica de nuestra API, aquí están las **4 causas principales** para que esto ocurra \"de vez en cuando\":\n\n### 1. Expiración de Tokens (JWT / OAuth)\nSi estás utilizando **JWT** o **OAuth 2.0**, los tokens tienen una duración limitada.\n*   **El síntoma:** La autenticación funciona bien durante un tiempo y luego falla repentinamente hasta que generas un nuevo token.\n*   **Solución:** Implementa un flujo de refresco automático (`refresh_token`) o verifica si el tiempo de expiración configurado en tu panel de desarrollador es demasiado corto.\n\n### 2. Límite de Ráfaga (Burst Rate Limit)\nAunque tengas un límite de 1,000 peticiones por hora, la API tiene un **límite de ráfaga de 20 peticiones por minuto**.\n*   **El síntoma:** Si tu sistema envía muchos tickets en pocos segundos, las primeras peticiones pasarán, pero las siguientes fallarán con un error (a veces reportado como 401 o 403 por ciertos clientes, aunque lo correcto es 429).\n*   **Solución:** Implementa un pequeño retraso (*backoff*) entre peticiones si realizas cargas masivas.\n\n### 3. Desincronización del Reloj (Clock Skew)\nPara la validación de tokens **JWT**, el servidor compara la hora de creación del token con su propia hora interna.\n*   **El síntoma:** Si el reloj de tu servidor está adelantado o atrasado más de unos segundos respecto al servidor de la API, el token será rechazado como \"no válido aún\" o \"expirado\".\n*   **Solución:** Asegúrate de que tu servidor esté sincronizado mediante **NTP**.\n\n### 4. Restricciones de IP (IP Whitelisting)\nSi tienes configurada una lista blanca de IPs en tu panel de seguridad:\n*   **El síntoma:** Si tu sistema corre en un entorno de nube (como AWS, Azure o Heroku) con IPs dinámicas, la autenticación fallará cada vez que tu servidor cambie de IP pública.\n*   **Solución:** Verifica en **Configuración > Seguridad > API** si hay restricciones de IP activas y asegúrate de incluir todos los rangos de tu servidor.\n\n**Para darte una respuesta definitiva, ¿podrías confirmarme lo siguiente?**\n1.  ¿Qué método usas? (¿API Key fija, OAuth o JWT?)\n2.  ¿Recibes un error **401 Unauthorized** o un **403 Forbidden**?\n3.  ¿Has notado si el fallo ocurre siempre después de X minutos de actividad?\n\n(Fuente: Documentación de Autenticación y Límites de la API)",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "¿Podéis revisar mis logs? Es frustrante que falle de forma intermitente.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración; los errores intermitentes son los más difíciles de diagnosticar.\n\nComo asistente virtual, **no tengo acceso directo a los logs privados de tu servidor ni al tráfico en tiempo real de tu cuenta** por razones de seguridad y privacidad. Sin embargo, puedo guiarte para que encontremos el problema juntos o para que escales el caso correctamente:\n\n### 1. Dónde encontrar los logs relevantes\nSegún nuestra documentación técnica, para errores de API e integraciones, debes revisar:\n*   **Logs del Servidor:** Si usas nuestra solución *on-premise*, revisa el archivo en `/var/log/producto/error.log`.\n*   **Logs de tu Aplicación:** Busca el bloque de código donde realizas la petición y asegúrate de imprimir (loguear) la respuesta completa del servidor cuando el código de estado no sea 200/201.\n*   **Panel de Desarrollador:** En `Configuración > API > Logs de Peticiones`, puedes ver un historial de las últimas peticiones que llegaron a nuestros servidores y por qué fueron rechazadas.\n\n### 2. Qué buscar en los logs\nPara identificar la causa de la intermitencia, busca estos patrones:\n*   **`invalid_token` / `token_expired`:** Confirma si el fallo ocurre siempre después de un tiempo exacto (ej. cada 60 minutos).\n*   **`rate_limit_exceeded`:** Verifica si el error coincide con picos de tráfico en tu sistema.\n*   **`connection_reset` / `timeout`:** Esto indicaría un problema de red entre tu servidor y el nuestro, no un problema de credenciales.\n\n### 3. Cómo podemos proceder ahora\nPara ayudarte mejor, puedes hacer una de estas dos cosas:\n1.  **Copia y pega aquí un fragmento del log** (asegúrate de **borrar tu Token/API Key** y cualquier dato sensible). Con el mensaje de error exacto y el ID de la petición (`X-Request-ID`), podré decirte qué está pasando.\n2.  **Escalación a Soporte Humano:** Si prefieres que un ingeniero revise los logs internos de nuestro lado, por favor **abre un ticket de soporte** adjuntando el archivo de log de tu sistema. \n\n**¿Tienes ya un número de ticket (TKT-XXX) abierto para este tema?** Si es así, dímelo y puedo consultar su estado actual para ver si ya hay un diagnóstico técnico. (Fuente: Guía de Troubleshooting y Soporte Técnico)",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:01:34.745905"
+}

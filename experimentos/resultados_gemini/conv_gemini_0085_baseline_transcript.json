@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0085",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problema de performance lento",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda porque esto va fatal.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés experimentando problemas con el sistema. Para poder ayudarte de la mejor manera posible, ¿podrías detallarme qué es lo que está fallando?\n\nDependiendo de lo que esté ocurriendo, aquí tienes las causas y soluciones más comunes según nuestra documentación técnica:\n\n1.  **Si el sistema está lento:**\n    *   **Inmediato:** Intenta limpiar la caché desde `Configuración > Sistema > Limpiar Caché` y cierra sesiones inactivas.\n    *   **Técnico:** Verifica si el límite de memoria está configurado correctamente (se recomiendan 8GB) y si Redis está habilitado para la caché.\n\n2.  **Si tienes errores de conexión:**\n    *   Comprueba tu firewall (puertos 80, 443, 8000).\n    *   Verifica la validez de los certificados SSL.\n    *   Puedes ejecutar el comando `curl -v https://api.ejemplo.com/health` para diagnosticar el estado del servicio.\n\n3.  **Si recibes un Error 500 (Internal Server Error):**\n    *   Es necesario revisar los logs en `/var/log/producto/error.log`.\n    *   Verifica que la base de datos esté accesible y que haya espacio suficiente en el disco (`df -h`).\n\nSi me das más detalles sobre el error específico o algún mensaje que te aparezca en pantalla, podré darte una solución mucho más precisa. ¿Se trata de un problema de velocidad, un error específico al realizar una acción o un fallo en la conexión?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que la plataforma carga lentísimo, tarda una eternidad en abrir cualquier sección.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho las molestias por la lentitud. Según nuestra documentación técnica, un rendimiento ideal debería ser inferior a 200ms por solicitud. Si estás experimentando tiempos de carga muy elevados, te recomiendo seguir estos pasos para estabilizar el sistema:\n\n### Soluciones Inmediatas (Panel de Control)\n1. **Limpiar la caché:** Dirígete a `Configuración > Sistema > Limpiar Caché`.\n2. **Cerrar sesiones inactivas:** Reduce la carga de procesos activos en el servidor.\n3. **Reducir widgets:** Si tienes muchos widgets configurados en tu dashboard, intenta desactivar algunos temporalmente.\n\n### Optimizaciones Técnicas (Nivel Administrador)\nSi el problema persiste, es probable que se deba a la configuración de recursos del servidor:\n*   **Incrementar Memoria:** Asegúrate de que el sistema tenga asignados al menos **8GB de RAM** (el mínimo son 4GB, pero 8GB es lo recomendado para un buen performance). Puedes editar el archivo de configuración: `MEMORY_LIMIT=8G`.\n*   **Habilitar Redis:** Es fundamental para la gestión de caché y tareas asíncronas.\n*   **Escalar Workers:** Si hay mucha concurrencia, aumenta el número de workers en la configuración (ej. `WORKERS=4`).\n*   **Revisar Consultas:** Consulta el *slow query log* de tu base de datos (PostgreSQL o MySQL) para identificar si hay procesos bloqueando el rendimiento.\n\n### Diagnóstico de Recursos\nPuedes monitorear el uso de CPU y memoria en tiempo real desde **Panel > Métricas**. Si tienes acceso al servidor por terminal, el comando `htop` te ayudará a identificar si algún proceso está consumiendo recursos de forma inusual.\n\n¿Tienes acceso a la configuración del servidor o prefieres que revisemos algún paso específico desde el panel de administración?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya reinicié el ordenador y el router, pero sigue igual de mal.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, si reiniciar el equipo y el router no ha solucionado el problema, esto indica que la lentitud no se debe a tu conexión local a internet, sino a la configuración del servidor o a la carga de datos en la plataforma.\n\nBasado en nuestra documentación técnica, aquí tienes los pasos específicos que un administrador debe seguir para resolver problemas de performance persistentes:\n\n1.  **Limpieza de Caché del Sistema:**\n    Ve a **Configuración > Sistema > Limpiar Caché**. Esto fuerza al sistema a regenerar los archivos temporales y puede resolver bloqueos visuales inmediatamente.\n\n2.  **Optimización del Servidor (Requiere acceso técnico):**\n    *   **Verificar Memoria RAM:** El sistema requiere un mínimo de 4GB, pero para un funcionamiento fluido se recomiendan **8GB de RAM** y el uso de un **SSD**.\n    *   **Habilitar Redis:** Si no tienes configurado Redis para la caché, el sistema procesará cada solicitud directamente desde la base de datos, lo que causa una \"eternidad\" en los tiempos de carga.\n    *   **Revisar Logs de Rendimiento:** Consulta el archivo `/var/log/producto/network.log` para ver si hay latencias inusuales en las peticiones.\n\n3.  **Acciones en el Panel de Usuario:**\n    *   **Reducir Widgets:** Si tu dashboard inicial tiene muchos widgets configurados, intenta eliminarlos o simplificar el layout desde las opciones de personalización de interfaz (Panel lateral > Widgets).\n    *   **Cerrar Sesiones:** Asegúrate de que no haya múltiples sesiones abiertas innecesariamente.\n\n**¿Tienes rol de Administrador en la plataforma?** \nSi es así, te sugiero revisar el **Panel > Métricas** para ver el uso de recursos en tiempo real. Si no eres administrador, te recomiendo contactar con el responsable técnico de tu organización para que verifique la configuración de los **Workers** (se recomiendan 4) y la memoria asignada al servidor.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sobre todo cuando intento entrar en el panel de facturación, ahí se queda pillado del todo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. El hecho de que el bloqueo total ocurra específicamente en el **Panel de Facturación** apunta a un problema de procesamiento de datos históricos o de comunicación con el servidor de base de datos, ya que esta sección suele cargar métricas y registros pesados.\n\nBasado en nuestra documentación técnica, aquí tienes los pasos específicos para resolver esto:\n\n### 1. Limpieza de Caché Específica\nAntes de intentar entrar de nuevo, realiza una limpieza manual desde el sistema:\n*   Navega a **Configuración > Sistema > Limpiar Caché**. Esto eliminará archivos temporales que podrían estar corrompidos y causando el bloqueo al cargar los datos de facturación.\n\n### 2. Optimización de la Base de Datos (Nivel Administrador)\nSi el panel \"se queda pillado\", es probable que la base de datos esté experimentando un **timeout** o un conflicto de concurrencia:\n*   **Verificar Slow Query Log:** Pide a tu equipo técnico que revise el log de consultas lentas de la base de datos (PostgreSQL o MySQL).\n*   **Habilitar Redis:** Si no está activo, el cálculo de facturas y reportes en tiempo real saturará el servidor. Es imprescindible tener configurada la variable `REDIS_URL` en el entorno.\n*   **Aumentar Workers:** Si el proceso de facturación es pesado, asegúrate de tener configurado `WORKERS=4` en tu archivo de configuración para permitir que el servidor maneje múltiples peticiones simultáneas sin bloquearse.\n\n### 3. Límites de Datos Históricos\nDependiendo de tu plan, la carga de datos históricos puede afectar el rendimiento:\n*   **Plan Básico:** Soporta hasta 6 meses de datos.\n*   **Plan Pro:** Hasta 2 años.\n*   **Plan Enterprise:** Ilimitado.\nSi intentas cargar un rango de fechas muy amplio en un plan inferior, el sistema podría ralentizarse significativamente.\n\n### 4. Diagnóstico de Red\nPara descartar un error de comunicación específico con ese módulo, puedes ejecutar este comando en tu terminal y verificar si hay errores 500 o 429:\n`curl -v https://api.ejemplo.com/v1/billing/status` (o la URL de tu API).\n\n**¿Qué plan tienes contratado actualmente?** Si eres cliente **Enterprise**, recuerda que tienes soporte 24/7 por teléfono dedicado y Slack privado para resolver este tipo de bloqueos críticos de forma inmediata.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Pero qué tiene que ver mi navegador? En otras páginas entro volando, es vuestra web la que no tira.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes toda la razón en que, si otras páginas funcionan correctamente, el problema no es tu conexión a internet ni tu navegador, sino cómo nuestra plataforma está procesando las solicitudes en tu servidor o cuenta.\n\nAl ser un sistema que maneja bases de datos (PostgreSQL/MySQL) y procesos en tiempo real, la lentitud que experimentas (especialmente en secciones pesadas como facturación) suele deberse a uno de estos **3 factores internos de la plataforma** descritos en nuestra documentación técnica:\n\n1.  **Saturación de Workers (Procesos del Servidor):**\n    Si el servidor solo tiene configurado 1 worker, cuando intentas cargar el panel de facturación (que requiere muchos cálculos), el sistema se \"bloquea\" y no puede atender ninguna otra petición tuya hasta que termine. **Solución:** Un administrador debe configurar `WORKERS=4` en las variables de entorno.\n\n2.  **Falta de Memoria RAM en el Servidor:**\n    Aunque el mínimo son 4GB, para que secciones como facturación o reportes \"vuelen\", nuestra guía técnica recomienda **8GB de RAM y discos SSD**. Si el servidor se queda sin memoria al procesar tus datos, la web dejará de responder.\n\n3.  **Caché Redis Desconfigurada:**\n    Sin una base de datos **Redis** activa para la caché, el sistema tiene que consultar la base de datos principal para cada pequeño detalle del panel de facturación. Esto hace que la carga sea \"eterna\".\n\n**¿Cómo podemos solucionarlo ahora mismo?**\n*   Si eres el **Administrador**, por favor verifica en el archivo de configuración que la variable `REDIS_URL` esté correctamente apuntada y que el `MEMORY_LIMIT` sea de al menos `8G`.\n*   Si no eres el administrador, contacta con tu equipo técnico y pídeles que revisen el log de errores en `/var/log/producto/error.log`. Allí aparecerá exactamente por qué el módulo de facturación se está quedando colgado (probablemente un *timeout* de base de datos).\n\nLamento que la experiencia esté siendo frustrante, pero estos ajustes técnicos suelen devolver la velocidad normal al sistema de inmediato.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me sale ningún código de error, solo la ruedita de carga dando vueltas infinitamente.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "La \"ruedita de carga infinita\" sin un código de error visible (como un 404 o 500) es un síntoma claro de un **Timeout de Conexión** o un **Bloqueo de Proceso** en el servidor. El navegador está esperando una respuesta que el sistema no logra terminar de procesar.\n\nBasado en nuestra **Documentación Técnica**, esto sucede específicamente en el panel de facturación por estas razones:\n\n1.  **Consultas de Base de Datos Bloqueadas (Locks):**\n    Al cargar facturación, el sistema intenta acceder a registros históricos. Si hay una tarea de fondo (como una exportación o sincronización) ejecutándose, se crea un \"lock\" y la ruedita no dejará de girar hasta que el proceso termine o expire.\n    *   **Solución:** Un administrador debe ejecutar el comando `cache-clear` para forzar la liberación de procesos colgados.\n\n2.  **Falta de Workers Disponibles:**\n    Si tu configuración tiene pocos workers (por defecto suele venir con 1 o 2), y el de facturación se queda \"pensando\", no quedan workers libres para cargar el resto de la interfaz.\n    *   **Solución:** Revisar en la configuración que el parámetro `WORKERS` sea igual a **4**.\n\n3.  **Límite de Memoria Alcanzado:**\n    Si el servidor llega al tope de los 4GB mínimos, el proceso de renderizado del panel de facturación se detiene silenciosamente.\n    *   **Solución:** Aumentar a **8GB RAM** (recomendado) en el archivo de configuración (`MEMORY_LIMIT=8G`).\n\n4.  **Problema de Certificado SSL o DNS:**\n    A veces, el módulo de facturación intenta conectar con una pasarela externa. Si el certificado SSL ha expirado o el DNS no resuelve, la petición se queda \"colgada\".\n    *   **Diagnóstico:** Ejecuta `curl -v https://api.ejemplo.com/health` para ver si la conexión se corta en algún punto.\n\n**¿Qué puedes hacer ahora mismo?**\nSi tienes acceso de administrador, te sugiero:\n1.  Ir a **Panel de Control > Configuración > General** (si logras que cargue) y verificar la zona horaria; a veces descuadres de tiempo causan errores de sincronización infinita.\n2.  Si no carga nada, pide a tu equipo técnico que reinicie el servicio con `producto-nombre runserver` tras verificar que **Redis** esté corriendo.\n\nSi el problema persiste y estás en el **Plan Pro o Enterprise**, recuerda que podemos revisar tus **Audit Logs** para ver qué proceso exacto está deteniendo la carga.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no ha mejorado nada con lo que me has dicho.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que los pasos anteriores no hayan dado resultado. Si la \"ruedita\" persiste y ya hemos descartado problemas de tu conexión y caché básica, debemos pasar a un diagnóstico de nivel crítico según nuestra documentación técnica.\n\nAl no haber un código de error, el sistema está sufriendo un **bloqueo a nivel de infraestructura**. Aquí están las últimas tres acciones definitivas que deben realizarse desde el lado del servidor:\n\n1.  **Revisión de Espacio en Disco:**\n    Si el disco donde está instalada la aplicación está lleno, el sistema no puede escribir archivos temporales para el panel de facturación y se queda bloqueado infinitamente.\n    *   **Comando:** Ejecuta `df -h` en el servidor. Si el uso está cerca del 100%, esa es la causa.\n\n2.  **Verificación de Variables de Entorno Obligatorias:**\n    Si el panel de facturación no carga, puede ser que una de las variables requeridas esté mal configurada o haya expirado:\n    *   Revisar `DATABASE_URL` (conexión a la base de datos).\n    *   Revisar `SECRET_KEY` (esencial para sesiones seguras).\n    *   Verificar si `ALLOWED_HOSTS` incluye el dominio desde el que accedes.\n\n3.  **Reiniciar el Stack Completo (Docker/Manual):**\n    Si usas la instalación con Docker, un contenedor puede estar en un estado \"zombie\".\n    *   **Comandos:**\n        1. `docker-compose down` (detiene todo).\n        2. `docker-compose up -d` (inicia todos los servicios: app, postgresql, redis, nginx).\n    *   Esto reinicia el pool de conexiones y libera cualquier proceso bloqueado en la base de datos PostgreSQL.\n\n**Una última comprobación importante:**\n¿Tu organización ha realizado alguna **actualización reciente** (ej. de la v2 a la v3)? Nuestra documentación indica que la **v3.0 requiere Python 3.10+** y tiene cambios importantes en el esquema de la base de datos. Si se actualizó el software pero no se ejecutó el comando `producto-nombre db migrate`, el panel de facturación intentará leer tablas que no existen o han cambiado, causando la carga infinita.\n\nSi tras reiniciar el stack completo y verificar el espacio en disco sigue igual, por favor indícame tu **Plan de Soporte** (Básico, Pro o Enterprise) para indicarte cómo escalar esto a nuestro equipo técnico de guardia.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Mira, me urge mucho terminar esto, ¿puedes pasarme con un humano o darme una solución de verdad?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia, especialmente tratándose del panel de facturación. Para ponerte en contacto con un agente humano, el procedimiento depende del plan que tengas contratado:\n\n*   **Plan Enterprise:** Tienes acceso **24/7** a través de una **línea telefónica dedicada** y un canal de **Slack privado**. Si este es tu plan, por favor accede a esos canales para atención inmediata (tiempo de respuesta de 1 hora).\n*   **Plan Pro:** Puedes contactarnos por el **Chat en vivo** o email. El horario es de Lunes a Viernes, de 8:00 a 20:00 GMT (tiempo de respuesta de 4 horas).\n*   **Plan Básico:** El soporte es vía **Tickets/Email** en horario de Lunes a Viernes, 9:00 a 18:00 GMT (tiempo de respuesta de 24 horas).\n\nSi deseas que intentemos una **solución técnica definitiva** ahora mismo mientras contactas con soporte, la documentación indica que el \"bloqueo total\" en facturación se resuelve con estos pasos de emergencia (requiere acceso de administrador):\n\n1.  **Revisar Logs Críticos:** Ejecuta `tail -f /var/log/producto/error.log`. Si ves errores de \"Connection Pool\" o \"Memory Error\", el servidor está saturado.\n2.  **Forzar Migración de Base de Datos:** A veces el panel de facturación se bloquea por un esquema desactualizado. Ejecuta:\n    `producto-nombre db migrate`\n3.  **Reiniciar Workers:** Si el sistema no responde, mata los procesos colgados y reinicia el servidor:\n    `producto-nombre runserver`\n\nSi no tienes acceso para realizar estas acciones, por favor indícame tu email o número de organización para que el equipo de soporte correspondiente pueda localizar tu cuenta en cuanto les contactes por los canales mencionados arriba.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:35:36.569884"
+}

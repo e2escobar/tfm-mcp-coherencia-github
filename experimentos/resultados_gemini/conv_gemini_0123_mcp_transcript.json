@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0123",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien ahí?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Sí, aquí estoy para ayudarte. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\nPuedo ayudarte con:\n*   **Configuración y guías técnicas:** Cómo configurar productos, integraciones o APIs.\n*   **Resolución de problemas:** Pasos para solucionar errores o fallos técnicos.\n*   **Estado de tickets:** Si tienes un número de ticket (ej. TKT-12345), puedo decirte en qué estado se encuentra.\n*   **Información general:** Preguntas sobre procesos, requisitos o primeros pasos en la plataforma.\n\n¿En qué puedo apoyarte hoy?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dijeron que tengo que crear un ticket de prueba para terminar de configurar mi cuenta.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para completar la configuración de tu cuenta, el último paso del proceso de onboarding (**Paso 5: Primer Ticket**) consiste en crear un ticket de prueba. Esto te permitirá verificar que las notificaciones, asignaciones y flujos de trabajo estén funcionando correctamente.\n\nAquí tienes los pasos para hacerlo:\n\n1.  **Crea el ticket:** Busca el botón de **\"Nuevo Ticket\"** o el icono **\"+\"** en tu panel principal.\n2.  **Completa la información:**\n    *   **Título:** Escribe algo como \"Ticket de Prueba - Configuración\".\n    *   **Descripción:** Puedes poner \"Prueba de flujo de trabajo inicial\".\n3.  **Asignación:** Asígnatelo a ti mismo o a un miembro de tu equipo para probar el sistema de alertas.\n4.  **Interactúa:** Añade un comentario o realiza una actualización de estado. Esto disparará las notificaciones que configuraste previamente (Email, Slack o Push).\n5.  **Cierra el ticket:** Una vez verificado que todo llegó correctamente, cambia el estado a **\"Cerrado\"** o **\"Resuelto\"** para finalizar el ciclo.\n\n**Información adicional:**\n*   Si prefieres hacerlo vía API, puedes usar el endpoint `POST /tickets`.\n*   Asegúrate de tener los permisos necesarios (rol de *Admin*, *Manager* o *Agent*) para crear y asignar tickets.\n\n¿Necesitas ayuda con algún paso específico de la creación o quieres que verifique algo más en tu configuración?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo se hace eso? No veo ningún botón de 'nuevo'.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas el botón para crear un nuevo ticket, generalmente se debe a una de las siguientes tres razones relacionadas con la configuración de tu cuenta o la interfaz:\n\n### 1. Verificación de Rol (Causa más probable)\nSegún la documentación de **Sistema de Permisos y Roles (doc_id: config_general_permisos)**, existen diferentes niveles de acceso. Si tu usuario tiene asignado el rol de **Viewer (Solo lectura)**, no tendrás habilitada la opción de crear tickets.\n*   **Solución:** Contacta al administrador de tu organización para que verifique si tienes perfil de **Agent, Manager o Admin**, los cuales sí tienen permisos para \"crear/editar/eliminar tickets\".\n\n### 2. Ubicación en la Interfaz\nEl botón suele estar ubicado en el panel principal de gestión, no en el área de configuración personal.\n*   **Panel Lateral:** Asegúrate de que el panel lateral no esté colapsado u oculto. Según la guía de **Personalización de Interfaz**, este panel puede configurarse como \"fijo, colapsable o oculto\".\n*   **Sección Correcta:** Dirígete a la sección de **\"Tickets\"** o **\"Dashboard\"** en el menú principal. El botón suele aparecer como un icono de **\"+\"** o un botón resaltado que dice **\"Nuevo Ticket\"** en la esquina superior derecha.\n\n### 3. Estado del Onboarding\nSi estás siguiendo la guía de **Primeros Pasos**, recuerda que la creación del ticket es el **Paso 5**. Asegúrate de haber completado los pasos previos (como la configuración del Workspace y la creación de categorías), ya que algunas funciones podrían estar limitadas hasta que se completen ciertos requisitos de la organización.\n\n**¿Qué puedes intentar ahora?**\n1.  Refresca la página para asegurar que los permisos se hayan actualizado.\n2.  Busca en la parte superior derecha de la pantalla un botón azul o verde.\n3.  Si tienes acceso a la API, puedes intentar crear el ticket usando el endpoint `POST /tickets` (según la documentación de **API Endpoints**).\n\n¿Te gustaría que verifique si hay algún problema reportado con tu tipo de usuario o necesitas ayuda para contactar a tu administrador?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es que en la pantalla de inicio no me sale nada de soporte.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no veas las opciones de soporte porque aún te encuentras en la fase de configuración inicial de tu organización o porque el módulo de tickets no ha sido activado en tu vista actual.\n\nDe acuerdo con la guía de **Primeros Pasos (onboarding)**, para que el sistema de soporte sea plenamente visible y funcional, debes asegurarte de haber completado los siguientes puntos:\n\n### 1. Verifica tu ubicación en la plataforma\nAsegúrate de no estar en la pantalla de \"Perfil Personal\" o \"Configuración de Cuenta\". El módulo de soporte se encuentra en el **Workspace de la Organización**.\n*   Busca en el menú lateral izquierdo un icono de **Ticket** o una sección llamada **\"Tickets\"** o **\"Soporte\"**.\n*   Si ves un panel vacío, es probable que necesites completar el **Paso 3: Personalizar Workspace**.\n\n### 2. Configuración del Workspace (Paso Crítico)\nSi el módulo de soporte no aparece, puede ser porque aún no se han definido los elementos básicos. Ve a **Configuración > Workspace** y verifica:\n*   **Categorías:** ¿Has creado al menos una categoría de tickets (ej. \"Soporte Técnico\", \"Ventas\")?\n*   **Workflows:** ¿Hay estados definidos (ej. \"Abierto\", \"En Progreso\", \"Cerrado\")?\nSin categorías ni flujos de trabajo, el botón de \"Nuevo Ticket\" y el panel de soporte suelen permanecer ocultos o inactivos.\n\n### 3. Revisa tus Permisos\nSegún el **Sistema de Permisos y Roles (doc_id: config_general_permisos)**:\n*   Si tu rol es **Viewer**, solo verás tickets existentes pero no opciones de creación.\n*   Debes tener rol de **Admin, Manager o Agent** para gestionar el módulo de soporte. Puedes verificar esto en **Configuración > Usuarios**.\n\n### 4. Integración de Email\nSi planeas recibir tickets por correo, verifica en **Configuración > Integraciones** que el canal de Email esté conectado. Esto suele activar automáticamente las vistas de bandeja de entrada de soporte.\n\n**Sugerencia rápida:**\nIntenta acceder directamente a la sección de tickets añadiendo `/tickets` al final de la URL de tu organización (ejemplo: `https://app.ejemplo.com/tu-organizacion/tickets`).\n\n¿Ves alguna barra lateral con iconos o la pantalla está completamente en blanco? Esto me ayudará a decirte exactamente dónde hacer clic.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya vi el panel lateral. ¿Y ahora qué pongo en el asunto?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que ya tienes ubicado el panel lateral, para tu **ticket de prueba** (que es el Paso 5 de tu guía de inicio), puedes poner lo siguiente:\n\n*   **Asunto:** `Ticket de Prueba - Configuración Inicial` o `Prueba de Sistema - [Tu Nombre]`.\n*   **Descripción:** Puedes escribir algo sencillo como: *\"Este es un ticket generado para verificar que las notificaciones y el flujo de trabajo están funcionando correctamente\"*.\n\n### ¿Por qué es importante este paso?\nSegún la guía de **Primeros Pasos**, este ticket te servirá para validar tres cosas fundamentales:\n\n1.  **Asignación:** Intenta asignártelo a ti mismo o a un compañero para ver cómo llega el aviso.\n2.  **Notificaciones:** Verifica si recibes el correo electrónico o la alerta en Slack/Teams (si ya los configuraste en el Paso 4).\n3.  **Interacción:** Escribe un comentario dentro del ticket y luego cámbiale el estado a **\"Cerrado\"** o **\"Resuelto\"**.\n\n**Un pequeño consejo:** Asegúrate de seleccionar una **Categoría** (si ya las creaste en el Paso 3), ya que esto suele ser un campo obligatorio para poder guardar el ticket.\n\n¿Lograste guardar el ticket o te apareció algún mensaje de error al intentar crearlo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Listo, ¿con eso ya queda activada mi cuenta?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Felicidades! Al crear y cerrar ese ticket de prueba, has completado el **Paso 5: Primer Ticket**, que es el último paso de la **Guía de Inicio Rápido (Primeros Pasos)**.\n\nEsto significa que tu cuenta y tu organización ya están configuradas y listas para operar. Aquí te confirmo lo que esto implica:\n\n1.  **Flujo de Trabajo Validado:** Al haber creado el ticket, confirmaste que las categorías y estados que definiste funcionan correctamente.\n2.  **Notificaciones Activas:** Si recibiste el aviso del ticket (por email o Slack), tu sistema de alertas ya está en marcha.\n3.  **Cuenta Operativa:** Si ya habías verificado tu correo electrónico en el **Paso 1**, no necesitas realizar ninguna otra \"activación\" manual. Tu cuenta ya tiene acceso total a las funciones según tu rol.\n\n**¿Qué sigue ahora?**\nAunque ya terminaste la configuración básica, podrías revisar estos puntos opcionales para sacar el máximo provecho:\n*   **Invitar a más miembros:** Si aún no lo has hecho, ve a **Configuración > Usuarios** para armar tu equipo.\n*   **Configurar SLAs:** En **Configuración > Workspace**, puedes definir tiempos de respuesta para tus clientes.\n*   **Centro de Ayuda:** Si tu plan lo incluye, puedes empezar a redactar artículos de preguntas frecuentes para tus usuarios.\n\nSi en algún momento necesitas revisar el estado de un ticket real o tienes dudas técnicas, ¡aquí estaré para ayudarte! ¿Hay algo más en lo que pueda apoyarte hoy?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:37:02.294655"
+}

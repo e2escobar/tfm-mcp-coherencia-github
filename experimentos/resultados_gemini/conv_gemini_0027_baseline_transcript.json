@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0027",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, ¡buen día! Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si necesitas información sobre la configuración del sistema, ayuda con algún ticket, detalles sobre instalaciones o guías de inicio rápido, estoy aquí para asistirte con la documentación disponible.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me han dicho que para terminar el onboarding tengo que crear un ticket de prueba.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Exacto, ese es el **Paso 5** de nuestra Guía de Inicio Rápido para completar tu onboarding. Crear un ticket de prueba te permitirá familiarizarte con el flujo de trabajo del sistema.\n\nAquí tienes los pasos para hacerlo (tiempo estimado: 5 min):\n\n1.  **Crea el ticket**: Dirígete a la sección de tickets y genera uno nuevo con un título descriptivo (ej. \"Ticket de prueba Onboarding\").\n2.  **Asignación**: Asígnalo a un miembro de tu equipo (o a ti mismo para probar el flujo).\n3.  **Interactúa**: Prueba añadir comentarios y realizar actualizaciones de estado para ver cómo se registran en el historial.\n4.  **Cierre**: Una vez que hayas explorado las opciones, procede a cerrar el ticket para completar el ciclo.\n\n¿Necesitas ayuda con algún otro paso de la configuración inicial, como la invitación de usuarios o la conexión de integraciones?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo se hace eso?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para crear tu primer ticket y completar ese paso del onboarding, debes seguir estos pasos dentro de la plataforma:\n\n1.  **Acceder al módulo**: Dirígete a la sección de **Tickets** en tu panel principal.\n2.  **Crear nuevo**: Haz clic en el botón **POST /tickets** (o \"Nuevo Ticket\" en la interfaz).\n3.  **Completar información**: \n    *   **Título**: Escribe algo como \"Ticket de prueba de Onboarding\".\n    *   **Descripción**: Puedes detallar que es una prueba para validar el flujo.\n    *   **Prioridad**: Selecciona una (por ejemplo, *low* o *medium*).\n4.  **Asignación**: Selecciona a un miembro de tu equipo o a ti mismo en el campo \"Assignee\" para que el ticket tenga un responsable.\n5.  **Guardar**: Confirma la creación.\n\nUna vez creado, te recomiendo:\n*   **Añadir un comentario**: Para probar la comunicación interna.\n*   **Cambiar el estado**: Pásalo de `open` a `in_progress` y finalmente a `resolved` para ver cómo se actualiza el historial.\n\nSi prefieres hacerlo vía **API**, el endpoint es `POST /tickets` enviando los detalles en el cuerpo de la petición. ¿Te gustaría que te explique algún otro paso del onboarding, como la configuración de roles o las notificaciones?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy en la sección de soporte, pero no veo dónde pinchar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás en la interfaz web y no visualizas el botón para crear el ticket, te sugiero revisar lo siguiente según la documentación de **Sistema de Permisos y Roles**:\n\n1.  **Verifica tu Rol**: Asegúrate de que tu usuario tenga permisos de **Admin**, **Manager** o **Agent**. El rol de **Viewer** es de solo lectura y no permite crear tickets.\n2.  **Panel Lateral**: Comprueba si el panel lateral está **colapsado o oculto**. Puedes ajustarlo en la configuración de la interfaz para que sea fijo y ver todas las opciones.\n3.  **Ubicación del Botón**: Generalmente, la opción para crear un nuevo registro se encuentra en la parte superior del listado de tickets.\n\nSi confirmas que tienes los permisos correctos y sigues sin ver la opción, intenta lo siguiente:\n*   **Limpiar la caché**: Ve a `Configuración > Sistema > Limpiar Caché` (esto ayuda si la interfaz está lenta o no carga widgets).\n*   **Refrescar la sesión**: Cierra sesión y vuelve a entrar para asegurar que tus permisos se hayan actualizado correctamente.\n\n¿Sabes qué rol tiene asignado tu usuario actualmente? Si eres el que registró la organización, deberías tener el rol de **Admin** con acceso completo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya le he dado. ¿Ahora qué pongo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para completar tu ticket de prueba de forma efectiva, puedes usar la siguiente información sugerida según los estándares del sistema:\n\n1.  **Título**: Pon algo claro como `Ticket de Prueba - Onboarding Inicial`.\n2.  **Descripción**: Escribe un texto breve, por ejemplo: `Este es un ticket de prueba para validar el flujo de trabajo, comentarios y cambios de estado según la guía de inicio rápido.`\n3.  **Prioridad**: Selecciona **low** (baja), ya que es solo para pruebas.\n4.  **Categoría/Tags**: Puedes añadir el tag `test` o `onboarding`.\n5.  **Asignado a**: Selecciónate a ti mismo o a un compañero de equipo para que podáis ver cómo llegan las notificaciones.\n\n**Una vez que lo guardes, te recomiendo hacer esto para terminar el aprendizaje:**\n*   **Añade un comentario**: Escribe \"Prueba de comentario interno\".\n*   **Cambia el estado**: Pásalo de `open` a `in_progress`.\n*   **Finaliza**: Cámbialo a `resolved` para ver cómo queda el registro histórico (similar a como aparece en el ejemplo del ticket **TKT-003** de la documentación).\n\n¿Quieres que te ayude con el siguiente paso del onboarding, como configurar las **notificaciones** o el **2FA**?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Pongo 'Ticket de prueba' y ya está, ¿no?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, con poner **\"Ticket de prueba\"** en el título es suficiente para cumplir con el paso del onboarding.\n\nSolo asegúrate de completar estos dos detalles rápidos para que el sistema te permita guardarlo correctamente:\n\n1.  **Asignación**: Selecciónate a ti mismo como responsable (**Assignee**).\n2.  **Estado**: Déjalo en **open** (abierto) por ahora.\n\nUna vez que lo guardes, habrás completado formalmente el **Paso 5** de tu Guía de Inicio Rápido. ¡Felicidades! Ya tienes tu primer ticket en el sistema.\n\nSi quieres ver cómo queda un ticket real con más detalle, puedes fijarte en el ejemplo del **TKT-001** de nuestra base de datos, que incluye etiquetas y una descripción técnica.\n\n¿Te gustaría seguir con la **Configuración de Seguridad (2FA)** o prefieres ver cómo **invitar a tu equipo**?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me pide que elija una prioridad, ¿qué pongo ahí?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para un ticket de prueba como el que estás creando, lo más recomendable es seleccionar la prioridad **low** (baja).\n\nEn nuestro sistema, las prioridades se utilizan para organizar el trabajo de la siguiente manera:\n\n*   **High (Alta):** Para problemas críticos, como el **TKT-001** (error de conexión en producción).\n*   **Medium (Media):** Para solicitudes importantes pero no urgentes, como el **TKT-002** (integraciones).\n*   **Low (Baja):** Para pruebas, bugs menores o tareas generales, como el **TKT-003**.\n\n**Consejo rápido:** Selecciona **low** para que no genere alertas innecesarias a otros miembros del equipo si tienes configuradas las notificaciones para prioridades altas.\n\n¿Ya has podido guardar el ticket con esa prioridad?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Ya lo he enviado. ¿Eso es todo?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Con eso has completado el **Paso 5** de la Guía de Inicio Rápido. Tu ticket debería aparecer ahora en el listado general (como los ejemplos **TKT-001** o **TKT-002** que tenemos en el sistema).\n\nPara finalizar formalmente tu configuración de onboarding, te quedarían pendientes estos puntos si aún no los has hecho:\n\n1.  **Invitar a tu equipo**: Ve a `Configuración > Usuarios` para añadir a tus compañeros.\n2.  **Configurar Seguridad (Recomendado)**: Activar el **2FA** en `Configuración > Seguridad` para proteger tu cuenta.\n3.  **Notificaciones**: Ajustar si quieres recibir avisos por Email, Slack o Push en tu perfil personal.\n\n¿Te gustaría que te ayude a configurar alguna de estas opciones ahora o prefieres revisar cómo quedó tu ticket de prueba?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:45:29.392423"
+}

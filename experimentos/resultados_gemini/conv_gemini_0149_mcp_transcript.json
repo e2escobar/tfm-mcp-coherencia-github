@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0149",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Memory overflow en aplicación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, la app se me cierra sola a cada rato.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés experimentando cierres inesperados en la aplicación. Para poder ayudarte a resolverlo lo antes posible, ¿podrías confirmarme si esto te sucede en la **versión de escritorio (Windows/Mac), en la aplicación móvil o en el navegador**?\n\nMientras tanto, basándome en nuestra documentación técnica y de soporte, te sugiero realizar las siguientes comprobaciones iniciales:\n\n### 1. Verifica los Requisitos del Sistema\nDe acuerdo con nuestra guía de **Requisitos del Sistema (doc_id: install_requisitos_sistema)**, asegúrate de que tu equipo cumpla con lo siguiente:\n*   **Memoria RAM:** Mínimo 4GB (se recomiendan 8GB para un rendimiento óptimo).\n*   **Sistema Operativo:** Windows 10 o superior, macOS, o Linux.\n*   **Espacio en disco:** Al menos 2GB libres.\n\n### 2. Limpieza de Caché\nSi la aplicación se cierra por conflictos de datos antiguos, intenta lo siguiente (basado en la guía de **Sincronización, doc_id: trouble_sincronizacion**):\n*   Si es en escritorio/móvil: Busca la opción de **\"Limpiar Caché\"** en los ajustes de la aplicación.\n*   Si es en navegador: Intenta abrir la app en una ventana de **incógnito** o limpia las cookies y el historial.\n\n### 3. Revisión de Errores (Solo para usuarios avanzados/escritorio)\nSi tienes acceso a los archivos del sistema, puedes revisar el log de errores para identificar la causa exacta del cierre:\n*   **Ruta del log:** `/var/log/producto/error.log` (o la carpeta de instalación en Windows).\n*   Busca líneas que mencionen \"Critical\" o \"Error 500\".\n\n**¿Te aparece algún mensaje de error específico justo antes de que se cierre?** Si es así, por favor compártelo conmigo para darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un cartel de que no hay memoria o algo así, ya me tiene harto.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración; que la aplicación se cierre en medio del trabajo es muy molesto. El mensaje de \"falta de memoria\" suele indicar que el sistema o la aplicación han alcanzado su límite de recursos asignados.\n\nBasado en nuestra documentación técnica de **Performance (doc_id: trouble_performance)** y **Errores de Sistema (doc_id: trouble_errores_500)**, aquí tienes los pasos específicos para solucionar esto:\n\n### 1. Aumentar el límite de memoria de la aplicación\nSi tienes acceso a los archivos de configuración de la aplicación, puedes incrementar manualmente el límite permitido:\n*   Busca el archivo de configuración (usualmente `.env` o `config.ini`).\n*   Localiza la línea `MEMORY_LIMIT`.\n*   Cámbiala a: **`MEMORY_LIMIT=8G`** (o un valor superior al que tengas actualmente).\n\n### 2. Diagnóstico de recursos (Consola/Terminal)\nPara identificar qué está consumiendo la memoria exactamente, puedes ejecutar estos comandos:\n*   **Uso de Memoria:** Ejecuta `htop` (en Linux/Mac) o abre el **Administrador de Tareas** (en Windows) para ver si hay otros procesos \"robando\" recursos.\n*   **Espacio en Disco:** A veces el error de memoria es en realidad falta de espacio para archivos temporales. Ejecuta `df -h` para verificar que tengas espacio libre en tu unidad principal.\n\n### 3. Acciones rápidas de limpieza\n*   **Cierra pestañas y apps innecesarias:** Si usas la versión de navegador, Chrome o Edge consumen mucha RAM. Intenta cerrar otras pestañas.\n*   **Limpiar Caché:** Ejecuta el comando `cache-clear` si tienes acceso a la CLI de la app, o limpia la caché desde el menú de Ajustes > Privacidad.\n\n**¿Estás usando la aplicación en un entorno de servidor (Linux) o en tu computadora personal (Windows/Mac)?** Esto me ayudará a darte la ruta exacta del archivo de configuración si necesitas cambiar el límite de memoria.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya reinicié el equipo y nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el reinicio no lo solucionó, es probable que el problema no sea una falla temporal, sino una limitación en la configuración de la aplicación o un problema de espacio en el disco.\n\nDe acuerdo con nuestra documentación técnica de **Performance (doc_id: trouble_performance)** y **Errores de Sistema (doc_id: trouble_errores_500)**, por favor intenta los siguientes pasos en orden:\n\n### 1. Aumentar el límite de memoria (Configuración)\nA veces la aplicación tiene un tope de memoria asignado que es inferior a lo que necesita para funcionar.\n*   Busca el archivo de configuración de la app (usualmente llamado `.env` o `config.ini` en la carpeta de instalación).\n*   Localiza la línea que dice `MEMORY_LIMIT`.\n*   Cámbiala a: **`MEMORY_LIMIT=8G`** (o un valor superior al actual).\n*   Guarda el archivo y vuelve a abrir la aplicación.\n\n### 2. Verificar el espacio en disco\nAunque el error diga \"memoria\", a veces se refiere a que no hay espacio para crear archivos temporales (swap).\n*   **En Windows:** Revisa que tu disco C: tenga al menos 5GB libres.\n*   **En Linux/Mac:** Abre una terminal y escribe `df -h`. Si alguna partición está al 100%, esa es la causa.\n\n### 3. Revisar el Log de Errores\nPara saber exactamente qué proceso está fallando, necesitamos ver el registro de errores:\n*   Ve a la carpeta de logs: `/var/log/producto/error.log` (o busca la carpeta `logs` dentro del directorio donde instalaste la app).\n*   Busca las últimas líneas que digan **\"Fatal error: Allowed memory size exhausted\"** o **\"Critical\"**.\n\n### 4. ¿Tienes un ticket abierto?\nSi ya has contactado con soporte anteriormente por este tema, por favor **pásame el número de ticket (ej. TKT-12345)** para que pueda revisar el estado actual y ver qué soluciones te han propuesto antes.\n\n**¿En qué sistema operativo estás trabajando?** Si me lo confirmas, puedo darte los comandos exactos para limpiar los archivos temporales que podrían estar bloqueando la memoria.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Pasa cuando intento exportar el reporte mensual, se queda colgado y pum, crash.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, el hecho de que el cierre ocurra específicamente al exportar el reporte mensual confirma que el proceso está agotando los recursos asignados (RAM o tiempo de ejecución), ya que generar reportes grandes es una de las tareas más pesadas para el sistema.\n\nBasado en nuestra documentación de **Performance (doc_id: trouble_performance)** y **Errores 500 (doc_id: trouble_errores_500)**, aquí tienes los pasos exactos para solucionar este \"crash\" por falta de memoria:\n\n### 1. Aumentar el límite de memoria (Solución Principal)\nLa aplicación tiene un tope de memoria que, al ser superado por el reporte, provoca el cierre. Debes subirlo:\n*   Localiza el archivo de configuración (usualmente `.env` o `config.ini` en la carpeta raíz).\n*   Busca la variable `MEMORY_LIMIT`.\n*   Cámbiala a: **`MEMORY_LIMIT=8G`** (o incluso `16G` si tu equipo lo permite).\n*   **Reinicia el servicio** de la aplicación para que tome el cambio.\n\n### 2. Revisar el Log de Errores\nPara confirmar que es un error de \"memoria agotada\", revisa el archivo de registro justo después del crash:\n*   **Ruta:** `/var/log/producto/error.log`\n*   Busca un mensaje que diga: `Fatal error: Allowed memory size of X bytes exhausted`. Si aparece esto, el paso 1 es la solución definitiva.\n\n### 3. Optimización del Reporte\nSi el reporte es muy extenso, intenta lo siguiente para reducir la carga:\n*   **Filtra por rangos más cortos:** En lugar del mes completo, intenta exportar por quincenas para ver si así termina el proceso.\n*   **Cambia el formato:** Si estás usando Excel, prueba con **CSV**, que consume mucha menos memoria durante la generación (según la guía **kb_006**).\n\n### 4. Verificación de Espacio Temporal\nAsegúrate de que el disco donde se guardan los archivos temporales no esté lleno:\n*   Ejecuta `df -h` en la terminal. Si la partición `/tmp` o la principal están al **90% o más**, la exportación fallará siempre.\n\n**¿Tienes algún ticket de soporte abierto por este tema?** Si me das el número (ej. **TKT-12345**), puedo escalar tu caso directamente al equipo técnico con estos detalles que me has dado para que te ayuden a ajustar la configuración de tu servidor.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es una basura, necesito esto para hoy. ¿Qué onda con el servidor?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia y lamento los inconvenientes que esto te está causando, especialmente siendo un reporte mensual crítico. No hay reportes de una caída general del servidor en este momento, por lo que el problema parece ser una **saturación de recursos (memoria)** al procesar un volumen grande de datos para tu exportación específica.\n\nPara que puedas sacar ese reporte **hoy mismo**, te sugiero estas soluciones inmediatas basadas en nuestra documentación técnica:\n\n### 1. Solución Rápida (Workaround)\nSi el reporte es muy pesado, la interfaz web puede \"morir\" antes de terminar. Intenta lo siguiente:\n*   **Exportar por partes:** En lugar de todo el mes, intenta exportar por semanas. Esto reduce drásticamente el consumo de RAM y evita el crash.\n*   **Opción de Email:** Según nuestra base de conocimiento (**kb_006**), verifica si al darle a \"Exportar\" tienes la opción de **\"Enviar por email cuando esté listo\"**. Esto hace que el servidor trabaje en segundo plano sin depender de que tu aplicación se mantenga abierta.\n\n### 2. Ajuste Técnico (Si tienes acceso al servidor)\nSi eres el administrador o tienes acceso a la configuración, el error se soluciona ajustando estos valores en el archivo de configuración (ej. `.env` o `config.ini`):\n*   **Aumentar Memoria:** Cambia `MEMORY_LIMIT` a **`8G`** o **`16G`** (según la guía **trouble_performance**).\n*   **Aumentar Workers:** Si el servidor se queda colgado, sube el número de workers: `WORKERS=4`.\n*   **Reinicia el servicio** después de los cambios para que tengan efecto.\n\n### 3. Verificación de Logs\nSi el error persiste, revisa el archivo `/var/log/producto/error.log`. Si ves una línea que dice **\"Fatal error: Allowed memory size exhausted\"**, confirma que el límite de memoria del servidor es el cuello de botella.\n\n**¿Tienes un número de ticket (TKT-XXX) abierto para este caso?** Si me lo proporcionas, puedo escalarlo con prioridad \"Urgente\" al equipo de infraestructura para que revisen por qué tu instancia específica está fallando al procesar el reporte.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Uso la versión 4.2 en Windows 11.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por la información. Al estar en **Windows 11 con la versión 4.2**, el problema de \"falta de memoria\" durante la exportación de reportes mensuales suele deberse a que el proceso de generación de archivos (Excel/PDF) supera el límite predeterminado de la aplicación.\n\nPara solucionar esto hoy mismo y que puedas sacar tu reporte, sigue estos pasos específicos para Windows:\n\n### 1. Aumentar el Límite de Memoria en Windows\nEn la versión 4.2, la configuración se guarda en un archivo llamado `.env` o `config.ini` dentro de la carpeta donde instalaste la aplicación.\n1.  Ve a la carpeta de instalación (usualmente `C:\\Archivos de Programa\\Producto` o donde hayas ejecutado el comando `init`).\n2.  Abre el archivo `.env` con el **Bloc de Notas** (ejecútalo como Administrador).\n3.  Busca la línea `MEMORY_LIMIT`. Si no existe, agrégala al final:\n    *   **`MEMORY_LIMIT=8G`** (esto asigna 8GB de RAM al proceso).\n4.  Guarda el archivo y **reinicia la aplicación** (según la guía **doc_id: trouble_performance**).\n\n### 2. Revisar Logs en Windows\nSi la app se cierra (\"crash\"), Windows registra el error. Puedes ver el detalle exacto aquí:\n*   Busca en la carpeta de la app una subcarpeta llamada `logs`.\n*   Abre el archivo `error.log`. Si ves una línea que dice **\"Fatal error: Allowed memory size exhausted\"**, confirma que el cambio del paso 1 es necesario.\n\n### 3. Solución de Emergencia (Para el reporte de hoy)\nSi el reporte sigue fallando por ser demasiado grande:\n*   **Exporta por rangos:** Intenta exportar del día 1 al 15, y luego del 16 al 30. Esto consume mucha menos memoria y evitará que Windows cierre el proceso por protección del sistema.\n*   **Formato CSV:** Si estás exportando a Excel, intenta cambiar a **CSV**. Es un formato mucho más ligero que no suele causar estos bloqueos (basado en **kb_006**).\n\n### 4. Verificación de Recursos\nPresiona `Ctrl + Shift + Esc` para abrir el **Administrador de Tareas** mientras intentas la exportación. Si ves que el uso de memoria llega al 90-100% antes del crash, confirma que tu equipo necesita más RAM física o cerrar otras aplicaciones pesadas (como Chrome) durante el proceso.\n\n**¿Tienes algún ticket abierto (TKT-XXX)?** Si me lo das, puedo pedirle al equipo técnico que revise si hay algún parche específico para la versión 4.2 en Windows 11 que optimice el uso de memoria en las exportaciones.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T21:12:58.831866"
+}

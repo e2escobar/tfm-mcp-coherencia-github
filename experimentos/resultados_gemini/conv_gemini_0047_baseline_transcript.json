@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0047",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico.\n\n¿En qué puedo ayudarte hoy? Si lo deseas, puedo asistirte con:\n*   Configuración inicial de tu cuenta u organización.\n*   Información sobre el sistema de tickets o el estado de uno en particular.\n*   Dudas sobre instalaciones (Docker, Python, etc.) o integraciones (Slack, Jira, GitHub).\n*   Solución de problemas técnicos y errores de la API.\n\nQuedo atento a tu consulta.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Acabo de crear mi cuenta y no entiendo qué tengo que hacer ahora.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! No te preocupes, el proceso de inicio es sencillo. Para comenzar a utilizar la plataforma, te recomiendo seguir esta **Guía de Inicio Rápido** que te tomará aproximadamente 55 minutos en total:\n\n1.  **Verificación de cuenta (5 min):**\n    *   Revisa tu bandeja de entrada y verifica tu email (el enlace expira en 24 horas).\n    *   Completa la información básica de tu organización en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n\n2.  **Configuración Inicial (10 min):**\n    *   Navega a **Configuración > General** para establecer el idioma, la zona horaria y el formato de fecha.\n    *   Ve a **Configuración > Usuarios** para invitar a los miembros de tu equipo.\n    *   Te sugiero activar la autenticación de dos factores (2FA) en **Configuración > Seguridad**.\n\n3.  **Personalización del Workspace (15 min):**\n    *   Define tus categorías de tickets, flujos de trabajo (workflows), estados y prioridades.\n\n4.  **Integraciones (20 min):**\n    *   Conecta tu correo electrónico para recibir tickets automáticos.\n    *   Configura notificaciones en Slack o Teams si tu equipo las utiliza.\n\n5.  **Prueba del sistema (5 min):**\n    *   Crea un ticket de prueba, asígnalo a alguien y prueba a añadir comentarios para familiarizarte con la interfaz.\n\nSi necesitas ayuda detallada con alguno de estos pasos, como la gestión de roles para tu equipo o la configuración de seguridad, solo dímelo.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Se supone que hay una guía de inicio pero no la encuentro por ningún lado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. Si no encuentras la guía visual en la plataforma, aquí tienes el detalle de la **Guía de Inicio Rápido** y los **Primeros Pasos** que debes seguir según nuestra documentación técnica:\n\n### 1. Configuración de tu Perfil y Organización (25 min)\n*   **Perfil Personal:** Sube una foto (JPG/PNG, max 2MB), verifica tu nombre y configura tu zona horaria personal.\n*   **Ajustes Generales:** Ve a **Panel de Control > Configuración > General** para establecer el idioma (soportamos 15), zona horaria de la empresa y formato de fecha.\n*   **Seguridad:** Te recomendamos ir a **Configuración > Seguridad > Autenticación de Dos Factores** para activar 2FA con Google Authenticator o Authy.\n\n### 2. Organización del Equipo (15 min)\nInvita a tu equipo y asigna roles en **Configuración > Usuarios**. Recuerda los niveles de acceso:\n*   **Admin:** Acceso total y facturación.\n*   **Manager:** Gestión de equipos y reportes.\n*   **Agent:** Operación de tickets asignados.\n*   **Viewer:** Solo lectura.\n\n### 3. Personalización del Workspace (15 min)\n*   Crea categorías personalizadas para tus tickets.\n*   Define tus flujos de trabajo (workflows) y niveles de prioridad (SLAs).\n\n### 4. Recursos Adicionales\nSi prefieres material visual, puedes acceder a:\n*   **Videos tutoriales:** [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials)\n*   **Changelog y guías:** [https://ejemplo.com/changelog](https://ejemplo.com/changelog)\n\n¿Te gustaría que te ayude a configurar algún paso específico, como los permisos de los usuarios o las notificaciones de Slack?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No me sale nada de eso en el menú lateral.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas estas opciones en el menú lateral, es muy probable que se deba a una de las siguientes tres razones según nuestra documentación técnica:\n\n1.  **Falta de Permisos (Rol de Usuario):**\n    Las opciones de **Panel de Control** y **Configuración** solo son visibles para usuarios con rol de **Admin** (Administrador). Si tu rol es *Agent* o *Viewer*, no tendrás acceso a la configuración global ni a la gestión de usuarios.\n    *   *Solución:* Contacta al administrador que te invitó para verificar tu nivel de acceso.\n\n2.  **Estado del Panel Lateral:**\n    El panel lateral es personalizable y puede estar en modo **colapsado** o **oculto**. \n    *   *Solución:* Busca el icono de menú (hamburguesa) para desplegarlo o revisa en **Configuración de Interfaz** si el layout está en modo \"compacto\".\n\n3.  **Sesión no Iniciada como Administrador:**\n    Para acceder a la configuración general (Paso 1 del onboarding), el sistema requiere explícitamente que **inicies sesión como administrador**.\n\n**¿Qué puedes intentar ahora mismo?**\n*   Verifica si ves tu nombre o foto de perfil. Haz clic ahí y busca **\"Perfil\"** o **\"Configuración de Seguridad\"**. Si estas opciones aparecen pero no el \"Panel de Control\", confirmaremos que tu usuario no tiene permisos de Admin.\n*   Si eres el creador de la organización y aun así no lo ves, intenta limpiar las cookies y el caché del navegador, ya que esto puede causar errores de visualización en la interfaz.\n\n¿Logras ver al menos la sección de **\"Tickets\"** o tu nombre de usuario en alguna parte de la pantalla?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has verificado los permisos y limpiado el caché sin éxito, es probable que estemos ante un problema técnico de visualización o de conexión. De acuerdo con nuestra documentación de **Solución de Problemas**, te sugiero realizar las siguientes comprobaciones técnicas:\n\n1.  **Verificación de la Interfaz:**\n    *   Comprueba si el panel lateral está configurado como **\"Oculto\"**. Intenta pasar el ratón por el borde izquierdo de la pantalla para ver si se despliega.\n    *   Prueba a cambiar el tema (Claro/Oscuro) en las preferencias de usuario si tienes acceso, para descartar errores de contraste.\n\n2.  **Diagnóstico de Conexión y Errores:**\n    *   **Error 500 o de Carga:** Si la página carga en blanco o faltan secciones, revisa si hay algún error en la consola del navegador (F12 > Console).\n    *   **Firewall/Proxy:** Verifica que los puertos **80, 443 y 8000** estén abiertos en tu red, ya que un bloqueo de firewall puede impedir que carguen ciertos módulos de la interfaz.\n    *   **Comando de Salud:** Si tienes acceso a la terminal, puedes ejecutar `curl -v https://api.ejemplo.com/health` para confirmar que el servidor responde correctamente.\n\n3.  **Estado de los Servicios:**\n    *   Si el sistema está extremadamente lento, intenta **Limpiar la Caché** desde la ruta (si logras acceder): **Configuración > Sistema > Limpiar Caché**.\n\n**Información Importante:**\nSi eres el administrador y acabas de instalar el sistema por tu cuenta (Docker o pip), asegúrate de haber ejecutado las migraciones de la base de datos:\n*   `producto-nombre db migrate` (Instalación básica)\n*   `docker exec producto python manage.py migrate` (Docker)\n\nSi después de esto sigues sin ver el menú, **¿podrías confirmarme si te aparece algún mensaje de error específico o si la pantalla se queda totalmente vacía en el lateral?** Esto me ayudará a determinar si es un problema de carga de base de datos o de permisos de archivos.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿No me pueden mandar un video o algo? Esto es muy confuso.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, configurar un sistema nuevo puede ser complicado si la interfaz no responde como esperas.\n\nSegún nuestra documentación de **Onboarding**, contamos con recursos visuales específicos para ayudarte:\n\n1.  **Videos Tutoriales:**\n    Puedes encontrar la biblioteca completa de videos paso a paso en esta dirección:\n    *   [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials)\n\n2.  **Guía Visual de Configuración Detallada:**\n    Si prefieres seguir el proceso con capturas de pantalla y explicaciones gráficas, te recomiendo consultar la sección de **\"Primeros Pasos\"** en el portal de ayuda, que cubre desde la creación de la cuenta hasta la personalización del workspace.\n\n3.  **Documentación de Cambios (Changelog):**\n    Si sientes que lo que ves en pantalla no coincide con los manuales, puede que estés en una versión específica (como la v3.0 que introdujo cambios importantes en la interfaz). Puedes revisar las guías de migración visual aquí:\n    *   [https://ejemplo.com/changelog](https://ejemplo.com/changelog)\n\n**Un consejo rápido antes de ver los videos:**\nSi el menú lateral sigue sin aparecer, intenta presionar la tecla **F11** (pantalla completa) o **Ctrl + 0** (resetear zoom del navegador). A veces, si el layout está en modo \"Compacto\" o \"Colapsable\" en una resolución de pantalla baja, el menú se oculta automáticamente para ahorrar espacio.\n\n¿Te gustaría que te explique algún paso específico de los videos, como la configuración de **Roles** o la **Integración con Slack**?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya apareció el botón, ¿ahora qué sigue?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente noticia! Ahora que ya tienes acceso al menú, vamos a enfocarnos en los **pasos críticos** para que tu plataforma sea funcional. Te recomiendo seguir este orden:\n\n### 1. Configuración de Identidad (5-10 min)\nNavega a **Panel de Control > Configuración > General**:\n*   **Idioma:** Cámbialo a Español (soportamos 15 idiomas).\n*   **Zona Horaria:** Ajusta tu zona horaria local para que las horas de los tickets sean correctas.\n*   **Formato de fecha:** Configura cómo prefieres ver los días y horas.\n\n### 2. Seguridad (Muy importante)\nVe a **Configuración > Seguridad > Autenticación de Dos Factores**:\n*   Activa el **2FA** usando una app como Google Authenticator o Authy. Esto es vital para proteger tu cuenta de administrador.\n*   Guarda tus códigos de recuperación en un lugar seguro.\n\n### 3. Invita a tu equipo\nDirígete a **Configuración > Usuarios**:\n*   Haz clic en \"Invitar usuario\".\n*   Asigna los **Roles** adecuados:\n    *   **Agent:** Para quienes atenderán tickets.\n    *   **Manager:** Para quienes supervisarán equipos.\n    *   **Viewer:** Para quienes solo necesitan ver reportes.\n\n### 4. Prueba el sistema\nPara confirmar que todo funciona bien, intenta crear tu primer ticket:\n*   Ve a la sección de **Tickets**.\n*   Crea uno nuevo (puedes llamarlo \"Ticket de Prueba\").\n*   Asígnatelo a ti mismo y añade un comentario.\n\n**¿Qué te gustaría configurar primero?** Si quieres, puedo explicarte cómo conectar **Slack** o **Jira** en el paso de Integraciones si tu equipo ya usa esas herramientas.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:02:04.797416"
+}

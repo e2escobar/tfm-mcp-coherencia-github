@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0211",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la configuración inicial.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar tu cuenta y espacio de trabajo, sigue estos pasos:\n\n---\n\n### **1. Crear tu cuenta (5 minutos)**\n- **Regístrate** en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n- **Verifica tu email** (el enlace expira en 24 horas).\n- **Completa la información básica** de tu organización (nombre, industria, tamaño).\n\n---\n\n### **2. Configuración inicial (10 minutos)**\n- **Idioma y formato**:  \n  - Ve a **Configuración > General**.  \n  - Elige idioma (15 opciones disponibles, como español, inglés, chino, etc.).  \n  - Configura zona horaria y formato de fecha/hora.  \n- **Invita a tu equipo**:  \n  - En **Configuración > Usuarios**, añade correos de tus colaboradores.  \n- **Seguridad**:  \n  - Activa **Autenticación de Dos Factores (2FA)** en **Configuración > Seguridad** (recomendado para admins).  \n\n---\n\n### **3. Personalizar tu workspace (15 minutos)**\n- **Tickets personalizados**:  \n  - Crea categorías, estados y prioridades en **Configuración > Tickets**.  \n- **Workflows**:  \n  - Define reglas para asignación automática de tickets (ej: por departamento o carga balanceada).  \n- **Campos personalizados**:  \n  - Añade campos como \"Cliente\", \"Producto\" o \"SLA\" en **Configuración > Campos**.  \n\n---\n\n### **4. Integraciones (20 minutos)**\n- **Email**:  \n  - Configura notificaciones automáticas en **Configuración > Notificaciones**.  \n- **Slack/Teams**:  \n  - Ve a **Integraciones > Slack/Teams**, crea una app y selecciona canales para alertas.  \n- **Otras herramientas**:  \n  - Conecta Jira, GitHub o Google Calendar desde **Integraciones > Otras**.  \n\n---\n\n### **5. Primer ticket (5 minutos)**\n1. Ve a **Tickets > Nuevo Ticket**.  \n2. **Describe el problema** (ej: \"Error al cargar dashboards en producción\").  \n3. **Asigna** al equipo o usuario específico.  \n4. **Agrega etiquetas** (ej: `database`, `production`, `performance`).  \n5. **Guarda** y verifica que aparezca en tu lista de tickets.  \n\n---\n\n### **Recursos adicionales**\n- **Tutoriales**: [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials) (videos paso a paso).  \n- **Tiempo estimado total**: 55 minutos.  \n\n¿Necesitas ayuda con algún paso en específico?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que intento crear el workspace y no me deja avanzar de la primera pantalla.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás atrapado en la primera pantalla durante la creación de tu cuenta o workspace, sigue estos pasos para resolverlo:\n\n---\n\n### **Paso 1: Verificar el correo electrónico**\n1. **Revisa tu bandeja de entrada** (y carpeta de spam) para el **correo de verificación** enviado al registrarte.  \n2. **Haz clic en el enlace de verificación** (el enlace expira en **24 horas**).  \n   - Si no lo recibes, **haz clic en \"Reenviar verificación\"** en la pantalla de registro.  \n\n---\n\n### **Paso 2: Completar la información de la organización**\nSi ya verificaste tu correo y aún no avanzas:\n1. **Ingresa tu nombre de organización** (ej: \"Mi Empresa S.A.\").  \n2. **Selecciona la industria** (ej: tecnología, salud, educación).  \n3. **Indica el tamaño de la organización** (ej: 1-10 empleados, 100+ empleados).  \n   - Estos campos son **obligatorios** para continuar.  \n\n---\n\n### **Paso 3: Solución alternativa si no avanzas**\nSi el sistema no te permite avanzar:\n1. **Cierra la sesión** y vuelve a iniciar en [https://app.ejemplo.com/login](https://app.ejemplo.com/login).  \n2. **Intenta crear la cuenta desde un navegador diferente** (ej: Chrome en lugar de Firefox).  \n3. **Verifica que no haya errores de conexión** (verifica firewall, DNS o proxy en tu red).  \n\n---\n\n### **Paso 4: Contactar soporte (si nada funciona)**\nSi el problema persiste:\n- **Envía un ticket de soporte** desde [https://app.ejemplo.com/support](https://app.ejemplo.com/support).  \n- **Describe el error** (ej: \"No avanzo de la pantalla de registro, aunque verifiqué el correo\").  \n- **Adjunta capturas de pantalla** si es posible.  \n\n¿Estás viendo algún mensaje de error específico en la pantalla?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me dice que el nombre no es válido, pero es el nombre de mi empresa.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema indica que el nombre de tu empresa no es válido, aunque estés usando el nombre real, es posible que esté relacionado con **formato o restricciones de caracteres**. Sigue estos pasos para resolverlo:\n\n---\n\n### **1. Verifica el formato del nombre**\n- **Evita caracteres especiales** como: `!`, `@`, `#`, `$`, `%`, `&`, `*`, `(`, `)`, `{`, `}`, `[`, `]`, `|`, `\\`, `^`, `~`, etc.  \n- **Usa solo letras, números y espacios**. Ejemplo válido: **\"Mi Empresa S.A.\"** o **\"Tech Solutions Inc.\"**.  \n- **No uses acentos** (ej: \"México\") si el sistema no los soporta (aunque en el contexto se menciona soporte para 15 idiomas, incluyendo español). Si es necesario, prueba sin acentos: **\"Mexico\"**.\n\n---\n\n### **2. Verifica la longitud del nombre**\n- Algunos sistemas tienen límites de caracteres (ej: máximo 100 caracteres).  \n- Si tu nombre es muy largo, prueba con una versión abreviada (ej: **\"Mi Empresa SA\"** en lugar de **\"Mi Empresa S.A. con Sede en Madrid\"**).\n\n---\n\n### **3. Comprueba si el nombre ya está en uso**\n- Es posible que el nombre de tu empresa ya esté registrado por otro usuario.  \n- **Prueba con una variante** (ej: agrega un número o abreviación: **\"MiEmpresaSA\"** o **\"Mi Empresa S.A. 2024\"**).\n\n---\n\n### **4. Revisa el mensaje de error específico**\n- Si ves un mensaje de error como **\"Nombre no válido\"** o **\"Nombre ya existe\"**, comparte el texto exacto para ayudarte mejor.  \n- Si no hay mensaje, intenta usar un nombre más simple (ej: **\"EmpresaEjemplo\"**).\n\n---\n\n### **5. Contacta al soporte si persiste**\nSi nada funciona:\n1. Ve a [https://app.ejemplo.com/support](https://app.ejemplo.com/support).  \n2. **Describe el error** (ej: \"No puedo crear el workspace porque el nombre de mi empresa no es válido\").  \n3. **Adjunta capturas de pantalla** de la pantalla de error.  \n4. **Menciona el nombre que intentaste usar**.  \n\n¿Qué nombre estás intentando usar? Puedo ayudarte a ajustarlo.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya probé quitando los espacios y sigue igual, me estoy desesperando un poco.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que esto puede ser frustrante. Vamos a intentar solucionarlo paso a paso:\n\n---\n\n### **1. Verifica caracteres ocultos o no visibles**\nA veces, los espacios o caracteres como **guiones (`-`), puntos (`.`), o acentos** pueden causar problemas si el sistema no los acepta.  \n- **Prueba con un nombre completamente alfanumérico** (solo letras y números, sin espacios ni caracteres especiales).  \n  Ejemplo: **\"MiEmpresaSA\"** o **\"TechSolutions2024\"**.\n\n---\n\n### **2. Elimina acentos y caracteres especiales**\nAunque el sistema soporta 15 idiomas (incluyendo español), es posible que el campo de nombre tenga restricciones.  \n- **Prueba sin acentos**:  \n  - En lugar de **\"México\"**, prueba con **\"Mexico\"**.  \n  - En lugar de **\"S.A.\"**, prueba con **\"SA\"** o **\"SAS\"**.\n\n---\n\n### **3. Usa un nombre más corto**\nAlgunos sistemas tienen límites de longitud (aunque no se mencionen explícitamente).  \n- **Prueba con un nombre más breve**:  \n  Ejemplo: **\"EmpresaEjemplo\"** en lugar de **\"Mi Empresa S.A. con Sede en Madrid\"**.\n\n---\n\n### **4. Intenta desde otro dispositivo o navegador**\n- **Cierra la sesión** y vuelve a iniciar en [https://app.ejemplo.com/login](https://app.ejemplo.com/login).  \n- **Usa un navegador diferente** (ej: Chrome en lugar de Firefox o Safari).  \n- **Prueba en un dispositivo móvil** si aún no lo has hecho (a veces los formularios móviles manejan mejor ciertos caracteres).\n\n---\n\n### **5. Contacta al soporte con detalles**\nSi nada funciona, sigue estos pasos:  \n1. Ve a [https://app.ejemplo.com/support](https://app.ejemplo.com/support).  \n2. **Describe el error** (ej: \"No puedo crear el workspace porque el nombre de mi empresa no es válido, aunque use solo letras y números\").  \n3. **Adjunta capturas de pantalla** de la pantalla de error.  \n4. **Menciona el nombre que intentaste usar** (ej: \"MiEmpresaSA\", \"TechSolutions2024\", etc.).  \n\n---\n\n### **Ejemplo de nombre válido**\nSi tu empresa se llama **\"Mi Empresa S.A.\"**, prueba con:  \n- **\"MiEmpresaSA\"**  \n- **\"MIEmpresaSA\"**  \n- **\"TechSolutions2024\"**  \n\n¿Qué nombre estás intentando usar? Puedo ayudarte a ajustarlo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ah, no sabía que no podía llevar símbolos especiales.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡No te preocupes! Es común que los sistemas tengan restricciones en ciertos campos, y ahora que ya sabes que **los símbolos especiales (como `@`, `#`, `!`, etc.) no están permitidos**, puedes ajustar tu nombre de empresa para que funcione.\n\n---\n\n### ✅ **Ejemplos de nombres válidos** (sin espacios ni símbolos):\n- **\"MiEmpresaSA\"**  \n- **\"TechSolutions2024\"**  \n- **\"EmpresaEjemplo\"**  \n- **\"MiEmpresaSA2024\"**  \n\n---\n\n### 🛠️ **Consejos adicionales**:\n1. **Usa guiones o puntos en lugar de espacios** (si el sistema lo permite):  \n   - Ejemplo: **\"Mi-Empresa-SA\"** o **\"Mi.Empresa.SA\"**.  \n   - *Nota: Algunos sistemas no aceptan guiones, así que prueba con puntos si los guiones no funcionan.*\n\n2. **Si tu nombre incluye acentos**, prueba sin ellos:  \n   - Ejemplo: **\"Mexico\"** en lugar de **\"México\"**.\n\n3. **Agrega un año o número** si el nombre es muy común:  \n   - Ejemplo: **\"MiEmpresaSA2024\"** o **\"TechSolutions2024\"**.\n\n---\n\n### 📌 ¿Qué nombre estás intentando usar?\nSi me compartes el nombre exacto que estás probando, puedo ayudarte a ajustarlo para que sea compatible con el sistema.\n\n---\n\n### 🚨 Si nada funciona:\n- **Contacta al soporte** desde [https://app.ejemplo.com/support](https://app.ejemplo.com/support).  \n- **Describe el problema** con detalle:  \n  - Ejemplo: *\"No puedo crear el workspace porque el nombre de mi empresa no es válido, aunque use solo letras y números. El nombre que intenté fue 'MiEmpresaSA'.\"*  \n- **Adjunta capturas de pantalla** si es posible.\n\n¿Quieres que te ayude a reescribir el nombre de tu empresa?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya pasó. ¿Ahora cómo invito a mi equipo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Ahora que ya tienes tu workspace configurado, puedes invitar a tu equipo siguiendo estos pasos:\n\n---\n\n### **1. Ir a la sección de usuarios**\n1. Ve a **Configuración > Usuarios** (en el menú lateral).  \n2. En la parte superior, verás un botón **\"Invitar a mi equipo\"** o **\"Añadir miembros\"**.\n\n---\n\n### **2. Añadir correos de los miembros**\n1. En el campo **\"Correo electrónico\"**, ingresa los correos de los usuarios que quieres invitar.  \n   - Ejemplo: `juan.perez@example.com`, `maria.gonzalez@example.com`.  \n2. **Puedes añadir múltiples correos** separados por comas o en líneas distintas.  \n3. **Opcional**: Asigna un **rol** a cada usuario (más abajo te explico los roles disponibles).\n\n---\n\n### **3. Asignar roles (opcional pero recomendado)**\n- **Admin**: Acceso completo al sistema (ideal para líderes o administradores).  \n- **Manager**: Puede gestionar equipos, asignar tickets y ver reportes.  \n- **Agent**: Solo puede gestionar tickets asignados a él/ella.  \n- **Viewer**: Solo lectura (ideal para stakeholders externos).  \n\n> ⚠️ **Nota**: Si no asignas un rol, el usuario se creará con el rol **\"Viewer\"** por defecto.\n\n---\n\n### **4. Enviar invitaciones**\n1. Haz clic en **\"Enviar invitaciones\"**.  \n2. Los usuarios recibirán un correo electrónico con un **enlace para aceptar la invitación**.  \n3. Una vez aceptada, el usuario podrá iniciar sesión con su correo y una contraseña temporal (o la que elijan durante el proceso).\n\n---\n\n### **5. Gestionar invitaciones y usuarios**\n- **Ver invitaciones pendientes**: En la sección **\"Usuarios\"**, verás una lista con los correos invitados y su estado (pendiente, aceptado, rechazado).  \n- **Editar roles**: Puedes cambiar el rol de un usuario desde la misma lista.  \n- **Eliminar usuarios**: Si un usuario ya no está en tu equipo, puedes eliminarlo (esto no afecta datos históricos, solo el acceso actual).\n\n---\n\n### **¿Necesitas ayuda con algo específico?**\n- **Invitaciones en masa**: Si tienes muchos usuarios, puedes subir un archivo CSV con correos y roles.  \n- **Invitaciones por enlace**: Si prefieres que los usuarios se registren ellos mismos, puedes generar un **enlace de invitación** (en **Configuración > Usuarios > Generar enlace**).  \n\n¿Quieres que te ayude a crear un CSV para invitaciones masivas o a generar un enlace de invitación?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que agregarlos uno por uno o puedo subir un Excel?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Sí! Puedes **invitar a tu equipo en masa** subiendo un archivo **CSV** (no se acepta directamente Excel, pero puedes convertirlo a CSV). Aquí te explico cómo:\n\n---\n\n### **1. Preparar el archivo CSV**\n1. **Crea un archivo CSV** con los siguientes campos:\n   - **Correo electrónico** (obligatorio).\n   - **Rol** (opcional, pero recomendado: `admin`, `manager`, `agent`, `viewer`).  \n     *Si no asignas un rol, se usará el rol por defecto (`viewer`).*\n\n   **Ejemplo de archivo CSV:**\n   ```\n   email,role\n   juan.perez@example.com,agent\n   maria.gonzalez@example.com,manager\n   ```\n\n2. **Guarda el archivo** con extensión `.csv` (ej: `invitaciones.csv`).\n\n---\n\n### **2. Subir el archivo en la plataforma**\n1. Ve a **Configuración > Usuarios**.  \n2. Busca la opción **\"Subir archivo CSV\"** o **\"Invitaciones en masa\"**.  \n3. Haz clic en **\"Seleccionar archivo\"** y elige tu archivo `.csv`.  \n4. Haz clic en **\"Subir\"**.  \n\n---\n\n### **3. Verificar el proceso**\n- Los correos de los usuarios aparecerán en la lista de **\"Usuarios\"** con el estado **\"Pendiente\"**.  \n- Una vez aceptados, los usuarios podrán iniciar sesión con su correo y una contraseña temporal (o la que elijan durante el proceso).\n\n---\n\n### **¿Puedo subir un archivo Excel directamente?**\n- **No directamente**, pero puedes:\n  1. Abrir tu archivo Excel.\n  2. Guardarlo como **CSV (valores separados por comas)**.\n  3. Subir el archivo `.csv` a la plataforma como se explicó anteriormente.\n\n---\n\n### **¿Necesitas ayuda para crear el archivo CSV?**\nPuedo ayudarte a generar un ejemplo con los correos y roles que necesitas. Solo dime los correos y los roles asignados.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, lo intento luego que ahora tengo una reunión.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Claro! No hay problema, aprovecha tu reunión. Estaré aquí cuando estés listo para seguir con las invitaciones o cualquier otra configuración que necesites. Si tienes dudas o necesitas ayuda en cualquier momento, solo dime. ¡Éxito con la reunión! 😊",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:57:07.190438"
+}

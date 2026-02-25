@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0126",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar tema oscuro en interfaz",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración del sistema, problemas técnicos, integración de herramientas o necesitas información sobre algún ticket, estoy aquí para asistirte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Oye, ¿cómo se pone el modo oscuro? Me estoy quedando ciego con tanto blanco.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, el modo oscuro es mucho más cómodo para la vista.\n\nPara activar el **tema oscuro**, debes acceder a las opciones de personalización de la interfaz. Sigue estos pasos:\n\n1. Dirígete a la configuración de tu usuario o de la organización.\n2. Busca la sección de **Personalización de Interfaz**.\n3. En el apartado de **Temas**, selecciona la opción **Oscuro**.\n\nAdemás del tema oscuro, también tienes disponibles las opciones de \"claro\" y \"alto contraste\", y puedes ajustar el **layout** (compacto, cómodo o espacioso) para que la interfaz se adapte mejor a lo que necesitas. ¿Hay algo más en lo que pueda ayudarte?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No me sale nada de \"Apariencia\" en el menú de configuración.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la confusión. En nuestro sistema, la sección no se llama \"Apariencia\", sino **Personalización de Interfaz**.\n\nDependiendo de si quieres cambiarlo solo para ti o para toda la organización, puedes encontrarlo en:\n\n1.  **Para tu usuario:** Ve a tu **Perfil** y busca la sección de **Personalización de Interfaz**.\n2.  **Para la organización (si eres Admin):** Navega a **Panel de Control > Configuración > General** o busca directamente el apartado de **Personalización**.\n\nAllí verás la opción de **Temas**, donde podrás seleccionar el modo **Oscuro**. También puedes ajustar el **Layout** (compacto, cómodo o espacioso) para que la vista sea aún más descansada.\n\n¿Lograste encontrar la opción con ese nombre?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando la versión web desde el ordenador, no la aplicación del móvil.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entendido, en la versión web para ordenador, la ruta exacta para cambiar al modo oscuro es la siguiente:\n\n1. Haz clic en tu **Perfil** o **Avatar** (generalmente ubicado en la esquina superior derecha o en el menú lateral).\n2. Selecciona **Configuración**.\n3. Busca la sección llamada **Personalización de Interfaz**.\n4. En el apartado de **Temas**, elige la opción **Oscuro**.\n\nSi eres administrador y quieres aplicarlo a nivel de organización, la ruta es: **Panel de Control > Configuración > General**.\n\nAdemás del tema oscuro, en esa misma sección de la web puedes configurar:\n*   **Layout:** Compacto, cómodo o espacioso.\n*   **Panel lateral:** Fijo, colapsable u oculto.\n*   **Widgets:** Configurables según tus necesidades.\n\n¿Has podido localizar la sección de **Personalización de Interfaz** ahora?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya entré ahí y sigue igual, no cambia el color de fondo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el cambio no se esté aplicando correctamente. Si ya seleccionaste la opción **Oscuro** en la sección de **Personalización de Interfaz** y el fondo sigue igual, es probable que se trate de un problema de caché en tu navegador o en el sistema.\n\nTe sugiero intentar lo siguiente:\n\n1.  **Limpiar la caché del sistema:**\n    *   Ve a **Configuración > Sistema > Limpiar Caché**. Esto forzará al sistema a refrescar los estilos visuales.\n2.  **Refrescar el navegador:**\n    *   Prueba a recargar la página presionando `Ctrl + F5` (en Windows) o `Cmd + Shift + R` (en Mac) para forzar una recarga completa sin usar la caché del navegador.\n3.  **Limpiar cookies y caché del navegador:**\n    *   Si lo anterior no funciona, intenta limpiar las cookies y la caché desde los ajustes de tu navegador (Chrome, Firefox, etc.), ya que esto suele resolver conflictos visuales en la interfaz web.\n4.  **Verificar el Layout:**\n    *   Asegúrate de que no haya una configuración de **Layout** (compacto, cómodo o espacioso) que esté interfiriendo, aunque lo más probable es que sea un tema de caché.\n\nSi después de limpiar la caché el problema persiste, ¿podrías confirmarme si te aparece algún mensaje de error o si el selector de tema vuelve automáticamente a la opción \"Claro\"?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale, que hay que darle a un botón de guardar abajo... no se veía bien.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Me alegra que lo hayas encontrado! A veces, dependiendo del **layout** que tengas seleccionado (compacto, cómodo o espacioso), el botón de guardar puede quedar un poco oculto al final de la página.\n\nAhora que ya tienes el **modo oscuro** activado, recuerda que en esa misma sección de **Personalización de Interfaz** también puedes ajustar:\n\n*   **Panel lateral:** Puedes ponerlo como fijo, colapsable o incluso ocultarlo para ganar más espacio en pantalla.\n*   **Widgets:** Son configurables para que veas la información que más te interese en tu panel principal.\n\n¿Hay algo más en lo que pueda ayudarte con la configuración de tu cuenta o con algún ticket pendiente?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya se puso oscuro. Gracias por nada.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Me alegra que ya lo tengas configurado a tu gusto y que el modo oscuro esté funcionando.\n\nSi necesitas ayuda con cualquier otra cosa, como la gestión de tus tickets, la configuración de notificaciones o alguna de las integraciones (Slack, Jira, GitHub), aquí estaré para asistirte.\n\n¡Que tengas un buen día!",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:42:09.957721"
+}

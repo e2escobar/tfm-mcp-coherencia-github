@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0027",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Muy buen día. Soy tu asistente de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas ayuda con un problema técnico, quieres consultar el estado de un ticket (TKT-XXX) o simplemente estás dando tus primeros pasos, dímelo y con gusto te asistiré utilizando nuestra base de información oficial.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me han dicho que para terminar el onboarding tengo que crear un ticket de prueba.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Efectivamente, crear un ticket de prueba es el quinto y último paso de nuestra guía de **Primeros Pasos** para completar tu onboarding. Esto te ayudará a familiarizarte con el flujo de trabajo antes de interactuar con clientes reales.\n\nPara crear tu ticket de prueba, sigue estos pasos:\n\n1.  **Accede al panel principal:** Dirígete a la sección de tickets en tu workspace.\n2.  **Crea el ticket:** Busca el botón de \"Nuevo Ticket\" o \"Crear Ticket\".\n3.  **Asignación:** Una vez creado, asígnalo a un miembro de tu equipo (o a ti mismo) para probar la notificación.\n4.  **Interacción:** Realiza una prueba de comentarios y actualizaciones de estado para ver cómo se registra el historial.\n5.  **Cierre:** Cambia el estado a \"Cerrado\" o \"Resuelto\" para finalizar el ciclo.\n\n**Nota importante:** Según la documentación, antes de este paso deberías haber configurado ya tus categorías de tickets y prioridades en la sección de *Personalización de Workspace*.\n\n¿Necesitas ayuda con algún paso específico de la creación o quieres que verifique alguna configuración previa?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo se hace eso?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para completar el proceso de onboarding y crear tu ticket de prueba, primero debes realizar la personalización de tu workspace. Aquí tienes los pasos detallados según nuestra guía de **Primeros Pasos**:\n\n### 1. Personalizar Categorías y Prioridades\nAntes de crear el ticket, es necesario definir la estructura de tu soporte:\n1.  Inicia sesión como **Administrador**.\n2.  Navega a **Panel de Control > Configuración**.\n3.  Entra en la sección **Personalizar Workspace** (o Configuración de Tickets).\n4.  **Crea Categorías:** Define temas como \"Soporte Técnico\", \"Facturación\" o \"Consultas Generales\".\n5.  **Configura Prioridades:** Establece niveles como \"Baja\", \"Media\", \"Alta\" y \"Urgente\", junto con sus respectivos SLAs si es necesario.\n\n### 2. Crear el Ticket de Prueba\nUna vez configurado lo anterior, puedes realizar el paso final del onboarding:\n1.  Ve a la pestaña de **Tickets** en tu menú principal.\n2.  Haz clic en el botón **\"Nuevo Ticket\"** (o \"Crear Ticket\").\n3.  Rellena los campos con información de prueba (ej. Asunto: \"Prueba de Onboarding\").\n4.  **Asignación:** Selecciónate a ti mismo o a un compañero como responsable.\n5.  **Interacción:** Escribe un comentario interno y cambia el estado del ticket (ej. de \"Abierto\" a \"En Progreso\").\n6.  **Cierre:** Cambia el estado a **\"Cerrado\"** o **\"Resuelto\"** para marcar la tarea como completada.\n\nCompletar este flujo asegura que todas las notificaciones y reglas de asignación que hayas configurado funcionen correctamente. ¿Hay alguna parte específica de la configuración donde te hayas quedado detenido?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy en la sección de soporte, pero no veo dónde pinchar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, a veces la interfaz puede variar según la configuración del layout. Para crear ese ticket de prueba en la sección de soporte, busca el botón siguiendo estas indicaciones basadas en nuestra guía de **Primeros Pasos**:\n\n1.  **Esquina superior derecha:** Generalmente, el botón principal **\"+ Nuevo Ticket\"** o **\"Crear Ticket\"** se encuentra resaltado en la parte superior derecha de la pantalla, justo encima del listado de tickets.\n2.  **Panel Lateral:** Si tienes el panel lateral colapsado o en modo compacto, busca un icono de un signo **\"+\"** dentro de un círculo o un cuadrado.\n3.  **Barra de Acciones Rápidas:** En algunos layouts \"espaciosos\", puede aparecer una barra de herramientas flotante o fija en la parte superior central con la opción de creación.\n\n**Si sigues sin verlo, por favor verifica lo siguiente:**\n*   **Rol de Usuario:** Asegúrate de no tener un rol de **\"Viewer\"** (solo lectura), ya que este rol no tiene permisos para crear tickets. Los roles que sí pueden son Admin, Manager y Agent.\n*   **Layout:** Si el panel lateral está oculto, intenta desplegarlo para ver si el botón aparece ahí.\n\n¿Logras ver algún botón con el símbolo **\"+\"** o el texto **\"Nuevo\"** en alguna de esas zonas?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya le he dado. ¿Ahora qué pongo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para que tu ticket de prueba sea efectivo y complete correctamente el paso 5 de tu onboarding (**Primer Ticket**), te recomiendo rellenar los campos de la siguiente manera:\n\n1.  **Asunto:** Pon algo claro como `Ticket de Prueba - Onboarding [Tu Nombre]`.\n2.  **Descripción:** Escribe un texto breve, por ejemplo: *\"Este es un ticket de prueba para verificar el flujo de trabajo, las notificaciones y el cambio de estados según la guía de Primeros Pasos.\"*\n3.  **Categoría:** Selecciona una de las que creaste en el paso anterior (ej. \"Soporte Técnico\" o \"Consultas Generales\").\n4.  **Prioridad:** Elige cualquier nivel (ej. \"Media\") para ver cómo se visualiza en tu bandeja de entrada.\n5.  **Asignado a:** Asígnatelo a **ti mismo** (o a un compañero si quieres que reciba la notificación de prueba).\n\n**¿Qué hacer una vez que lo crees?**\nPara dar por terminado el proceso, realiza estas tres acciones dentro del ticket:\n*   **Añade un comentario:** Escribe un mensaje interno (nota privada) y uno público.\n*   **Cambia el estado:** Pásalo de \"Abierto\" a \"En Progreso\".\n*   **Cierra el ticket:** Cámbialo a \"Resuelto\" o \"Cerrado\".\n\nCon esto, habrás validado que todo el sistema de gestión funciona correctamente. ¡Ya casi terminas! ¿Te ha surgido alguna duda con alguna de las opciones del formulario?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Pongo 'Ticket de prueba' y ya está, ¿no?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, con poner **\"Ticket de prueba\"** en el asunto es suficiente para avanzar. \n\nSin embargo, para que el sistema marque este paso de tu onboarding (**Paso 5: Primer Ticket**) como completado correctamente, asegúrate de realizar estas tres acciones rápidas dentro del ticket una vez lo hayas creado:\n\n1.  **Asignación:** Selecciónate a ti mismo como responsable del ticket.\n2.  **Interacción:** Escribe un comentario de prueba (puedes poner \"Check\" o cualquier cosa).\n3.  **Cierre:** Cambia el estado del ticket de \"Abierto\" a **\"Resuelto\"** o **\"Cerrado\"**.\n\nCompletar este ciclo es lo que valida que has entendido cómo funciona el flujo de trabajo y las notificaciones en la plataforma. ¡Con esto ya habrás terminado tu proceso de onboarding!\n\n¿Has podido guardarlo y cambiarle el estado sin problemas?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me pide que elija una prioridad, ¿qué pongo ahí?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para un ticket de prueba como el que estás haciendo para completar tu onboarding, lo más recomendable es seleccionar la prioridad **Baja** o **Media**.\n\nAquí te explico por qué:\n\n*   **Prioridad Baja/Media:** Es la opción ideal para pruebas internas, ya que no dispara alertas de emergencia a otros miembros del equipo ni afecta los reportes de SLA (tiempos de respuesta) críticos.\n*   **Evita la prioridad Alta/Urgente:** Estas suelen estar vinculadas a notificaciones inmediatas (como SMS o alertas en Slack/Teams) y podrían interrumpir a tus compañeros innecesariamente.\n\n**Resumen de qué poner en los campos obligatorios para tu prueba:**\n*   **Prioridad:** Baja o Media.\n*   **Categoría:** Cualquiera de las que hayas creado (ej. \"Consultas Generales\").\n*   **Asignado a:** Asígnatelo a ti mismo para que puedas ver cómo te llega la notificación.\n\nUna vez que selecciones la prioridad y le des a **Guardar/Crear**, ¡habrás completado el paso 5 de tu guía de inicio! ¿Has podido guardarlo ya?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Ya lo he enviado. ¿Eso es todo?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Has completado la parte principal del **Paso 5: Primer Ticket** de tu guía de **Primeros Pasos**.\n\nPara dar por finalizado oficialmente tu onboarding y asegurarte de que todo el flujo de trabajo está correctamente validado, solo te faltan **dos pequeñas acciones finales** dentro del ticket que acabas de crear:\n\n1.  **Interactuar:** Añade un comentario rápido (puedes poner \"Check\" o \"Prueba realizada\") para verificar que las notificaciones y el historial funcionan bien.\n2.  **Cerrar el ciclo:** Cambia el estado del ticket de **\"Abierto\"** a **\"Resuelto\"** o **\"Cerrado\"**. \n\nSegún la guía de **Primeros Pasos**, completar este ciclo de vida del ticket (Creación -> Interacción -> Cierre) es lo que confirma que tu workspace está listo para operar con clientes reales.\n\nUna vez que lo cierres, ¡habrás terminado oficialmente tu configuración inicial de 55 minutos! \n\n¿Has podido cambiar el estado a \"Resuelto\"? Si es así, ¡enhorabuena por completar tu onboarding!",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:33:29.383915"
+}

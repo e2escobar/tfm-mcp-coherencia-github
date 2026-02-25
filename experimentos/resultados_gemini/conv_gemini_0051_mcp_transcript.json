@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0051",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿me pueden ayudar con la configuración?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a configurar tu cuenta y dar tus primeros pasos en la plataforma.\n\nPara empezar de la mejor manera, te sugiero seguir este orden de configuración inicial:\n\n### 1. Configuración de tu Cuenta (Perfil Personal)\nAntes de avanzar con el equipo, es importante que tu perfil esté listo:\n*   **Perfil:** Sube tu foto y verifica tu zona horaria.\n*   **Seguridad:** Te recomendamos activar la **Autenticación de dos factores (2FA)** y establecer una contraseña segura.\n*   **Notificaciones:** Elige si prefieres recibir alertas por email, notificaciones push o integraciones como Slack/Teams.\n\n### 2. Primeros Pasos con la Organización (Guía de Inicio)\nSi eres el administrador o estás configurando el entorno de trabajo:\n1.  **Registro y Verificación:** Asegúrate de haber verificado tu email tras el registro.\n2.  **Configuración General:** Ajusta el idioma y la zona horaria de la organización.\n3.  **Invita a tu Equipo:** Desde `Configuración > Usuarios`, añade a tus colaboradores.\n4.  **Personalización:** Define tus categorías de tickets, estados de flujo de trabajo y prioridades.\n5.  **Integraciones:** Conecta tu correo electrónico de soporte y herramientas externas (Slack, Jira, etc.) para automatizar el flujo.\n\n**¿Hay algún paso específico en el que necesites más detalle o alguna función técnica que quieras configurar ahora mismo?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no encuentro por ningún lado el botón para crear el workspace.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a localizar el botón de creación de workspace, es importante verificar primero tu nivel de acceso, ya que esta opción suele estar restringida.\n\nDe acuerdo con nuestra documentación técnica sobre **Sistema de Permisos y Roles (Doc: config_general_permisos)**, la capacidad de crear o gestionar estructuras organizativas está reservada principalmente para el rol de **Admin (Acceso completo)**.\n\nSi tienes los permisos necesarios, el botón para crear un workspace generalmente se encuentra en las siguientes ubicaciones:\n\n1.  **Panel Lateral Izquierdo:** Al final de tu lista de workspaces actuales, suele aparecer un icono de **\"+\"** o la opción **\"Añadir Workspace\"**.\n2.  **Selector de Workspace:** Haz clic en el nombre de tu workspace actual (en la esquina superior izquierda); al desplegarse el menú, busca la opción **\"Crear nueva organización\"** o **\"Nuevo Workspace\"**.\n3.  **Configuración Global:** Dirígete al icono de engranaje (**Configuración**) y busca la sección de **Organización** o **Estructura**.\n\n**Si sigues sin ver el botón, por favor confírmame lo siguiente:**\n*   ¿Eres el administrador principal de la cuenta?\n*   ¿Acabas de crear tu cuenta o te invitaron a una ya existente? \n*   ¿Ves algún mensaje que indique \"Acceso restringido\" o similar?\n\nEsto me permitirá darte una ruta exacta según tu perfil.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No, no me aparece esa opción en el menú de la izquierda.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que no visualices la opción en el menú lateral. Esto suele suceder por una de las siguientes tres razones técnicas, según nuestra documentación de configuración:\n\n### 1. Limitación por Rol de Usuario\nDe acuerdo con la guía de **Sistema de Permisos (Doc: config_general_permisos)**, la creación de workspaces está restringida. \n*   **Si fuiste invitado a una organización existente:** Es muy probable que tu rol sea de **Agente** o **Viewer**. Estos roles no tienen permisos para crear nuevos entornos de trabajo; solo el **Administrador** puede hacerlo.\n*   **Solución:** Contacta al administrador de tu cuenta para que eleve tu rango a \"Admin\" o cree el workspace por ti.\n\n### 2. Proceso de Onboarding Pendiente\nSi tu cuenta es nueva y eres el propietario, es posible que el sistema esté esperando a que completes el **Paso 1 del Onboarding** (Verificación de cuenta).\n*   Revisa tu bandeja de entrada y asegúrate de haber confirmado tu dirección de correo electrónico. Sin esta verificación, algunas funciones de creación están bloqueadas por seguridad.\n\n### 3. Restricción del Plan Actual\nAlgunos planes básicos o gratuitos limitan la cantidad de workspaces que se pueden crear (usualmente 1 solo workspace activo).\n*   Si ya te encuentras dentro de un workspace, el botón para crear uno nuevo desaparecerá si has alcanzado el límite de tu suscripción.\n\n**Para verificar esto rápidamente, ¿podrías decirme si te aparece alguna sección llamada \"Ajustes de Organización\" o \"Usuarios\" en tu menú?** Si no las ves, confirmaremos que tu usuario no tiene permisos de administrador.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "A ver... sigo buscando y no veo nada de lo que me dices.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que sigas sin encontrar la opción. Tras revisar la documentación técnica y las guías de inicio, he identificado que el botón de **\"Crear Workspace\"** no aparece en el menú lateral en dos casos muy específicos:\n\n### 1. Estás en la vista de \"Usuario Invitado\" o \"Agente\"\nSi fuiste invitado a la plataforma por otra persona, tu cuenta está vinculada a una organización existente. En este estado, el sistema oculta la creación de nuevos workspaces para evitar duplicidad de entornos.\n*   **Para solucionarlo:** Debes cerrar sesión y, en la pantalla de inicio, seleccionar **\"Crear una nueva cuenta/organización\"** con un correo electrónico distinto, o pedir al administrador que te otorgue permisos de **\"Owner\"** (Propietario).\n\n### 2. El Menú Lateral está en modo \"Compacto\"\nSi ves iconos pero no texto, el menú está colapsado.\n*   **Busca esto:** En la parte inferior del menú izquierdo, busca un icono de un pequeño círculo con un signo **\"+\"** encerrado. Al pasar el ratón por encima, debería decir \"Añadir Workspace\" o \"Nueva Organización\".\n\n### 3. Verificación de Cuenta Pendiente\nSegún el manual de **Onboarding (Paso 1)**, si no has confirmado tu email, la interfaz se mantiene en modo \"Lectura\" y bloquea la creación de estructuras. \n*   **Acción:** Revisa si tienes un banner en la parte superior de la pantalla que diga *\"Por favor, verifica tu correo\"*.\n\n**Si nada de esto funciona, hagamos una prueba rápida:**\n¿Ves tu nombre o iniciales en la esquina superior derecha o inferior izquierda? Haz clic ahí y dime si te aparece una opción que diga **\"Gestionar Organizaciones\"** o **\"Switch Workspace\"**.\n\nSi prefieres que lo revisemos internamente, puedo ayudarte a **abrir un ticket de soporte** para que un técnico entre a tu perfil y habilite la opción manualmente. ¿Te gustaría que lo haga?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya, por fin lo encontré. ¿Y ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Qué bueno que ya lograste localizarlo. Ahora que estás en la pantalla de creación, estos son los pasos recomendados según nuestra guía de **Configuración Inicial (getting_started)** para dejar tu entorno listo:\n\n### 1. Define el Nombre y URL\n*   **Nombre del Workspace:** Usa el nombre de tu empresa o departamento (ej: \"Soporte Técnico - MiEmpresa\").\n*   **URL Personalizada:** Elige una dirección fácil de recordar (ej: `miempresa.platform.com`). *Nota: Una vez creada, cambiar la URL puede afectar los enlaces compartidos anteriormente.*\n\n### 2. Configura los Ajustes Regionales\nAntes de invitar a nadie, asegúrate de ajustar:\n*   **Zona Horaria:** Crucial para que las métricas y los tiempos de respuesta de los tickets sean precisos.\n*   **Idioma predeterminado:** Para que las notificaciones automáticas lleguen en el idioma correcto a tus clientes.\n\n### 3. Establece los Canales de Entrada\n¿Cómo te contactarán tus usuarios?\n*   **Correo Electrónico:** Configura el reenvío de tu correo de soporte (ej: `soporte@tuempresa.com`) hacia la plataforma.\n*   **Widget de Ayuda:** Si tienes un sitio web, puedes generar el código para insertar un botón de chat o formulario.\n\n### 4. Invita a tu Equipo\nVe a `Configuración > Usuarios > Invitar`:\n*   Asigna roles desde el inicio (Admin, Agente o Colaborador) para mantener la seguridad.\n\n**¿Qué es lo primero que te gustaría configurar ahora?** Si quieres, puedo buscarte los pasos específicos para **conectar tu correo** o para **personalizar el formulario de tickets**.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me da un error al poner el nombre de la empresa.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo este inconveniente al intentar nombrar tu empresa. Basado en los errores comunes de configuración y la documentación técnica de creación de cuentas, el error suele deberse a tres motivos principales:\n\n### 1. Caracteres no permitidos\nEl sistema utiliza el nombre de la empresa para generar automáticamente la URL de tu workspace.\n*   **Asegúrate de:** No usar tildes (á, é, í...), la letra \"ñ\", ni símbolos especiales como `@`, `#`, `$`, `%`, `*`.\n*   **Recomendación:** Usa solo letras, números y guiones medios (`-`).\n\n### 2. Nombre ya en uso (Duplicidad)\nEs posible que otra empresa ya haya registrado ese nombre exacto o que la URL resultante ya esté ocupada.\n*   **Prueba esto:** Añade una palabra adicional o un número al final (ejemplo: `MiEmpresa-Soporte` en lugar de solo `MiEmpresa`) para ver si el error desaparece.\n\n### 3. Longitud del nombre\n*   El nombre debe tener generalmente entre **3 y 50 caracteres**. Si es muy corto o demasiado largo, el sistema lanzará un error de validación.\n\n---\n\n**Para ayudarte mejor, ¿podrías decirme qué mensaje de error te aparece exactamente?** (Por ejemplo: *\"Nombre no disponible\"*, *\"Caracteres inválidos\"* o un número de error como *\"Error 500\"*).\n\nSi el error persiste después de intentar con un nombre simple (solo letras), puedo **abrirte un ticket de soporte** ahora mismo para que nuestro equipo técnico revise si hay algún bloqueo en tu base de datos o en el servidor. Solo confírmame si deseas que proceda con el ticket.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dice que el dominio ya está ocupado, pero soy el dueño.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema indica que el dominio ya está ocupado pero tú eres el dueño legítimo, esto suele suceder por dos razones principales según nuestros procedimientos de seguridad:\n\n1.  **Registro previo con otro correo:** Es posible que tú mismo u otro miembro de tu equipo ya haya registrado el dominio usando una dirección de correo electrónico distinta (ej. una cuenta personal o una de otro departamento).\n2.  **Workspace huérfano:** El dominio quedó registrado en una prueba anterior que no se completó o no se borró correctamente.\n\n### Pasos para recuperar el dominio:\n\n1.  **Prueba el inicio de sesión directo:** \n    En lugar de crear un workspace, intenta ir a la página de **\"Login\"** e introduce tu correo corporativo. Si el sistema te reconoce, te enviará un enlace de acceso o te pedirá la contraseña para entrar al workspace que ya existe.\n2.  **Usa la opción \"Olvidé mi contraseña\":**\n    Si no recuerdas haberlo creado, introduce tu correo en la sección de recuperación. Si recibes el email, significa que ya tienes una cuenta vinculada a ese dominio.\n3.  **Verificación de Propiedad (Proceso de Soporte):**\n    Si ninguna de las anteriores funciona y el dominio sigue bloqueado, nuestro equipo técnico debe realizar una **liberación manual**. Para esto, necesito abrir un ticket de soporte para que verifiquen tu identidad y la propiedad del dominio.\n\n**¿Te gustaría que abra un ticket de soporte ahora mismo para que recuperemos tu dominio?** \nSolo confírmame:\n*   El nombre del dominio que intentas registrar.\n*   Si tienes acceso al panel de administración de tu correo corporativo (para la verificación).\n\n*Nota: Por seguridad, este proceso suele tardar entre 24 y 48 horas mientras se valida la propiedad legal del dominio.*",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "¿Y cómo contacto con administración entonces?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Para contactar con el equipo de **Administración y Soporte Técnico** y reclamar la propiedad de tu dominio, tienes tres vías principales según nuestros procedimientos oficiales:\n\n### 1. Abrir un Ticket de Soporte (Recomendado)\nComo el sistema indica que el dominio está ocupado, un agente debe verificar tu identidad manualmente. Puedo generar una solicitud ahora mismo si me proporcionas:\n*   El **nombre del dominio** exacto que intentas registrar.\n*   Tu **correo electrónico corporativo** asociado.\n*   *Una vez abierto, te daré un número de ticket (ej: TKT-12345) para que rastrees el progreso.*\n\n### 2. Centro de Ayuda y Chat en Vivo\nSi prefieres hablar con alguien en tiempo real:\n*   Accede a nuestra **Base de Conocimientos** (puedo buscarte el enlace directo si lo necesitas) y busca el botón de **\"Chat en vivo\"** en la esquina inferior derecha.\n*   El horario de atención administrativa es de **Lunes a Viernes, de 9:00 AM a 6:00 PM (Hora Local)**.\n\n### 3. Correo Electrónico Directo\nPuedes enviar un mensaje formal a:\n*   **Soporte Técnico:** `support@platform.com`\n*   **Cuentas y Facturación:** `billing@platform.com` (Si el problema es que el dominio está vinculado a una suscripción antigua).\n\n**¿Qué prefieres hacer?** \nSi me das los detalles del dominio ahora mismo, puedo **consultar en nuestra base de datos** si hay algún ticket previo relacionado o iniciar el proceso de recuperación de inmediato para que no tengas que esperar.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:16:04.686787"
+}

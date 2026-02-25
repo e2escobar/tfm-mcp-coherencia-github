@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0043",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, no encuentro dónde se invita a la gente del equipo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para invitar a los miembros de tu equipo, debes seguir estos pasos según nuestra guía de inicio rápido:\n\n1.  Dirígete al menú de **Configuración** en tu panel principal.\n2.  Selecciona la opción **Usuarios**.\n3.  Desde allí, podrás enviar las invitaciones a los correos electrónicos de tus colaboradores.\n\n**Ten en cuenta lo siguiente:**\n*   **Permisos:** Solo los usuarios con el rol de **Admin** (Administrador) tienen acceso completo para gestionar usuarios e invitaciones.\n*   **Roles disponibles:** Al invitarlos, podrás asignarles diferentes roles como *Manager* (gestión de equipos), *Agent* (operación básica) o *Viewer* (solo lectura).\n*   **Equipos:** Una vez que acepten la invitación, puedes organizarlos en equipos específicos (ej. Soporte, Ventas, Técnico) para facilitar la asignación automática de tareas.\n\n*Fuente: Guía de Primeros Pasos y Gestión de Equipos y Roles.*",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Ya miré en ajustes y no me aparece esa opción por ningún lado.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas la opción de **Usuarios** dentro del menú de **Configuración**, lo más probable es que se deba a un tema de **permisos y roles** en tu cuenta.\n\nDe acuerdo con nuestra documentación técnica sobre el **Sistema de Permisos y Roles (doc_id: config_general_permisos)**, la visibilidad de ciertas funciones está restringida:\n\n1.  **Restricción por Rol:** Solo los usuarios con el rol de **Admin** (acceso completo) o **Manager** (gestión de equipos) pueden ver y acceder a la sección de gestión de usuarios. Si tu rol actual es *Agent* o *Viewer*, esta opción estará oculta para ti.\n2.  **Verificación de Rol:** Puedes revisar tu rol actual en la sección de **Perfil Personal** (dentro de Configuración > Cuenta).\n3.  **Solución:** Si necesitas invitar a alguien y no tienes los permisos, deberás contactar al administrador principal de tu organización para que:\n    *   Realice la invitación por ti.\n    *   O bien, actualice tu rol a **Admin** o **Manager**.\n\n**Para confirmar, la ruta exacta para un Administrador es:**\n*   `Panel de Control` > `Configuración` > `General` > `Usuarios/Equipo`.\n\nSi estás seguro de que eres el administrador de la cuenta y aun así no aparece, por favor facilítame tu número de ticket si ya has abierto uno, o puedo ayudarte a verificar si hay algún problema de sincronización con tu sesión.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que necesito meter a 4 personas y que tengan permisos distintos, ¿cómo se hace eso?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para invitar a las 4 personas y asignarles permisos distintos, debes seguir un proceso de **Asignación de Roles (RBAC)**. \n\nComo mencionaste que no ves la opción, es fundamental confirmar que tienes el rol de **Admin** o **Manager**, ya que son los únicos con permisos para gestionar el equipo. Si eres el dueño de la cuenta y aun así no aparece, intenta acceder directamente a la sección de **\"Gestión de Usuarios\"** dentro del menú lateral de Configuración.\n\nAquí tienes los pasos para realizar la invitación con permisos diferenciados:\n\n### 1. Proceso de Invitación\n1.  Ve a **Configuración** > **Usuarios/Equipo**.\n2.  Haz clic en el botón **\"Invitar Usuario\"** o **\"Añadir Miembro\"**.\n3.  Introduce el correo electrónico de la persona.\n\n### 2. Selección de Roles (Permisos)\nAl momento de invitar a cada una de las 4 personas, el sistema te permitirá elegir entre estos roles predefinidos según nuestra documentación (**doc_id: config_general_permisos**):\n\n*   **Admin (Administrador):** Acceso total al sistema, configuración, facturación y gestión de todos los usuarios.\n*   **Manager (Gestor):** Puede gestionar equipos, ver reportes y asignar tickets, pero tiene acceso limitado a la configuración global del sistema.\n*   **Agent (Agente):** Permisos para la operación básica (responder tickets, editar estados, añadir notas). No puede ver reportes globales ni configurar el sistema.\n*   **Viewer (Observador):** Acceso de \"solo lectura\". Ideal para personas que solo necesitan supervisar sin intervenir en los procesos.\n\n### 3. Personalización de Permisos\nSi necesitas que alguien tenga un permiso muy específico (por ejemplo, un Agente que también pueda ver reportes), puedes:\n*   Seleccionar el rol base (ej. Agente).\n*   Marcar o desmarcar las casillas de **Permisos Adicionales** (Crear/Eliminar tickets, Acceso a API, Configuración de integraciones).\n\n**Nota importante:** Si sigues sin ver la opción de \"Usuarios\", por favor indícame si eres el creador de la cuenta o si hay algún otro administrador, ya que es posible que tu perfil actual esté configurado como \"Agente\" y por eso la interfaz te oculta estas opciones de gestión.\n\n*Fuente: Sistema de Permisos y Roles & Guía de Configuración de Cuenta.*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Tengo el plan Pro, se supone que puedo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Efectivamente, con el **Plan Pro** tienes acceso completo a la gestión de usuarios y a la creación de roles personalizados (RBAC). Si la opción sigue sin aparecer, es muy probable que se deba a una de estas tres razones técnicas:\n\n### 1. Verificación de Rol de Propietario (Owner)\nAunque tengas el Plan Pro, si tu usuario específico fue creado como \"Agente\" por otra persona, no verás las opciones de administración. \n*   **Comprobación:** Ve a `Configuración` > `Mi Perfil`. Busca el campo **\"Rol\"**. Si no dice **Admin** u **Owner**, no tendrás permisos para invitar a otros.\n*   **Solución:** Debes pedirle a la persona que creó la cuenta original que te asigne el rol de Admin.\n\n### 2. Ruta Directa en el Plan Pro\nA veces, en el Plan Pro, la opción se encuentra bajo una subcategoría específica. Intenta seguir esta ruta exacta:\n*   `Configuración` (icono de engranaje) > `Organización` > `Miembros del Equipo`.\n*   O busca un botón que diga **\"Gestionar Suscripción/Equipo\"** en la parte superior derecha de tu panel principal.\n\n### 3. Problema de Caché o Sesión\nSi acabas de actualizar al Plan Pro, es posible que tu sesión actual no haya refrescado los permisos.\n*   **Prueba esto:** Cierra sesión completamente y vuelve a entrar, o intenta acceder desde una **ventana de incógnito** en tu navegador. Esto forzará al sistema a cargar tu nueva configuración de plan.\n\n**Para invitar a las 4 personas con permisos distintos una vez encuentres la opción:**\n1.  Haz clic en **\"Añadir Miembro\"**.\n2.  Escribe el email.\n3.  En el desplegable de **\"Rol\"**, selecciona el que corresponda (Admin, Manager, Agent o Viewer).\n4.  **Personalización:** En el Plan Pro, verás una opción de **\"Permisos Avanzados\"** donde puedes marcar casillas específicas (ej. \"Solo puede ver tickets de su departamento\" o \"Puede exportar reportes\").\n\nSi después de probar el modo incógnito sigues sin ver la opción, por favor facilítame tu **ID de cuenta** o el **número de un ticket previo (TKT-XXX)** para que pueda revisar si hay un error en la activación de tu suscripción Pro.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me sale un aviso de que no tengo permisos para asignar roles, qué raro.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy extraño que teniendo el **Plan Pro** te aparezca ese aviso. Según nuestra documentación técnica sobre el **Sistema de Permisos y Roles (doc_id: config_general_permisos)**, esto suele ocurrir por una de estas tres razones de jerarquía, incluso en planes superiores:\n\n### 1. Eres \"Admin\" pero no \"Owner\" (Propietario)\nEn el Plan Pro existe una distinción importante:\n*   **Owner (Propietario):** Es la persona que creó la cuenta. Tiene permisos absolutos, incluyendo la capacidad de asignar roles de \"Admin\" a otros.\n*   **Admin (Administrador):** Puede gestionar casi todo, pero a veces el Propietario restringe la capacidad de los Admins para crear otros Admins o cambiar roles críticos por seguridad.\n*   **Verificación:** Ve a `Configuración` > `Mi Perfil`. Si tu rol dice \"Admin\" y no \"Owner\", es posible que necesites que el Propietario te habilite el permiso específico de **\"Gestión de Usuarios\"**.\n\n### 2. Restricción de Seguridad en el Plan Pro\nEl Plan Pro permite activar una opción de seguridad avanzada que **bloquea la asignación de roles** a menos que se haga desde una IP autorizada o por el Propietario principal. \n*   **Solución:** Si eres el Propietario, revisa en `Configuración` > `Seguridad` si hay alguna restricción activa para la gestión de miembros.\n\n### 3. Conflicto de Roles al Invitar\nSi estás intentando asignar un rol de **\"Admin\"** a uno de los 4 nuevos integrantes y tú eres **\"Manager\"** o un **\"Admin\" con permisos limitados**, el sistema te dará ese error. Un usuario no puede asignar un rol con más privilegios que los que él mismo tiene.\n\n---\n\n**¿Qué puedes hacer ahora mismo?**\n1.  **Refresca los permisos:** Cierra sesión y vuelve a entrar (o usa modo incógnito). A veces, tras el upgrade al Plan Pro, los permisos de \"escritura\" en roles tardan unos minutos en propagarse.\n2.  **Comprueba tu Rol exacto:** Dime qué rol te aparece exactamente en la sección de `Mi Perfil`.\n3.  **Ticket de Soporte:** Si confirmas que eres el **Owner** y el error persiste, esto podría ser un error de sincronización de tu suscripción. \n\nSi prefieres que lo revise un técnico manualmente, por favor facilítame tu **ID de cuenta** o, si ya tienes un ticket abierto, el número **TKT-XXX** para consultar su estado inmediatamente con la herramienta de seguimiento.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "O sea, ¿tengo que ser el dueño de la cuenta para hacerlo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "No es estrictamente necesario ser el \"Owner\" (Propietario) para invitar a otros, pero sí es obligatorio tener el **rol de Admin con el permiso de \"Gestión de Usuarios\" activado**.\n\nSegún la documentación técnica (**doc_id: config_general_permisos**), aquí te explico por qué podrías estar viendo ese aviso de falta de permisos:\n\n### 1. Diferencia entre Admin y Owner\n*   **Owner (Propietario):** Es la persona que creó la cuenta. Tiene todos los permisos por defecto y es el único que puede eliminar la cuenta o cambiar la suscripción.\n*   **Admin (Administrador):** Tiene \"acceso completo\", pero en el **Plan Pro**, el Propietario puede crear \"Admins personalizados\". Es posible que tu usuario sea un Admin al que se le ha **desactivado específicamente** la casilla de \"Gestión de Usuarios\" o \"Asignación de Roles\".\n\n### 2. Jerarquía de Roles (Regla de Oro)\nEl sistema no permite que un usuario asigne un rol superior o igual al suyo si no tiene el permiso explícito. Por ejemplo:\n*   Si eres un **Manager**, no puedes invitar a un **Admin**.\n*   Si eres un **Admin**, pero el Propietario restringió la creación de otros Admins, te saldrá ese aviso.\n\n### 3. Cómo solucionarlo (Paso a paso)\nPara confirmar qué está pasando, haz lo siguiente:\n1.  **Verifica tu Rol:** Ve a `Configuración` > `Mi Perfil`. Si no ves la palabra **\"Owner\"** o **\"Admin\"** con todos los checks verdes, no podrás invitar a las 4 personas.\n2.  **Contacta al Creador de la Cuenta:** Si tú no creaste la cuenta, contacta a la persona que lo hizo. Pídele que entre en `Configuración` > `Usuarios`, busque tu nombre y se asegure de que la casilla **\"Gestión de Usuarios\"** esté marcada en tu perfil.\n3.  **Acceso Directo:** Si eres el Propietario y el error persiste, intenta entrar directamente a esta URL (sustituyendo con tu dominio): `https://tu-empresa.app/settings/users`.\n\n**¿Eres tú quien realizó el pago y creó la cuenta originalmente?**\n*   **Si la respuesta es SÍ:** Entonces hay un error de sincronización en tu Plan Pro. Por favor, facilítame tu **ID de cuenta** o un número de ticket (**TKT-XXX**) para que pueda escalar tu caso al equipo técnico de inmediato.\n*   **Si la respuesta es NO:** Necesitas que el Propietario te otorgue los permisos de gestión desde su panel.\n\n*Fuente: Guía de Configuración de Cuenta y Sistema de Permisos RBAC.*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo vi. ¿Y para poner a uno como editor nada más?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "En el sistema no existe un rol predefinido llamado exactamente \"Editor\", pero como tienes el **Plan Pro**, puedes crearlo o configurarlo fácilmente usando el sistema de **Permisos Personalizables (RBAC)**.\n\nPara que una persona tenga permisos de \"editor\" (es decir, que pueda modificar contenido o tickets pero no gestionar la configuración del sistema), debes seguir estos pasos:\n\n### 1. Opción recomendada: Usar el rol de \"Agent\" (Agente)\nEl rol de **Agente** es el que más se aproxima a un editor, ya que permite la operación diaria sin acceso a la administración.\n1.  Ve a **Configuración** > **Usuarios/Equipo**.\n2.  Al invitar al usuario, selecciona el rol **Agent**.\n3.  En la sección de **Permisos Avanzados** (disponible en tu Plan Pro), asegúrate de que las casillas de **\"Editar\"** (tickets, artículos o contenido) estén marcadas.\n\n### 2. Crear un Rol Personalizado (Solo Plan Pro)\nSi quieres que sea un \"Editor\" puro con permisos muy específicos:\n1.  Navega a **Configuración** > **Roles y Permisos**.\n2.  Haz clic en **\"Crear Nuevo Rol\"** y ponle de nombre \"Editor\".\n3.  **Configura los permisos de edición:**\n    *   **Lectura:** Activado.\n    *   **Escritura/Edición:** Activado (para tickets, base de conocimientos o lo que necesites).\n    *   **Eliminación:** Desactivado (si quieres que solo edite, pero no borre).\n    *   **Administración/Configuración:** Desactivado.\n4.  Guarda el rol y asígnalo a la persona correspondiente desde la lista de usuarios.\n\n### Resumen de Roles Disponibles (doc_id: config_general_permisos):\n*   **Admin:** Acceso total.\n*   **Manager:** Gestión de equipos y reportes.\n*   **Agent:** El perfil ideal para \"Editores\" (operación básica).\n*   **Viewer:** Solo lectura, no puede editar nada.\n\n**¿Qué es lo que esta persona necesita editar específicamente?** (Tickets, artículos de ayuda, configuración de productos...). Si me lo dices, puedo indicarte exactamente qué casillas de permisos debes marcar.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:15:31.442148"
+}

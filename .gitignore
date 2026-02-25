@@ -1,0 +1,17 @@
+LATEX
+node_modules
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Microsoft Word
+*.doc
+*.docx
+~$*.doc*

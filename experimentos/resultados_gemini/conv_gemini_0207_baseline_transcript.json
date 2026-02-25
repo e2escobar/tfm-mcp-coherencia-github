@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0207",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Me acabo de crear la cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Bienvenido/a. Si acaba de crear su cuenta, le recomiendo seguir estos pasos iniciales para configurar su espacio:\n\n**1. Configuración básica (5-10 minutos):**\n- Vaya a **Configuración > General** para establecer:\n  - Idioma (15 opciones disponibles, incluyendo español)\n  - Zona horaria\n  - Formato de fecha/hora\n\n**2. Configuración de seguridad (recomendado):**\n- Active **Autenticación de Dos Factores (2FA)** en **Configuración > Seguridad**:\n  - Opciones: App autenticadora (Google Authenticator), SMS o clave hardware\n  - Guarde los códigos de recuperación en un lugar seguro\n\n**3. Personalización del workspace:**\n- Cree categorías de tickets personalizadas\n- Defina workflows, estados y prioridades\n- Configure SLAs (Acuerdos de Nivel de Servicio)\n\n**4. Integraciones básicas:**\n- Conecte su correo electrónico para recibir tickets automáticamente\n- Integre Slack/Teams para notificaciones en tiempo real\n\n**5. Prueba con un ticket de ejemplo:**\n- Cree un ticket de prueba en **Panel > Tickets > Nuevo Ticket**\n- Asígnelo a un miembro de su equipo\n- Pruebe comentarios, actualizaciones y cierre del ticket\n\n¿Desea ayuda con alguno de estos pasos específicamente? También puede revisar los tutoriales en [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials) para guías visuales.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que estoy un poco perdido, ¿hay algún manual o algo?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Claro! Aquí tienes recursos para guiarte:\n\n### **1. Guía de Onboarding (Paso a paso detallado):**\n- **[Primeros pasos - Guía de inicio rápido](#primeros-pasos-guía-de-inicio-rápido)**  \n  Incluye:  \n  - Crear cuenta y verificar email  \n  - Configuración inicial (idioma, seguridad, usuarios)  \n  - Personalización del workspace (tickets, workflows, SLAs)  \n  - Integraciones básicas (correo, Slack/Teams)  \n  - Crear un ticket de prueba  \n\n- **[Configuración de cuenta detallada](#configuración-de-cuenta-detallada)**  \n  - Configuración de perfil, seguridad, notificaciones, privacidad y integraciones personales.  \n\n- **[Gestión de equipos y roles](#gestión-de-equipos-y-roles)**  \n  - Cómo organizar equipos, asignar roles (Admin, Manager, Agent, Viewer) y gestionar permisos.  \n\n---\n\n### **2. Tutoriales en video:**\n- **[https://ejemplo.com/tutorials](https://ejemplo.com/tutorials)**  \n  - Videos explicativos para cada paso del onboarding.  \n  - Incluye: creación de tickets, configuración de notificaciones, integraciones con Slack/Jira, etc.  \n\n---\n\n### **3. Base de conocimiento (FAQs):**\n- **[https://ejemplo.com/kb](https://ejemplo.com/kb)**  \n  - Respuestas a preguntas comunes como:  \n    - ¿Cómo resetear contraseña? (kb_001)  \n    - ¿Cómo exportar datos históricos? (kb_006)  \n    - ¿Qué hacer si el sistema está lento? (kb_004)  \n\n---\n\n### **4. Documentación técnica:**\n- **[https://ejemplo.com/docs](https://ejemplo.com/docs)**  \n  - Incluye:  \n    - Configuración avanzada (notificaciones, permisos, API)  \n    - Instalación y despliegue (requisitos del sistema, Docker, producción)  \n    - Solución de problemas (errores de conexión, SSL, autenticación)  \n\n---\n\n¿Quieres que te guíe paso a paso en alguno de estos recursos o necesitas ayuda con algo específico?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya, pero ¿dónde está el botón de configuración inicial?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para acceder a la **configuración inicial**, sigue estos pasos:\n\n---\n\n### **1. Accede al Panel de Control:**\n- En la interfaz principal, busca el menú lateral (generalmente en el lado izquierdo).\n- Haz clic en **\"Panel de Control\"** (o **\"Dashboard\"** si está en inglés).\n\n---\n\n### **2. Navega a la sección de Configuración:**\n- En el Panel de Control, busca la opción **\"Configuración\"** (o **\"Settings\"**).\n- Dentro de Configuración, encontrarás varias subsecciones:\n  - **General**: Para configurar idioma, zona horaria, formato de fecha/hora.\n  - **Usuarios**: Para invitar a tu equipo y gestionar roles.\n  - **Seguridad**: Para activar 2FA, gestionar sesiones y API keys.\n  - **Notificaciones**: Para configurar alertas por email, push, Slack/Teams, etc.\n\n---\n\n### **3. Configuración inicial recomendada:**\n- **Idioma**: Selecciona tu idioma preferido (15 opciones disponibles, incluyendo español).\n- **Zona horaria**: Asegúrate de que coincida con tu ubicación.\n- **Formato de fecha/hora**: Elige entre opciones como `DD/MM/AAAA` o `MM/DD/AAAA`.\n- **Seguridad**: Activa **Autenticación de Dos Factores (2FA)** para mayor protección.\n\n---\n\n### **4. Recursos adicionales:**\n- Si no ves el menú de configuración, revisa el tutorial en [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials) (sección \"Configuración inicial\").\n- En la **documentación técnica**, la configuración general básica se describe en [CONFIGURACIÓN GENERAL BÁSICA](#configuracion-general-basica).\n\n¿Necesitas ayuda con algún paso específico dentro de la configuración?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya lo vi. ¿Ahora qué pongo en el nombre de la organización?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para el **nombre de la organización**, se recomienda usar el **nombre oficial de su empresa o entidad**. Por ejemplo:\n\n- Si es una empresa:  \n  `Acme Corp`  \n  `InnovateTech Solutions`  \n  `Global Logistics S.A.`\n\n- Si es un equipo o proyecto:  \n  `Tech Solutions Team`  \n  `Project Horizon`  \n  `Customer Support Division`\n\n### Recomendaciones:\n1. **Claridad y profesionalismo**: Use el nombre que identifique claramente su organización (ej: \"Acme Corp\" en lugar de \"Mi Empresa\").\n2. **Branding**: Si su empresa tiene un nombre comercial o tagline, inclúyalo (ej: \"InnovateTech Solutions - Transforming Industries\").\n3. **Flexibilidad**: Puede cambiarlo más tarde en **Configuración > General** si necesita ajustarlo.\n\n### Ejemplo práctico:\nSi su empresa se llama **\"Sostenible Energía S.L.\"**, escriba exactamente ese nombre en el campo. Esto se usará para:\n- Identificar su organización en el sistema.\n- Mostrar en reportes, tickets y comunicaciones.\n\n¿Desea ayuda para elegir un nombre específico?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Si ya configuraste el nombre de la organización, el siguiente paso es **invitar a tu equipo**. Aquí te explico cómo hacerlo:\n\n---\n\n### **1. Invitar a miembros del equipo:**\n1. Ve a **Panel de Control > Configuración > Usuarios**.\n2. Haz clic en **\"Invitar usuario\"** o **\"Agregar miembro\"**.\n3. Ingresa el **correo electrónico** del nuevo miembro.\n4. Asigna un **rol** (Admin, Manager, Agent o Viewer) según su responsabilidad.\n5. Envía la invitación. El usuario recibirá un email para aceptarla y crear su cuenta.\n\n---\n\n### **2. Configuración adicional recomendada:**\n- **Autenticación de dos factores (2FA)**:  \n  Actívala en **Configuración > Seguridad** para proteger tu cuenta.  \n  *(Recomendado para todos los usuarios, especialmente en Plan Enterprise.)*\n\n- **Notificaciones**:  \n  Personaliza en **Configuración > Notificaciones** qué canales (email, push, Slack/Teams) y qué eventos (tickets asignados, menciones, etc.) quieres recibir.\n\n- **Integraciones básicas**:  \n  Conecta tu correo electrónico para recibir tickets automáticamente, o integra Slack/Teams para notificaciones en tiempo real.\n\n---\n\n### **3. Prueba con un ticket de ejemplo:**\n- Ve a **Panel > Tickets > Nuevo Ticket**.\n- Crea un ticket de prueba, asígnalo a un miembro del equipo y prueba comentarios, actualizaciones y cierre.\n\n¿Necesitas ayuda con alguno de estos pasos? También puedes revisar los tutoriales en [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials).",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me sale lo que dices, me sale una pantalla en blanco.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás viendo una **pantalla en blanco**, es posible que haya un problema técnico o de configuración. Aquí te guío para solucionarlo:\n\n---\n\n### **1. Verifica la conexión a internet:**\n- Asegúrate de que tu conexión a internet esté activa.\n- Si usas una red corporativa o privada, **verifica que no haya bloqueos de firewall** (puertos 80, 443, 8000).\n\n---\n\n### **2. Comprueba el estado del sistema:**\n- Si estás en un entorno de **producción**, revisa los logs del servidor:\n  - **Ruta de logs**: `/var/log/producto/error.log`\n  - Busca errores como:\n    - `Database connection failed`\n    - `Missing configuration file`\n    - `500 Internal Server Error`\n\n- Si estás en un entorno de **desarrollo**, ejecuta este comando en la terminal:\n  ```bash\n  curl -v https://api.ejemplo.com/health\n  ```\n  Esto te mostrará si hay problemas de conexión o configuración.\n\n---\n\n### **3. Revisa la configuración de variables de entorno:**\n- Asegúrate de que las variables de entorno estén configuradas correctamente:\n  - `DATABASE_URL`: Debe apuntar a tu base de datos (PostgreSQL, MySQL, etc.).\n  - `SECRET_KEY`: Debe ser única y segura.\n  - `ALLOWED_HOSTS`: Incluye el dominio donde está alojado el sistema.\n\n  Ejemplo de configuración:\n  ```bash\n  export DATABASE_URL=\"postgresql://usuario:contraseña@localhost:5432/mi_base_de_datos\"\n  export SECRET_KEY=\"clave_secreta_única\"\n  export ALLOWED_HOSTS=\"app.ejemplo.com,localhost\"\n  ```\n\n---\n\n### **4. Reinicia el servicio:**\n- Si usas un entorno local, reinicia el servidor:\n  ```bash\n  producto-nombre runserver\n  ```\n- Si usas **Docker**, reinicia los contenedores:\n  ```bash\n  docker-compose down\n  docker-compose up -d\n  ```\n\n---\n\n### **5. Verifica requisitos del sistema:**\n- Asegúrate de cumplir con los **requisitos mínimos**:\n  - **Python**: 3.10+ (recomendado 3.11+)\n  - **RAM**: Mínimo 4GB (recomendado 8GB)\n  - **Base de datos**: PostgreSQL 12+, MySQL 8+ o SQLite (solo para desarrollo)\n\n---\n\n### **6. Si el problema persiste:**\n- **Captura una imagen de la pantalla en blanco** y envíamela para ayudarte mejor.\n- Revisa la sección de **solución de problemas** en la documentación técnica:\n  - [PROBLEMAS DE CONEXIÓN A RED](#problemas-de-conexión-a-red)\n  - [ERRORES HTTP 500](#errores-http-500-internal-server-error)\n\n¿Quieres que te ayude a revisar específicamente alguna de estas áreas?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya cargó. ¿Cómo invito a mis compañeros ahora?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Ahora que el sistema está cargado, puedes invitar a tus compañeros siguiendo estos pasos:\n\n---\n\n### **1. Accede a la sección de Usuarios:**\n1. En el **Panel de Control**, busca la opción **\"Configuración\"** (o **\"Settings\"**).\n2. Dentro de **Configuración**, selecciona **\"Usuarios\"** (o **\"Users\"**).\n\n---\n\n### **2. Invita a un nuevo miembro:**\n1. Haz clic en el botón **\"Invitar usuario\"** (o **\"Add User\"**).\n2. En el campo **\"Correo electrónico\"**, ingresa la dirección de email del compañero que deseas invitar.\n3. **Asigna un rol** según su responsabilidad:\n   - **Admin**: Acceso completo al sistema (recomendado para administradores).\n   - **Manager**: Gestión de equipos y reportes (no puede modificar configuración global).\n   - **Agent**: Operación básica (gestión de tickets asignados).\n   - **Viewer**: Solo lectura (ideal para stakeholders).\n4. Haz clic en **\"Enviar invitación\"**.\n\n---\n\n### **3. El usuario recibirá un email:**\n- El invitado recibirá un email con un **enlace para aceptar la invitación** y crear su cuenta.\n- Una vez aceptada, podrá iniciar sesión con su email y una contraseña que elija.\n\n---\n\n### **4. Verifica la invitación:**\n- En la sección **\"Usuarios\"**, podrás ver el estado de la invitación (pendiente, aceptada, rechazada).\n- Si el usuario no acepta, puedes reenviar la invitación desde la misma sección.\n\n---\n\n### **Ejemplo práctico:**\nSi invitas a **juan.perez@example.com** como **Agent**, el proceso será:\n1. Tú: Invitas a Juan → Email enviado.\n2. Juan: Recibe email → Acepta → Crea cuenta → Inicia sesión.\n3. Tú: En \"Usuarios\", ves que la invitación está **aceptada**.\n\n---\n\n¿Necesitas ayuda para asignar roles específicos o hay algún problema al enviar la invitación?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:26:53.322941"
+}

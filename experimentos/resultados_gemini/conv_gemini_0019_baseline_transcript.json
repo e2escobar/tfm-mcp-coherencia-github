@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0019",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda para configurar mi workspace.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a configurar tu workspace. El proceso completo toma aproximadamente 55 minutos, pero podemos ir paso a paso.\n\nAquí tienes los puntos clave para comenzar la personalización de tu entorno de trabajo (estimado 15 minutos):\n\n1.  **Categorías de tickets:** Define categorías personalizadas para organizar mejor las solicitudes.\n2.  **Workflows y estados:** Establece el flujo que seguirán los tickets y qué estados tendrán (ej. Abierto, En progreso, Resuelto).\n3.  **Prioridades y SLAs:** Configura los niveles de urgencia y los tiempos de respuesta acordados.\n4.  **Campos personalizados:** Añade campos específicos que tu organización necesite capturar en cada ticket.\n\nSi aún no has realizado la **Configuración Inicial**, te recomiendo verificar primero estos puntos en **Panel de Control > Configuración > General**:\n*   **Idioma:** Soportamos 15 idiomas (puedes cambiarlo en Configuración > General).\n*   **Zona horaria:** Configúrala según tu ubicación (UTC, local o personalizada).\n*   **Usuarios:** Invita a tu equipo y asígnales roles (Admin, Manager, Agent o Viewer) según sus responsabilidades.\n\n¿Te gustaría que profundicemos en alguno de estos pasos o necesitas ayuda con las integraciones (como Slack o Email)?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que me pide un subdominio y no sé qué poner ahí.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento informarte que, basándome en la **Documentación Técnica Completa** y la **Guía de Inicio Rápido** disponibles, no cuento con información específica sobre los requisitos o el formato del subdominio durante el registro.\n\nLa documentación de **Primeros Pasos** solo menciona que para crear tu cuenta debes:\n1. Registrar tu organización en `https://app.ejemplo.com/signup`.\n2. Verificar tu email (el link expira en 24h).\n3. Completar la información básica de la organización.\n\nGeneralmente, las organizaciones suelen utilizar el **nombre de su empresa** o una **abreviatura corta** (por ejemplo: `miempresa.ejemplo.com`), pero no tengo los detalles técnicos exactos de las restricciones de ese campo en nuestro sistema.\n\nSi ya lograste acceder al panel, puedo ayudarte con la **Configuración General** (idioma, zona horaria, formato de fecha) o con la **Gestión de Usuarios y Roles**. ¿Deseas continuar con alguno de esos pasos?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo puse.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Una vez que has superado el paso del registro y el subdominio, los siguientes pasos recomendados para completar la **Configuración Inicial** son:\n\n1.  **Verificación de Email:** Revisa tu bandeja de entrada y haz clic en el enlace de verificación (recuerda que expira en 24 horas).\n2.  **Configuración General (Panel de Control > Configuración > General):**\n    *   **Idioma:** Elige entre los 15 idiomas soportados (Español, Inglés, Francés, etc.).\n    *   **Zona Horaria:** Configura si prefieres UTC, local o personalizada.\n    *   **Formato de fecha/hora:** Ajusta cómo se visualizarán los registros.\n3.  **Seguridad (Recomendado):**\n    *   Ve a **Configuración > Seguridad > Autenticación de Dos Factores** para activar 2FA mediante App autenticadora (Google Authenticator/Authy) o SMS.\n\n¿Te gustaría que te ayude ahora a **invitar a tu equipo** y asignarles sus **roles** (Admin, Manager, Agent o Viewer)?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ahora me sale una pantalla en blanco, ¿es normal?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "No, no es normal que veas una pantalla en blanco. Esto suele indicar un **Error 500 (Internal Server Error)** o un problema de carga.\n\nPara resolverlo, te sugiero seguir estos pasos de diagnóstico basados en nuestra documentación de **Solución de Problemas**:\n\n1.  **Limpiar caché y cookies:** Es el primer paso recomendado para errores de interfaz y autenticación.\n2.  **Verificar la conexión y certificados:**\n    *   Asegúrate de que no haya un Firewall o VPN bloqueando los puertos **80** o **443**.\n    *   Verifica que el certificado SSL sea válido y no haya expirado.\n3.  **Revisar el estado del navegador:** Intenta recargar la página con `Ctrl + F5` (o `Cmd + Shift + R` en Mac) para forzar la carga de archivos nuevos.\n4.  **Si eres el administrador del sistema (Instalación On-premise/Docker):**\n    *   Revisa los logs de error en `/var/log/producto/error.log`.\n    *   Verifica que la base de datos esté accesible.\n    *   Asegúrate de que las variables de entorno requeridas (`DATABASE_URL`, `SECRET_KEY`, `ALLOWED_HOSTS`) estén correctamente configuradas.\n\nSi el problema persiste y tienes acceso a la consola, puedes intentar el comando `curl -v https://api.ejemplo.com/health` para verificar si los servicios están respondiendo correctamente.\n\n¿Has intentado ya recargar la página o probar desde un navegador diferente?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ya refresqué la página.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el problema persiste después de refrescar, es probable que estemos ante un error de configuración de servidor o un problema de conectividad específico. Basado en nuestra **Documentación de Solución de Problemas**, te sugiero realizar las siguientes comprobaciones técnicas:\n\n1.  **Diagnóstico de Red rápido:**\n    *   Verifica si tu firewall está bloqueando los puertos necesarios (**80, 443**).\n    *   Prueba ejecutar este comando en tu terminal para verificar la salud del servicio: `curl -v https://api.ejemplo.com/health`\n    *   Revisa si hay algún problema con el **certificado SSL** (puedes ver si el candado en la barra de direcciones del navegador tiene alguna advertencia).\n\n2.  **Si realizaste una instalación propia (Self-hosted/Docker):**\n    *   **Revisar Logs:** Accede a `/var/log/producto/error.log` para ver el motivo exacto del fallo (esto diagnostica errores HTTP 500).\n    *   **Variables de Entorno:** Asegúrate de que `ALLOWED_HOSTS` incluya el subdominio que acabas de configurar, de lo contrario, el servidor rechazará la conexión.\n    *   **Base de Datos:** Verifica que el servicio de PostgreSQL o MySQL esté corriendo y sea accesible.\n\n3.  **Acción inmediata de limpieza:**\n    *   Intenta abrir el sitio en una **ventana de incógnito** o limpia las cookies y el caché de tu navegador (esto descarta problemas de sesiones antiguas o archivos corruptos).\n\nSi eres un usuario de **Plan Enterprise**, recuerda que tienes una **línea directa 24/7** y soporte por Slack privado para resolver emergencias críticas de este tipo en menos de 1 hora.\n\n¿Tienes acceso a los logs del servidor o estás utilizando nuestra versión en la nube (SaaS)?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde se supone que invito a mi equipo? No veo el botón por ningún lado.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para invitar a tu equipo, debes asegurarte de haber iniciado sesión con un rol de **Admin** (Administrador), ya que es el único nivel de acceso con permisos para la gestión de usuarios.\n\nSigue esta ruta en el sistema:\n\n1.  Navega a **Panel de Control** (o el icono de engranaje).\n2.  Ve a la sección de **Configuración**.\n3.  Selecciona la opción **Usuarios**.\n4.  Allí deberías ver el botón o apartado para **Invitar a tu equipo**.\n\n**Puntos importantes a considerar al invitar:**\n*   **Roles disponibles:** Deberás asignar un rol a cada miembro:\n    *   **Manager:** Para gestión de equipos y reportes.\n    *   **Agent:** Para la operación básica de tickets.\n    *   **Viewer:** Solo lectura (ideal para stakeholders).\n*   **Verificación:** Los invitados recibirán un email con un link de registro que, al igual que el de registro inicial, expira en **24 horas**.\n\nSi sigues sin ver la opción después de entrar en **Configuración > Usuarios**, es posible que tu perfil no tenga los permisos de **Admin** necesarios o que la página siga sin cargar correctamente todos los elementos de la interfaz (widgets). En ese caso, te recomiendo intentar acceder desde una ventana de incógnito para descartar problemas de caché.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Qué desastre, no encuentro la configuración avanzada que me dices.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la frustración, entiendo que puede ser confuso si la interfaz no carga correctamente o no encuentras las opciones. Vamos a simplificarlo al máximo basándonos en la **Documentación Técnica**:\n\nPara acceder a la **Configuración General** y de **Usuarios**, debes seguir exactamente estos pasos en orden:\n\n1.  **Inicio de Sesión:** Asegúrate de haber iniciado sesión como **Administrador** (solo este rol tiene acceso completo).\n2.  **Ruta de Navegación:** Busca en el menú principal o lateral la opción **Panel de Control**.\n3.  **Submenú:** Dentro del Panel de Control, haz clic en **Configuración**.\n4.  **Secciones Específicas:**\n    *   Para el idioma y zona horaria: Selecciona **General**.\n    *   Para invitar a tu equipo: Selecciona **Usuarios**.\n\n**Si sigues viendo la pantalla en blanco o faltan botones:**\nEs muy probable que sea un problema de **Caché** o de **Permisos**. Te sugiero intentar lo siguiente:\n*   **Ventana de Incógnito:** Abre el navegador en modo incógnito e intenta entrar de nuevo a `https://app.ejemplo.com/login`. Esto descarta errores de cookies antiguas.\n*   **Limpieza Manual:** Si tienes acceso a la consola o comandos, ejecuta `cache-clear` para refrescar el sistema.\n\nSi estás en el **Plan Enterprise**, recuerda que tienes soporte técnico por **teléfono dedicado** y **Slack privado** las 24/7 para que un técnico entre directamente a revisar tu instancia. ¿Qué plan tienes contratado para ver si puedo darte un canal de contacto más directo?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:40:46.806110"
+}

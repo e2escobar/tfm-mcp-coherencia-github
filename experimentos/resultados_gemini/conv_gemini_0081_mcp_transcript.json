@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0081",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error de conexión a base de datos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas. Tengo un problema crítico con la base de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés enfrentando un problema crítico con la base de datos. Para poder asistirte de la mejor manera y escalar el caso si es necesario, ¿podrías proporcionarme más detalles sobre el error (algún código de error específico, mensaje o comportamiento)?\n\nMientras tanto, basándome en nuestra documentación técnica de soporte, te sugiero realizar las siguientes comprobaciones iniciales de diagnóstico:\n\n1.  **Verificar el estado del servidor y conectividad:**\n    *   Comprueba si la base de datos está accesible y si hay conectividad de red.\n    *   Revisa el firewall y asegúrate de que los puertos necesarios (comúnmente 80, 443, 8000) estén abiertos.\n    *   Verifica el espacio en disco con el comando `df -h`, ya que la falta de espacio suele causar fallos críticos (Error 500).\n\n2.  **Revisar los Logs del sistema:**\n    *   **Errores generales:** Consulta `/var/log/producto/error.log` para identificar fallos internos del servidor.\n    *   **Sincronización:** Si el problema es de datos que no se actualizan, revisa `/var/log/producto/sync.log`.\n    *   **Red:** Para problemas de conexión, revisa `/var/log/producto/network.log`.\n\n3.  **Acciones rápidas de recuperación:**\n    *   Si sospechas de un problema de caché, intenta ejecutar el comando `cache-clear`.\n    *   Verifica si hay bloqueos de concurrencia (locks) en la base de datos que puedan estar deteniendo los procesos.\n\n**¿Cuentas con un número de ticket (TKT-XXX) para este caso o te gustaría que te ayude a recopilar la información necesaria para abrir uno?**\n\n*Fuente: Documentación técnica de Troubleshooting (IDs: trouble_errores_500, trouble_sincronizacion, trouble_conexion_red).*",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error de conexión todo el rato y no puedo trabajar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es no poder trabajar debido a un error de conexión. Basado en nuestra documentación técnica de soporte (ID: `trouble_conexion_red` y `trouble_sincronizacion`), vamos a realizar un diagnóstico paso a paso para identificar la causa:\n\n### 1. Verificaciones de Red y Conectividad\n*   **Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu red.\n*   **DNS:** Prueba la conexión básica ejecutando este comando en tu terminal:\n    `ping api.ejemplo.com` (sustituye por la URL de tu instancia).\n*   **Proxy/VPN:** Si estás usando una VPN o un proxy, intenta desactivarlos momentáneamente para descartar que estén bloqueando el tráfico.\n*   **Prueba de Salud (Health Check):** Ejecuta el siguiente comando para ver el detalle del error de conexión:\n    `curl -v https://api.ejemplo.com/health`\n\n### 2. Verificación de la Base de Datos y Sincronización\n*   **Connection Pool:** Si el error persiste, es posible que el pool de conexiones esté saturado. Revisa si hay procesos bloqueados (locks).\n*   **Caché:** Intenta limpiar la caché del sistema con el comando:\n    `cache-clear`\n*   **Permisos:** Verifica que tu usuario mantenga los roles necesarios para acceder a la base de datos.\n\n### 3. Revisión de Logs (Crucial para el diagnóstico)\nPor favor, revisa los siguientes archivos de log en tu servidor para encontrar el mensaje de error exacto:\n*   **Errores de red:** `/var/log/producto/network.log`\n*   **Errores de sincronización:** `/var/log/producto/sync.log`\n\n**¿Podrías decirme si has realizado algún cambio reciente en la red o si el comando `curl` te devuelve algún código de error específico (como 403, 502 o 504)?** Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya reinicié el servicio y nada, sigue igual de muerto.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el reinicio no haya solucionado el problema. Si el servicio sigue sin responder después de reiniciarlo, es probable que haya un fallo estructural o de recursos que impide que se levante correctamente.\n\nBasado en la documentación técnica de **Troubleshooting (IDs: trouble_errores_500, trouble_conexion_red)**, por favor realiza estas tres comprobaciones críticas ahora mismo:\n\n1.  **Verificar Espacio en Disco:**\n    Ejecuta el comando `df -h`. Si alguna partición (especialmente donde residen los logs o la base de datos) está al **100%**, el servicio no podrá iniciar.\n2.  **Revisar el Log de Errores Críticos:**\n    Necesitamos ver el motivo exacto del fallo al arrancar. Por favor, ejecuta este comando y dime qué sale en las últimas líneas:\n    `tail -n 50 /var/log/producto/error.log`\n3.  **Validar el Puerto de Escucha:**\n    Verifica si el servicio realmente está escuchando en el puerto esperado (ej. 8000) con:\n    `netstat -tuln | grep 8000`\n\n**¿Podrías decirme si el comando `df -h` muestra el disco lleno o si ves algún mensaje de \"Connection Refused\" o \"Permission Denied\" en los logs?**\n\nSi esto es un entorno de producción y el problema persiste, por favor facilítame tu **ID de cliente** o un **número de ticket (TKT-XXX)** si ya lo tienes, para que pueda escalar esto con prioridad alta al equipo de infraestructura.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es el error 'Connection refused' en el puerto 5432, pero el firewall parece estar bien.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"Connection refused\" en el puerto 5432** indica que, aunque el firewall esté bien, el servicio de la base de datos (PostgreSQL) no está aceptando conexiones. Esto suele ocurrir porque el servicio de la base de datos está caído o no está configurado para escuchar en la interfaz de red correcta.\n\nBasado en nuestra documentación técnica de **Instalación y Troubleshooting (IDs: install_variables_entorno, trouble_sincronizacion)**, por favor sigue estos pasos para resolverlo:\n\n### 1. Verificar el estado del servicio de Base de Datos\nEs posible que hayas reiniciado el servicio de la aplicación, pero no el de la base de datos. Ejecuta:\n*   **Linux:** `sudo systemctl status postgresql` (o el nombre de tu servicio de BD).\n*   Si está detenido, inícialo: `sudo systemctl start postgresql`.\n\n### 2. Comprobar si la BD está escuchando en el puerto 5432\nEjecuta este comando para ver si hay algún proceso escuchando realmente en ese puerto:\n`netstat -an | grep 5432`\n*   Si no devuelve nada, la base de datos no ha arrancado correctamente.\n*   Si devuelve `127.0.0.1:5432` pero intentas conectar desde fuera, debes cambiar el `listen_addresses` a `'*'` en el archivo `postgresql.conf`.\n\n### 3. Validar la Variable de Entorno\nAsegúrate de que la variable `DATABASE_URL` sea correcta y apunte al host y puerto adecuados. Puedes verificarla con:\n`echo $DATABASE_URL`\n\n### 4. Revisar el archivo de configuración de acceso (pg_hba.conf)\nVerifica que la IP desde la que intentas conectar tenga permisos en el archivo `pg_hba.conf` de PostgreSQL. Si no está listada, la conexión será rechazada automáticamente.\n\n### 5. Logs de la Base de Datos\nSi el servicio no arranca, revisa el log específico de PostgreSQL (usualmente en `/var/log/postgresql/`) para ver el motivo exacto del fallo (ej. falta de memoria o corrupción de archivos).\n\n**¿Podrías confirmarme si el comando `systemctl status` muestra el servicio como \"active (running)\"?** \n\nSi después de esto sigues sin conexión, por favor facilítame un **número de ticket (TKT-XXX)** o tu **ID de cliente** para escalar este caso de inmediato al equipo de infraestructura, ya que se trata de un bloqueo crítico.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¡Es que necesito esto para ya! ¿No podéis mirar los logs de vuestro lado?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. Como asistente virtual, **no tengo acceso directo a los logs de tu servidor privado** por razones de seguridad y privacidad de datos. Sin embargo, puedo ayudarte a resolver esto de inmediato de dos formas:\n\n### 1. Análisis inmediato de tus logs\nSi puedes copiar y pegar aquí las últimas **20 líneas** de tu log de errores de PostgreSQL (usualmente en `/var/log/postgresql/postgresql.log` o el que obtengas con `journalctl -u postgresql`), puedo identificar el problema exacto (como un error de permisos, falta de memoria o configuración de red) y darte la solución en segundos.\n\n### 2. Escalamiento prioritario\nSi prefieres que un ingeniero de infraestructura revise el sistema directamente:\n*   **¿Tienes un número de ticket (TKT-XXX)?** Si es así, dímelo y consultaré su estado y prioridad ahora mismo con la herramienta `check_ticket_status`.\n*   **Si no tienes ticket:** Por favor, facilítame tu **ID de cliente** o correo asociado a la cuenta. Abriré un reporte interno con etiqueta de **\"Prioridad Crítica - Servicio Caído\"** para que el equipo técnico intervenga de inmediato.\n\n**Mientras tanto, una comprobación rápida que suele causar el \"Connection Refused\":**\nRevisa si el archivo `postgresql.conf` tiene la línea `listen_addresses = '*'`. Si dice `localhost`, la base de datos rechazará cualquier conexión que no venga de la misma máquina.\n\n**¿Cómo prefieres proceder? Pásame los logs o tu ID de cliente/ticket.**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no veo nada raro, solo el timeout.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente cuando el tiempo apremia. Si ahora el error ha pasado de \"Connection refused\" a un **\"Timeout\"**, esto indica un cambio importante en el síntoma:\n\n*   **Connection Refused:** El servidor rechazaba activamente la conexión (el servicio estaba caído o no escuchaba en ese puerto).\n*   **Timeout:** El servidor ni siquiera responde a la solicitud. Esto suele ser un problema de **red, firewall o saturación extrema de recursos**.\n\nDado que ya revisaste los logs y no ves nada más que el timeout, vamos a realizar una acción de escalamiento inmediata. Para que el equipo de infraestructura pueda entrar a revisar tu instancia ahora mismo, necesito que me proporciones:\n\n1.  **Tu ID de Cliente o el correo electrónico asociado a la cuenta.**\n2.  **¿Tienes algún ticket abierto (TKT-XXX)?** Si es así, dímelo para subirle la prioridad a \"Crítica\" usando mis herramientas.\n\n### Mientras me pasas esos datos, intenta esto (es la causa del 90% de los timeouts):\nVerifica si el proceso de la base de datos está consumiendo toda la CPU o memoria, lo que impide que responda a nuevas conexiones:\n*   Ejecuta `top` o `htop` en tu servidor.\n*   Si ves que el proceso `postgres` está al 100% de CPU, intenta matar las conexiones inactivas o reiniciar el servicio de base de datos específicamente:\n    `sudo systemctl restart postgresql` (o el nombre de tu servicio).\n\n**Por favor, facilítame tu ID de cliente o número de ticket para que pueda escalar esto de inmediato.** Sin esa información, no puedo activar el protocolo de soporte de emergencia desde mi lado.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue fallando. Pásame con un humano o alguien de soporte técnico de verdad.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia y lamento que los pasos técnicos no hayan resuelto el problema. Como asistente virtual, mi objetivo es agilizar la solución, pero en casos críticos como este, el equipo de **Soporte Técnico de Nivel 2 (Ingeniería de Infraestructura)** es quien debe intervenir directamente.\n\nPara pasarte con un humano y escalar este caso de inmediato, necesito que realices uno de los siguientes pasos:\n\n1.  **Si ya tienes un ticket abierto (TKT-XXX):** Por favor, dime el número. Usaré mi herramienta de gestión para marcarlo como **\"Prioridad Crítica - Servicio Caído\"** y notificar al equipo de guardia ahora mismo.\n2.  **Si NO tienes un ticket:** Facilítame tu **ID de cliente** o el **correo electrónico** asociado a tu cuenta. Con esto, abriré un reporte interno de emergencia para que un agente humano te contacte por el canal prioritario (teléfono o email) en los próximos minutos.\n\n### Canales de contacto directo (según nuestra guía de inicio):\n*   **Dashboard:** Haz clic en el botón **\"Ayuda / Soporte\"** en la esquina inferior derecha de tu panel de control y selecciona **\"Hablar con un agente\"**.\n*   **Email de Emergencia:** Envía un correo a `soporte-urgente@ejemplo.com` con el asunto \"SERVICIO CAÍDO - [Tu ID de Cliente]\". Esto dispara una alerta automática al equipo de infraestructura.\n\n**Por favor, pásame tu ID de cliente o número de ticket aquí mismo para que pueda realizar el escalamiento formal en este instante.**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:04:37.466088"
+}

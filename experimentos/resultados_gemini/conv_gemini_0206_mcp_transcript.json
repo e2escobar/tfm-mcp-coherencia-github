@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0206",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar webhooks",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito configurar unos webhooks.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar webhooks según la documentación encontrada:\n\n**Pasos básicos para configurar webhooks:**\n1. Enviar una solicitud POST a `/webhooks` con:\n   - `url`: URL del endpoint que recibirá los eventos\n   - `events`: Lista de eventos a suscribir (ej: `ticket.created,user.created`)\n\n2. Headers requeridos:\n   - `X-Webhook-Signature`: Firma HMAC-SHA256 para autenticación\n   - `X-Event-Type`: Tipo de evento (ej: `ticket.updated`)\n\n3. Políticas de retry:\n   - 3 intentos automáticos con backoff exponencial\n   - Retrasos de 1s, 2s y 4s entre intentos\n\n**Documentos relevantes:**\n- [api_webhooks](#doc-api_webhooks): Eventos soportados y especificaciones técnicas\n- [integration_github](#doc-integration_github): Si necesitas integración con GitHub (webhooks para push, pull_request, etc.)\n\n¿Necesitas ayuda con algún paso específico?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero que me avise cuando hay una venta nueva en mi ecommerce.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré documentación específica sobre webhooks para notificaciones de ventas en e-commerce. Para resolver esto, te sugiero:\n\n1. Verificar en tu plataforma de e-commerce (ej: Shopify, WooCommerce, Magento) si soporta webhooks para eventos como:\n   - `order.created`\n   - `sale.new`\n   - `transaction.success`\n\n2. Consultar la documentación de tu sistema de e-commerce sobre cómo configurar webhooks (generalmente en secciones como \"API\" o \"Integrations\").\n\n3. Si usas un servicio de CRM o analytics (ej: Google Analytics, Meta Business Suite), revisar si tienen eventos de venta que puedan ser monitoreados.\n\n¿Quieres que te ayude a buscar en la documentación de un sistema específico?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No encuentro por ningún lado la pestaña de configuración técnica, ¿dónde se supone que está?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "La documentación indica que la configuración general se encuentra en el **Panel de Control > Configuración > General**. Sin embargo, si estás buscando una sección específica de \"configuración técnica\" (como ajustes avanzados, API, webhooks, etc.), es posible que:\n\n1. **No esté disponible en la interfaz web** (algunos sistemas ocultan configuraciones técnicas para usuarios no administradores).\n2. **Esté en una sección diferente**, como:\n   - **API/Integraciones** (para webhooks, permisos de API, etc.)\n   - **Administración del sistema** (en algunos casos, bajo \"Configuración avanzada\" o \"Desarrollador\").\n\n¿Estás usando una plataforma específica (ej: Shopify, WooCommerce, Slack, etc.)? Puedo ayudarte a buscar en su documentación.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy ahí, pero me pide una URL y no sé qué poner.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la URL del webhook, necesitas un **endpoint público** que pueda recibir solicitudes HTTP POST. Aquí tienes opciones según tu caso:\n\n---\n\n### **1. Si usas un servicio de terceros (ej: Zapier, Integromat, etc.)**\n- **URL proporcionada por el servicio**:  \n  Ejemplo: `https://hooks.zapier.com/hooks/catch/1234567/abcdefg/`  \n  (Este tipo de URLs son temporales y generadas por la plataforma).\n\n---\n\n### **2. Si tienes un servidor o aplicación propia**\n- **URL de tu dominio**:  \n  Ejemplo: `https://tudominio.com/webhooks`  \n  **Requisitos**:\n  - El dominio debe estar registrado y apuntar a un servidor que maneje la ruta `/webhooks`.\n  - El servidor debe estar configurado para recibir y procesar solicitudes POST (usando frameworks como Express.js, Flask, etc.).\n\n---\n\n### **3. Si estás probando localmente (sin dominio público)**\n- **Usa un túnel como [ngrok](https://ngrok.com/)**:  \n  - Instala ngrok y ejecuta:  \n    ```bash\n    ngrok http 3000\n    ```\n  - ngrok te dará una URL temporal como: `https://abc123.ngrok.io`  \n  - Configura el webhook con esa URL.  \n  - **Nota**: ngrok es útil para pruebas, pero no recomendado para producción.\n\n---\n\n### **4. Si usas una plataforma específica (ej: Shopify, WooCommerce)**\n- Consulta la documentación de tu plataforma para ver si ofrecen endpoints predefinidos o cómo configurar un webhook personalizado.\n\n---\n\n¿Usas alguna de estas opciones o necesitas ayuda para configurar un servidor?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya puse la URL de mi servidor.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¿Ya guardaste los cambios en la configuración del webhook? Si necesitas verificar que todo esté correctamente configurado, puedes:\n\n1. **Revisar el estado del webhook** en la sección de integraciones de tu plataforma.\n2. **Enviar una prueba** (si la opción está disponible) para asegurarte de que la URL recibe los eventos correctamente.\n3. **Consultar logs del servidor** para confirmar que las solicitudes llegan a tu endpoint.\n\n¿Necesitas ayuda con alguna de estas acciones?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me da un error de timeout al probar el envío, esto es una pérdida de tiempo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que un timeout es frustrante. Vamos a descartar posibles causas:\n\n---\n\n### **1. Verifica que tu servidor esté respondiendo**\n- **Prueba con `curl` desde tu máquina** (si tienes acceso):\n  ```bash\n  curl -v https://tudominio.com/webhooks\n  ```\n  - Si devuelve `200 OK`, el servidor está activo.\n  - Si no responde, el servidor podría estar caído, bloqueado por firewall o sin configuración adecuada.\n\n- **Si usas ngrok**:\n  - Asegúrate de que ngrok esté ejecutándose y no haya errores en la terminal.\n  - Verifica que la URL mostrada por ngrok (ej: `https://abc123.ngrok.io`) sea la que usaste en el webhook.\n\n---\n\n### **2. Configuración del servidor**\n- **¿Tu servidor acepta POST en `/webhooks`?**  \n  Si usas un framework como Express.js, asegúrate de tener una ruta:\n  ```javascript\n  app.post('/webhooks', (req, res) => {\n    console.log('Recibido evento:', req.body);\n    res.status(200).send('OK');\n  });\n  ```\n  - Si no hay esta ruta, el servidor no responderá.\n\n- **¿El puerto está abierto?**  \n  - Si usas un puerto no estándar (ej: 3000), asegúrate de que:\n    - El servidor esté escuchando en ese puerto (`app.listen(3000, ...)`).\n    - El firewall (ej: Windows Defender, cloud security) permita tráfico en ese puerto.\n\n---\n\n### **3. Prueba con un servidor temporal**\nSi no estás seguro de la configuración, prueba con un servidor de prueba como [https://webhook.site](https://webhook.site):\n1. Crea un endpoint en webhook.site (ej: `https://webhook.site/1234567890abcdef`).\n2. Configura el webhook con esa URL.\n3. Envía una prueba y verifica en webhook.site si recibes el evento.\n\n---\n\n### **4. Logs del servidor**\n- Si tienes acceso a los logs del servidor, busca errores como:\n  - `Connection refused`\n  - `Timeout while waiting for response`\n  - `No route found for POST /webhooks`\n\n---\n\n¿Quieres que te ayude a revisar el código del servidor o a configurar un ejemplo sencillo?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que abrir algún puerto o algo así en el firewall?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, **puede ser necesario abrir puertos en el firewall** dependiendo de tu entorno. Aquí te explico cómo verificarlo:\n\n---\n\n### **1. Si usas un servidor local (ej: PC, VPS, cloud)**\n- **Puertos comunes que podrías necesitar abrir**:\n  - **80 (HTTP)**: Para conexiones no seguras (no recomendado para producción).\n  - **443 (HTTPS)**: Para conexiones seguras (recomendado).\n  - **Puerto personalizado** (ej: 3000, 5000): Si tu servidor escucha en otro puerto.\n\n- **Cómo verificar si el puerto está abierto**:\n  - **Desde tu máquina local**:\n    ```bash\n    telnet tu-dominio.com 443\n    ```\n    Si ves una conexión exitosa, el puerto está abierto. Si no, el firewall lo está bloqueando.\n\n  - **Desde otro dispositivo**:\n    - Usa herramientas como [https://www.yougetsignal.com/tools/port-check/](https://www.yougetsignal.com/tools/port-check/) para verificar si el puerto está accesible desde internet.\n\n- **Cómo abrir el puerto**:\n  - **En Windows**:\n    - Ve a *Configuración > Actualización y seguridad > Windows Defender Firewall > Advanced settings*.\n    - Añade una regla para permitir el tráfico en el puerto deseado.\n  - **En Linux (Ubuntu)**:\n    ```bash\n    sudo ufw allow 443/tcp\n    ```\n  - **En VPS/cloud (ej: AWS, DigitalOcean)**:\n    - Configura las **reglas de seguridad** (security groups) para permitir el tráfico entrante en el puerto.\n\n---\n\n### **2. Si usas ngrok**\n- **No necesitas abrir puertos** en tu firewall local, ya que ngrok actúa como un túnel. Solo asegúrate de que:\n  - ngrok esté ejecutándose sin errores.\n  - La URL generada por ngrok (ej: `https://abc123.ngrok.io`) sea la que usaste en el webhook.\n\n---\n\n### **3. Si usas un dominio personalizado con SSL**\n- Asegúrate de que:\n  - El puerto **443** esté abierto.\n  - Tienes un **certificado SSL válido** (ej: Let's Encrypt).\n  - El servidor está configurado para escuchar en `https://tudominio.com`.\n\n---\n\n### **¿Qué hacer si no estás seguro?**\n1. **Prueba con ngrok** (más sencillo para pruebas).\n2. **Verifica que tu servidor esté escuchando**:\n   ```bash\n   curl -v https://tudominio.com\n   ```\n   Si no responde, el servidor o el firewall están bloqueando el tráfico.\n\n¿Quieres ayuda para configurar un firewall específico (ej: Windows, Ubuntu, AWS)?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:54:38.591300"
+}

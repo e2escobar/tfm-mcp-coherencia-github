@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0203",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿cómo agrego a mi gente?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Para ayudarte mejor, ¿podrías especificar en qué plataforma o aplicación quieres agregar a tus contactos? Por ejemplo:  \n- **Facebook**: Busca a tus amigos y haz clic en \"Agregar como amigo\".  \n- **WhatsApp**: Asegúrate de que estén en tu lista de contactos y envía un mensaje.  \n- **Teléfono**: Ve a la aplicación de contactos, busca el nombre y agrega el número.  \n\n¡Dime más detalles y te guiaré paso a paso! 😊",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no veo el botón de invitar por ningún lado.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para encontrar el botón de \"invitar\", sigue estos pasos:\n\n1. **Accede a la sección de Configuración**:\n   - Navega a **Configuración > Usuarios** (mencionado en la guía de onboarding bajo \"Configuración inicial\").\n\n2. **Busca la opción de invitación**:\n   - En la sección **Usuarios**, deberías ver una opción para **invitar a tu equipo**. Si no aparece, verifica que:\n     - Tienes permisos de **Administrador** o **Gerente** (roles que permiten gestionar usuarios, según la sección \"Gestión de equipos y roles\").\n     - No hay restricciones adicionales en tu plan (como limitaciones de usuarios en planes básicos).\n\n3. **Alternativa: Usa la búsqueda**:\n   - Si el botón no es visible, usa la función de búsqueda del sistema (si está disponible) y escribe \"invitar\" o \"usuarios\".\n\nSi aún no lo encuentras, es posible que el sistema requiera una actualización o que haya un error en la interfaz. En ese caso, contacta al soporte técnico con el detalle de tu plan y roles.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Somos 4 personas, pero quiero que dos no puedan borrar nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar permisos personalizados en tu equipo (requiere Plan Pro+), sigue estos pasos:\n\n1. **Crear un rol personalizado**  \n   - Ve a *Configuración > Permisos*  \n   - Crea un nuevo rol (ej: \"Usuario con restricciones\")  \n   - En la sección *Acciones permitidas*, **deshabilita la opción \"Eliminar\"** para todos los módulos (tickets, usuarios, etc.)\n\n2. **Asignar el rol a los usuarios**  \n   - Ve a *Configuración > Usuarios*  \n   - Selecciona los dos usuarios que no deben poder borrar nada  \n   - Cambia su rol a \"Usuario con restricciones\"  \n\n3. **Verificar permisos**  \n   - Los usuarios con este rol **no podrán eliminar** tickets, usuarios, configuraciones o cualquier otro elemento  \n   - Los otros dos miembros del equipo pueden mantener roles como *Admin* o *Manager* (que incluyen permisos de eliminación)\n\n> Nota: Esta configuración requiere acceso al Plan Pro+ (o superior) para personalizar permisos granulares. Si no tienes este plan, los roles predefinidos (como *Viewer*) solo permiten lectura, pero no eliminación.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en ajustes y no sale.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya revisaste la sección de ajustes y no encuentras lo que buscas, te sugiero revisar estas áreas específicas donde se configuran las opciones más comunes:\n\n1. **Perfil personal**  \n   - Foto de perfil, información básica, zona horaria personal y preferencias de notificaciones.\n\n2. **Configuración de seguridad**  \n   - Contraseña, autenticación de dos factores (2FA), sesiones activas y API keys personales.\n\n3. **Preferencias de notificaciones**  \n   - Configuración de alertas por email, push, Slack/Teams y tipos de eventos (tickets asignados, menciones, etc.).\n\n4. **Privacidad y datos**  \n   - Visibilidad del perfil, retención de datos, exportación de información personal (según plan) y cumplimiento de GDPR.\n\n5. **Integraciones personales**  \n   - Conexión con calendarios (Google, Outlook), almacenamiento (Google Drive, Dropbox) y herramientas de comunicación (Slack, Teams).\n\n6. **Gestión de equipos y roles**  \n   - Si buscas configuraciones relacionadas con permisos, revisa la sección de \"Gestión de equipos y roles\" en la información de onboarding.\n\nSi aún no encuentras lo que necesitas, puedes revisar los **tutoriales en video** disponibles en [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials) para guías detalladas.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo les pongo lo de administrador o solo lectura?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para asignar roles como **Administrador** o **Solo lectura** en el sistema, sigue estos pasos:\n\n1. **Accede a la configuración de usuarios**:\n   - Navega a **Configuración > Usuarios** en el menú principal.\n\n2. **Selecciona el usuario**:\n   - Haz clic en el nombre del usuario al que deseas asignar un rol.\n\n3. **Asigna el rol**:\n   - En la sección **Roles y permisos**, elige entre las opciones predefinidas:\n     - **Administrador**: Acceso completo a todas las configuraciones, gestión de usuarios y permisos.\n     - **Observador (Solo lectura)**: Solo puede ver tickets y reportes, sin capacidad de modificar nada.\n\n4. **Guarda los cambios**:\n   - Confirma la asignación del rol y guarda la configuración.\n\n**Nota**: En planes **Pro+**, puedes crear roles personalizados con permisos granulares (ej.: acceso limitado a módulos específicos).",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ¿y si quiero cambiar el rol después se puede?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, es posible cambiar el rol de un usuario después de que ha sido asignado, siempre que el usuario que realiza el cambio tenga los permisos adecuados. Según la información proporcionada:\n\n- **Los administradores (Admin)** tienen acceso completo a la gestión de usuarios y permisos, incluido el cambio de roles.  \n- **Los gerentes (Manager)** no pueden modificar configuraciones globales, pero sí pueden gestionar asignaciones dentro de su equipo (si la plataforma permite esta funcionalidad).  \n- **Agentes (Agent) y observadores (Viewer)** no tienen permisos para cambiar roles.  \n\n**Procedimiento para cambiar un rol (si eres Admin):**  \n1. Ve a **Configuración > Usuarios**.  \n2. Selecciona el usuario al que deseas cambiarle el rol.  \n3. Edita sus permisos o selecciona un nuevo rol (por ejemplo, de \"Agent\" a \"Manager\").  \n4. Guarda los cambios.  \n\nSi no eres Admin, debes contactar a un administrador para que realice el cambio.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:59:21.938670"
+}

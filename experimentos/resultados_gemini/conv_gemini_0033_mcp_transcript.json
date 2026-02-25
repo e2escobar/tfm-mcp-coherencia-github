@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0033",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Pantalla en blanco al iniciar sesión",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la app.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento escuchar que estás teniendo inconvenientes con la aplicación. Para poder ayudarte de la mejor manera, ¿podrías darme un poco más de detalle sobre lo que sucede?\n\nPor ejemplo:\n*   ¿Te aparece algún mensaje o código de error específico?\n*   ¿El problema ocurre al intentar realizar alguna acción concreta (como iniciar sesión, configurar algo o usar una función)?\n*   ¿Es algo que funcionaba antes y dejó de hacerlo?\n\nMientras tanto, puedo ir buscando soluciones comunes en nuestra base de conocimientos o guías de resolución de problemas si me describes el fallo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que cuando pongo mi contraseña se queda la pantalla en blanco.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, que la pantalla se quede en blanco justo después de ingresar tu contraseña suele estar relacionado con un problema en la carga del perfil o la sesión.\n\nBasado en nuestra documentación técnica, te sugiero seguir estos pasos para intentar solucionarlo:\n\n1.  **Limpiar la caché y cookies del navegador:** Es la causa más común. Archivos temporales antiguos pueden entrar en conflicto con el nuevo inicio de sesión.\n2.  **Verificar la conexión:** Asegúrate de no estar bajo una VPN o firewall que pueda estar bloqueando la respuesta del servidor tras la autenticación.\n3.  **Probar en modo incógnito:** Abre una ventana de incógnito en tu navegador e intenta entrar. Si funciona, el problema es definitivamente una extensión o la caché de tu navegador habitual.\n4.  **Actualizar la aplicación/navegador:** Asegúrate de estar utilizando la versión más reciente.\n\nSi después de intentar esto el problema persiste, ¿podrías decirme si esto te sucede en la aplicación móvil o en la versión web? Esto me ayudará a darte una solución más específica.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya borré la caché y nada, sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Siento que el problema persista incluso después de limpiar la caché. Dado que el paso básico no funcionó, vamos a profundizar en otras causas técnicas identificadas en nuestra documentación de soporte:\n\n1.  **Verificación de Permisos de Usuario:** En algunos casos, la pantalla en blanco ocurre cuando el usuario se autentica correctamente pero su cuenta no tiene los permisos necesarios asignados o ha sido deshabilitada por un administrador. ¿Sabes si otros compañeros de tu equipo pueden entrar sin problemas?\n2.  **Conflicto de Extensiones:** Aunque limpies la caché, algunas extensiones del navegador (como bloqueadores de anuncios o gestores de contraseñas) pueden interferir con el redireccionamiento tras el login. **Prueba a iniciar sesión desde una \"Ventana de Incógnito\"** (Ctrl+Shift+N en Chrome) para descartar esto.\n3.  **Error de Red o Firewall:** Si estás en una red corporativa o usas una VPN, es posible que se esté bloqueando la solicitud al servidor de autenticación (CORS). Intenta conectarte desde otra red (por ejemplo, compartiendo datos desde tu móvil) para ver si el comportamiento cambia.\n4.  **Estado del Servicio:** Podría haber una saturación momentánea en el servidor. \n\n**Para poder escalar este caso al equipo técnico, ¿podrías proporcionarme lo siguiente?**\n*   ¿Te sucede en el navegador (cuál usas) o en la app de escritorio/móvil?\n*   ¿Tienes algún número de ticket previo sobre este tema o quieres que genere uno nuevo?\n*   Si puedes presionar `F12` en tu navegador cuando veas la pantalla en blanco y decirme si aparece algún mensaje en rojo en la pestaña \"Console\", sería de gran ayuda.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando entrar desde el móvil, es un Android.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por confirmar que estás usando un dispositivo Android. Este comportamiento específico tras introducir la contraseña suele indicar un problema con la entrega del \"token\" de sesión o con la visualización de la interfaz (WebView) en el móvil.\n\nBasado en nuestra documentación técnica de resolución de problemas de autenticación y visualización en Android, te sugiero realizar estos pasos adicionales:\n\n1.  **Actualizar \"Android System WebView\":** Esta es la aplicación del sistema que permite a las apps mostrar contenido web. Ve a la Google Play Store, busca \"Android System WebView\" y asegúrate de que esté actualizada. Si ya lo está, intenta desinstalar las actualizaciones y volver a instalarlas.\n2.  **Verificar la Hora del Dispositivo:** Parece algo menor, pero si la hora de tu Android no está configurada en **\"Automático\"**, el servidor rechazará la conexión por seguridad al validar el certificado de inicio de sesión, lo que a veces resulta en una pantalla en blanco.\n3.  **Limpiar Datos de la App (No solo caché):**\n    *   Ve a *Ajustes* > *Aplicaciones* > [Nombre de la App].\n    *   Selecciona *Almacenamiento*.\n    *   Pulsa en **\"Borrar Datos\"** o **\"Borrar Almacenamiento\"**. (Nota: Esto cerrará cualquier sesión abierta y reiniciará la configuración de la app).\n4.  **Revisar Bloqueadores de Contenido:** Si tienes instalada alguna app tipo AdBlocker o una VPN en tu Android, desactívala temporalmente para descartar que esté bloqueando el redireccionamiento después del login.\n\nSi después de estos pasos sigues viendo la pantalla en blanco, por favor indícame:\n*   ¿Qué versión de Android tienes?\n*   ¿Te sucede tanto con Wi-Fi como con datos móviles?\n\nSi lo prefieres, puedo **abrir un ticket de soporte** ahora mismo con estos detalles para que un técnico revise si hay algún error en los logs de tu cuenta. ¿Te gustaría que lo haga?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Llevo media hora así y necesito entrar a mi cuenta ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia y lamento los inconvenientes que esto te está causando. Tras revisar nuestra documentación técnica interna sobre fallos de autenticación en dispositivos Android, he identificado que el problema de la \"pantalla en blanco\" tras el login suele deberse a un fallo en la **generación o recepción del token de sesión**.\n\nPara resolverlo de inmediato, por favor intenta lo siguiente en este orden:\n\n1.  **Cambio de Red (Crítico):** Si estás usando Wi-Fi, desactívalo y usa tus **datos móviles** (o viceversa). A veces el firewall de la red bloquea la respuesta del servidor que contiene tu acceso, dejando la pantalla en blanco.\n2.  **Verificar Actualización de Sistema:** Asegúrate de que no tienes una actualización de Android pendiente. Ve a *Ajustes > Sistema > Actualización de software*.\n3.  **Forzar Cierre y Reinicio:**\n    *   Ve a *Ajustes > Aplicaciones > [Nombre de la App]*.\n    *   Pulsa en **\"Forzar detención\"**.\n    *   Luego, en el mismo menú, ve a *Almacenamiento* y selecciona **\"Borrar caché\"** (ya lo hiciste, pero hazlo tras forzar la detención).\n    *   Reinicia tu teléfono.\n\n**Si después de estos pasos sigues sin poder entrar:**\nNecesito escalar esto con prioridad alta al equipo técnico de guardia. Por favor, facilítame:\n*   Tu **correo electrónico** asociado a la cuenta.\n*   El **modelo exacto** de tu dispositivo Android (ej. Samsung S21, Xiaomi Redmi 9).\n\n**¿Quieres que abra el ticket de soporte ahora mismo con estos datos para que lo revisen de inmediato?** Estaré pendiente de tu respuesta para darle seguimiento prioritario.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No, no me sale ningún error, solo blanco.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que sigas con la pantalla en blanco; entiendo que es frustrante no recibir ni siquiera un mensaje de error para saber qué pasa.\n\nTras consultar nuestra **documentación técnica de troubleshooting**, este comportamiento específico en Android (donde la app se queda \"congelada\" en blanco tras validar la contraseña) suele estar relacionado con un **fallo en la asignación del token de sesión o un bloqueo de permisos de la cuenta**.\n\nPara resolverlo lo antes posible, te pido que realices estas dos comprobaciones finales que han solucionado casos idénticos:\n\n1.  **Prueba de Acceso Web (Descarte de Cuenta):** Intenta iniciar sesión desde el navegador de tu móvil (Chrome) entrando a nuestra página oficial. \n    *   **Si en el navegador SÍ entras:** El problema es la App de Android (necesitaremos reinstalarla).\n    *   **Si en el navegador TAMBIÉN se queda en blanco:** El problema es tu **perfil de usuario** (posiblemente un permiso mal configurado o cuenta bloqueada).\n\n2.  **Verificar Ahorro de Datos/Batería:** Asegúrate de que tu Android no tenga activado el \"Ahorro de datos extremo\" o \"Ahorro de batería\", ya que estos modos cortan la conexión en segundo plano justo cuando la app intenta recibir la confirmación de tu login.\n\n**¿Podrías intentar entrar desde el navegador de tu móvil y decirme si ahí sí te deja?** \n\nSi tampoco funciona en el navegador, **necesito tu correo electrónico** para buscar tu usuario en el sistema y verificar si hay algún bloqueo administrativo en tu cuenta. Estaré aquí esperando tu respuesta para actuar de inmediato.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿me vas a ayudar o no?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho la demora y entiendo tu frustración; mi intención es resolver esto de inmediato para que puedas entrar a tu cuenta.\n\nHe revisado la **documentación técnica de autenticación** y, dado que ya borraste la caché y sigues con la pantalla en blanco en Android, el problema apunta a un **fallo en la validación del token de sesión** o a un **bloqueo de permisos en tu perfil**.\n\nPara darte una solución definitiva ahora mismo, necesito realizar una comprobación en el sistema. Por favor, facilítame:\n\n1.  **Tu correo electrónico** asociado a la cuenta.\n2.  **Confirmación:** ¿Has intentado entrar desde el **navegador de tu móvil (Chrome)** en lugar de la app? Esto es vital para saber si el fallo es de la aplicación o de tu usuario.\n\n**Si el problema es de tu usuario (permisos/bloqueo):**\n*   Puedo verificar tu estado y reactivar el acceso desde aquí si veo algún error en los logs de autenticación.\n\n**Si el problema es de la App de Android:**\n*   Deberás realizar una **instalación limpia**: Desinstala la app, reinicia el móvil y vuelve a instalarla desde la Play Store. Esto fuerza la regeneración de todos los certificados de seguridad.\n\n**¿Me pasas tu correo para revisar tu estado en el sistema ahora mismo?** Estaré aquí esperando para darte una respuesta en cuanto me lo proporciones.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:58:21.344113"
+}

@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0100",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con las keys.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con tus keys. Para poder ayudarte mejor, ¿podrías confirmarme si te refieres a **API keys personales**, llaves SSH o algún otro tipo de credencial?\n\nMientras me das más detalles, aquí tienes algunos pasos generales de resolución basados en nuestra documentación técnica:\n\n### 1. Verificación de API Keys (Si es tu caso)\nSi el problema es con una API key, te recomiendo revisar lo siguiente:\n*   **Ubicación:** Puedes gestionar tus keys desde **Configuración de la cuenta > Seguridad > API keys personales**.\n*   **Expiración:** Verifica si el token o la key ha expirado. Si es así, deberás generar una nueva.\n*   **Permisos:** Asegúrate de que tu usuario tenga los permisos necesarios (roles de Admin o Manager suelen ser requeridos para ciertas acciones de API).\n\n### 2. Errores de Autenticación Comunes\nSi recibes un error al intentar usar la key, intenta lo siguiente:\n*   **Limpiar Caché:** A veces las cookies o el caché del navegador pueden interferir con la validación.\n*   **CORS:** Si estás haciendo peticiones desde un navegador, verifica la configuración de CORS para solicitudes *cross-origin*.\n*   **Credenciales:** Asegúrate de que no haya espacios en blanco adicionales al copiar y pegar la key.\n\n### 3. Problemas de Conexión\nSi la key parece correcta pero no obtienes respuesta:\n*   Verifica que tu **Firewall** permita tráfico por los puertos 80, 443 o 8000.\n*   Comprueba tu conexión mediante el comando: `curl -v https://api.ejemplo.com/health` (sustituyendo por la URL de nuestro servicio).\n\n**¿Te aparece algún código de error específico (como un Error 401 o 403) o algún mensaje en los logs?** Si tienes un ticket abierto sobre esto, por favor facilítame el número (ej. TKT-123) para revisar el estado actual.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que trato de conectar y me da error 401 todo el tiempo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error **401 (Unauthorized)** indica que el sistema no puede validar tu identidad. Basado en nuestra documentación técnica (`api_autenticacion` y `trouble_autenticacion`), esto suele deberse a un problema en el formato de la solicitud o al estado de la key.\n\nPara solucionar este error, por favor sigue estos pasos:\n\n### 1. Verifica el formato del Header\nEs el motivo más común del error 401. Asegúrate de que estás enviando la key en el encabezado de autorización con el prefijo **Bearer**.\n*   **Formato correcto:** `Authorization: Bearer TU_API_KEY`\n*   **Ejemplo con curl:**\n    ```bash\n    curl -H \"Authorization: Bearer <tu_key_aqui>\" https://api.ejemplo.com/v1/tickets\n    ```\n\n### 2. Revisa el estado de la Key\nAccede a tu panel de configuración y verifica lo siguiente:\n*   **Expiración:** Confirma que la key no haya caducado.\n*   **Estado:** Asegúrate de que la key aparezca como \"Activa\". Si tienes dudas, intenta generar una **nueva key** para descartar que la actual esté corrupta o revocada.\n*   **Espacios:** Al copiar la key, asegúrate de no incluir espacios en blanco al principio o al final.\n\n### 3. Permisos del Usuario\nEl error 401 también puede ocurrir si tu cuenta de usuario ha sido desactivada o si tus permisos han cambiado recientemente.\n*   Verifica que tu rol (Admin, Manager o Agent) siga activo en **Configuración > Usuarios**.\n*   Si eres un usuario nuevo, asegúrate de haber completado la verificación de tu cuenta por correo electrónico.\n\n### 4. Prueba de Conexión Rápida\nPuedes verificar si el problema es la key o el endpoint usando nuestro comando de diagnóstico:\n`curl -v https://api.ejemplo.com/health`\n\n**¿Estás usando alguna integración específica (como Postman, Python o un SDK) para conectar?** Si me das ese detalle, puedo darte el código exacto para configurar el header correctamente.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya la regeneré tres veces y nada, sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es regenerar la key varias veces y seguir recibiendo el error 401. Según nuestra documentación técnica (`api_autenticacion` y `trouble_autenticacion`), si la key es nueva y el error persiste, el problema suele estar en la **estructura de la petición** o en el **estado de tu cuenta**.\n\nPor favor, verifica estos 4 puntos críticos:\n\n### 1. Formato exacto del Header (Sensible a mayúsculas)\nMuchos clientes confunden el nombre del header o el prefijo. Asegúrate de que sea exactamente así:\n*   **Key:** `Authorization`\n*   **Value:** `Bearer TU_NUEVA_KEY` (Debe incluir la palabra \"Bearer\" seguida de un espacio).\n*   *Nota:* No uses `X-API-Key` o `Token` a menos que la documentación de un endpoint específico lo pida.\n\n### 2. Endpoint y Versión\nVerifica que estás apuntando a la URL correcta. Si usas una key de producción en un entorno de pruebas (o viceversa), recibirás un 401.\n*   **URL Base:** `https://api.ejemplo.com/v1/`\n*   Prueba este comando en tu terminal para descartar errores de código:\n    ```bash\n    curl -i -H \"Authorization: Bearer TU_KEY_AQUI\" https://api.ejemplo.com/v1/users/me\n    ```\n\n### 3. Permisos y Roles de Usuario\nIncluso con una key válida, si tu usuario no tiene el rol adecuado, el sistema puede rechazar la autenticación:\n*   Ve a **Configuración > Usuarios** y confirma que tu estado sea **\"Activo\"**.\n*   Revisa si tu rol (Admin, Manager, Agent) tiene permisos para el endpoint que intentas usar. Por ejemplo, el endpoint `/users` requiere permisos de **Admin** (`config_general_permisos`).\n\n### 4. Restricciones de IP (Whitelisting)\n¿Tu organización tiene activada la restricción por IP? Si es así, aunque la key sea válida, si tu IP actual no está autorizada, la conexión será rechazada con un 401 o 403.\n\n**Para ayudarte de forma definitiva, ¿podrías decirme?:**\n1. ¿Qué **endpoint** estás intentando consultar? (Ej: `/tickets`, `/users`)\n2. ¿Qué **herramienta** usas? (Postman, Python, cURL, etc.)\n3. ¿Tienes algún **número de ticket (TKT-XXX)** abierto para que pueda revisar los logs de tu cuenta?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, estoy usando el header Authorization: Bearer.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has regenerado la key y el header `Authorization: Bearer` es correcto, el error **401** persistente suele indicar un problema a nivel de **estado de cuenta** o **restricciones de seguridad** más que de la key en sí.\n\nBasado en la documentación técnica (`api_autenticacion` y `trouble_autenticacion`), por favor realiza estas comprobaciones finales:\n\n### 1. Prueba el endpoint de diagnóstico\nPara descartar que el problema sea el endpoint específico al que intentas acceder, prueba con el endpoint de \"identidad propia\". Si este falla, el problema es global de tu cuenta:\n*   **Endpoint:** `GET https://api.ejemplo.com/v1/users/me`\n*   **Comando de prueba (Terminal):**\n    ```bash\n    curl -i -H \"Authorization: Bearer TU_KEY_AQUI\" https://api.ejemplo.com/v1/users/me\n    ```\n    *Si este comando te devuelve tus datos de usuario, la key funciona y el error 401 en otros endpoints se debe a falta de permisos específicos.*\n\n### 2. Estado del Usuario y Permisos\n*   **Usuario Deshabilitado:** Verifica en el panel de administración que tu usuario no esté en estado \"Inactivo\" o \"Suspendido\". Un usuario inactivo recibirá 401 aunque su key sea válida.\n*   **Roles:** Algunos endpoints (como los de configuración o gestión de otros usuarios) requieren estrictamente el rol de **Admin**. Si tu rol es \"Agent\" o \"Viewer\", podrías recibir un error de autorización en esos recursos.\n\n### 3. Entorno (Sandbox vs Producción)\nAsegúrate de que no estés usando una key generada en el entorno de **Producción** para intentar conectar al entorno de **Pruebas/Sandbox** (o viceversa). Las keys no son intercambiables entre entornos.\n\n### 4. Restricción por IP\nRevisa si en **Configuración > Seguridad** tienes activada alguna lista blanca de IPs. Si tu IP actual no está en la lista, el servidor rechazará la conexión.\n\n**¿Podrías decirme qué endpoint estás intentando usar?** (Por ejemplo: `/tickets`, `/webhooks`, etc.). Esto me permitirá confirmarte si ese recurso requiere un permiso especial. \n\nSi prefieres que un agente revise los logs de acceso de tu cuenta, por favor facilítame tu **ID de ticket (TKT-XXX)** si ya tienes uno abierto.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "A ver... espera.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Claro, tómate tu tiempo. Estaré aquí cuando estés listo para continuar.\n\nSi al revisar confirmas que el header y la key están bien, lo siguiente que podríamos revisar juntos es:\n1. El **endpoint exacto** al que intentas llamar.\n2. Si tu **usuario** tiene los permisos necesarios para ese recurso específico.\n3. Si hay alguna **restricción de IP** activa en tu panel de seguridad.\n\nQuedo atento a lo que encuentres.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Nada, me sigue diciendo 'Invalid Authentication Credentials'. Me urge esto.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho la urgencia y la frustración que esto te está causando. El error **\"Invalid Authentication Credentials\" (401)**, después de haber regenerado la key y verificado el header, suele reducirse a un problema de **formato exacto** o de **estado de la cuenta**.\n\nBasado en la documentación técnica (`api_autenticacion` y `trouble_autenticacion`), por favor revisa estos 4 puntos críticos que suelen ser la causa cuando todo lo demás parece correcto:\n\n### 1. Error de Sintaxis en el Header (El más común)\nAsegúrate de que el valor del header **no incluya** caracteres extra que a veces se copian por error:\n*   **Correcto:** `Authorization: Bearer abc123xyz...`\n*   **Incorrecto (No uses corchetes):** `Authorization: Bearer <abc123xyz...>`\n*   **Incorrecto (No uses comillas):** `Authorization: Bearer \"abc123xyz...\"`\n*   **Espacios:** Verifica que haya exactamente **un espacio** entre la palabra `Bearer` y la key.\n\n### 2. Tipo de Key vs. Endpoint\nVerifica si la key que generaste es una **\"Personal API Key\"** o una **\"OAuth Token\"**. \n*   Si estás usando una **Personal API Key**, el header debe ser `Authorization: Bearer [KEY]`.\n*   Si el endpoint al que intentas acceder es de una **Integración específica** (como Slack o Jira), podrías necesitar una key generada desde el panel de esa integración y no desde tu perfil personal.\n\n### 3. Verificación de Cuenta (Onboarding)\nSegún nuestra guía de `account_setup`, si tu cuenta es nueva o has cambiado el correo recientemente:\n*   Revisa si tienes un correo de **\"Verificación de Cuenta\"** pendiente. Algunas funciones de la API se bloquean con un 401 hasta que el email es confirmado por seguridad.\n\n### 4. Prueba de \"Fuego\" (Aislamiento del problema)\nPara descartar si es tu código o la key, intenta ejecutar este comando exacto en tu terminal (sustituyendo solo la key):\n```bash\ncurl -v -H \"Authorization: Bearer TU_NUEVA_KEY\" https://api.ejemplo.com/v1/users/me\n```\n*   **Si esto falla con 401:** El problema es la Key o tu Cuenta. Por favor, facilítame tu **ID de ticket (TKT-XXX)** o tu **email de usuario** para que pueda escalar esto a nivel de base de datos inmediatamente.\n*   **Si esto funciona:** El problema está en la configuración de tu aplicación (posiblemente un error de codificación o un proxy que está limpiando los headers).\n\n**¿Tienes algún ticket abierto (TKT-XXX) para que pueda revisar los logs de error específicos de tu cuenta ahora mismo?** Si no, dime qué herramienta usas (Postman, Python, etc.) y te daré el snippet de código exacto.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:40:58.715123"
+}

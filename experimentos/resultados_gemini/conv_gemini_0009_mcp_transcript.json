@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0009",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema grave con mi sitio web.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho escuchar que estás teniendo problemas con tu sitio web. Para poder ayudarte de la mejor manera posible, ¿podrías darme un poco más de detalle sobre lo que está ocurriendo?\n\nPor ejemplo:\n*   ¿Te aparece algún mensaje o código de error específico?\n*   ¿El sitio está completamente caído o solo fallan algunas funciones?\n*   ¿Has realizado algún cambio reciente en la configuración o instalación?\n\nMientras me das más detalles, realizaré una búsqueda inicial en nuestra base de conocimientos sobre problemas críticos generales para ver si hay alguna incidencia reportada.\n\n+ **Nota:** Si ya tienes un ticket de soporte abierto para este problema, por favor facilítame el número (ej. TKT-12345) para revisar su estado actual.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me aparece un mensaje que dice Error 500 Internal Server Error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia, el **Error 500 (Internal Server Error)** es un error genérico que indica que algo salió mal en el servidor, pero este no pudo especificar el motivo exacto.\n\nBasado en nuestra documentación técnica, aquí tienes los pasos prioritarios que debes seguir para diagnosticar y solucionar el problema:\n\n### 1. Revisa los Logs del Servidor (Paso Crítico)\nLa causa exacta suele estar registrada en los archivos de registro. Debes revisar la siguiente ruta:\n*   `/var/log/producto/error.log`\n*   Busca las entradas más recientes que coincidan con la hora en que intentaste acceder al sitio.\n\n### 2. Verificaciones Rápidas\n*   **Base de Datos:** Asegúrate de que el servicio de tu base de datos esté activo y sea accesible.\n*   **Espacio en Disco:** Ejecuta el comando `df -h` en tu terminal para confirmar que el servidor no se ha quedado sin espacio.\n*   **Permisos:** Verifica que las carpetas de registros (`logs`) y de subidas (`uploads`) tengan los permisos de escritura correctos.\n\n### 3. Variables de Entorno\nComprueba que el archivo de configuración (como el `.env`) no haya sido modificado recientemente y que todas las credenciales sean correctas.\n\n### 4. Modo Depuración (Solo si es un entorno de desarrollo)\nSi estás en una etapa de pruebas, puedes activar temporalmente el modo de depuración configurando `DEBUG=True` para ver el error detallado directamente en el navegador. **No hagas esto en un sitio en producción por motivos de seguridad.**\n\n**¿Tienes acceso a los logs del servidor para que podamos analizar el mensaje específico que aparece allí?** Si prefieres que un agente lo revise por ti, puedo ayudarte a levantar un ticket de soporte si aún no lo has hecho.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No he tocado nada, simplemente dejó de funcionar hace diez minutos.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Si el error apareció de forma repentina hace diez minutos sin que realizaras cambios manuales, lo más probable es que se trate de un factor externo o un recurso agotado.\n\nBasado en nuestra **documentación técnica de solución de problemas**, por favor verifica estos tres puntos clave de inmediato:\n\n1.  **Agotamiento de Recursos (Causa más común):**\n    *   Ejecuta el comando `df -h` en tu servidor. Si alguna partición (especialmente la de logs o la raíz `/`) está al **100%**, el servidor dejará de funcionar y lanzará un Error 500 porque no puede escribir archivos temporales.\n2.  **Servicio de Base de Datos:**\n    *   Verifica si el servicio de base de datos (MySQL, PostgreSQL, etc.) se ha detenido inesperadamente por falta de memoria (OOM Killer). Intenta reiniciarlo o verificar su estado con `systemctl status`.\n3.  **Logs de error en tiempo real:**\n    *   Para ver qué está pasando justo ahora, ejecuta:\n        `tail -f /var/log/producto/error.log`\n        (Sustituye por la ruta de logs de tu servidor). Si ves mensajes de \"Connection refused\" o \"Out of memory\", habremos encontrado la causa.\n\n**¿Tienes acceso a la terminal para ejecutar estos comandos o prefieres que verifique si hay alguna caída general en tu región?**\n\n*Fuente: Documentación Técnica - Troubleshooting de Errores 500 (doc_id: trouble_errores_500).*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya intenté refrescar la página varias veces y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración; cuando un sitio deja de funcionar de repente sin haber realizado cambios, el refrescar la página no suele solucionar el problema porque el fallo está en el \"corazón\" del servidor.\n\nDado que el error persiste tras varios intentos, esto confirma que hay un bloqueo interno. Basado en nuestra **guía técnica de troubleshooting (doc_id: trouble_errores_500)**, estas son las tres causas más probables para una caída repentina de este tipo:\n\n1.  **Servicio de Base de Datos caído:** Es muy común que el proceso de la base de datos se detenga por falta de memoria RAM. Si el sitio no puede conectar con los datos, lanzará un Error 500 inmediatamente.\n2.  **Disco Lleno:** Si tu servidor se quedó sin espacio (por ejemplo, por archivos de logs que crecieron demasiado en los últimos minutos), el sistema no puede procesar nuevas solicitudes.\n3.  **Fallo en un servicio dependiente:** Si tu sitio depende de una API externa o un servicio de caché (como Redis) que falló hace 10 minutos, esto rompería la carga de la página.\n\n**¿Podrías decirme qué panel de control usas (ej. cPanel, Plesk) o si tienes acceso por terminal (SSH)?**\n\nSi no tienes acceso técnico, por favor facilítame tu **ID de cliente o el dominio de tu sitio** para que pueda verificar si hay alguna alerta de infraestructura en tu servidor desde nuestro lado. También, si decides abrir un ticket, dímelo y te ayudaré con los pasos.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Qué se supone que debo hacer? Necesito que vuelva a estar online ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia de recuperar tu sitio. Dado que el error persiste y ocurrió de forma súbita, vamos a seguir estos pasos de recuperación inmediata basados en nuestra **documentación técnica (doc_id: trouble_errores_500)**:\n\n### 1. Acción Inmediata: Reinicio de Servicios\nSi tienes acceso a la consola (SSH), ejecuta estos comandos para intentar levantar los servicios que suelen causar el Error 500 al detenerse:\n*   **Reiniciar Servidor Web:** `sudo systemctl restart nginx` (o `apache2`)\n*   **Reiniciar Base de Datos:** `sudo systemctl restart mysql` (o `postgresql`)\n\n### 2. Verificación de \"Disco Lleno\"\nEs la causa #1 de caídas repentinas. Ejecuta:\n`df -h`\nSi alguna línea marca **100%**, el sitio no cargará hasta que liberes espacio (borrando logs antiguos en `/var/log/`).\n\n### 3. Revisión del Error Real\nEl mensaje \"Error 500\" es solo una máscara. Para ver el problema real, ejecuta este comando y luego refresca tu página web:\n`tail -n 20 /var/log/producto/error.log`\n**¿Qué dice la última línea de ese log?** Si me pegas el mensaje aquí, podré decirte exactamente qué pieza falló.\n\n### 4. ¿No tienes acceso técnico?\nSi no puedes realizar estos pasos, por favor:\n1.  **Dime tu dominio o ID de cliente.**\n2.  **Confirmame si quieres que abra un Ticket de Soporte Prioritario (Nivel 1)** ahora mismo para que un ingeniero de guardia entre a tu servidor.\n\n**¿Prefieres intentar los comandos o que proceda a escalar el caso con un técnico?**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya borré la caché del navegador como me dijiste y no cambió nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente que borrar la caché del navegador no haya funcionado; esto confirma que el **Error 500** no es un problema de tu computadora, sino un fallo interno en el servidor que aloja tu sitio. \n\nBasado en nuestra **documentación técnica (doc_id: trouble_errores_500)**, cuando un sitio cae repentinamente y el error persiste, el problema suele ser uno de estos tres:\n\n1.  **Falta de espacio en disco:** Si el disco del servidor se llenó (por ejemplo, con archivos de registro o logs), el sitio deja de funcionar al instante.\n2.  **Base de datos detenida:** El motor que guarda tu información pudo haberse apagado por falta de memoria RAM.\n3.  **Error de permisos:** Una carpeta crítica pudo haber perdido sus permisos de escritura.\n\n### ¿Qué podemos hacer ahora mismo?\n\nPara resolver esto de inmediato, necesito que me indiques una de estas dos opciones:\n\n*   **Opción A (Si tienes conocimientos técnicos):** ¿Puedes acceder a tu servidor por terminal (SSH)? Si es así, ejecuta el comando `df -h` y dime si alguna línea aparece al **100%**. También revisa el archivo de errores con `tail -n 20 /var/log/producto/error.log` y dime qué dice la última línea.\n*   **Opción B (Si prefieres que nosotros lo arreglemos):** Por favor, dime tu **dominio o ID de cliente**. Con eso puedo abrir un ticket de soporte de **Prioridad Alta** para que un ingeniero de guardia entre al servidor y lo levante de inmediato.\n\n**¿Cuál de las dos opciones prefieres seguir?** Quedo atento para actuar rápido.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue saliendo el mismo error, ¿pueden revisarlo ustedes?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, por supuesto, nosotros nos encargamos de revisarlo de inmediato. Dado que el **Error 500** persiste y tu sitio está fuera de línea, esto se clasifica como una **incidencia de Prioridad Alta**.\n\nPara que un ingeniero de soporte pueda acceder a tu servidor y solucionar la caída ahora mismo, necesito que me proporciones la siguiente información:\n\n1.  **Nombre de tu dominio** (ejemplo: misitio.com) o tu **ID de Cliente**.\n2.  **Confirmación para abrir el ticket:** ¿Deseas que abra un ticket de soporte técnico urgente con esta información?\n\n### ¿Qué haremos una vez que me des esos datos?\n*   **Escalamiento Inmediato:** Crearé un ticket (TKT-XXXXX) y lo asignaré al equipo de infraestructura de guardia.\n*   **Diagnóstico de Servidor:** Revisaremos los logs de error (`/var/log/error.log`) y el estado de la base de datos para levantar el servicio.\n*   **Notificación:** Te informaré por este medio en cuanto el sitio esté operativo o si necesitamos alguna credencial adicional.\n\n**Quedo a la espera de tu dominio o ID para proceder.**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:21:53.285582"
+}

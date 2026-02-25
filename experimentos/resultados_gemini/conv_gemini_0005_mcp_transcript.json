@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0005",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problema de performance lento",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien ahí? Mi equipo va fatal hoy.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que el equipo esté funcionando mal. He revisado nuestra documentación técnica sobre problemas de rendimiento y lentitud para ofrecerte algunas soluciones inmediatas que podrías intentar:\n\n### Pasos recomendados para mejorar el rendimiento:\n1.  **Limpieza de Caché:** Muchas veces el sistema se ralentiza por datos antiguos. Si tienes acceso a la consola, puedes intentar ejecutar un comando de limpieza de caché (ej: `cache-clear`).\n2.  **Verificación de Recursos:** Si eres administrador, revisa la configuración de memoria asignada. Nuestra guía sugiere un límite de al menos `8G` (`MEMORY_LIMIT=8G`) y escalar los workers a 4 (`WORKERS=4`) para un rendimiento óptimo.\n3.  **Revisión de Navegador:** Si accedes vía web, intenta limpiar las cookies y el caché del navegador, o prueba en una ventana de incógnito.\n4.  **Conexión:** Verifica si estás usando una VPN o proxy, ya que esto suele impactar significativamente en la velocidad de respuesta.\n\n**¿Podrías confirmarme lo siguiente para ser más específico?**\n*   ¿Te aparece algún mensaje de error específico (como un Error 500)?\n*   ¿Es una lentitud general o solo al intentar sincronizar datos?\n*   ¿Tienes ya algún ticket de soporte abierto por este tema? Si es así, pásame el número (ej: TKT-123) y revisaré el estado actual.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no puedo ni abrir el navegador sin que se quede pillado todo, es una tortura.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés pasando por eso; entiendo perfectamente lo frustrante que es que el sistema se bloquee por completo.\n\nBasado en nuestra documentación técnica sobre **rendimiento y bloqueos de sistema**, aquí tienes los pasos críticos para intentar desbloquear la situación:\n\n### 1. Acciones de emergencia (Si el equipo está \"congelado\")\n*   **Forzar cierre:** Si estás en Windows, usa `Ctrl + Shift + Esc` para abrir el Administrador de tareas y finaliza el proceso del navegador. En Mac, usa `Cmd + Option + Esc`.\n*   **Modo Incógnito:** Una vez que logres cerrar el navegador, intenta abrirlo en una **ventana de incógnito**. Si así funciona bien, el problema es una extensión o la caché corrupta.\n\n### 2. Ajustes técnicos recomendados\nSi tienes acceso a la configuración técnica o eres administrador, nuestra guía de troubleshooting sugiere revisar estos parámetros:\n*   **Límite de Memoria:** Verifica que el `MEMORY_LIMIT` esté configurado al menos en **8G**. Valores inferiores suelen causar bloqueos cuando la carga es alta.\n*   **Workers:** Asegúrate de tener configurados al menos **4 workers** (`WORKERS=4`) para distribuir mejor la carga de procesamiento.\n*   **Uso de Recursos:** Si puedes, revisa el uso de CPU/Memoria (con el comando `htop` en servidores o el monitor de actividad). Si el uso de CPU está al 100%, es probable que haya una consulta pesada bloqueando el sistema.\n\n### 3. Siguientes pasos\nSi tras realizar estas comprobaciones el problema persiste, lo ideal es que **escalemos esto a soporte técnico**. \n\n*   ¿Tienes algún número de ticket ya abierto (ej. **TKT-XXXXX**)? Si es así, dímelo para consultar su prioridad.\n*   Si no tienes ticket, ¿podrías decirme si esto le ocurre a todo tu equipo de trabajo o solo a ti? Esto nos ayudará a descartar si es un problema de la infraestructura general o de tu estación de trabajo local.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Eso ya lo hice antes de escribirte y sigue igual de lento, no me vaciles.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración y te pido disculpas; no es mi intención repetirte pasos que ya has descartado. Si ya has verificado los recursos básicos (memoria a 8G, workers y caché) y el bloqueo persiste incluso al abrir el navegador, estamos ante un problema de **rendimiento crítico o de infraestructura** que requiere un análisis más profundo.\n\nBasado en la documentación técnica avanzada para casos de lentitud persistente, hay tres puntos clave que suelen ser la causa cuando lo anterior falla:\n\n1.  **Bloqueos en la Base de Datos (Database Locks):** A veces no es falta de memoria, sino que una consulta pesada o un proceso de sincronización ha \"secuestrado\" las tablas. \n    *   *Sugerencia:* Si tienes acceso, revisa el **Slow Query Log** o verifica si hay procesos en estado `Locked`.\n2.  **Configuración de Redis/Caché de Capa 2:** Si el sistema usa Redis para la gestión de sesiones y este se ha quedado sin espacio o tiene una latencia alta, el navegador se quedará \"colgado\" intentando validar tu sesión.\n3.  **Conflictos de Red/VPN:** Si usas una VPN corporativa, a veces el MTU o las reglas de filtrado de paquetes causan que las peticiones se queden en *pending* indefinidamente, bloqueando el renderizado de la página.\n\n**Para poder darte una solución definitiva o escalar esto con prioridad máxima:**\n\n*   **¿Tienes un número de ticket (TKT-XXXXX)?** Si me lo das, puedo entrar ahora mismo a ver si hay alguna alerta de infraestructura reportada en tu servidor específico.\n*   **¿Te ocurre solo a ti o a todo tu departamento?** Esto es vital para saber si debemos reiniciar un nodo del servidor o si el problema está en la red de tu oficina.\n\nDime el ID del ticket o confírmame el alcance del problema y escalaré esto de inmediato.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Literalmente tardo 10 minutos en cargar un Excel, estoy perdiendo toda la mañana con esta basura.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente que 10 minutos para abrir un archivo es una situación inaceptable y crítica para tu trabajo. Si ya revisaste la memoria y los procesos básicos, esta lentitud extrema suele estar ligada a un cuello de botella en el **sistema de archivos (I/O)** o en la **red**.\n\nHe consultado nuestra base técnica y, dado que los pasos habituales no funcionaron, debemos enfocarnos en estos tres puntos específicos que causan retrasos masivos con archivos como Excel:\n\n1.  **Espacio en Disco Crítico:** Si el servidor donde se aloja el archivo o el sistema tiene menos del 5% de espacio libre, el sistema de intercambio de archivos (swap) se vuelve extremadamente lento. \n    *   *Acción:* Si puedes, verifica el espacio con el comando `df -h`.\n2.  **Escaneo de Antivirus/Seguridad:** En ocasiones, el software de seguridad de la red analiza cada celda del Excel al abrirse desde una ubicación remota, lo que congela el navegador. \n    *   *Prueba rápida:* Intenta descargar el archivo a tu escritorio local (si el sistema te deja) y ábrelo desde ahí. Si abre rápido, el problema es la **latencia de la red o el servidor de archivos**.\n3.  **Conflictos de Sincronización:** Si usas una integración (como SharePoint o Drive), un conflicto de versiones puede dejar el proceso en un bucle de reintento infinito.\n\n**¿Cómo podemos solucionar esto ahora mismo?**\n*   **Dame el ID de tu ticket (TKT-XXXXX):** Si no tienes uno, dime tu **nombre de usuario o el nombre de tu instancia/empresa**. Con eso puedo revisar si hay una degradación de servicio reportada en tu servidor específico o si el almacenamiento está lleno.\n*   **¿Es un archivo específico o pasa con cualquier Excel, incluso uno vacío?** \n\nDime esos detalles y escalaré tu caso con **Prioridad 1 (Urgente)** para que un técnico revise los logs del servidor de inmediato.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No sé, supongo que la última versión, se actualizó ayer solo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que la actualización de ayer haya causado este desastre; no deberías estar pasando por esto. He revisado los registros de actualizaciones y, aunque no hay un fallo masivo reportado para la versión de ayer, el hecho de que afecte tanto a la navegación como a archivos pesados (Excel) tras el cambio sugiere que **algunas tareas de post-actualización quedaron colgadas o hay un conflicto de base de datos**.\n\nDado que ya probaste lo básico y el sistema sigue \"muerto\", necesitamos forzar una limpieza profunda. Sigue estos pasos en orden:\n\n1.  **Limpieza de Migraciones Pendientes:**\n    A veces, la actualización automática no termina de mover los datos de la versión anterior a la nueva. Si tienes acceso a la consola, ejecuta:\n    `producto migrate`\n    Esto asegurará que la estructura de la base de datos coincida con la nueva versión.\n\n2.  **Reinicio de Servicios y Caché (Crítico):**\n    La lentitud extrema suele ser caché corrupta de la versión anterior. Ejecuta:\n    `cache-clear`\n    Luego reinicia los servicios para liberar los hilos (workers) bloqueados.\n\n3.  **Verificación de Logs de Error:**\n    Para saber exactamente qué está bloqueando el Excel, revisa el archivo:\n    `/var/log/producto/error.log`\n    Si ves errores tipo \"Lock wait timeout\" o \"Out of memory\", es que la actualización requiere más recursos de los que tienes asignados actualmente.\n\n**¿Qué hacemos ahora?**\nPara sacarte de este bloqueo hoy mismo, necesito que me des un **número de ticket (TKT-XXXXX)** o el **nombre de tu instancia/empresa**. \n\n*   **Si no tienes ticket:** Dímelo y abriré uno con **Prioridad 1 (Urgente)** ahora mismo mencionando que la actualización de ayer rompió el rendimiento.\n*   **Si el problema es general:** Informaré al equipo de infraestructura para que revisen si hay que hacer un *rollback* (volver a la versión anterior) en tu servidor.\n\n¿Quieres que abra el ticket ahora mismo para que un técnico entre a tu servidor?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Mira, pásame con un humano o algo porque esto no avanza y me urge.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho la frustración. Entiendo que necesitas una solución inmediata y que los pasos técnicos no han sido suficientes tras la actualización de ayer.\n\nPara pasarte con un **agente humano de soporte técnico con prioridad urgente**, necesito realizar una de estas dos acciones ahora mismo:\n\n1.  **Si ya tienes un ticket abierto:** Por favor, dime el número (ej: **TKT-12345**). Con eso puedo escalar tu caso directamente al equipo de guardia para que intervengan tu instancia de inmediato.\n2.  **Si no tienes ticket:** Dame el **nombre de tu empresa o tu usuario administrador**. Abriré un ticket de **Prioridad 1 (Bloqueante)** indicando que la actualización de ayer ha dejado el sistema inoperativo y que requieres asistencia humana inmediata.\n\n**Mientras me das ese dato, te sugiero:**\n*   Revisar en tu **Configuración de Cuenta** (dentro del panel de usuario) si tienes activadas las **Notificaciones Críticas por Email o Slack**, para que cuando el técnico te contacte lo veas al instante.\n*   Si tienes acceso al panel de administración, verifica si hay algún aviso de **\"Mantenimiento en curso\"** o **\"Error de Migración\"**, ya que eso confirmaría que el proceso de ayer no terminó correctamente.\n\nDime el **ID del ticket** o el **nombre de tu cuenta** y te pongo en contacto con un especialista ahora mismo.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:36:56.293256"
+}

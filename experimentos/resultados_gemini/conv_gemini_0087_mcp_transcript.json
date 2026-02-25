@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0087",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Conectar primera integración",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Sí, aquí estoy para ayudarte. Soy tu asistente virtual especializado en soporte técnico y atención al cliente.\n\nPuedo ayudarte con:\n*   **Configuraciones y guías técnicas:** Cómo configurar productos, integraciones o resolver problemas (Troubleshooting).\n*   **Estado de tickets:** Si tienes un ticket abierto (ej. TKT-12345), puedo decirte en qué estado se encuentra.\n*   **Información general:** Preguntas sobre qué es un servicio o cómo funcionan nuestros procesos.\n*   **Onboarding:** Guías para dar tus primeros pasos si eres un usuario nuevo.\n\n¿En qué puedo apoyarte hoy?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero conectar mi primera integración y no me sale la opción.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que la opción de integraciones no te aparezca debido a los **permisos de tu rol de usuario**.\n\nDe acuerdo con nuestra guía de **Gestión de Equipos y Roles**, el acceso a las integraciones está restringido:\n\n1.  **Requisito de Rol:** Solo los usuarios con el rol de **ADMIN (Administrador)** tienen acceso completo a la configuración, gestión de usuarios e **Integraciones y webhooks**.\n2.  **Otros Roles:** Si tienes un rol de *Manager*, *Agent* o *Viewer*, no podrás ver ni modificar la sección de integraciones en el panel.\n\n### ¿Qué puedes hacer?\n*   **Verifica tu rol:** Consulta con la persona que creó la cuenta o el administrador de tu equipo para confirmar qué rol tienes asignado.\n*   **Solicita acceso:** Si necesitas conectar una integración, un Administrador deberá subir tu nivel de permiso o realizar la conexión por ti.\n*   **Ubicación de la opción:** Una vez que tengas los permisos de Administrador, encontrarás la opción en: **Panel > Integraciones**.\n\n### Si eres Administrador y aun así no la ves:\nSi estás seguro de que eres Administrador, te sugiero intentar lo siguiente (basado en nuestra documentación de *Troubleshooting*):\n1.  **Limpiar cookies y caché** de tu navegador.\n2.  **Cerrar e iniciar sesión** nuevamente para refrescar los permisos de tu sesión.\n\n¿Te gustaría que te ayude con los pasos para configurar alguna integración específica como GitHub, Slack o Jira una vez que tengas el acceso?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es para Shopify.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para conectar **Shopify**, es importante aclarar que actualmente no contamos con una integración nativa de \"un solo clic\" en el panel. La conexión con plataformas de e-commerce como Shopify se realiza a través de **Webhooks**, lo cual permite que Shopify envíe información a nuestro sistema automáticamente cuando ocurra un evento (como una nueva orden).\n\nAquí tienes los pasos para configurarlo (requiere rol de **Administrador**):\n\n### 1. Requisito de Acceso\nAsegúrate de que tu usuario tenga el rol de **ADMIN**. Si no ves la sección \"Integraciones\", es porque tu perfil actual no tiene los permisos necesarios.\n\n### 2. Configuración del Webhook\nUna vez que tengas acceso, sigue estos pasos basados en nuestra guía técnica:\n1.  Ve a **Panel > Integraciones > Webhooks**.\n2.  Haz clic en **Nuevo Webhook**.\n3.  **URL de destino:** Aquí debes pegar la URL que Shopify te proporcione o la URL de nuestra API donde recibirás los datos (debe ser `HTTPS`).\n4.  **Selecciona los eventos:** Elige qué acciones quieres que activen el envío de información (ej. `ticket.created`, `ticket.updated`).\n5.  **Seguridad (Opcional):** Puedes configurar un *Secret* para validar la firma HMAC y asegurar que los datos vienen realmente de Shopify.\n6.  **Prueba:** Utiliza el botón **\"Enviar Evento de Prueba\"** para verificar que la comunicación funciona.\n\n### Detalles Técnicos Importantes:\n*   **Reintentos:** Si la conexión falla, el sistema realizará 3 reintentos automáticos (a 1, 5 y 15 minutos).\n*   **Logs:** Puedes revisar el historial de envíos en la sección de logs, los cuales están disponibles por 30 días.\n*   **Headers:** Todas las notificaciones incluyen los encabezados `X-Webhook-Signature` y `X-Event-Type`.\n\nSi necesitas ayuda específica con la URL de destino o el mapeo de datos de Shopify, ¿te gustaría que abramos un ticket de soporte técnico para que un especialista te guíe en la integración de la API?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en el panel pero no veo el botón de 'Conectar' por ningún lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la frustración. La razón por la que no ves un botón de **\"Conectar\"** específico para Shopify es que **no contamos con una aplicación nativa de Shopify** en nuestra galería de integraciones.\n\nPara conectar Shopify, el proceso se realiza a través de **Webhooks**. Aquí te explico exactamente dónde debes mirar y qué buscar:\n\n### 1. Verifica la sección correcta\nNo busques un logo de Shopify. En su lugar, sigue esta ruta en tu panel:\n*   **Panel de Control > Integraciones > Webhooks**\n\n### 2. El botón que debes buscar\nEn lugar de \"Conectar\", el botón que verás en esa sección se llama **\"Nuevo Webhook\"** o **\"Añadir Webhook\"**. \n*   Si no ves la sección \"Webhooks\" o el botón para añadir uno nuevo, es una confirmación de que tu usuario no tiene el rol de **Administrador**.\n\n### 3. Por qué no aparece el botón (Troubleshooting)\nSi eres Administrador y aun así no ves nada:\n*   **Permisos deshabilitados:** Según nuestra documentación técnica (*doc_id: trouble_autenticacion*), es posible que aunque seas Admin, la función de Webhooks esté deshabilitada para tu instancia específica.\n*   **Caché del navegador:** Intenta presionar `Ctrl + F5` (o `Cmd + Shift + R` en Mac) para forzar la recarga de la interfaz.\n\n### ¿Cómo proceder con Shopify?\nUna vez que hagas clic en **\"Nuevo Webhook\"**:\n1.  Ve a tu panel de **Shopify > Configuración > Notificaciones**.\n2.  Baja hasta la sección de **Webhooks** en Shopify y crea uno allí.\n3.  Copia la URL que generes en nuestro panel y pégala en Shopify.\n\n**¿Te gustaría que verifique si hay algún problema técnico con tu cuenta o prefieres que te ayude a abrir un ticket de soporte (TKT) para que un técnico revise tus permisos?**",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de permisos ahora, qué raro.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés enfrentando este error de permisos. Según nuestra documentación técnica de **Autenticación y Roles**, este mensaje suele aparecer por tres razones principales:\n\n### 1. Tu Rol de Usuario no es \"ADMIN\"\nComo mencionamos antes, la sección de **Integraciones y Webhooks** es exclusiva para administradores. \n*   **Cómo verificarlo:** Ve a tu perfil (esquina superior derecha) y busca tu tipo de rol. Si dice *Manager*, *Agent* o *Viewer*, el sistema te bloqueará con un error de permisos al intentar guardar o acceder a esa sección.\n\n### 2. Sesión Expirada o Token Inválido\nA veces, si has estado mucho tiempo en la plataforma, los permisos de tu sesión pueden \"caducar\" aunque sigas viendo la página.\n*   **Solución:** Cierra sesión completamente, **limpia la caché y cookies** de tu navegador, e inicia sesión de nuevo. Esto refrescará tus permisos actuales.\n\n### 3. Restricción de Seguridad (CORS o Firewall)\nSi estás intentando guardar la URL del Webhook de Shopify y te da el error justo en ese momento:\n*   Asegúrate de que la URL que estás pegando sea `HTTPS`. El sistema bloquea conexiones `HTTP` no seguras por política de seguridad.\n\n---\n\n**¿Qué podemos hacer ahora?**\nSi ya confirmaste que eres Administrador y el error persiste tras reiniciar sesión, lo mejor es que revisemos tu caso internamente. \n\n**¿Tienes algún número de ticket (TKT-XXX) abierto sobre esto?** Si no, puedo ayudarte a redactar la información necesaria para que soporte técnico lo solucione rápido:\n1.  Tu correo de usuario.\n2.  Captura o texto exacto del error.\n3.  La sección exacta donde te aparece (ej: al hacer clic en \"Nuevo Webhook\").\n\n¿Te gustaría que intentemos algo más o prefieres que escale esto con un ticket?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja avanzar.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas teniendo problemas. Si ya confirmaste que eres Administrador y has reiniciado sesión, pero el **\"Error de Permisos\"** persiste al intentar configurar el Webhook para Shopify, es probable que nos estemos enfrentando a una de estas tres situaciones técnicas:\n\n### 1. Restricción por Plan de Suscripción\nEn algunos casos, la funcionalidad de **Webhooks e Integraciones Avanzadas** está limitada a planes específicos (ej. Plan Enterprise o Premium). Si tu cuenta está en un plan básico, el sistema lanzará un error de permisos aunque seas Administrador.\n*   **Verificación:** Ve a **Configuración > Facturación/Plan** para confirmar si tu plan incluye \"Webhooks ilimitados\" o \"Integraciones API\".\n\n### 2. Rol de \"Super Administrador\" vs \"Administrador\"\nDependiendo de la configuración de tu organización, puede existir un nivel superior llamado **Super Admin** (el dueño de la cuenta). Solo el Super Admin puede habilitar el módulo de integraciones para el resto de los administradores.\n*   **Acción:** Contacta al creador original de la cuenta para ver si hay una restricción global en el panel de seguridad.\n\n### 3. Error de Token de Sesión (CORS/Auth)\nSegún nuestra guía técnica de *Errores de Autenticación (doc_id: trouble_autenticacion)*, si el error aparece justo al darle a \"Guardar\", puede ser un fallo en la validación del token de seguridad.\n\n---\n\n### ¿Cómo procedemos?\nComo los pasos estándar no han funcionado, lo ideal es que un técnico revise tu base de datos y logs de errores. **¿Tienes algún ticket abierto (TKT-XXX) sobre esto?**\n\nSi no lo tienes, por favor facilítame los siguientes datos para que yo pueda preparar la información para soporte:\n1.  **Tu correo electrónico** asociado a la cuenta.\n2.  **Captura o texto exacto del error** (ej: \"Error 403: Forbidden\" o \"No tienes permisos para realizar esta acción\").\n3.  **¿En qué momento exacto sale?** (¿Al entrar a la pestaña o al intentar guardar el Webhook?).\n\n**Mientras tanto, te sugiero intentar una última cosa:** Prueba a realizar la acción desde una **ventana de incógnito** en tu navegador. Esto descartará definitivamente cualquier conflicto con extensiones o caché persistente.\n\n¿Te gustaría que te ayude a redactar el reporte para soporte técnico?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, pásame el enlace directo porque esto es un lío.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Al no tener una integración nativa de \"un clic\" para Shopify, el proceso es manual y eso lo hace más confuso.\n\nEl enlace directo depende del subdominio de tu empresa, pero la estructura estándar es la siguiente (sustituye `tu-organizacion` por el nombre que usas para entrar al panel):\n\n**Enlace directo:**\n`https://tu-organizacion.app.com/settings/integrations/webhooks`\n\n### Si al hacer clic en ese enlace te sale \"Error de Permisos\":\nEsto confirma lo que sospechábamos: **tu usuario no tiene el rol de ADMIN**. Según nuestra guía de *Gestión de Equipos y Roles*:\n*   Solo el rol **ADMIN** puede ver y editar la sección de **Integraciones y Webhooks**.\n*   Los roles de *Manager*, *Agent* o *Viewer* tienen el acceso bloqueado a esa URL por seguridad.\n\n### ¿Cómo solucionarlo rápido?\n1.  **Contacta al Administrador:** Pídele que entre a **Configuración > Usuarios** y cambie tu rol a **ADMIN**.\n2.  **O que él cree el Webhook:** Si no puede cambiar tu rol, él debe ir a esa URL y crear el \"Nuevo Webhook\" para Shopify.\n\n**¿Quieres que revise si ya tienes un ticket abierto para esto?** Si me pasas el número (ej. TKT-12345), puedo ver si alguien de soporte técnico ya está trabajando en actualizar tus permisos. \n\nSi no tienes un ticket, puedo generar un resumen técnico para que se lo envíes a tu administrador o a nuestro equipo de soporte y así agilizar el proceso. ¿Te parece bien?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:15:16.480323"
+}

@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0111",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración del sistema, problemas técnicos, integración de herramientas o necesitas información sobre algún ticket, estoy aquí para asistirte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Acabo de entrar a la plataforma y estoy un poco perdido, ¿qué sigue?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! No te preocupes, es normal sentirse así al principio. Para ayudarte a orientarte, te recomiendo seguir nuestra **Guía de Inicio Rápido**, que te permitirá tener todo listo en menos de una hora:\n\n1.  **Configuración Inicial (10 min):**\n    *   Ve a **Panel de Control > Configuración > General** para ajustar tu idioma, zona horaria y formato de fecha.\n    *   Desde **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Te sugiero activar la autenticación de dos factores (2FA) en **Configuración > Seguridad**.\n\n2.  **Personalizar tu Workspace (15 min):**\n    *   Define tus categorías de tickets, flujos de trabajo (workflows) y niveles de prioridad (SLAs).\n    *   Configura campos personalizados si necesitas capturar información específica.\n\n3.  **Configurar Integraciones (20 min):**\n    *   Conecta tu correo electrónico para que las solicitudes se conviertan en tickets automáticamente.\n    *   Integra herramientas como Slack o Microsoft Teams para recibir notificaciones en tiempo real.\n\n4.  **Tu primer Ticket (5 min):**\n    *   Crea un ticket de prueba, asígnalo a alguien de tu equipo y prueba a añadir comentarios o cambiar su estado para familiarizarte con la interfaz.\n\n**Un consejo adicional:** No olvides completar tu **Perfil Personal** (foto, zona horaria propia y preferencias de notificación) para que la experiencia sea más fluida.\n\nSi necesitas ayuda con algún paso específico o quieres ver videos tutoriales, puedes visitar: `https://ejemplo.com/tutorials`. ¿Te gustaría que te explique más a fondo alguno de estos puntos?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya vi el panel, pero no sé cómo empezar a configurar mi perfil.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Configurar tu perfil personal es el primer paso para personalizar tu experiencia en la plataforma. Aquí tienes los detalles para completar el **Paso 1: Perfil Personal**:\n\n1.  **Información Básica:** Asegúrate de ingresar correctamente tu nombre, email y teléfono de contacto.\n2.  **Foto de Perfil:** Puedes subir una imagen en formato **JPG o PNG** con un tamaño máximo de **2MB**.\n3.  **Zona Horaria Personal:** Si trabajas en una ubicación distinta a la de tu organización, puedes ajustarla aquí para que las horas de los tickets coincidan con tu horario local.\n4.  **Preferencias de Notificaciones:** Configura por qué canales prefieres recibir alertas (Email, Push, Slack o Teams).\n\nAdemás, te recomiendo pasar al **Paso 2: Configuración de Seguridad** inmediatamente después:\n*   Establece una contraseña segura (mínimo 12 caracteres recomendado).\n*   Activa la **Autenticación de dos factores (2FA/MFA)** en `Configuración > Seguridad > Autenticación de Dos Factores`. Puedes usar apps como Google Authenticator o recibir códigos por SMS.\n\n¿Te gustaría que te ayude a configurar las notificaciones o prefieres pasar a la gestión de equipos?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde está esa opción? No la veo por ningún lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para acceder a las opciones de configuración de tu perfil y seguridad, debes seguir estas rutas en la plataforma:\n\n1.  **Para tu Perfil Personal:**\n    *   Busca en el menú principal la opción **Perfil**.\n    *   Allí podrás editar tu nombre, email, teléfono y subir tu foto (JPG/PNG, máx. 2MB).\n    *   También encontrarás la opción **Idioma** para ajustar la interfaz a tu preferencia.\n\n2.  **Para la Seguridad (Contraseña y 2FA):**\n    *   Navega a **Configuración > Seguridad**.\n    *   Si quieres activar la autenticación de dos factores, ve específicamente a **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n3.  **Para Configuración General (si eres administrador):**\n    *   Ve al **Panel de Control > Configuración > General**. Aquí es donde se ajustan el idioma de la organización, la zona horaria global y el formato de fecha.\n\nSi lo que buscas es configurar cómo recibes los avisos, ve a **Configuración > Notificaciones**, donde podrás elegir entre Email, SMS, Push o integraciones como Slack/Teams.\n\n¿Logras ver el botón de **Perfil** o el **Panel de Control** en tu barra lateral?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya. ¿Y ahora para subir los documentos?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para subir documentos o archivos a la plataforma, tienes varias opciones dependiendo de lo que necesites hacer:\n\n1.  **Foto de Perfil:**\n    *   Si lo que quieres es personalizar tu cuenta, ve a tu **Perfil**.\n    *   Puedes subir una imagen en formato **JPG o PNG** con un tamaño máximo de **2MB**.\n\n2.  **Documentos de Trabajo (Almacenamiento en la Nube):**\n    *   La plataforma permite gestionar archivos mediante integraciones externas.\n    *   Ve a **Configuración > Integraciones Personales**.\n    *   Allí puedes conectar tus cuentas de **Google Drive, Dropbox o OneDrive** para acceder a tus documentos directamente.\n\n3.  **Adjuntos en Tickets:**\n    *   Si estás creando o editando un ticket, puedes incluir archivos adjuntos (**attachments**).\n    *   Si tienes activa la integración con **Jira**, estos archivos se sincronizarán automáticamente entre ambas plataformas.\n\n4.  **Carga de Datos Masivos:**\n    *   Si tu objetivo es subir una base de datos de tickets o usuarios antiguos, esto se realiza mediante un proceso de **Migración de datos** (como el que se menciona en el ticket `TKT-015`). Esto suele requerir mapeo de campos y, en muchos casos, el uso de la API.\n\n**Nota importante:** Si intentas subir algo y recibes un error, asegúrate de que el archivo no exceda los límites de tamaño y que tengas los permisos necesarios (rol de Agent, Manager o Admin).\n\n¿Estás intentando adjuntar un archivo a un ticket o configurar tu almacenamiento personal?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error al intentar cargar el archivo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la carga del archivo. Para poder ayudarte mejor, ¿podrías decirme qué tipo de archivo intentas subir y en qué sección de la plataforma te encuentras?\n\nMientras tanto, aquí tienes los puntos clave que debes revisar según nuestra documentación técnica para solucionar errores de carga:\n\n1.  **Límites de Tamaño y Formato:**\n    *   Si es para tu **foto de perfil**, el archivo debe ser **JPG o PNG** y no superar los **2MB**.\n    *   Si es un reporte grande (como un Excel), recuerda que en versiones anteriores a la 2.5.1 había errores de memoria con archivos muy pesados (Ticket TKT-003).\n\n2.  **Permisos de Usuario:**\n    *   Verifica que tu rol (**Admin, Manager o Agent**) tenga permisos para realizar subidas. Los usuarios con rol **Viewer** solo tienen acceso de lectura y no pueden cargar archivos.\n\n3.  **Espacio en Disco y Permisos del Servidor:**\n    *   Si eres el administrador del sistema, verifica el espacio en disco con el comando `df -h`.\n    *   Revisa los permisos de la carpeta de subidas (`uploads`) en el servidor.\n\n4.  **Problemas de Red:**\n    *   Asegúrate de que tu firewall no esté bloqueando los puertos necesarios (**80, 443 o 8000**).\n    *   Si usas una VPN o Proxy, intenta desactivarlos momentáneamente para descartar bloqueos.\n\n5.  **Diagnóstico Técnico:**\n    *   Puedes revisar el log de errores en `/var/log/producto/error.log` para ver el mensaje específico del fallo.\n    *   Si el error es un **HTTP 500**, podría deberse a una falta de conexión con la base de datos o variables de entorno mal configuradas.\n\n¿Te aparece algún código de error específico (como 403, 413 o 500) o algún mensaje de texto? Esto me ayudaría a darte la solución exacta.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es un PDF, pesa poco. ¿Qué hago?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás intentando subir un **PDF**, el motivo del error depende de en qué sección de la plataforma te encuentres, ya que el sistema tiene reglas distintas según el apartado:\n\n1.  **¿Es para tu foto de perfil?**\n    Si estás en la configuración de tu perfil personal, el sistema **solo acepta formatos JPG o PNG**. Un archivo PDF no es compatible para la imagen de perfil.\n\n2.  **¿Es un adjunto en un ticket?**\n    Si estás intentando adjuntarlo a un ticket y falla, revisa lo siguiente:\n    *   **Tu Rol de Usuario:** Si tienes asignado el rol de **Viewer (Observador)**, solo tienes permisos de lectura y no podrás subir archivos. Necesitas tener un rol de **Agent, Manager o Admin**.\n    *   **Sesión y Caché:** A veces las sesiones inactivas o el caché del navegador causan conflictos. Intenta limpiar las cookies/caché o cerrar y volver a iniciar sesión.\n    *   **Conexión:** Verifica que no estés usando una VPN o Proxy que pueda estar interfiriendo con la subida de archivos (puedes probar con el comando `curl -v https://api.ejemplo.com/health` para ver si la conexión es estable).\n\n3.  **Si eres el Administrador del sistema:**\n    Si el error persiste y tienes acceso al servidor, te recomiendo realizar estas comprobaciones técnicas:\n    *   **Logs de error:** Revisa el archivo `/var/log/producto/error.log` para ver si hay un error **HTTP 500** específico.\n    *   **Espacio en disco:** Ejecuta `df -h` para confirmar que el servidor tiene espacio disponible para nuevos archivos.\n    *   **Permisos de carpeta:** Asegúrate de que el sistema tenga permisos de escritura en la carpeta de `uploads`.\n\n**¿En qué sección estás intentando cargarlo?** Si me confirmas esto, podré darte una solución mucho más precisa.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Ya funcionó, gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué buena noticia! Me alegra mucho que hayas podido solucionarlo.\n\nSi el problema era el formato o un tema de permisos, recuerda que siempre puedes consultar la sección de **Configuración > Seguridad** o revisar tu **Perfil** para asegurarte de que todo esté en orden.\n\n¿Hay algo más en lo que pueda ayudarte hoy? Puedo asistirte con la configuración de **notificaciones**, la gestión de **equipos y roles**, o si quieres revisar el estado de algún **ticket** específico (como el TKT-001 o el TKT-042 que están abiertos).",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:06:25.813800"
+}

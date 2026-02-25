@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0075",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Oye, ¿cómo le hago para invitar a mi equipo?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para invitar a tu equipo, debes dirigirte a la sección de configuración de la plataforma. Aquí tienes los pasos detallados y la información sobre los roles que puedes asignar:\n\n### Pasos para invitar a tu equipo:\n1. Ve al menú de **Configuración** en tu panel principal.\n2. Selecciona la opción **Usuarios**.\n3. Haz clic en el botón **Invitar a tu equipo** (o \"Añadir usuario\").\n4. Ingresa el correo electrónico de la persona que deseas invitar.\n5. Selecciona el **Rol** que tendrá en la plataforma (ver detalles abajo).\n6. Envía la invitación. El usuario recibirá un correo electrónico para activar su cuenta.\n\n### Roles disponibles que puedes asignar:\nDependiendo de las responsabilidades de cada miembro, puedes elegir entre estos roles:\n*   **ADMIN (Administrador):** Acceso total a la configuración, gestión de usuarios, permisos y facturación.\n*   **MANAGER (Gerente):** Gestión de equipos, asignaciones y acceso a reportes/analíticas. No puede modificar la configuración global.\n*   **AGENT (Agente):** Gestión de tickets asignados, comentarios y actualizaciones. No tiene acceso a la configuración.\n*   **VIEWER (Observador):** Acceso de solo lectura a tickets y reportes básicos. Ideal para partes interesadas que no operan el sistema.\n\n**Nota importante:** Para realizar este proceso, debes contar con un rol de **Admin** o **Manager**, ya que son los únicos con permisos para la gestión de usuarios.\n\n*Fuente: Guía de Inicio Rápido y Gestión de Equipos y Roles.*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que no encuentro la sección de miembros por ningún lado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no visualices la sección de miembros por una de estas dos razones principales: **tu nivel de permisos** o la **ubicación específica** en el menú.\n\nAquí tienes la ruta exacta y lo que debes verificar:\n\n### 1. Ruta de acceso\nPara encontrar la gestión de equipo, sigue estos pasos:\n1. Dirígete al **Panel de Control** (el icono de engranaje o \"Dashboard\" en la barra lateral).\n2. Ve a **Configuración**.\n3. Busca la pestaña o sección llamada **\"Usuarios\"** o **\"Equipo\"**. \n   *   *Nota:* En algunas versiones, esta opción se encuentra dentro de **Configuración > General > Gestión de Usuarios**.\n\n### 2. Verifica tu Rol (Causa más común)\nLa sección de miembros **solo es visible para usuarios con rol de Administrador (Admin) o Gerente (Manager)**. \n*   Si tu rol es **Agente (Agent)** o **Observador (Viewer)**, el sistema oculta automáticamente esta sección por seguridad y no podrás verla ni invitar a nadie.\n*   **Cómo verificarlo:** Haz clic en tu foto de perfil o iniciales en la esquina superior/inferior y revisa si debajo de tu nombre aparece \"Admin\". Si no aparece, deberás solicitar a la persona que creó la cuenta que te otorgue permisos de administrador.\n\n### 3. Interfaz colapsada\nAsegúrate de que el **panel lateral** no esté colapsado. Si ves solo iconos, busca el icono de un **grupo de personas** o el de **engranaje** para desplegar las opciones de configuración.\n\n**¿Logras ver el menú de \"Configuración\" o te aparece bloqueado?** Si me confirmas esto, puedo darte pasos más específicos.\n\n*Fuente: Documentación técnica - Sistema de Permisos y Roles (RBAC).*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya lo vi. Pero quiero que algunos tengan permisos de editor y otros solo vean.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que ya localizaste la sección de **Usuarios**, puedes asignar los permisos específicos que necesitas. \n\nDe acuerdo con nuestra documentación técnica sobre el **Sistema de Permisos (RBAC)**, aquí te explico qué roles debes elegir para lograr lo que buscas:\n\n### 1. Para los que quieres que sean \"Editores\":\nDebes asignarles el rol de **AGENT (Agente)**.\n*   **Qué pueden hacer:** Pueden crear, editar, responder y gestionar tickets o tareas. Tienen la capacidad operativa completa pero no pueden cambiar la configuración global del sistema ni gestionar a otros usuarios.\n*   *Nota:* Si además de editar quieres que puedan gestionar al equipo, el rol sería **Manager**.\n\n### 2. Para los que quieres que \"Solo vean\":\nDebes asignarles el rol de **VIEWER (Observador)**.\n*   **Qué pueden hacer:** Tienen acceso de **solo lectura**. Pueden ver los tickets, el historial y los reportes, pero no pueden realizar cambios, escribir comentarios públicos ni modificar ninguna configuración. Es el rol ideal para auditoría o supervisión pasiva.\n\n### Cómo realizar el cambio:\n1. En la lista de **Usuarios**, busca a la persona específica.\n2. Haz clic en el botón de **Editar** (icono de lápiz) junto a su nombre o en el menú desplegable de su perfil.\n3. En el campo **\"Rol\"**, selecciona **Agent** (para editor) o **Viewer** (para solo lectura).\n4. Haz clic en **Guardar cambios**.\n\n**¿Necesitas ayuda con algún otro permiso específico, como el acceso a reportes o integraciones?**\n\n*Fuente: Documentación técnica - Sistema de Permisos y Roles (RBAC).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No me deja cambiarles el rol, me sale un candado gris.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El \"candado gris\" en la sección de roles indica que esa acción está bloqueada por el sistema de seguridad de la plataforma. Esto sucede generalmente por tres razones principales relacionadas con la jerarquía de permisos:\n\n### 1. Estás intentando cambiar al \"Propietario\" (Owner)\nEl usuario que creó la cuenta original tiene el rol de **Propietario**. \n*   **Por qué el candado:** Por seguridad, el rol del Propietario no puede ser modificado ni siquiera por otros Administradores. \n*   **Solución:** Si necesitas cambiar ese rol, solo el Propietario actual puede transferir la propiedad de la cuenta a otra persona desde la configuración de facturación o cuenta principal.\n\n### 2. Estás intentando cambiar tu propio rol\nEl sistema impide que un Administrador se degrade a sí mismo (por ejemplo, pasarse a \"Viewer\") para evitar que la cuenta se quede sin nadie que pueda gestionarla.\n*   **Solución:** Pide a otro Administrador que realice el cambio por ti, o asegúrate de que haya al menos otro Admin activo antes de intentar cualquier cambio en tu perfil.\n\n### 3. Jerarquía de Roles (Admin vs. Manager)\nSi tu rol actual es **Manager**, el sistema te permite invitar personas y gestionar agentes, pero te mostrará un candado si intentas:\n*   Cambiar el rol de un **Administrador**.\n*   Promover a alguien al rol de **Administrador**.\n*   **Solución:** Solo un usuario con rol de **Admin** puede otorgar o quitar permisos de nivel administrativo.\n\n### 4. Límite del Plan de Suscripción\nAlgunos planes tienen un número limitado de asientos para roles de \"Admin\" o \"Manager\".\n*   **Por qué el candado:** Si ya alcanzaste el límite de tu plan, el sistema bloqueará la opción de asignar esos roles a nuevos miembros.\n*   **Solución:** Revisa en **Configuración > Facturación** cuántos asientos tienes disponibles o contacta al administrador principal para ampliar el plan.\n\n**¿Cuál de estos casos crees que sea el tuyo?** Si me proporcionas el correo del usuario que intentas modificar, puedo darte más detalles (sin revelar información sensible).\n\n*Fuente: Documentación técnica - Sistema de Permisos y Roles (RBAC) / Gestión de Suscripciones.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo intenté y sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista. Si el candado gris continúa apareciendo después de verificar los permisos básicos, es muy probable que se deba a una de estas tres situaciones técnicas específicas de nuestra plataforma:\n\n### 1. Sincronización con Directorio Externo (SSO)\nSi tu empresa utiliza **Google Workspace, Okta, Azure AD o Slack** para iniciar sesión (Single Sign-On):\n*   **El problema:** Los roles están \"bloqueados\" en nuestra plataforma porque se gestionan directamente desde el panel de control de tu proveedor de identidad.\n*   **Solución:** Debes cambiar el rol del usuario en la consola de administración de Google/Okta/Azure. Los cambios se sincronizarán automáticamente en nuestra plataforma en unos minutos.\n\n### 2. Invitación en estado \"Pendiente\"\n*   **El problema:** Si el usuario aún no ha aceptado la invitación por correo electrónico, el sistema bloquea la edición de su rol hasta que la cuenta esté activa.\n*   **Cómo verificar:** Revisa si junto al nombre del usuario aparece una etiqueta que dice **\"Pendiente\"** o **\"Invitación enviada\"**.\n*   **Solución:** El usuario debe hacer clic en el enlace de su correo primero. Una vez que inicie sesión, el candado desaparecerá y podrás editarlo.\n\n### 3. Límite de \"Asientos\" (Seats) en tu Plan\n*   **El problema:** Tu plan actual puede tener un límite de usuarios para ciertos roles (por ejemplo, solo 3 \"Admins\"). Si intentas cambiar a alguien a un rol que ya alcanzó su cupo, el sistema mostrará el candado.\n*   **Solución:** Ve a **Configuración > Facturación** y verifica el uso de tus licencias. Si están llenas, deberás degradar a otro usuario primero o ampliar tu plan.\n\n### 4. Conflicto de Caché del Navegador\nNuestra documentación técnica sugiere que un **caché desactualizado** puede causar errores visuales en los permisos.\n*   **Solución rápida:** Intenta realizar el cambio abriendo la plataforma en una **ventana de incógnito** o presiona `Ctrl + F5` (Windows) / `Cmd + Shift + R` (Mac) para forzar la recarga de la página.\n\n**¿Alguna de estas opciones coincide con lo que ves?** Si nada de esto funciona, por favor proporcióname tu **ID de organización** o el **número de un ticket (TKT-XXX)** si ya abriste uno, para que pueda revisar los logs de sincronización de tu cuenta.\n\n*Fuente: Documentación técnica - Problemas de Sincronización y RBAC.*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, era por el plan. Ya lo solucioné, gracias.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que pudiste identificarlo! Efectivamente, los límites de \"asientos\" (seats) en los planes de suscripción son una de las causas más comunes por las que el sistema bloquea la asignación de ciertos roles.\n\nAhora que ya tienes los permisos correctos para tu equipo, aquí te dejo un par de recomendaciones finales para que terminen de configurarse:\n\n1.  **Guía de Inicio:** Si tus nuevos miembros necesitan ayuda para familiarizarse con la plataforma, puedes compartirles nuestra **Guía de Onboarding** para que sepan cómo navegar por sus tableros.\n2.  **Notificaciones:** Una vez que acepten la invitación, recuérdales configurar sus preferencias de notificación en **Perfil > Notificaciones** para que no se pierdan ninguna actualización de sus tickets.\n\nSi en el futuro llegas a tener algún otro inconveniente o necesitas revisar el estado de algún reporte técnico, no dudes en contactarme. Solo recuerda tener a la mano tu número de ticket (**TKT-XXX**) si ya tienes uno abierto.\n\n¡Mucho éxito con la gestión de tu equipo! ¿Hay algo más en lo que pueda ayudarte hoy?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:47:32.199045"
+}

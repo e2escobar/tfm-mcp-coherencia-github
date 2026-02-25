@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0077",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error CORS en integraciones frontend",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con una integración que me está dando problemas.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Con gusto puedo ayudarte a revisar los inconvenientes con tu integración.\n\nPara poder brindarte la solución más precisa, ¿podrías indicarme con qué herramienta estás intentando realizar la integración? De acuerdo con nuestra documentación técnica, contamos con procedimientos específicos para:\n\n*   **Slack:** Configuración de notificaciones y comandos (/ticket, /status).\n*   **Jira:** Sincronización bidireccional de tickets y estados.\n*   **GitHub:** Vinculación de commits y despliegues automáticos.\n*   **Webhooks:** Configuración de eventos en tiempo real mediante HTTP POST.\n*   **Salesforce o Azure AD (SSO):** Actualmente tenemos tickets en curso (TKT-002 y TKT-042) relacionados con estas plataformas.\n\nSi recibes algún código de error específico (como un error 429 de límite de tasa o un error 500), por favor menciónalo para consultar los pasos de diagnóstico correspondientes.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de CORS cada vez que intento hacer un fetch desde mi aplicación.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error de **CORS (Cross-Origin Resource Sharing)** suele ocurrir cuando el navegador bloquea una solicitud de red porque el dominio de tu aplicación no coincide con el dominio de la API.\n\nDe acuerdo con nuestra documentación de **Solución de Problemas de Autenticación**, para resolver errores de CORS debes seguir estos pasos:\n\n1.  **Verificar la configuración CORS:** Asegúrate de que el dominio desde el cual realizas el `fetch` esté incluido en la lista de permitidos.\n2.  **Configurar ALLOWED_HOSTS:** En las variables de entorno de tu servidor, verifica que el dominio de tu aplicación esté correctamente registrado en la variable `ALLOWED_HOSTS`.\n3.  **Revisar Headers de Autenticación:** Si estás usando la API REST, asegúrate de incluir correctamente el header `Authorization: Bearer <token>`. Un error en la cabecera a veces puede disparar un pre-flight de CORS fallido.\n4.  **Uso de HTTPS:** Recuerda que para entornos de producción, el uso de HTTPS es obligatorio.\n\nSi estás utilizando un entorno de desarrollo local, asegúrate de que el puerto de tu aplicación esté contemplado en la configuración de seguridad del servidor. ¿Estás intentando conectar con el endpoint de producción (`https://api.ejemplo.com/v1`) o estás en un entorno local?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es muy raro porque ayer funcionaba bien, pero ahora me bloquea todas las peticiones.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ayer funcionaba correctamente y hoy no, es posible que hayas alcanzado alguno de los límites de seguridad o de cuota del sistema. De acuerdo con nuestra documentación técnica, te sugiero revisar los siguientes puntos para identificar la causa exacta del bloqueo:\n\n1.  **Límites de Rate Limiting (Error 429):**\n    Si has realizado muchas peticiones recientemente, podrías haber excedido tu cuota. Los límites por tier son:\n    *   **Gratis:** 100 req/hora.\n    *   **Básico:** 1,000 req/hora.\n    *   **Pro:** 10,000 req/hora.\n    Revisa los headers de respuesta `X-RateLimit-Remaining` para ver si te quedan peticiones disponibles.\n\n2.  **Expiración de Tokens:**\n    Si estás usando **JWT tokens**, estos tienen una expiración configurable. Verifica si tu token sigue siendo válido o si necesitas renovarlo.\n\n3.  **Configuración de Seguridad (CORS/ALLOWED_HOSTS):**\n    ¿Ha cambiado el dominio o la URL desde la que lanzas las peticiones? Asegúrate de que tu dominio actual esté en la variable de entorno `ALLOWED_HOSTS`.\n\n4.  **Estado del Certificado SSL:**\n    Un error común que bloquea peticiones repentinamente es la expiración del certificado SSL. Puedes verificarlo con el comando:\n    `openssl s_client -connect api.ejemplo.com:443`\n\n5.  **Diagnóstico Rápido:**\n    Prueba ejecutar un comando `curl` desde tu terminal para descartar problemas del navegador:\n    `curl -v https://api.ejemplo.com/health`\n\nSi el problema persiste, ¿podrías confirmarme si estás recibiendo un código de error HTTP específico (como el **429** por exceso de peticiones o un **500** de servidor)? Esto me ayudará a darte una solución más directa.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé los headers y parece que están bien configurados.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si los headers de tu aplicación están bien configurados, el problema podría estar en el lado del servidor o en la infraestructura de red. Basado en nuestra documentación técnica de **Solución de Problemas**, te sugiero realizar las siguientes comprobaciones de diagnóstico:\n\n1.  **Verificación del Servidor (Error 500):**\n    Si el servidor está experimentando fallos internos, las respuestas CORS pueden fallar. Revisa los logs en `/var/log/producto/error.log` para descartar errores de servidor.\n\n2.  **Estado de la Base de Datos:**\n    Si la base de datos no es accesible, el sistema no podrá validar tus credenciales, lo que interrumpe la respuesta de la API. Verifica la conectividad de PostgreSQL o MySQL.\n\n3.  **Configuración de Nginx/Apache:**\n    Si utilizas un proxy inverso, asegúrate de que la configuración de Nginx o Apache no haya cambiado y que siga permitiendo las peticiones desde tu origen.\n\n4.  **Comando de Diagnóstico de Red:**\n    Ejecuta el siguiente comando para verificar si hay algún bloqueo a nivel de red o certificado:\n    `curl -v https://api.ejemplo.com/health`\n    Esto te mostrará la cadena de confianza del certificado SSL y si el servidor está respondiendo correctamente.\n\n5.  **Caché Desactualizado:**\n    En ocasiones, configuraciones antiguas quedan persistentes. Intenta limpiar el caché ejecutando el comando:\n    `cache-clear`\n\nSi después de estas pruebas sigues bloqueado, ¿podrías indicarme qué **método de autenticación** estás utilizando (API Key, OAuth 2.0 o JWT)? Esto me permitirá darte instrucciones más específicas sobre cómo validar tu sesión actual.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me sigue saliendo 'Access-Control-Allow-Origin' missing en la consola.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error persiste con el mensaje **'Access-Control-Allow-Origin' missing**, significa que el servidor (o el proxy inverso como Nginx) no está enviando las cabeceras necesarias para autorizar el origen de tu aplicación.\n\nBasado en la **Documentación Técnica**, te sugiero realizar estas acciones específicas para forzar la configuración correcta:\n\n1.  **Revisar `ALLOWED_HOSTS` en el Servidor:**\n    Verifica que el dominio exacto desde el cual haces el `fetch` esté incluido en esta variable de entorno. Si el dominio no está listado, el servidor rechazará la petición sin enviar las cabeceras CORS.\n\n2.  **Verificar la Configuración de Producción:**\n    Asegúrate de que estas variables críticas estén configuradas así:\n    *   `DEBUG=False` (En producción, el manejo de errores y cabeceras cambia).\n    *   `HTTPS` obligatorio (Si tu app es HTTPS y la API no, el navegador bloqueará la respuesta).\n\n3.  **Comprobar el Proxy Inverso (Nginx/Apache):**\n    Si usas Nginx como proxy inverso (según nuestra guía de despliegue), el error suele estar en que Nginx no está configurado para \"pasar\" las cabeceras CORS de la aplicación o para generarlas él mismo. Revisa la configuración en `/etc/nginx/sites-available/`.\n\n4.  **Prueba de Diagnóstico con `curl`:**\n    Ejecuta este comando reemplazando con tu URL para ver si el servidor responde con las cabeceras:\n    ```bash\n    curl -v -H \"Origin: https://tu-app.com\" \\\n         -H \"Access-Control-Request-Method: GET\" \\\n         https://api.ejemplo.com/v1/tickets\n    ```\n    Si en la respuesta no ves `Access-Control-Allow-Origin`, el problema es definitivamente la configuración del servidor web.\n\n5.  **Revisar Logs de Error:**\n    Consulta el archivo de logs en el servidor: `/var/log/producto/error.log`. Si hay un **Error 500** interno oculto, el servidor podría estar fallando antes de poder añadir las cabeceras CORS a la respuesta.\n\n¿Estás utilizando el **servidor de desarrollo** (`runserver`) o ya estás en un **entorno de producción** con Gunicorn/Nginx?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando React con Vite, ¿tengo que cambiar algo en el archivo de configuración?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás usando **React con Vite** y te encuentras en un entorno de **desarrollo**, el error de CORS ocurre porque tu servidor de Vite (normalmente en `http://localhost:5173`) está intentando consultar la API en un dominio o puerto distinto.\n\nPara solucionar esto sin modificar el servidor de la API, debes configurar un **Proxy** en tu archivo `vite.config.js`. Sigue estos pasos:\n\n1.  **Configura el Proxy en Vite:**\n    Edita tu archivo `vite.config.js` para redirigir las peticiones de la API:\n    ```javascript\n    // vite.config.js\n    export default {\n      server: {\n        proxy: {\n          '/api': {\n            target: 'https://api.ejemplo.com/v1',\n            changeOrigin: true,\n            rewrite: (path) => path.replace(/^\\/api/, '')\n          }\n        }\n      }\n    }\n    ```\n\n2.  **Actualiza tus llamadas `fetch`:**\n    En lugar de llamar a la URL completa (`https://api.ejemplo.com/v1/tickets`), ahora debes llamar a tu propio servidor local:\n    ```javascript\n    fetch('/api/tickets') // Vite lo redirigirá automáticamente a la API\n    ```\n\n3.  **Verifica las Variables de Entorno de la API:**\n    Si el problema persiste al desplegar en producción, asegúrate de que el dominio final de tu app de React esté incluido en la variable **`ALLOWED_HOSTS`** de la configuración del servidor, como se indica en nuestra sección de **Instalación y Setup**.\n\n4.  **Limpieza de Caché:**\n    Si realizaste cambios y no los ves reflejados, recuerda que puedes limpiar el caché del sistema con el comando:\n    `cache-clear`\n\n**Nota Importante:** Si estás en producción, recuerda que el **DEBUG** debe estar en `False` y el **HTTPS** es obligatorio para que las cabeceras de seguridad funcionen correctamente.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es desesperante, necesito que esto funcione ya porque tengo que entregar el proyecto.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente con una entrega próxima. Vamos a ir directamente a las soluciones más rápidas y críticas según nuestra documentación técnica para desbloquearte **ahora mismo**:\n\n### 1. Solución Rápida en Desarrollo (Vite)\nSi estás programando y el error te impide avanzar, la forma más rápida es configurar el proxy en tu `vite.config.js` como mencionamos antes. Esto engaña al navegador haciendo que crea que la API está en el mismo dominio que tu app de React (`localhost`), eliminando el error de CORS de raíz.\n\n### 2. Verificación Crítica del Servidor (Si tienes acceso)\nSi el problema es que el servidor de la API está rechazando la conexión, revisa estas 3 variables de entorno inmediatamente:\n1.  **`ALLOWED_HOSTS`**: Debe incluir el dominio desde donde llamas a la API (ej: `localhost`, `tu-app.com`).\n2.  **`DEBUG`**: Si estás en producción, asegúrate de que esté en `False`.\n3.  **`DATABASE_URL`**: Si la base de datos falló, la API lanza un **Error 500** y el navegador lo interpreta como un error de CORS porque no se envían los headers. Revisa el log: `/var/log/producto/error.log`.\n\n### 3. Comprobación de \"Rate Limit\"\nSi ayer funcionaba y hoy no, podrías haber agotado tus peticiones. Revisa si en la consola del navegador ves un **Error 429**. \n*   **Plan Básico:** 1,000 req/hora.\n*   **Solución:** Si lo excediste, deberás esperar a que el contador se resetee (revisa el header `X-RateLimit-Reset`) o limpiar el caché con el comando `cache-clear`.\n\n### 4. Prueba Definitiva (Aislar el problema)\nCierra el navegador y ejecuta este comando en tu terminal:\n```bash\ncurl -I https://api.ejemplo.com/v1/health\n```\n*   **Si responde 200 OK:** El problema es solo la configuración de tu App React/Vite (CORS).\n*   **Si responde 500 o no conecta:** El problema es el servidor o la base de datos (revisa el estado del servicio con `producto runserver`).\n\n**¿Tienes acceso a los logs del servidor o solo estás trabajando en el código de React?** Si tienes acceso a los logs, dime qué error aparece en las últimas líneas de `/var/log/producto/error.log` para darte la solución exacta.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "¿Pueden revisar si hay algún problema en sus servidores o es cosa mía?",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Basado en los datos de nuestro sistema de tickets y monitoreo actual, puedo confirmarte lo siguiente:\n\n1.  **Estado de los Servidores:** No tenemos reportada una caída general del servicio. Sin embargo, hay un incidente abierto (**TKT-001**) que afecta a la **base de datos en producción**. Los usuarios están experimentando errores intermitentes y timeouts de conexión a PostgreSQL.\n    *   **Impacto:** Si tu integración está intentando consultar datos que dependen de la base de datos, podrías estar recibiendo un **Error 500**.\n    *   **Efecto en CORS:** Cuando el servidor lanza un error 500 inesperado, a menudo no llega a procesar las cabeceras de `Access-Control-Allow-Origin`, lo que tu navegador interpreta y muestra simplemente como un \"Error de CORS\".\n\n2.  **Verificación por tu parte:**\n    Para descartar que sea un problema de tu configuración local, te sugiero ejecutar este comando de diagnóstico:\n    ```bash\n    curl -v https://api.ejemplo.com/v1/health\n    ```\n    *   Si el comando devuelve un error de conexión o un código 500, el problema está en nuestro lado (relacionado con el **TKT-001**).\n    *   Si el comando responde correctamente (200 OK), el problema es la configuración de origen en tu aplicación React/Vite.\n\n3.  **Límites de Cuota:**\n    Otra posibilidad es que hayas excedido el **Rate Limit**. Si estás en el Tier Básico (1,000 req/hora), el sistema bloqueará tus peticiones automáticamente hasta que se reinicie el contador. Puedes verificar esto revisando si recibes un código **HTTP 429** en la pestaña de \"Network\" de tu navegador.\n\n**Resumen:** Es muy probable que los errores intermitentes de la base de datos (**TKT-001**) asignados a Ana García estén afectando tu integración. Estamos trabajando en ello, pero te recomiendo verificar el endpoint `/health` para confirmar si tu conexión específica está llegando al servidor.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:15:09.030196"
+}

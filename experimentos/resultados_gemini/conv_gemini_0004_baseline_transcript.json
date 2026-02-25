@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0004",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, tengo un problema con la API que no me reconoce la key.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Lamento que estés teniendo problemas con la autenticación de la API. Para solucionar el error de reconocimiento de la API Key, te sugiero revisar los siguientes puntos basados en nuestra documentación técnica:\n\n### 1. Verificación del Formato\nAsegúrate de que estás enviando la clave en el header correcto. El formato requerido es:\n*   **Header:** `Authorization`\n*   **Valor:** `Bearer <tu_token>`\n\n### 2. Diagnóstico de Errores Comunes\nSi el formato es correcto, verifica lo siguiente:\n*   **Expiración:** Comprueba si el token ha expirado. Si es así, deberás renovarlo.\n*   **CORS:** Si estás haciendo la petición desde un navegador, verifica que la configuración CORS permita requests cross-origin.\n*   **Límites (Rate Limiting):** Si has excedido tu cuota (1,000 req/hora para el tier básico), el sistema podría rechazar las peticiones. Revisa los headers `X-RateLimit-Remaining` en la respuesta.\n\n### 3. Pasos de Resolución\n1.  **Limpiar Caché:** Intenta limpiar las cookies y el caché de tu navegador o herramienta de pruebas (como Postman).\n2.  **Verificar Permisos:** Asegúrate de que el usuario asociado a esa API Key no haya sido deshabilitado y que tenga los permisos necesarios.\n3.  **Prueba de Conexión:** Ejecuta el siguiente comando en tu terminal para descartar problemas de red o certificados:\n    ```bash\n    curl -v https://api.ejemplo.com/health\n    ```\n\nSi después de revisar esto el problema persiste, ¿podrías indicarme qué código de error HTTP estás recibiendo (por ejemplo, un 401 Unauthorized o un 403 Forbidden)?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me da error 401 todo el rato y es desesperante.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, el error **401 Unauthorized** indica específicamente que el servidor no puede autenticar la petición. Basándome en la documentación técnica, revisemos estos puntos críticos para solucionar el problema de inmediato:\n\n### 1. Verifica la sintaxis del Header\nEl error 401 suele ocurrir por un error de escritura en el encabezado. Asegúrate de que tu petición HTTP incluya exactamente esto:\n*   **Key:** `Authorization`\n*   **Value:** `Bearer TU_API_KEY_AQUÍ` (asegúrate de incluir la palabra \"Bearer\" seguida de un espacio antes de la llave).\n\n### 2. Comprueba el Tier y el Rate Limit\nSi estás en el **Tier Gratis**, el límite es de **100 req/hora**. Si has excedido este límite muy rápido, el sistema podría rechazar la autenticación. Revisa si en la respuesta del error aparecen estos headers:\n*   `X-RateLimit-Remaining`: Si está en 0, debes esperar a que se resetee.\n*   `X-RateLimit-Reset`: Te indicará cuánto tiempo falta.\n\n### 3. Estado del Token y Usuario\n*   **Expiración:** Los tokens JWT tienen una expiración configurable. Si el token es antiguo, intenta generar uno nuevo desde tu perfil.\n*   **Permisos del Usuario:** Verifica en `Panel de Control > Configuración > Usuarios` que tu cuenta no esté deshabilitada y que tengas al menos el rol de **Agent** o superior para realizar operaciones de escritura.\n*   **Variables de Entorno:** Si estás desarrollando la aplicación, asegúrate de que la variable `SECRET_KEY` en tu archivo de configuración coincida con la del servidor, ya que esta se usa para validar los tokens.\n\n### 4. Prueba de diagnóstico rápido\nTe sugiero realizar una prueba directa desde la terminal usando `curl` para descartar problemas en tu código:\n```bash\ncurl -H \"Authorization: Bearer TU_API_KEY\" https://api.ejemplo.com/v1/users/me\n```\n\nSi este comando también te devuelve un 401, lo más probable es que la **API Key haya expirado** o que el **usuario haya perdido los permisos** de acceso. ¿Has intentado generar una API Key nueva recientemente?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, la he copiado tal cual del panel de control.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has verificado que la **API Key** es nueva y está copiada correctamente, el error **401** persistente suele deberse a un problema de configuración en el entorno del servidor o en la estructura de la petición.\n\nBasado en la documentación técnica, revisemos estos 3 puntos críticos:\n\n### 1. Verificación de Variables de Entorno\nSi eres el administrador del sistema, asegúrate de que el servidor tenga correctamente configuradas estas variables obligatorias en el archivo de configuración:\n*   **`SECRET_KEY`**: Debe ser única y consistente. Si se cambió recientemente, los tokens anteriores dejarán de ser válidos.\n*   **`ALLOWED_HOSTS`**: Verifica que el dominio desde el que haces la petición esté incluido en esta lista.\n\n### 2. Configuración del Servidor Proxy (Nginx/Apache)\nSi estás usando un proxy inverso como **Nginx** o **Apache** (común en despliegues de producción), a veces estos servidores no pasan el header `Authorization` a la aplicación Python por defecto. \n*   Asegúrate de que el proxy esté configurado para reenviar todos los headers.\n*   Puedes diagnosticar esto revisando los logs en `/var/log/producto/network.log`.\n\n### 3. Posible Conflicto de Sesión (CORS/Cookies)\nSi estás probando la API desde un navegador o una aplicación web:\n*   **Limpia las cookies y el almacenamiento local** del navegador. A veces, sesiones antiguas interfieren con el header de autorización.\n*   Verifica la configuración **CORS** para peticiones *cross-origin*.\n\n### Prueba Final de Descarte\nPara confirmar si el problema es la Key o tu conexión, intenta este comando de salud que no requiere autenticación:\n```bash\ncurl -v https://api.ejemplo.com/health\n```\n*   **Si el comando anterior funciona (200 OK):** El problema es definitivamente la validación del token o los permisos de tu usuario.\n*   **Si el comando anterior falla:** Hay un problema de red, firewall o certificado SSL (revisa puertos 80, 443 o 8000).\n\n¿Tienes acceso a los logs del servidor para ver el mensaje de error detallado que acompaña al 401? Esto nos daría la clave definitiva.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Pero hay que poner 'Bearer' o qué? En la web no queda nada claro.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, **es obligatorio incluir la palabra `Bearer`** seguida de un espacio antes de tu clave en el encabezado de la petición.\n\nDe acuerdo con la **Documentación Técnica (Sección: Autenticación API)**, el formato exacto que debes utilizar es el siguiente:\n\n*   **Nombre del Header:** `Authorization`\n*   **Valor del Header:** `Bearer <tu_token_aquí>`\n\n### Ejemplo práctico con `curl`:\nSi tu API Key es `12345abcde`, la petición debe verse así:\n```bash\ncurl -H \"Authorization: Bearer 12345abcde\" https://api.ejemplo.com/v1/tickets\n```\n\n### ¿Por qué es necesario?\nEl sistema utiliza **JWT tokens** y **OAuth 2.0**, los cuales requieren que se especifique el tipo de esquema de autenticación (en este caso, \"Bearer\"). Si envías solo la clave sin esa palabra, el servidor no sabrá cómo procesarla y te devolverá el error **401 Unauthorized** que estás recibiendo.\n\n**Resumen de configuración en herramientas como Postman:**\n1. Selecciona la pestaña **Authorization**.\n2. En el desplegable \"Type\", elige **Bearer Token**.\n3. Pega tu API Key en el campo **Token**. La herramienta añadirá automáticamente el prefijo por ti.\n\n¿Has intentado añadirlo de esta forma? Esto debería resolver el error 401 de inmediato.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo probé y nada, sigue fallando.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error **401** persiste incluso enviando el header con el formato `Bearer`, el problema ya no es de sintaxis, sino de validación en el servidor o permisos de cuenta.\n\nBasado en la **Documentación Técnica**, estas son las únicas causas restantes para un fallo de autenticación continuo:\n\n### 1. Estado de tu Usuario y Rol\nEs posible que tu API Key sea válida, pero tu usuario no tenga permisos para realizar la consulta.\n*   **Verifica tu Rol:** Ve a `Panel de Control > Configuración > Usuarios`. Si tu rol es **Viewer**, podrías tener restricciones en ciertos endpoints. Si tu usuario aparece como **deshabilitado**, cualquier API Key asociada devolverá 401.\n*   **Permisos RBAC:** El sistema implementa *Role-Based Access Control*. Asegúrate de que tu rol (Admin, Manager o Agent) tenga permiso para el recurso específico que intentas consultar.\n\n### 2. Configuración del Servidor (Backend)\nSi eres el administrador del sistema y esto ocurre en una instalación propia:\n*   **SECRET_KEY:** Si la variable `SECRET_KEY` en tu archivo de entorno (`.env`) ha sido cambiada recientemente, **todas las API Keys generadas anteriormente quedan invalidadas** automáticamente. Deberás generar una nueva tras el cambio.\n*   **Sincronización de Base de Datos:** Si hubo una migración reciente (v2.5 o v3.0), el esquema de autenticación cambió. Asegúrate de haber ejecutado:\n    ```bash\n    producto-nombre db migrate\n    ```\n\n### 3. Límites de Seguridad (Rate Limiting)\nSi has realizado muchos intentos fallidos, el sistema podría estar bloqueando tu IP temporalmente por seguridad.\n*   **Burst Allowance:** El sistema permite un máximo de **20 req/minuto**. Si te excedes, podrías recibir errores de autenticación temporales.\n*   **Logs de Error:** Revisa el archivo de logs en el servidor para ver el motivo exacto del rechazo:\n    `/var/log/producto/error.log`\n\n**Mi recomendación final para desbloquearte:**\nIntenta acceder al endpoint de \"usuario actual\" para ver si el problema es general o de un recurso específico:\n`GET https://api.ejemplo.com/v1/users/me` (con tu header Bearer).\n\nSi este endpoint también falla con 401, lo más probable es que tu **cuenta de usuario tenga un problema de permisos** o la **SECRET_KEY del servidor no coincida** con la que generó el token. ¿Tienes acceso al Panel de Control para confirmar que tu usuario está activo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Uso la librería de Python, pero me sigue rechazando la conexión.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás utilizando la **librería de Python** y sigues recibiendo el rechazo, el problema puede estar en la configuración del entorno o en los requisitos mínimos del sistema.\n\nBasado en la **Documentación Técnica (Instalación y Setup)**, revisa estos 4 puntos críticos:\n\n### 1. Requisitos de Versión de Python\nAsegúrate de que tu entorno cumple con los requisitos mínimos:\n*   **Mínimo:** Python 3.10+\n*   **Recomendado:** Python 3.11+\n*   Si estás usando una versión inferior (como 3.8 o 3.9), la librería podría tener problemas de compatibilidad con el sistema de autenticación, especialmente tras la actualización a la **v3.0**.\n\n### 2. Variables de Entorno en el Script\nLa librería busca automáticamente ciertas variables. Asegúrate de que tu script o tu archivo `.env` tenga configuradas correctamente estas variables requeridas:\n*   `DATABASE_URL` (Conexión a BD)\n*   `SECRET_KEY` (Debe ser la misma que tiene el servidor)\n*   `ALLOWED_HOSTS` (Debe incluir el dominio o IP desde donde ejecutas el script)\n\n### 3. Ejemplo de Implementación Correcta\nSi estás haciendo la petición manualmente con la librería `requests` en Python, asegúrate de que el código se vea así:\n\n```python\nimport requests\n\nurl = \"https://api.ejemplo.com/v1/tickets\"\nheaders = {\n    \"Authorization\": \"Bearer TU_API_KEY_AQUÍ\",\n    \"Content-Type\": \"application/json\"\n}\n\nresponse = requests.get(url, headers=headers)\nprint(response.status_code)\nprint(response.json())\n```\n\n### 4. Diagnóstico de Conexión (Firewall/SSL)\nSi el error no es solo el 401, sino que la conexión se corta (\"Connection Refused\" o \"SSL Error\"):\n*   **Firewall:** Verifica que los puertos **80, 443 o 8000** estén abiertos.\n*   **Certificado SSL:** Si estás en un entorno de desarrollo, podrías tener problemas con certificados no válidos. Prueba a desactivar la verificación SSL temporalmente (solo para pruebas): `requests.get(url, headers=headers, verify=False)`.\n*   **Logs de Red:** Revisa el archivo `/var/log/producto/network.log` en el servidor para ver si la petición siquiera está llegando.\n\n**¿Qué mensaje de error exacto te da la consola de Python?** (Ejemplo: `ConnectionError`, `JSONDecodeError` o sigue siendo el `401 Unauthorized`). Esto me ayudará a decirte si es un problema de red o de permisos.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es que no entiendo por qué es tan complicado algo tan básico, ¿podéis mirarlo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Como asistente virtual basado en la documentación técnica, no tengo la capacidad de acceder directamente a tu cuenta o a los servidores para realizar cambios, pero puedo ayudarte a identificar qué está fallando para que puedas escalarlo o solucionarlo con los datos correctos.\n\nSi ya probaste el formato `Bearer` y la librería de Python sigue fallando, lo más probable es que el problema resida en uno de estos tres puntos específicos del sistema que requieren intervención manual:\n\n### 1. El estado de tu usuario (RBAC)\nAunque la clave sea válida, si tu usuario ha sido desactivado o tu rol ha cambiado, el sistema rechazará la conexión.\n*   **Acción:** Pide a un **Admin** que revise en `Panel de Control > Configuración > Usuarios` si tu cuenta está en estado \"Activo\". Si eres el administrador, verifica que no haya un conflicto de roles (por ejemplo, intentar eliminar un ticket con un rol de **Viewer**).\n\n### 2. Desajuste en la `SECRET_KEY` del Servidor\nEste es el problema técnico más común tras una instalación o actualización. La API Key se genera basándose en una variable llamada `SECRET_KEY`.\n*   **El problema:** Si el servidor se reinició o se actualizó y la `SECRET_KEY` cambió en las variables de entorno, **todas las llaves anteriores mueren**.\n*   **Solución:** Debes generar una API Key **completamente nueva** desde el panel y sustituirla en tu script de Python.\n\n### 3. Límites de la API (Rate Limiting)\nSi estás haciendo pruebas repetitivas con la librería, podrías haber activado el bloqueo por seguridad.\n*   **Límite:** 100 req/hora (Tier Gratis) o 1,000 req/hora (Tier Básico).\n*   **Burst:** El sistema bloquea si detecta más de 20 peticiones en un solo minuto.\n*   **Comprobación:** Mira los headers de la respuesta en Python: `print(response.headers.get('X-RateLimit-Remaining'))`. Si es 0, el sistema te rechazará aunque la clave sea correcta.\n\n**¿Qué puedes hacer ahora mismo?**\n1.  **Genera una nueva Key:** No uses la que tienes copiada, genera una de cero.\n2.  **Prueba el endpoint de salud:** Ejecuta `curl -v https://api.ejemplo.com/health`. Si esto falla, el problema es tu firewall o el servidor caído, no tu código.\n3.  **Revisa los logs:** Si tienes acceso al servidor, mira en `/var/log/producto/error.log`. Ahí aparecerá la razón exacta (ej: \"Token expired\", \"Invalid signature\" o \"User disabled\").\n\nSi nada de esto funciona, te sugiero abrir un ticket formal indicando que ya verificaste el formato Bearer y la vigencia de la Key, para que el equipo técnico revise si hay un bloqueo en tu IP o un error en la base de datos (como el mencionado en el **TKT-001** sobre timeouts de PostgreSQL).",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:18:20.092387"
+}

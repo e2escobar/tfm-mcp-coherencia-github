@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0095",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Entender estructura de permisos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien? Tengo un lío con los permisos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Sí, aquí estoy para ayudarte. Entiendo que los permisos pueden ser confusos al principio.\n\nBasado en la documentación técnica, nuestro sistema utiliza un modelo **RBAC (Role-Based Access Control)** con cuatro roles predefinidos. Aquí te detallo qué puede hacer cada uno para ayudarte a identificar dónde podría estar el problema:\n\n*   **Admin (Administrador):** Tiene acceso completo a todo el sistema, incluyendo configuración, gestión de usuarios, permisos, facturación e integraciones.\n*   **Manager (Gerente):** Gestiona equipos, asignaciones y tiene acceso a reportes y analíticas. Puede configurar workflows pero no puede tocar la configuración global del sistema.\n*   **Agent (Agente):** Es el rol operativo. Puede gestionar, comentar y actualizar los tickets que tiene asignados o los de su equipo, pero no tiene acceso a la configuración.\n*   **Viewer (Observador):** Solo tiene permisos de lectura para ver tickets y reportes básicos. No puede realizar modificaciones.\n\n**Si necesitas ajustar los permisos de alguien, los pasos son:**\n1. Inicia sesión con una cuenta de **Admin**.\n2. Navega a **Configuración > Usuarios**.\n3. Selecciona al usuario y asigna el rol correspondiente.\n\n¿Podrías decirme qué rol tienes actualmente o qué acción específica estás intentando realizar y no te permite el sistema? Así podré darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que intento entrar a la carpeta de 'Marketing 2024' y me dice que no tengo autorización.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento los inconvenientes con el acceso. Revisando la **documentación técnica y el sistema de tickets** disponible, no encuentro información sobre una carpeta específica llamada \"Marketing 2024\" ni un sistema de gestión de archivos por carpetas físicas dentro de la plataforma.\n\nSin embargo, basándome en el **Sistema de Permisos y Roles** configurado, es muy probable que la restricción se deba a una de estas tres razones:\n\n1.  **Rol Insuficiente:** Si tu usuario tiene el rol de **Agent** o **Viewer**, es posible que no tengas permiso para ver ciertos módulos o reportes restringidos a administradores o managers.\n2.  **Configuración de Equipos:** El sistema permite crear equipos por departamento (como Soporte, Ventas o Técnico). Si \"Marketing\" está configurado como un equipo específico y no eres miembro de él, no podrás ver sus tickets o métricas asociadas.\n3.  **Permisos Personalizados:** Si tu organización utiliza el **Plan Pro+**, es posible que se hayan definido permisos granulares por módulo que limiten tu acceso a esa sección específica.\n\n**Para solucionar esto, te sugiero:**\n*   Contactar a un usuario con rol **Admin** de tu organización. Solo ellos pueden entrar a **Panel de Control > Configuración > Usuarios** para verificar a qué equipo perteneces o cambiar tu rol.\n*   Si te refieres a una integración externa (como Google Drive o Dropbox), verifica en tu **Perfil > Integraciones Personales** que la conexión esté activa.\n\n¿Sabes qué rol tienes asignado actualmente en el sistema? Si eres Admin, puedo indicarte cómo revisar la configuración de los equipos.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, acabo de entrar a la empresa ayer y todavía no entiendo bien cómo va esto.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido al equipo! Es totalmente normal sentirse un poco perdido al principio. Para ayudarte a orientarte rápidamente en la plataforma, aquí tienes un resumen de lo que necesitas saber según nuestra **Guía de Inicio Rápido**:\n\n### 1. Tus Primeros Pasos (Onboarding)\nComo acabas de entrar, asegúrate de haber completado estos puntos básicos en tu cuenta:\n*   **Verifica tu email:** El link de registro expira en 24 horas.\n*   **Configura tu Perfil Personal:** Ve a tu perfil y sube una foto (JPG/PNG, max 2MB), verifica tu nombre y, muy importante, ajusta tu **Zona Horaria** y **Idioma** (soportamos 15 idiomas).\n*   **Seguridad:** Te recomendamos activar la **Autenticación de Dos Factores (2FA)** en `Configuración > Seguridad` usando una app como Google Authenticator.\n\n### 2. Entender tu Rol\nDependiendo de tus funciones, lo más probable es que te hayan asignado uno de estos roles:\n*   **Agent:** Si vas a resolver tickets y atender clientes.\n*   **Manager:** Si vas a gestionar un equipo y ver reportes.\n*   **Viewer:** Si solo necesitas consultar información sin modificarla.\n\n### 3. Notificaciones\nPara no saturarte de correos, puedes configurar tus alertas en **Paso 3: Preferencias de Notificaciones**. Puedes elegir entre:\n*   **Email:** Inmediato, resumen diario o semanal.\n*   **Push:** Para el navegador o el móvil.\n*   **Slack/Teams:** Si tu empresa tiene la integración activa.\n\n### 4. ¿Dónde encontrar ayuda?\nSi necesitas aprender a usar funciones específicas, tenemos:\n*   **Videos tutoriales:** Disponibles en `https://ejemplo.com/tutorials`.\n*   **Soporte:** Dependiendo del plan de tu empresa, el soporte por chat o email tiene distintos tiempos de respuesta (desde 1h en Enterprise hasta 24h en el Plan Básico).\n\nRespecto a lo de la carpeta **\"Marketing 2024\"** que mencionaste antes, lo ideal es que preguntes a tu supervisor o al **Administrador** del sistema para que verifique si estás incluido en el **Equipo de Marketing** dentro de la plataforma.\n\n¿Hay alguna función específica (como crear un ticket o conectar tu calendario) que quieras que te explique ahora?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Mi jefe dice que ya me puso como 'Colaborador', pero sigo sin poder editar nada.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. Basándome en la **Documentación Técnica Completa** de nuestro sistema, el rol de **\"Colaborador\" no existe** como un rol predefinido.\n\nEs muy probable que tu jefe te haya asignado el rol de **Viewer (Observador)**, que es el que más se asemeja a un colaborador externo o de consulta. El problema es que el rol de **Viewer es de solo lectura**: permite ver tickets y reportes básicos, pero **no permite editar ni modificar nada**.\n\nPara que puedas editar tickets, comentarios o configuraciones, tu jefe (que debe tener el rol de **Admin**) debe cambiar tu rol a uno de los siguientes en **Panel de Control > Configuración > Usuarios**:\n\n1.  **Agent (Agente):** Si tu trabajo consiste en gestionar, comentar y actualizar tickets asignados a tu equipo.\n2.  **Manager (Gerente):** Si además de editar tickets, necesitas gestionar equipos y ver analíticas detalladas.\n3.  **Rol Personalizado (Solo Plan Pro+):** Si tu empresa tiene el Plan Pro o Enterprise, pueden crear un rol con permisos específicos para \"Colaboradores\" que permita editar ciertos campos.\n\n**¿Qué puedes hacer ahora?**\nDile a tu jefe que revise si te asignó como **Viewer** por error. Si necesitas editar información, solicita que te cambie al rol de **Agent**.\n\nUna vez que te cambien el rol, te recomiendo:\n*   Cerrar sesión y volver a entrar para que se actualicen tus permisos.\n*   Verificar en **Configuración > Seguridad** si tienes sesiones activas que debas refrescar.\n\n¿Te gustaría que te explique qué permisos específicos ganarías si te pasan al rol de **Agent**?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya recargué la página mil veces y nada, el botón de guardar no aparece.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si has recargado la página y el botón de **\"Guardar\"** sigue sin aparecer, es una señal clara de que el sistema te reconoce con un rol de **solo lectura** (probablemente el rol de **Viewer**), ya que la interfaz oculta automáticamente las opciones de edición para quienes no tienen permisos.\n\nPara solucionar esto de inmediato, te sugiero estos pasos técnicos:\n\n1.  **Verifica tu rol actual:** Ve a **Configuración > Perfil Personal**. A veces allí puedes ver qué rol tienes asignado. Si dice **Viewer**, no verás el botón de guardar por diseño del sistema.\n2.  **Cierre de sesión completo:** No solo recargues la página. Haz clic en **Cerrar Sesión (Logout)** y vuelve a introducir tus credenciales. Esto obliga al sistema a descargar tu nuevo \"token\" de permisos desde el servidor.\n3.  **Limpieza de Caché:** Según la guía de solución de problemas [kb_004], a veces el navegador guarda una versión antigua de la interfaz. Intenta:\n    *   Limpiar la caché del navegador.\n    *   Abrir una **ventana de incógnito** y entrar a `https://app.ejemplo.com/login`. Si allí sí aparece el botón, el problema era la caché.\n4.  **Confirmación con el Administrador:** Pide a tu jefe (o al **Admin**) que entre a **Panel de Control > Configuración > Usuarios** y confirme que tu rol es **Agent** o **Manager**. Si te puso como \"Viewer\", el sistema nunca te mostrará el botón de guardar.\n\n**Dato técnico importante:**\nSi tu empresa utiliza el **Plan Pro+**, es posible que te hayan asignado a un **Equipo** (como Soporte o Ventas) que tiene restringida la edición de ciertos tickets. Si el ticket o carpeta que intentas editar no pertenece a tu equipo asignado, no tendrás permisos de escritura.\n\n¿Sabes si estás intentando editar un ticket específico (como el **TKT-001** o **TKT-002**) o es una configuración general de tu perfil?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Hay diferentes niveles de acceso o algo así? Porque mi compañero sí puede.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Exactamente, el sistema utiliza **niveles de acceso diferenciados** basados en **Roles y Equipos**. Si tu compañero puede editar y tú no, lo más probable es que tengan asignados roles distintos o pertenezcan a equipos diferentes.\n\nAquí te explico los niveles de acceso según la **Documentación Técnica**:\n\n### 1. Niveles por Roles (RBAC)\nEs la jerarquía principal. Si tu compañero tiene un nivel superior, verá botones que tú no ves:\n*   **Nivel Admin:** Acceso total (configuración, usuarios, facturación).\n*   **Nivel Manager:** Gestión de equipos y reportes. Puede editar casi todo lo operativo.\n*   **Nivel Agent:** Puede editar y comentar tickets (este es el nivel que probablemente necesitas).\n*   **Nivel Viewer:** **Solo lectura**. Si este es tu nivel actual, por eso no ves el botón de guardar.\n\n### 2. Niveles por Equipos\nIncluso si ambos son \"Agents\", el acceso puede variar por el equipo asignado (Soporte, Ventas, Técnico, etc.):\n*   Si un ticket o carpeta está asignado al **Equipo A** y tú estás en el **Equipo B**, es posible que solo tengas permiso de lectura para ese elemento, mientras que tu compañero (si es del Equipo A) sí puede editarlo.\n*   El sistema permite **Round-robin** o carga balanceada, lo que significa que los permisos a veces están ligados a quién tiene asignado el trabajo.\n\n### 3. Permisos Granulares (Plan Pro+)\nSi tu empresa usa el **Plan Pro o Enterprise**, existen niveles aún más específicos:\n*   **Permisos por módulo:** Se puede permitir editar tickets pero prohibir ver reportes.\n*   **Campos customizados:** Algunos campos pueden estar bloqueados para ciertos usuarios.\n\n**¿Cómo comprobarlo rápido?**\nPide a tu compañero que vaya a su **Perfil** y te diga qué **Rol** le aparece. Luego, compáralo con el tuyo. Si él es \"Agent\" y tú eres \"Viewer\", esa es la razón.\n\n**Dato adicional:**\nSi estás intentando acceder a algo relacionado con los tickets de ejemplo que tenemos (como el **TKT-001** sobre la base de datos o el **TKT-042** de Azure AD), recuerda que esos suelen estar asignados a personas específicas como **Ana García** o **Carlos López**. Si no estás en su equipo, tu acceso será limitado.\n\n¿Te gustaría que te ayude a redactar lo que debes pedirle exactamente a tu jefe para que te iguale el acceso al de tu compañero?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale, entonces dile que me tiene que subir de rango, ¿no?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Exactamente. Para que puedas editar contenido y ver el botón de guardar, tu jefe (o cualquier usuario con rol **Admin**) debe \"subirte de rango\" en el sistema.\n\nBasado en la documentación, lo que debes pedirle específicamente es que cambie tu rol de **Viewer** (solo lectura) a **Agent** (operación básica con permisos de edición).\n\nAquí tienes los pasos exactos que tu jefe debe seguir:\n1.  Ir a **Panel de Control > Configuración > Usuarios**.\n2.  Buscar tu nombre en la lista de usuarios.\n3.  Cambiar el rol asignado de **Viewer** a **Agent** (o **Manager** si vas a gestionar equipos).\n4.  Hacer clic en **Guardar cambios**.\n\n**Importante para ti:** \nUna vez que él te confirme el cambio, te recomiendo **cerrar sesión y volver a entrar**. Esto refrescará tus permisos y debería hacer aparecer el botón de \"Guardar\" y las opciones de edición que ahora no ves.\n\nSi después de eso sigues con problemas, verifica que te haya incluido en el **Equipo** correcto (por ejemplo, el de Marketing), ya que los permisos también se filtran por departamento.\n\n¿Quieres que te ayude con algo más mientras esperas a que te actualicen el acceso?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:42:24.031381"
+}

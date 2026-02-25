@@ -1,0 +1,25 @@
+{
+  "name": "chatbot-mastra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start:mcp": "tsx src/index.ts --mode mcp --port 8005",
+    "start:baseline": "tsx src/index.ts --mode baseline --port 8004",
+    "dev": "tsx watch src/index.ts --mode mcp --port 8005"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.30",
+    "@mastra/core": "^1.7.0",
+    "ai": "^6.0.97",
+    "dotenv": "^16.4.7",
+    "hono": "^4.7.0",
+    "@hono/node-server": "^1.14.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

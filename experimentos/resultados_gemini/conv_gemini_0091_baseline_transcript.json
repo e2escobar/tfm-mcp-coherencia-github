@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0091",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, me dijeron que para empezar el onboarding tengo que generar un ticket de prueba.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Así es. Según nuestra **Guía de Inicio Rápido**, el último paso para completar tu onboarding es crear y gestionar tu primer ticket para familiarizarte con el flujo de trabajo.\n\nAquí tienes los pasos para hacerlo:\n\n1.  **Crea un ticket de prueba:** Dirígete a la sección de tickets y genera uno nuevo.\n2.  **Asígnalo:** Asígnatelo a ti mismo o a un miembro de tu equipo.\n3.  **Interactúa:** Prueba a añadir comentarios y realizar actualizaciones de estado.\n4.  **Cierra el ticket:** Una vez que hayas probado las funciones, cámbialo a estado \"cerrado\" o \"resuelto\".\n\nEste proceso te tomará aproximadamente **5 minutos** y es la mejor forma de verificar que la configuración de categorías, workflows y prioridades que definiste previamente funciona correctamente.\n\nSi necesitas ayuda con algún otro paso del onboarding, como la configuración de notificaciones o la integración con Slack, no dudes en consultarme.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no veo dónde está el botón para eso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para crear tu primer ticket de prueba como parte del onboarding, debes seguir estos pasos en la interfaz:\n\n1.  **Inicia sesión** en tu panel de control (https://app.ejemplo.com).\n2.  Navega a la sección de **Tickets** en el menú principal.\n3.  Busca el botón **\"Nuevo\"** o **\"POST /tickets\"** (si estás usando la interfaz de gestión).\n\nSi eres un **Administrador** o **Agente**, deberías tener habilitado el permiso para \"crear/editar/eliminar tickets\" según el sistema de **Roles y Permisos (RBAC)**. \n\n**Nota importante:** Si aún no has completado el **Paso 2 del Onboarding** (invitar a tu equipo) o el **Paso 3** (crear categorías personalizadas), es posible que la interfaz se vea limitada. Asegúrate de haber configurado primero las categorías y workflows en:\n*   **Panel de Control > Configuración > General** (para la estructura básica).\n*   **Configuración > Usuarios** (para asegurar que tu rol tiene los permisos necesarios).\n\nSi sigues sin ver la opción, verifica que tu usuario tenga asignado al menos el rol de **Agent**, ya que el rol de **Viewer** es de solo lectura y no permite la creación de tickets.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale. Pero me pide un código de proyecto, ¿qué pongo ahí?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema te solicita un código de proyecto o identificador para el ticket (similar al formato **TKT-XXX** que verás en nuestros ejemplos), puedes usar cualquier nomenclatura que hayas definido en el **Paso 3 del Onboarding (Personalizar Workspace)**.\n\nSi aún no has definido una nomenclatura específica, para este ticket de prueba te sugiero:\n\n*   **Código:** `TEST` o `PRUEBA`\n*   **Formato sugerido:** `TKT-001` (siguiendo el estándar de nuestros tickets de ejemplo como el **TKT-001** o **TKT-042**).\n\n**Ten en cuenta lo siguiente:**\n1.  **Categorías:** Asegúrate de haber creado al menos una categoría previa en *Configuración > Personalizar Workspace*.\n2.  **Mapeo:** Si estás integrando con **Jira**, recuerda que el código debe coincidir con el mapeo de estados y prioridades que configuraste en *Integraciones > Jira*.\n\nSi el campo sigue dándote error, verifica en **Panel de Control > Configuración > General** si has establecido un prefijo obligatorio para los tickets de tu organización.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue sin dejarme, me da error.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema te está arrojando un error al intentar crear el ticket, es probable que se deba a una de estas tres causas comunes según nuestra documentación técnica:\n\n1.  **Falta de Variables de Entorno (Si estás en una instalación local/Docker):**\n    Asegúrate de que las variables obligatorias estén configuradas, especialmente `DATABASE_URL` y `ALLOWED_HOSTS`. Si la base de datos no está accesible, el sistema no podrá guardar el ticket.\n\n2.  **Error de Permisos (RBAC):**\n    Verifica que tu usuario tenga asignado el rol de **Admin** o **Agent**. Si tu rol es **Viewer**, el sistema te dará un error al intentar realizar una acción de escritura (POST). Puedes revisar esto en:\n    *   **Panel de Control > Configuración > Usuarios > Gestión de Roles**.\n\n3.  **Campos Obligatorios no definidos:**\n    En el **Paso 3 del Onboarding**, es posible que hayas creado **campos customizados** marcados como obligatorios. Si no los completas al crear el ticket, la operación fallará.\n\n**Para diagnosticar el error exacto:**\n*   Si tienes acceso al servidor, revisa el log en: `/var/log/producto/error.log`.\n*   Si estás en un entorno de desarrollo, activa temporalmente `DEBUG=True` en tu configuración para ver el detalle del error (esto no se recomienda para producción).\n*   Verifica si el error es un **HTTP 500** (problema del servidor/BD) o un **429** (si has excedido el límite de la API de 20 req/minuto en el tier básico).\n\n¿Te aparece algún código de error específico (como un número) o un mensaje de texto descriptivo?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya, era un espacio en blanco. ¿Ya se mandó?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Si el sistema ya no te muestra el error tras corregir el espacio en blanco, el ticket debería haberse creado correctamente.\n\nPara confirmar que se envió y está registrado en el sistema, puedes hacer lo siguiente:\n\n1.  **Verifica la lista de tickets:** Ve a **Panel > Tickets > Listar** (o el endpoint `GET /tickets`). Deberías ver tu nuevo ticket allí con un ID asignado (por ejemplo, `TKT-043` si seguimos la correlación de los ejemplos).\n2.  **Revisa las notificaciones:** Si configuraste las **Notificaciones de Email** en el Paso 3 del onboarding, deberías recibir un correo inmediato confirmando la creación del ticket.\n3.  **Comprueba integraciones:** Si conectaste **Slack** o **Teams**, revisa el canal seleccionado; allí debería aparecer el evento `ticket.created`.\n\n**¿Qué sigue ahora en tu onboarding?**\nPara completar el ciclo de prueba de 5 minutos:\n*   Entra al detalle del ticket.\n*   Añade un **comentario** de prueba.\n*   Cambia el estado de `open` a `resolved` (como el ticket **TKT-003** de nuestra base de datos).\n\nSi logras ver el ticket en la lista, ¡felicidades! Has completado con éxito la parte técnica de tu configuración inicial. ¿Necesitas ayuda con el siguiente paso, como la configuración de **2FA** o la **integración con Jira**?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ¿y ahora qué tengo que hacer?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ya que has creado y verificado tu primer ticket de prueba, has completado la parte técnica del **Paso 5 del Onboarding**.\n\nPara finalizar formalmente tu configuración y dejar el sistema listo para producción, te sugiero seguir con estos pasos de la **Guía de Inicio Rápido** y la **Configuración Detallada**:\n\n1.  **Cerrar el ciclo del Ticket (2 min):**\n    *   Entra al ticket que acabas de crear.\n    *   Cámbiale el estado a **\"resolved\"** (resuelto). Esto confirmará que los flujos de trabajo (workflows) están funcionando correctamente.\n\n2.  **Configurar la Seguridad (Paso 2 de Configuración Detallada):**\n    *   Ve a **Configuración > Seguridad > Autenticación de Dos Factores (2FA)**.\n    *   Activa un método (App autenticadora o SMS) y guarda tus códigos de recuperación. Esto es altamente recomendado para proteger tu cuenta de administrador.\n\n3.  **Configurar Notificaciones (Paso 3 de Configuración Detallada):**\n    *   Define cómo quieres enterarte de los nuevos tickets. Ve a tu **Perfil > Preferencias de Notificaciones**.\n    *   Elige entre: Email (inmediato o resumen), Push o integraciones como Slack/Teams.\n\n4.  **Invitar a tu equipo (Paso 2 de Inicio Rápido):**\n    *   Si aún no lo has hecho, ve a **Configuración > Usuarios** e invita a los miembros de tu organización.\n    *   Asígnale a cada uno su **Rol (Admin, Manager, Agent o Viewer)** según lo que necesiten hacer.\n\n**Tiempo estimado para terminar esto:** 15-20 minutos.\n\n¿Te gustaría que te ayude con la configuración de alguna integración específica, como **Slack** o **Jira**, para recibir las alertas allí?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:39:02.646810"
+}

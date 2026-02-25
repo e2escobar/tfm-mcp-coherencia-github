@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0031",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Entender estructura de permisos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿me podrías ayudar? No entiendo cómo está configurado el tema de los accesos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te explico cómo funciona el sistema de accesos. El sistema utiliza un modelo de **Control de Acceso Basado en Roles (RBAC)**, lo que significa que los permisos se asignan según el rol que desempeñe cada persona.\n\nAquí tienes el detalle de los roles predefinidos y qué puede hacer cada uno:\n\n*   **ADMIN (Administrador):** Tiene acceso total. Puede gestionar la configuración global, usuarios, permisos, facturación, planes, integraciones y webhooks.\n*   **MANAGER (Gerente):** Se encarga de la gestión operativa. Puede gestionar equipos, asignar tickets y acceder a reportes y analíticas. No puede modificar la configuración global del sistema.\n*   **AGENT (Agente):** Es el rol de operación básica. Puede gestionar, comentar y actualizar los tickets que tiene asignados y ver los de su equipo, pero no tiene acceso a la configuración.\n*   **VIEWER (Observador):** Solo lectura. Puede ver tickets y reportes básicos, pero no puede realizar modificaciones. Es ideal para partes interesadas (stakeholders).\n\n**Puntos clave adicionales:**\n1.  **Equipos:** Puedes organizar a los usuarios por departamentos (Soporte, Ventas, Técnico) para facilitar la asignación automática de tickets.\n2.  **Permisos Personalizados:** Si cuentas con el **Plan Pro o superior**, puedes crear roles a medida con permisos granulares por módulo.\n3.  **Seguridad:** Se recomienda configurar la Autenticación de Dos Factores (2FA) desde *Configuración > Seguridad* para proteger estos accesos.\n\n¿Necesitas ayuda para configurar un rol específico o invitar a alguien a tu equipo?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que invité a un compañero pero no puede editar los archivos del proyecto.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver esto, es importante verificar qué **rol** le asignaste al invitarlo, ya que el sistema restringe las acciones según el nivel de acceso:\n\n1.  **Verifica el Rol:** \n    *   Si tu compañero tiene el rol de **Viewer (Observador)**, solo tendrá acceso de lectura y no podrá realizar ninguna modificación.\n    *   Si tiene el rol de **Agent (Agente)**, podrá comentar y actualizar tickets, pero no modificar configuraciones globales.\n    *   Para que pueda tener una gestión amplia, debería tener un rol de **Manager** o **Admin**.\n\n2.  **Cómo cambiar el rol:**\n    Si eres administrador, puedes ajustar sus permisos siguiendo estos pasos:\n    *   Navega a **Panel de Control > Configuración > Usuarios**.\n    *   Busca el perfil de tu compañero.\n    *   Cambia su rol a uno que permita la edición (Manager o Admin, dependiendo de lo que necesite hacer).\n\n3.  **Permisos en el Plan Pro+:**\n    Si tu organización utiliza el **Plan Pro o Enterprise**, es posible que existan **permisos personalizados** granulares. En ese caso, debes revisar en la configuración de roles si el permiso específico de \"editar\" está habilitado para su perfil.\n\n**Nota sobre archivos:** Si te refieres a la edición de archivos de configuración del sistema (como variables de entorno o la base de datos), esto generalmente requiere acceso directo al servidor o permisos de **Admin** para tocar la sección de configuración técnica.\n\n¿Sabes qué rol tiene asignado actualmente?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Soy el administrador de la cuenta, se supone que debería poder configurar todo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Efectivamente, como **Admin (Administrador)** tienes el nivel de acceso más alto y deberías poder configurar todos los aspectos del sistema. El rol de Admin te otorga permisos para:\n\n*   **Acceso completo a la configuración:** Panel de Control > Configuración.\n*   **Gestión de usuarios:** Invitar miembros, asignar y cambiar sus roles (Admin, Manager, Agent, Viewer).\n*   **Facturación y planes:** Gestionar los pagos y el nivel de suscripción.\n*   **Integraciones y Webhooks:** Configurar conexiones con Slack, Jira, GitHub, etc.\n\nSi a pesar de ser Administrador no puedes realizar ciertas acciones, te sugiero revisar lo siguiente:\n\n1.  **Verificación de Sesión:** Asegúrate de haber iniciado sesión con la cuenta que tiene el correo de administrador registrado.\n2.  **Configuración de Seguridad:** Si estás intentando realizar cambios críticos, verifica si tienes activa la **Autenticación de Dos Factores (2FA)** en *Configuración > Seguridad*, ya que para administradores (especialmente en Plan Enterprise) esto puede ser obligatorio para habilitar ciertas funciones.\n3.  **Variables de Entorno:** Si el problema es técnico (como no poder editar archivos del sistema o la base de datos), recuerda que algunas configuraciones críticas se manejan mediante variables de entorno (`DATABASE_URL`, `SECRET_KEY`) que se configuran durante la instalación o en el servidor, no siempre desde la interfaz web.\n\nSi te refieres a un problema específico con un ticket o una sección del panel que no te aparece, ¿podrías decirme exactamente qué opción o botón estás intentando usar y no te funciona?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje de que no tengo permisos suficientes para cambiar roles de nivel 2. ¿Qué es eso?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Ese mensaje indica que estás intentando realizar una acción que requiere **permisos granulares** específicos, los cuales se gestionan de forma distinta dependiendo de tu plan:\n\n1.  **Permisos Personalizados (Plan Pro+):** Si tu organización está en el **Plan Pro o Enterprise**, el sistema permite crear **roles customizados** y configurar permisos granulares por módulo. Es posible que, aunque seas Admin, se haya definido una restricción en la \"Delegación de permisos\" o en la jerarquía de roles para que solo ciertos administradores principales puedan modificar roles de alto nivel (como el Nivel 2 o Managers).\n\n2.  **Jerarquía de Roles:** En configuraciones avanzadas de seguridad, el sistema implementa una jerarquía donde un usuario no puede asignar o modificar un rol que tenga permisos iguales o superiores a los suyos propios en ciertas categorías técnicas.\n\n**Para solucionarlo, te sugiero revisar lo siguiente:**\n\n*   **Configuración de Roles:** Ve a **Panel de Control > Configuración > Usuarios > Roles**. Verifica si existe una configuración de \"Permisos Personalizados\" que esté limitando la edición de ciertos niveles de acceso.\n*   **Verificación de tu propio perfil:** Asegúrate de que tu usuario sea el **Admin Principal** de la organización. Si hay otros administradores, es posible que se hayan establecido restricciones de seguridad para evitar cambios accidentales en la estructura de mando.\n*   **Autenticación:** Algunas acciones de nivel superior (como cambiar roles críticos) requieren que tengas activa y validada la **Autenticación de Dos Factores (2FA)** por motivos de seguridad. Puedes verificar esto en *Configuración > Seguridad*.\n\nSi el problema persiste y estás en un Plan Enterprise, recuerda que tienes **soporte 24/7** y una línea directa o Slack privado donde podemos revisar la configuración específica de tu instancia, ya que en ese plan las traducciones y permisos pueden ser totalmente personalizados.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Hay alguna guía de cómo se estructuran estos niveles? Me parece un poco lío.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, la estructura de permisos puede parecer compleja al principio. Según la documentación técnica, el sistema organiza los accesos en una jerarquía de **4 Roles Predefinidos** y, para planes avanzados, un sistema de **Permisos Personalizados**.\n\nAquí tienes la guía estructurada de cómo se dividen estos niveles de mayor a menor autoridad:\n\n### 1. Nivel de Control Total: ADMIN (Administrador)\nEs el nivel superior del sistema. Sus facultades incluyen:\n*   **Configuración Global:** Idioma, zona horaria y formatos.\n*   **Gestión de Usuarios:** Invitar, eliminar y **asignar roles** (incluyendo el cambio de roles de otros).\n*   **Seguridad y Finanzas:** Configurar 2FA, gestionar la facturación del plan y crear API Keys.\n*   **Integraciones:** Configurar Webhooks, Slack, Jira y GitHub.\n\n### 2. Nivel de Gestión Operativa: MANAGER (Gerente)\nEste nivel supervisa el trabajo diario sin tocar la infraestructura técnica:\n*   **Equipos:** Crear equipos (Soporte, Ventas, etc.) y gestionar asignaciones.\n*   **Analítica:** Acceso completo a reportes y métricas de rendimiento.\n*   **Workflows:** Definir estados de tickets y prioridades.\n*   *Restricción:* No puede modificar la configuración global ni la facturación.\n\n### 3. Nivel Operativo: AGENT (Agente)\nEs el rol para quienes resuelven los tickets:\n*   **Acciones:** Crear, comentar, actualizar y cerrar tickets.\n*   **Visibilidad:** Puede ver sus tickets asignados y los de su equipo.\n*   *Restricción:* No tiene acceso a ningún panel de configuración.\n\n### 4. Nivel de Consulta: VIEWER (Observador)\nEl nivel más restrictivo, ideal para clientes o directivos:\n*   **Acciones:** Solo lectura de tickets y reportes básicos.\n*   *Restricción:* No puede editar, comentar ni modificar nada en absoluto.\n\n---\n\n### Consideraciones Especiales (Plan Pro y Enterprise):\nSi el mensaje de \"permisos insuficientes\" persiste siendo tú Admin, se debe a estas dos funciones avanzadas:\n\n*   **Permisos Personalizados:** Permite crear roles únicos (ej. \"Admin de Seguridad\" o \"Líder Técnico\") con permisos granulares por módulo.\n*   **Delegación de Permisos:** Se puede configurar para que un rol solo pueda gestionar usuarios de niveles inferiores al suyo.\n\n**¿Cómo empezar a ordenarlo?**\nTe recomiendo ir a **Panel de Control > Configuración > Usuarios** e invitar a tu equipo siguiendo esta lógica:\n1.  **Técnicos Senior:** Manager o Admin.\n2.  **Soporte/Atención:** Agent.\n3.  **Clientes o Jefes de área:** Viewer.\n\n¿Te gustaría que te explique cómo crear un equipo específico para organizar mejor a estos usuarios?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Entiendo, pero si cambio a uno, ¿se le cambia a todos en el grupo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "La respuesta depende de cómo estés realizando el cambio y de las funciones que tengas activas en tu plan:\n\n**1. Si cambias el rol de un usuario individual:**\nNo, el cambio **solo afecta a ese usuario**. Si vas a *Configuración > Usuarios* y modificas el rol de \"Juan\" de *Agent* a *Manager*, el resto de los compañeros que estaban en el mismo equipo o tenían el mismo rol no se verán afectados.\n\n**2. Si utilizas Roles Personalizados (Plan Pro+):**\nAquí es donde debes tener cuidado. Si has creado un **rol personalizado** (por ejemplo, un rol llamado \"Soporte Nivel 2\") y decides editar los **permisos de ese rol** en la configuración global, entonces **sí se actualizarán los permisos para todos** los usuarios que tengan asignado ese rol específico simultáneamente.\n\n**3. Si te refieres a los \"Equipos\":**\nLos **Equipos** (Soporte, Ventas, Técnico) son agrupaciones para organizar el trabajo y las asignaciones de tickets, pero **no definen el nivel de permiso**. \n*   Dentro de un mismo equipo puedes tener a un *Manager* (que asigna los tickets) y a varios *Agents* (que los resuelven). \n*   Cambiar la configuración del equipo (como su nombre o reglas de asignación) afecta a todos, pero cambiar el rol de un miembro del equipo no afecta a los demás.\n\n**Resumen para tu caso:**\n*   Si quieres que **solo tu compañero** pueda editar, cambia su rol individualmente en su perfil de usuario.\n*   Si quieres que **todo un grupo** tenga nuevos permisos, lo ideal es usar la configuración de **Roles Personalizados** (si tu plan lo permite) y editar el rol compartido.\n\n¿Estás intentando cambiar a una sola persona o quieres actualizar los permisos de todo un departamento de una vez?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, voy a probarlo ahora mismo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Adelante con las pruebas.\n\nRecuerda los pasos rápidos para hacerlo de forma individual:\n1. Ve a **Panel de Control > Configuración > Usuarios**.\n2. Busca a tu compañero y edita su perfil.\n3. Cambia su rol a **Manager** o **Admin** (según lo que necesite editar).\n\nSi te vuelve a aparecer el mensaje de \"permisos insuficientes\" o si notas que los cambios no se reflejan de inmediato, prueba a **limpiar la caché** desde *Configuración > Sistema > Limpiar Caché* o pide a tu compañero que reinicie su sesión para actualizar los permisos.\n\n¡Aquí estaré si necesitas ayuda con el siguiente paso o con la configuración de los equipos!",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja guardar los cambios.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema no te permite guardar los cambios a pesar de ser Administrador, es muy probable que estemos ante una de las siguientes tres situaciones técnicas basadas en nuestra documentación:\n\n1.  **Requisito de 2FA (Seguridad):**\n    Para realizar cambios de alto nivel (como modificar roles de otros usuarios), el sistema suele exigir que el Administrador tenga activa la **Autenticación de Dos Factores (2FA)**. \n    *   **Solución:** Ve a `Configuración > Seguridad > Autenticación de Dos Factores` y asegúrate de que esté configurada y activa.\n\n2.  **Sesión Expirada o Token Inválido:**\n    A veces la sesión parece activa pero el token de seguridad para realizar cambios críticos ha expirado.\n    *   **Solución:** Cierra sesión completamente, limpia las cookies/caché de tu navegador y vuelve a ingresar.\n\n3.  **Variables de Entorno en el Servidor:**\n    Si estás intentando cambiar una configuración que afecta a la base de datos o al sistema de archivos y el servidor está en modo \"solo lectura\" o con el **DEBUG=False** en un entorno que no es de producción, algunos cambios desde el panel pueden bloquearse.\n    *   **Verificación:** Si tienes acceso a la consola, revisa el log de errores en `/var/log/producto/error.log` para ver si hay un error **HTTP 500** o un fallo de permisos de escritura.\n\n4.  **Límite de Roles en el Plan:**\n    Si intentas asignar un rol de nivel superior (como Admin) y tu plan tiene un límite de administradores alcanzado, el botón de guardar no procesará la solicitud.\n    *   **Verificación:** Revisa en `Panel de Control > Facturación` si has alcanzado el límite de usuarios para ese rol específico.\n\n**¿Qué mensaje exacto te sale ahora al intentar guardar?** Si no aparece ningún mensaje y simplemente no hace nada, es muy probable que sea un problema de caché o de sesión que se soluciona reingresando al sistema.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:48:28.506021"
+}

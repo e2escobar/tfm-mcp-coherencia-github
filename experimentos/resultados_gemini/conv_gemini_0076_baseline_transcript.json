@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0076",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con mi cuenta y no me deja trabajar.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés teniendo problemas para trabajar con tu cuenta. Para poder ayudarte de la mejor manera posible, ¿podrías darme un poco más de detalle sobre lo que está sucediendo?\n\nDependiendo de tu situación, aquí tienes algunas de las causas y soluciones más comunes según nuestra documentación:\n\n*   **Problemas de Inicio de Sesión:** Si no puedes entrar, puedes intentar resetear tu contraseña desde `https://app.ejemplo.com/login` haciendo clic en **\"¿Olvidaste tu contraseña?\"**.\n*   **Errores de Autenticación:** Si el sistema te rechaza las credenciales, asegúrate de que tu token no haya expirado o intenta limpiar las cookies y el caché de tu navegador.\n*   **Sistema Lento o \"Congelado\":** Si logras entrar pero no carga, intenta limpiar el caché desde **Configuración > Sistema > Limpiar Caché**.\n*   **Problemas de Permisos:** Si puedes entrar pero no ves tus herramientas habituales, es posible que tu rol (Admin, Manager, Agent, Viewer) haya sido modificado.\n\nSi te aparece algún código de error específico (como un Error 500 o 429) o si el problema es con un ticket en particular, por favor dímelo para darte los pasos exactos a seguir.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está saliendo un error cada vez que intento usar la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver el error con la API, necesito saber qué código de respuesta HTTP estás recibiendo, ya que los pasos a seguir varían según el tipo de fallo:\n\n### 1. Error 429 (Too Many Requests)\nEste error indica que has excedido tu límite de peticiones. Los límites por tier son:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Enterprise:** Ilimitado.\n*   **Nota:** Existe un *burst allowance* de 20 req/minuto. Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 2. Errores de Autenticación (401 Unauthorized / 403 Forbidden)\nSi el error está relacionado con tus credenciales, verifica lo siguiente:\n*   **API Key:** Asegúrate de enviarla en el header como `Authorization: Bearer <tu_token>`.\n*   **OAuth/JWT:** Revisa si el token ha expirado y necesita ser renovado.\n*   **Permisos:** Verifica que tu rol (Admin, Agent, etc.) tenga permisos para el endpoint que intentas usar.\n\n### 3. Error 500 (Internal Server Error)\nSi el error es del servidor, te recomiendo:\n1.  Verificar los logs en `/var/log/producto/error.log`.\n2.  Comprobar que la base de datos sea accesible.\n3.  Si estás en un entorno de desarrollo, activa `DEBUG=True` para obtener más detalles.\n\n### 4. Problemas de Conexión\nSi no logras siquiera conectar con `https://api.ejemplo.com/v1`, realiza estas pruebas:\n*   Ejecuta: `curl -v https://api.ejemplo.com/health` para diagnosticar la red.\n*   Verifica que los puertos **80, 443 o 8000** no estén bloqueados por un firewall.\n*   Comprueba la validez de tu certificado SSL.\n\n¿Podrías decirme qué código de error específico te aparece o qué endpoint estás intentando consultar (ej. `/tickets`, `/users`)?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de 'Too many requests' pero no tiene sentido.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"Too many requests\"** corresponde al código **HTTP 429**. Aunque parezca que no tiene sentido, el sistema activa este bloqueo automáticamente cuando se superan los límites de tráfico establecidos para tu cuenta.\n\nAquí te explico por qué puede estar ocurriendo y cómo solucionarlo:\n\n### 1. Revisa tus límites según tu Plan\nEl sistema aplica cuotas estrictas por hora. Si las excedes, la API rechazará cualquier petición adicional hasta que el contador se reinicie:\n*   **Plan Gratis:** 100 peticiones/hora.\n*   **Plan Básico:** 1,000 peticiones/hora.\n*   **Plan Pro:** 10,000 peticiones/hora.\n\n### 2. El \"Burst Allowance\" (Límite por minuto)\nIncluso si no has llegado al límite de tu hora, el sistema tiene un **límite de ráfaga (burst)** de **20 peticiones por minuto**. Si tu script o aplicación envía muchas peticiones de golpe en pocos segundos, recibirás el error 429.\n\n### 3. Cómo diagnosticarlo exactamente\nPara saber cuánto tiempo debes esperar o cuántas peticiones te quedan, revisa los **headers (encabezados)** de la respuesta que te devuelve la API:\n*   `X-RateLimit-Limit`: El límite total de tu plan.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan en el periodo actual.\n*   `X-RateLimit-Reset`: El tiempo exacto en que se reiniciará tu contador.\n\n### 4. Solución sugerida\n*   **Implementa un retraso:** Si estás usando un script, añade una pequeña pausa entre peticiones.\n*   **Usa Paginación:** Si estás listando tickets o usuarios, asegúrate de usar los parámetros `?page=N&per_page=M` para traer más datos en una sola petición en lugar de hacer muchas peticiones individuales.\n*   **Sube de nivel:** Si tu operación requiere más de 10,000 peticiones por hora, necesitarías el **Plan Enterprise**, que ofrece acceso ilimitado.\n\n¿Estás ejecutando algún proceso automático o migración de datos (como el caso del ticket **TKT-015** de Ana García) que pueda estar saturando la conexión?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No, no he mandado tantas, apenas empecé hace diez minutos.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si apenas has comenzado hace diez minutos y sientes que no has realizado cientos de peticiones, es muy probable que el bloqueo se deba a una de estas dos razones específicas de nuestra configuración técnica:\n\n### 1. El Límite de Ráfaga (Burst Allowance)\nAunque tu plan permita 1,000 o 10,000 peticiones por hora, el sistema tiene un **límite de ráfaga de 20 peticiones por minuto**. \n*   **Qué significa:** Si tu aplicación o script lanzó 21 peticiones en unos pocos segundos al iniciar, el sistema te devolverá el error **429** inmediatamente, aunque solo lleves 10 minutos trabajando.\n*   **Solución:** Espera un minuto completo sin realizar peticiones y vuelve a intentarlo con un pequeño retraso entre cada llamado.\n\n### 2. Uso de IP Compartida o Entorno de Red\nSi estás trabajando desde una oficina o una VPN donde otros compañeros también están usando la API, es posible que el sistema esté sumando las peticiones de todos bajo una misma dirección IP o identificador de organización, agotando el límite del **Tier Básico (1,000 req/hora)** mucho más rápido de lo esperado.\n\n### Cómo verificarlo ahora mismo:\nPara salir de dudas, te sugiero revisar los **Headers de respuesta** de la última petición que falló. Busca estos tres valores:\n1.  `X-RateLimit-Limit`: Te dirá cuál es el tope que el sistema te está aplicando.\n2.  `X-RateLimit-Remaining`: Si este valor está en **0**, confirma que el sistema cree que ya agotaste tu cupo.\n3.  `X-RateLimit-Reset`: Te indicará cuántos segundos faltan para que puedas volver a operar.\n\n**¿Qué endpoint estás intentando consultar?** (Por ejemplo: `GET /tickets` o `POST /users`). Algunos endpoints pesados pueden tener restricciones adicionales si se llaman de forma masiva.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el código 429, ya lo vi, pero mi cuota debería estar bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si has confirmado que recibes el **código 429** pero estás seguro de que no has realizado cientos de peticiones en estos diez minutos, lo más probable es que hayas activado el **Burst Allowance**.\n\nDe acuerdo con nuestra documentación técnica, existe una restricción de seguridad adicional al límite por hora:\n\n*   **Límite de ráfaga (Burst):** El sistema solo permite un máximo de **20 peticiones por minuto**. \n*   **Causa probable:** Si tu aplicación o script lanzó más de 20 peticiones en una sucesión rápida al iniciar (por ejemplo, para cargar una lista de tickets o usuarios), el sistema te bloqueará inmediatamente por un breve periodo, aunque tu cuota por hora (1,000 o 10,000 req/hora) esté prácticamente intacta.\n\n### Pasos para desbloquearte ahora mismo:\n\n1.  **Pausa total:** Deja de realizar peticiones durante **al menos 60 segundos**. Esto permitirá que el contador de ráfaga se reinicie.\n2.  **Verifica el Header `X-RateLimit-Reset`:** Este encabezado en la respuesta del error te dirá exactamente cuántos segundos faltan para que el bloqueo se levante.\n3.  **Implementa un \"Delay\":** Si estás usando un script automatizado, asegúrate de que no supere las 20 peticiones por minuto para evitar que el sistema te identifique como un proceso de spam o ataque.\n4.  **Usa Paginación:** Si estás consultando `/tickets` o `/users`, asegúrate de usar los parámetros `?per_page=100` para obtener más datos en una sola petición, en lugar de hacer muchas peticiones pequeñas.\n\nSi después de esperar un minuto completo el error persiste con el valor `X-RateLimit-Remaining` en **0**, por favor confírmame qué **Tier** de cuenta tienes (Gratis, Básico o Pro), ya que el Plan Gratis solo permite 100 peticiones por hora y esas se agotan muy rápido en pruebas iniciales.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ya reinicié el token y nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si después de esperar el tiempo de ráfaga y reiniciar el token el error **429** persiste, es muy probable que el problema no sea tu sesión, sino el **límite de cuota por hora** de tu plan que se ha agotado por completo.\n\nDe acuerdo con nuestra documentación técnica, esto es lo que debes revisar:\n\n### 1. Verifica tu Plan (Tier)\nSi estás en el **Plan Gratis**, tu límite es de solo **100 peticiones por hora**. Es muy fácil agotar esta cuota en apenas 10 minutos de pruebas si tu aplicación realiza llamadas automáticas o redundantes.\n*   **Plan Gratis:** 100 req/hora.\n*   **Plan Básico:** 1,000 req/hora.\n*   **Plan Pro:** 10,000 req/hora.\n\n### 2. El reinicio del Token no reinicia la cuota\nReiniciar el API Key o el JWT token **no pone a cero el contador de peticiones**. Los límites de la API están vinculados a tu **ID de Organización** o **IP**, no a la validez del token individual. Si ya consumiste las peticiones permitidas para esta hora, generar un nuevo token no servirá de nada hasta que pase el tiempo de reset.\n\n### 3. Consulta el Header `X-RateLimit-Reset`\nPara saber exactamente cuánto tiempo debes esperar, realiza una petición (aunque falle) y busca el header **`X-RateLimit-Reset`** en la respuesta. Este valor te indicará en cuántos segundos se restablecerá tu contador de peticiones a cero.\n\n### 4. Posible \"Bucle\" en tu código\nSi crees que no has enviado tantas peticiones, verifica que tu aplicación no tenga un error de lógica (bucle infinito) que esté intentando conectar con el endpoint de tickets (`/tickets`) o usuarios (`/users`) repetidamente en segundo plano.\n\n**Sugerencia inmediata:**\nSi necesitas trabajar con urgencia y estás en el Plan Gratis o Básico, la única forma de obtener más peticiones de inmediato es subir de Tier (a Pro o Enterprise) desde el **Panel de Control > Facturación**, ya que el soporte técnico no puede resetear manualmente los contadores de la API.\n\n¿Recuerdas si estabas realizando alguna exportación de datos o sincronización masiva antes de que esto ocurriera?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Pueden subirme el límite o decirme qué pasa? Me urge terminar esto.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia, pero como asistente de soporte técnico, **no tengo la facultad de modificar manualmente los límites de tu API**, ya que estos están vinculados directamente al plan contratado por tu organización y se gestionan de forma automatizada por el sistema.\n\nPara que puedas terminar tu trabajo, aquí te explico exactamente qué está pasando y cuáles son tus únicas opciones ahora mismo:\n\n### ¿Qué está pasando?\nEl sistema te ha bloqueado porque se ha alcanzado el límite de peticiones permitido. Si ya esperaste más de un minuto y el error persiste, **has agotado tu cuota horaria**. \n*   Si estás en el **Plan Gratis**, 100 peticiones se consumen muy rápido (a veces basta con refrescar una herramienta de desarrollo o un script con un pequeño error de lógica).\n*   El sistema no permite reseteos manuales; debes esperar a que el contador llegue a cero (puedes ver cuántos segundos faltan en el header `X-RateLimit-Reset`).\n\n### Opciones para continuar de inmediato:\n\n1.  **Subir de Plan (Upgrade):** Es la única forma de obtener más capacidad al instante. Puedes hacerlo desde **Panel de Control > Facturación/Planes**.\n    *   Pasar de **Básico (1,000 req/hora)** a **Pro (10,000 req/hora)** ampliará tu margen de maniobra inmediatamente.\n    *   Si eres un cliente **Enterprise**, tienes cuota **ilimitada**.\n\n2.  **Optimizar el uso de la API (Para cuando recuperes el acceso):**\n    *   **Paginación:** Si estás consultando tickets, usa `GET /tickets?per_page=100`. Traer 100 tickets en una sola petición cuenta como **1** contra tu límite. Hacer 100 peticiones para traer un ticket cada vez cuenta como **100**.\n    *   **Caché:** Implementa una caché local para datos que no cambian constantemente (como la lista de usuarios o configuraciones).\n\n3.  **Verificar procesos en segundo plano:**\n    *   Revisa si tienes alguna integración activa (como **Slack, Jira o GitHub**) o algún script de migración (similar al ticket **TKT-015**) que esté consumiendo tu cuota sin que te des cuenta.\n\nSi me indicas qué tipo de tarea estás intentando completar (por ejemplo, exportar datos o actualizar tickets masivamente), puedo decirte cuál es la forma más eficiente de hacerlo según la documentación para no agotar tu cuota nuevamente.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:18:11.960163"
+}

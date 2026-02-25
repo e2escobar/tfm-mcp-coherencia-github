@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0143",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Acabo de registrarme pero estoy un poco perdido con la plataforma.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido a la plataforma! No te preocupes, es normal sentirse un poco perdido al principio. Para ayudarte a arrancar, aquí tienes una **Guía de Inicio Rápido** con los pasos esenciales que debes seguir:\n\n1.  **Verificación de Cuenta:** Asegúrate de haber verificado tu email (el enlace expira en 24h) y completa la información básica de tu organización.\n2.  **Configuración Inicial (10 min):** Ve a `Configuración > General` para ajustar el idioma, zona horaria y formato de fecha. También te recomendamos activar el 2FA en la sección de Seguridad.\n3.  **Invita a tu Equipo:** En `Configuración > Usuarios`, puedes empezar a añadir a tus colaboradores.\n4.  **Personaliza tu Workspace (15 min):** Define tus categorías de tickets, estados, prioridades y SLAs para que se adapten a tu flujo de trabajo.\n5.  **Integraciones (20 min):** Puedes conectar tu email para recibir tickets automáticamente o integrar herramientas como Slack, Teams, Jira o GitHub.\n6.  **Prueba el sistema:** Te sugiero crear un ticket de prueba, asignarlo a alguien y cerrarlo para familiarizarte con el proceso.\n\n**Tiempo total estimado:** 55 minutos.\n\nSi necesitas ayuda específica con alguno de estos puntos, como por ejemplo cómo configurar las integraciones o los SLAs, dímelo y buscaré la documentación técnica detallada para ti. ¿Por dónde te gustaría empezar?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo puedo empezar a configurar mi primer proyecto?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar tu primer proyecto (o Workspace) y empezar a trabajar, te recomiendo seguir estos pasos basados en nuestra guía de **Primeros Pasos**:\n\n### 1. Configuración Inicial de la Organización (10 min)\nAntes de crear el flujo de trabajo, asegúrate de que la base esté lista:\n*   **Ajustes Generales:** Ve a `Configuración > General` para establecer el idioma, la zona horaria y el formato de fecha.\n*   **Seguridad:** Te recomendamos activar la autenticación de dos factores (2FA) en la sección de Seguridad.\n*   **Equipo:** Invita a tus colaboradores desde `Configuración > Usuarios`. Asegúrate de asignarles los roles correctos (Admin, Manager o Agent) para que tengan los permisos necesarios.\n\n### 2. Personalización del Workspace (15 min)\nAquí es donde defines cómo funcionará tu proyecto:\n*   **Categorías:** Crea categorías personalizadas para clasificar tus tickets o tareas.\n*   **Workflows:** Define los estados por los que pasará una tarea (ej: *Abierto, En Progreso, Pendiente de Cliente, Resuelto*).\n*   **Prioridades y SLAs:** Configura los niveles de urgencia y los tiempos de respuesta acordados (Service Level Agreements).\n*   **Campos Personalizados:** Si necesitas capturar información específica, añade campos customizados a tus formularios.\n\n### 3. Integraciones (20 min)\nPara automatizar la entrada de trabajo:\n*   Conecta tu **correo electrónico** para que las consultas se conviertan en tickets automáticamente.\n*   Integra herramientas como **Slack o Teams** para recibir notificaciones en tiempo real.\n\n### 4. Prueba el sistema (5 min)\nCrea un ticket de prueba, asígnalo a un miembro del equipo y muévelo a través de los estados que configuraste para verificar que todo funcione como esperas.\n\n**Nota sobre Permisos:** Según nuestra documentación técnica, para realizar estas configuraciones de sistema y gestión de usuarios, debes tener un rol de **Admin** o **Manager**.\n\n¿Te gustaría que profundicemos en algún punto específico, como la configuración de los SLAs o la integración con alguna herramienta externa?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me pide un nombre de equipo pero no veo dónde se cambia eso.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para cambiar el nombre de tu equipo (que en la plataforma se identifica como el **Nombre de la Organización** o **Workspace**), debes seguir estos pasos:\n\n1.  **Accede al Panel de Control:** Inicia sesión con tu cuenta (asegúrate de tener rol de **Admin** o **Manager**, ya que los agentes no tienen permisos para este cambio).\n2.  **Ruta de Configuración:** Dirígete al menú lateral y selecciona **Panel de Control > Configuración > General**.\n3.  **Edición del Nombre:** En la sección de \"Información de la Organización\", verás el campo para editar el nombre actual. \n4.  **Guardar:** No olvides hacer clic en el botón de \"Guardar cambios\" al final de la página.\n\n**Nota importante:** Según nuestra documentación técnica (`config_general_basico`), en esta misma sección también puedes ajustar el idioma y la zona horaria, lo cual es recomendable hacer al mismo tiempo que defines el nombre de tu equipo.\n\nSi estás en el proceso de registro inicial y te aparece una ventana emergente pidiéndote el nombre, simplemente ingrésalo ahí; ese será el nombre que verán todos tus colaboradores en las notificaciones y en la interfaz.\n\n¿Pudiste encontrar la opción en esa ruta o te aparece algún mensaje de error al intentar cambiarlo?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, pero no me deja avanzar al siguiente paso.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es frustrante cuando el proceso se detiene justo después de un cambio. Si ya lograste cambiar el nombre del equipo pero el botón de \"Siguiente\" o \"Continuar\" sigue bloqueado o no aparece, suele deberse a uno de estos tres motivos comunes según nuestros procedimientos de configuración:\n\n1.  **Verificación de Email Pendiente:** Esta es la causa más frecuente. Revisa tu bandeja de entrada (y la carpeta de spam) para buscar un correo de verificación. El sistema a menudo bloquea el avance en el asistente de configuración hasta que la cuenta esté confirmada. El enlace expira en 24 horas.\n2.  **Campos Obligatorios en el Perfil:** Asegúrate de que no falte ningún dato en tu perfil personal. Según la guía de `Configuración de Cuenta`, el **Paso 1** requiere:\n    *   Nombre completo.\n    *   Zona horaria (asegúrate de que esté seleccionada una del desplegable).\n    *   Teléfono (en algunos casos es obligatorio).\n3.  **Caracteres no permitidos o Caché:** \n    *   Verifica que el nombre del equipo no contenga caracteres especiales extraños (como emojis o símbolos poco comunes) que puedan estar causando un error silencioso.\n    *   Intenta **refrescar la página (F5)** o limpiar la caché de tu navegador. A veces el estado del botón no se actualiza correctamente tras guardar el nombre.\n\n**¿Qué puedes intentar ahora?**\n*   Confirma si ya hiciste clic en el enlace de verificación de tu correo.\n*   Si estás en la pantalla de \"Configuración General\", asegúrate de haber pulsado el botón **\"Guardar cambios\"** al final de la página antes de intentar navegar a otra sección.\n\nSi después de revisar esto sigues bloqueado, ¿podrías decirme si te aparece algún mensaje de error en rojo o si simplemente el botón no reacciona?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error rojo que dice que el formato no es válido.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "El error de **\"formato no válido\"** en color rojo suele aparecer cuando el nombre que intentas asignar a tu equipo no cumple con las reglas de validación del sistema. \n\nBasado en los estándares de configuración de la plataforma, revisa que el nombre de tu equipo cumpla con lo siguiente:\n\n1.  **Caracteres Permitidos:** Asegúrate de usar solo letras, números y espacios. Evita caracteres especiales como `@, #, $, %, *, (, ), [, ], {, }, /, \\, |, <, >, ?, !`.\n2.  **Longitud:** El nombre debe tener generalmente entre **3 y 50 caracteres**. Si es muy corto (ej: \"A\") o muy largo, el sistema lo rechazará.\n3.  **Espacios al inicio o final:** Verifica que no hayas dejado un espacio en blanco accidentalmente antes de la primera letra o después de la última.\n4.  **Subdominio (URL):** En algunos casos, el nombre del equipo se usa para generar tu URL personalizada (ej: `nombre-equipo.plataforma.com`). Si este es el caso, el sistema podría estar rechazando **espacios o tildes**. Prueba a escribir el nombre sin espacios (usando guiones como `Mi-Equipo`) y sin acentos.\n\n**¿Qué puedes intentar ahora?**\n*   Prueba con un nombre sencillo, por ejemplo: `Equipo Soporte 2024`.\n*   Si el error persiste, verifica si hay algún otro campo en la misma pantalla (como un teléfono o un código postal) que también esté marcado en rojo, ya que el error de formato podría referirse a otro dato obligatorio.\n\nSi después de ajustar el nombre sigues sin poder avanzar, por favor dime exactamente qué nombre estás intentando poner (puedes usar uno ficticio similar) para ver si detecto el carácter problemático. \n\nSi prefieres que un técnico lo revise directamente, puedo ayudarte a abrir un ticket de soporte. ¿Te gustaría intentarlo una vez más o prefieres que escalemos el caso?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Qué formato tengo que usar entonces?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "El error de **\"formato no válido\"** suele ser estricto porque el nombre de tu equipo a menudo se utiliza para generar una URL interna o un identificador en la base de datos.\n\nPara asegurar que el sistema lo acepte, utiliza el siguiente formato estándar:\n\n1.  **Solo letras y números:** Evita tildes (acentos), la letra \"ñ\", y símbolos como `! @ # $ % & * ( )`.\n2.  **Sin espacios al principio o al final:** Asegúrate de que el cursor esté pegado a la primera y última letra.\n3.  **Uso de guiones:** Si quieres separar palabras, es preferible usar un guion medio (`-`) o guion bajo (`_`) en lugar de espacios, especialmente si ves un campo que dice \"URL\" o \"Subdominio\".\n    *   *Ejemplo recomendado:* `Equipo-Soporte-2024` o `MiEmpresa`.\n4.  **Longitud:** Mantén el nombre entre **3 y 30 caracteres**.\n\n### Prueba con este ejemplo:\nIntenta escribir simplemente: `MiEquipoSoporte` (todo junto, sin espacios ni símbolos).\n\n**Si el error persiste, revisa estos otros campos en la misma pantalla:**\n*   **Teléfono:** Debe tener solo números y el prefijo internacional (ej: `+34...`).\n*   **Código Postal:** Debe coincidir con el formato de tu país.\n*   **URL/Subdominio:** Si hay un campo específico para la URL, este **no permite espacios ni mayúsculas**.\n\n¿Qué nombre estás intentando poner? Si me lo dices, puedo indicarte exactamente qué carácter podría estar causando el conflicto.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no entiendo qué estoy haciendo mal.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que sigas teniendo este inconveniente. El error de **\"formato no válido\"** puede ser muy frustrante cuando no se indica exactamente qué campo lo está causando.\n\nBasado en los procedimientos de configuración y errores comunes reportados en nuestra base de conocimiento, es muy probable que el problema no esté en el nombre del equipo, sino en un campo secundario que se valida al mismo tiempo.\n\nPor favor, revisa estos tres puntos clave en la pantalla donde estás:\n\n1.  **El campo de Teléfono:** Este es el culpable más común. El sistema requiere el formato internacional completo. Asegúrate de incluir el signo `+` seguido del código de país y tu número (ejemplo: `+34600000000`). No uses espacios ni guiones.\n2.  **El campo de URL o Subdominio:** Si ves un campo que dice algo como `tu-equipo.plataforma.com`, este campo **solo acepta letras minúsculas, números y guiones medios**. No permite espacios, mayúsculas ni tildes.\n    *   *Incorrecto:* `Mi Equipo`\n    *   *Correcto:* `mi-equipo`\n3.  **Foto de Perfil:** Si intentaste subir un logo o foto, asegúrate de que sea formato **JPG o PNG** y que no pese más de **2MB**. Un formato de imagen no soportado (como .webp o .heic) disparará este error.\n\n**¿Qué puedes hacer ahora?**\n*   Borra el contenido del campo de teléfono y déjalo vacío (si el sistema lo permite) para ver si te deja avanzar.\n*   Si hay un campo de \"URL\", asegúrate de que esté todo en minúsculas y sin espacios.\n\nSi después de revisar esto sigues bloqueado, **por favor dime qué campos ves en pantalla** (ej: Nombre, Email, Teléfono, URL, etc.). Así podré decirte exactamente cuál es el formato que espera cada uno.\n\nSi prefieres, puedo abrir un ticket de soporte técnico para que un agente revise tu cuenta manualmente. ¿Te gustaría que lo hagamos?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:12:05.612794"
+}

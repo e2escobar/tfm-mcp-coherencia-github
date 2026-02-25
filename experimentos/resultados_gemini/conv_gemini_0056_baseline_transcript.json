@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0056",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Filtrado de datos en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con los filtros de la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, entiendo que estás teniendo dificultades con los filtros al realizar peticiones a la API.\n\nPara ayudarte a resolverlo, te proporciono la estructura correcta que debes seguir según nuestra documentación técnica:\n\n### Estructura de Filtros para Tickets\nAl utilizar el endpoint `GET /tickets`, puedes aplicar los siguientes filtros como parámetros de consulta (query params):\n\n*   **status:** Filtrar por estado del ticket (ej. `open`, `in_progress`, `resolved`).\n*   **priority:** Filtrar por nivel de prioridad (ej. `high`, `medium`, `low`).\n*   **assignee:** Filtrar por el agente asignado.\n*   **date_range:** Filtrar por un rango de fechas específico.\n\n### Paginación y Ordenamiento\nSi el problema es que no visualizas todos los resultados, recuerda que la API utiliza paginación:\n*   `?page=N&per_page=M` (donde N es el número de página y M la cantidad de registros).\n*   Para ordenar los resultados: `?sort_by=created_at&order=desc` (o `asc`).\n\n**Ejemplo de una consulta completa:**\n`GET https://api.ejemplo.com/v1/tickets?status=open&priority=high&sort_by=created_at&order=desc`\n\n### Consideraciones de Rate Limiting\nSi recibes un error al intentar filtrar repetidamente, verifica los límites de tu plan:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1000 req/hora.\n*   **Pro:** 10000 req/hora.\n\nSi el error que recibes es un **429**, significa que has excedido el límite de peticiones permitido.\n\n¿Podrías decirme qué error específico estás recibiendo o qué filtro no te está funcionando correctamente?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "El endpoint de /v2/products me devuelve todo el JSON gigante aunque le pase parámetros.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo el problema. Revisando la documentación técnica disponible, hay un detalle importante que podría estar causando que los filtros no funcionen en tu caso:\n\n1.  **Versión de la API:** Según la sección de *Breaking Changes* (v3.0), la **API v1 está deprecada** y se recomienda el uso de la **v2**. Sin embargo, los endpoints detallados en nuestra documentación técnica actual para la gestión de tickets y usuarios están especificados bajo la ruta base `https://api.ejemplo.com/v1`.\n\n2.  **Disponibilidad del Endpoint:** En el contexto estático proporcionado, contamos con documentación detallada para los endpoints de:\n    *   `/tickets`\n    *   `/users`\n    *   `/webhooks`\n\nNo dispongo de información específica sobre un endpoint llamado `/v2/products` ni de sus parámetros de filtrado particulares en esta base de conocimientos. Es posible que, al ser un endpoint de productos (y no de tickets o usuarios), los parámetros de consulta sean diferentes o no estén implementados para esa entidad específica en la versión que estás consultando.\n\n**Sugerencias técnicas basadas en los estándares de nuestra API:**\n\n*   **Verifica los Headers:** Asegúrate de que estás enviando el header de autenticación correctamente (`Authorization: Bearer <token>`), ya que algunas funciones de filtrado avanzado podrían estar limitadas según el Tier de tu API Key.\n*   **Formato de Parámetros:** Confirma que estás usando el formato estándar de la API: `?parametro=valor`. Por ejemplo, para tickets usamos `?status=open`.\n*   **Logs de Red:** Te recomiendo ejecutar el siguiente comando para diagnosticar si la petición se está enviando correctamente y ver la respuesta completa del servidor:\n    `curl -v https://api.ejemplo.com/v1/tickets?status=open` (ajustado a tu endpoint).\n\nSi el problema persiste con el endpoint de productos, lamentablemente no tengo los detalles técnicos de esa sección específica en mi documentación actual para confirmarte qué filtros exactos soporta. ¿Deseas que revisemos los filtros disponibles para **Tickets** o **Usuarios**, de los cuales sí tengo información detallada?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, puse ?category=electronics y me sigue mandando hasta las heladeras.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración de recibir toda la base de datos cuando intentas segmentar por una categoría específica.\n\nAnalizando detenidamente la **Documentación Técnica Completa** que tengo disponible, debo informarte lo siguiente:\n\n1.  **Endpoint no documentado:** En mi base de conocimientos actual, solo cuento con especificaciones detalladas para los endpoints de `/tickets`, `/users` y `/webhooks`. El endpoint de `/products` (y su filtro `category`) no forma parte de la documentación estática proporcionada, por lo que no puedo confirmarte si ese parámetro es válido o si está implementado en la API.\n2.  **Filtros de Tickets como referencia:** Para que compares con un comportamiento que sí conocemos, en el endpoint de tickets (`GET /tickets`), los filtros válidos son estrictamente: `status`, `priority`, `assignee` y `date_range`. Cualquier otro parámetro enviado (como uno inventado o mal escrito) suele ser ignorado por el servidor, devolviendo la lista completa por defecto. Es muy probable que esto sea lo que está ocurriendo con `category=electronics`.\n3.  **Paginación obligatoria:** Si el JSON es \"gigante\", te sugiero intentar limitar la respuesta usando los parámetros de paginación que sí están estandarizados en nuestra API:\n    *   Añade `?per_page=10` a tu consulta para ver si al menos el servidor respeta el límite de cantidad.\n    *   Ejemplo: `GET /v2/products?category=electronics&per_page=10`\n\n**Recomendación de diagnóstico:**\nSi estás recibiendo un error **500 (Internal Server Error)** al procesar archivos grandes o filtros complejos, te sugiero:\n*   Revisar los logs en `/var/log/producto/error.log`.\n*   Verificar si tienes habilitado el **caché Redis**, lo cual ayuda con el performance de consultas grandes.\n\nLamento no tener la especificación exacta de la entidad \"Products\". Si necesitas ayuda con la configuración de **Tickets**, **Usuarios** o **Webhooks**, tengo toda la información de parámetros y filtros disponible para esos módulos.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Uso GET. Es lo estándar, ¿no?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, el uso de **GET** es el estándar de nuestra arquitectura **API REST** para listar o consultar recursos, tal como se especifica en la documentación de los endpoints de `/tickets` y `/users`.\n\nSin embargo, hay tres detalles técnicos en nuestra configuración que podrían explicar por qué el servidor ignora tus parámetros y te devuelve el JSON completo:\n\n1.  **Parámetros no soportados:** En nuestra API, si envías un parámetro que el sistema no reconoce (como podría ser `category` en un endpoint no documentado), el servidor simplemente lo ignora y procesa la petición como un `GET` base, devolviendo todos los registros disponibles.\n2.  **Configuración de CORS y Headers:** Si estás realizando la petición desde un navegador, asegúrate de que la configuración **CORS** sea correcta para peticiones cross-origin. Si el servidor no valida correctamente los parámetros por un fallo de autenticación o permisos, podría resetear la consulta a la versión por defecto.\n3.  **Versión de la API (v1 vs v2):** Nuestra documentación técnica detalla que la **API v1 está deprecada** desde la versión 3.0 del sistema. Aunque estás intentando usar `/v2/`, si el sistema no tiene implementado el mapeo de filtros para esa versión específica de \"products\", el comportamiento por defecto es entregar la colección completa.\n\n**Para descartar un problema de red o de sintaxis, te sugiero probar este comando de diagnóstico:**\n```bash\ncurl -v \"https://api.ejemplo.com/v1/tickets?status=open&per_page=1\"\n```\n*Si este comando te devuelve **solo un ticket abierto**, entonces el método GET y los filtros de la API funcionan correctamente, y el problema reside específicamente en que el endpoint `/v2/products` no reconoce el parámetro `category`.*\n\nSi necesitas verificar los filtros que **sí están confirmados** en nuestro sistema, son estos:\n*   **Tickets:** `status`, `priority`, `assignee`, `date_range`.\n*   **Paginación:** `page`, `per_page`.\n*   **Ordenamiento:** `sort_by`, `order`.\n\n¿Te gustaría que revisemos los logs de error en `/var/log/producto/error.log` para ver si el servidor está registrando algún fallo al procesar tus filtros?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "200 OK. Ese es el tema, la API piensa que todo está bien pero ignora el filtrado por completo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Exacto, el hecho de que recibas un **200 OK** confirma que la conexión, la autenticación y el endpoint existen, pero el servidor está ignorando tus parámetros de consulta (`query params`) y ejecutando la petición base.\n\nBasado en la **Documentación Técnica**, este comportamiento suele ocurrir por tres razones específicas en nuestro sistema:\n\n1.  **Parámetros no registrados:** En nuestra arquitectura, si envías un parámetro que no está definido en el esquema del endpoint (como `category` para el cual no tenemos documentación), el backend está programado para ignorarlo y devolver la colección completa en lugar de un error 400. Esto es lo que está pasando con tu JSON \"gigante\".\n\n2.  **Conflicto de Versión (v1 vs v2):** La documentación indica que en la **v3.0** del sistema, la **API v1 fue deprecada**. Si estás usando `/v2/products`, es posible que el mapeo de filtros para ese recurso nuevo aún no esté implementado o requiera una sintaxis distinta que no figura en nuestro manual actual de `/tickets` y `/users`.\n\n3.  **Caché Desactualizado:** Si el sistema tiene habilitado **Redis** (requerido desde la v2.0), podrías estar recibiendo una respuesta cacheada del endpoint base que ignora los nuevos parámetros.\n    *   **Solución:** Puedes intentar limpiar el caché ejecutando el comando: `cache-clear`.\n\n**Prueba de descarte definitiva:**\nPara confirmar si el sistema de filtrado funciona globalmente, intenta filtrar un recurso que **sí está documentado** (Tickets):\n*   `GET /v1/tickets?priority=high&per_page=1`\n\n**Si esto te devuelve solo 1 ticket de alta prioridad:**\nEntonces el motor de filtrado de la API funciona, pero el endpoint de **Products** simplemente no soporta el parámetro `category` o no está procesando `query params`.\n\n**Si esto también te devuelve todos los tickets:**\nEl problema es de tu configuración de servidor (posiblemente en el proxy inverso como **Nginx** o **Apache** que mencionamos en la sección de Despliegue, el cual podría estar \"limpiando\" los parámetros de la URL antes de pasarlos a la aplicación Python).\n\n¿Tienes acceso a los logs en `/var/log/producto/network.log` para ver la URL exacta que está recibiendo el servidor?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual. ¿No será que el middleware de ustedes está pisando las queries?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Es una excelente observación técnica. Basado en nuestra **Documentación de Despliegue en Producción** y la arquitectura del sistema, existen tres puntos en el \"middleware\" o capa de red que podrían estar \"pisando\" o eliminando tus query strings:\n\n1.  **Proxy Inverso (Nginx/Apache):** En la configuración de producción, utilizamos Nginx o Apache como proxy inverso. Si la directiva `proxy_pass` no incluye la variable `$is_args$args`, el servidor recibirá la ruta limpia (ej. `/v2/products`) pero descartará todo lo que venga después del signo `?`.\n    *   **Diagnóstico:** Ejecuta `curl -v https://api.ejemplo.com/v1/health`. Si el health check pasa pero los logs de Nginx muestran la URL sin parámetros, el problema está en la configuración del proxy.\n\n2.  **Redirección Forzada a HTTPS:** Nuestra documentación indica que el **HTTPS es obligatorio**. Si realizas la petición por `http://` y el servidor hace un redirect (301/302) a `https://`, a veces las reglas de redirección mal configuradas no preservan los parámetros de la consulta original.\n    *   **Solución:** Asegúrate de que tu cliente API esté apuntando directamente a `https://`.\n\n3.  **Middleware de Autenticación (JWT/OAuth 2.0):** Como mencionas, el sistema utiliza **JWT** y **OAuth 2.0**. En la versión **3.0**, hubo cambios importantes en la autenticación. Si el middleware de seguridad procesa el token pero reconstruye la petición internamente para pasarla al controlador, podría estar omitiendo los parámetros originales si hay un conflicto de permisos.\n\n4.  **Caché Redis (Requerido desde v2.0):** Si tienes habilitado Redis, el sistema podría estar devolviendo una respuesta cacheada del endpoint base.\n    *   **Comando útil:** Ejecuta `producto cache-clear` desde la terminal del servidor para forzar al sistema a procesar la query actual.\n\n**¿Cómo verificarlo definitivamente?**\nRevisa el archivo de log específico de red:\n`tail -f /var/log/producto/network.log`\n\nSi en ese log ves que la petición llega como `GET /v2/products` (sin el `?category=electronics`), entonces el middleware o el proxy inverso están eliminando los parámetros antes de que lleguen a la lógica de la aplicación.\n\n¿Tienes acceso para revisar la configuración de **Nginx** o los logs de red del servidor?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Pasame con alguien de backend porque esto me está retrasando el deploy.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia, especialmente tratándose de un bloqueo para el despliegue a producción.\n\nDe acuerdo con nuestro **Sistema de Permisos y Roles** y los **Horarios de Soporte** definidos en la documentación, para escalar este caso al equipo de backend o ingeniería, el procedimiento depende de tu plan de suscripción:\n\n1.  **Plan Enterprise:** Tienes acceso a una **línea directa 24/7** y un canal de **Slack privado** para comunicación inmediata con ingenieros de soporte. Si este es tu plan, te recomiendo usar el comando `/ticket` en tu Slack dedicado para una respuesta en menos de 1 hora.\n2.  **Plan Pro:** El tiempo de respuesta es de **4 horas** (Lunes-Viernes 8:00-20:00 GMT).\n3.  **Plan Básico:** El soporte es vía email/tickets con un tiempo de respuesta de **24 horas**.\n\n**Para que el equipo de Backend pueda resolverlo de inmediato al recibir el caso, por favor asegúrate de incluir en tu ticket:**\n*   **Logs de Error:** El contenido de `/var/log/producto/error.log` (especialmente si hay errores 500 o timeouts).\n*   **Variables de Entorno:** Confirmar si `DEBUG=False` y si las `ALLOWED_HOSTS` están correctamente configuradas.\n*   **Versión del Sistema:** Confirmar si estás en la **v3.0** (que requiere Python 3.10+ y Redis obligatorio).\n\n**¿Cómo escalar ahora mismo?**\n*   **Vía API:** Puedes crear un ticket de alta prioridad con:\n    `POST /tickets` \n    `{ \"title\": \"BLOQUEO DE DEPLOY: Fallo en filtros API v2\", \"priority\": \"high\", \"tags\": [\"production\", \"backend\"] }`\n*   **Vía Panel:** Navega a **Panel de Control > Soporte > Crear Ticket**.\n\nActualmente, el ticket **TKT-001** (asignado a Ana García) trata sobre errores de conexión en producción, y el **TKT-042** (asignado a Carlos López) sobre configuraciones de seguridad. Si prefieres, puedo abrir un nuevo ticket con la descripción técnica de que el middleware o el proxy están \"pisando\" las queries para que lo tome un **Manager** de inmediato.\n\n¿Deseas que proceda a registrar el ticket con la información técnica que hemos recopilado?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:22:42.188897"
+}

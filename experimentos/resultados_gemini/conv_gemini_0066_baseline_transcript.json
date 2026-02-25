@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0066",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo un problema con las notificaciones por email.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, buenas tardes. Con gusto te ayudo a revisar el inconveniente con tus notificaciones por email.\n\nPara resolverlo, primero es importante verificar la configuración actual de tu cuenta. El sistema permite una configuración granular por canal y tipo de evento. Por favor, sigue estos pasos:\n\n1.  **Verifica tu configuración de notificaciones:**\n    *   Navega a **Configuración > Perfil Personal > Preferencias de notificaciones**.\n    *   Asegúrate de que el canal de **Email** no esté desactivado. Puedes elegir entre: *Inmediato, Resumen diario, Semanal* o *Desactivado*.\n\n2.  **Revisa los tipos de eventos:**\n    *   Confirma que tienes marcados los eventos de los que deseas recibir alertas (por ejemplo: tickets asignados, menciones, actualizaciones o comentarios).\n\n3.  **Comprobaciones adicionales:**\n    *   **Bandeja de Spam:** Revisa si los correos están llegando a la carpeta de correo no deseado.\n    *   **Filtros de Red:** Si estás en un entorno corporativo, verifica con tu equipo de IT que los correos del dominio `ejemplo.com` no estén siendo bloqueados por el firewall o filtros de seguridad.\n\nSi la configuración es correcta y sigues sin recibirlos, ¿podrías confirmarme si eres administrador del sistema? Esto es para verificar si el problema podría estar en las variables de entorno del servidor (como `EMAIL_HOST` o `EMAIL_PORT`).",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no recibo ningún correo cuando hay cambios en mis pedidos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente el inconveniente. Para poder asistirte mejor, es importante aclarar que, según nuestra documentación técnica, el sistema gestiona principalmente **Tickets** de soporte y no \"pedidos\" de compra directamente.\n\nSi te refieres a las notificaciones de cambios en los **tickets** que tienes asignados o en los que participas, te sugiero revisar los siguientes puntos específicos de la configuración:\n\n1.  **Configuración de Eventos:**\n    *   Ve a **Configuración > Perfil Personal > Preferencias de notificaciones**.\n    *   Asegúrate de que la opción **Email** esté configurada como **Inmediato** (para recibir avisos al instante) o **Resumen diario**.\n    *   Verifica que los eventos **\"Tickets asignados\"** y **\"Updates\"** (actualizaciones) estén marcados.\n\n2.  **Verificación de Roles:**\n    *   Si tu rol es **Agent** (Agente), solo recibirás notificaciones de los tickets que tengas asignados o de tu equipo.\n    *   Si eres **Viewer** (Observador), tu acceso es de solo lectura y las notificaciones podrían estar limitadas a menciones directas.\n\n3.  **Variables de Entorno (Si eres Administrador):**\n    *   Si tienes acceso al servidor, es fundamental verificar que las variables `EMAIL_HOST` y `EMAIL_PORT` estén correctamente configuradas en el entorno del sistema para que el motor de correos pueda salir.\n\n**¿Podrías confirmarme si el problema es con un ticket específico (como el TKT-001 o TKT-002) o si es una falla general en todos los avisos de tu cuenta?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en la carpeta de correo no deseado y no aparece nada ahí.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has descartado la carpeta de Spam, es probable que el problema esté en la configuración de la cuenta o en la comunicación del servidor. Para resolverlo, te sugiero realizar las siguientes comprobaciones técnicas basadas en nuestra documentación:\n\n1.  **Verificación de Configuración de Usuario:**\n    *   Dirígete a **Configuración > Perfil Personal > Preferencias de notificaciones**.\n    *   Asegúrate de que el canal de **Email** no esté en \"desactivado\". Debe estar en **Inmediato** para recibir alertas al momento de los cambios.\n    *   Confirma que el **Email** registrado en tu perfil es el correcto y no tiene errores tipográficos.\n\n2.  **Diagnóstico para Administradores (Si tienes acceso al Panel de Control):**\n    *   Ve a **Panel de Control > Configuración > General**.\n    *   Revisa si las notificaciones están configuradas globalmente para tu organización.\n    *   **Variables de Entorno:** Es vital que un administrador confirme que las variables `EMAIL_HOST`, `EMAIL_PORT` y `ALLOWED_HOSTS` están configuradas correctamente en el servidor, de lo contrario, el sistema no podrá enviar ningún correo saliente.\n\n3.  **Prueba de Conectividad:**\n    *   Si tienes acceso a la terminal, puedes usar el comando `curl -v https://api.ejemplo.com/health` para verificar el estado de los servicios.\n    *   Revisa el log de red en `/var/log/producto/network.log` para ver si hay errores de salida de correo.\n\nSi después de verificar que tu configuración personal es correcta (Paso 1) sigues sin recibir nada, es muy probable que sea un problema de configuración del servidor (Paso 2). En ese caso, te recomiendo contactar al **Admin** de tu organización para que revise las credenciales del servidor de correo.\n\n¿Sabes qué **rol** tienes asignado en el sistema (Admin, Manager, Agent o Viewer)? Esto me ayudaría a darte instrucciones más específicas.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, en el panel de control aparece el interruptor en verde.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el interruptor en el **Panel de Control** ya está en verde (activado), significa que el sistema de notificaciones está habilitado a nivel global. Dado que ya revisaste la carpeta de spam y no hay nada, el problema probablemente se encuentre en la configuración de red o en las variables del servidor.\n\nComo tienes acceso al Panel de Control, te sugiero realizar las siguientes comprobaciones técnicas avanzadas:\n\n1.  **Verificar Variables de Entorno (Nivel Servidor):**\n    Asegúrate de que las siguientes variables de configuración opcionales estén correctamente definidas en tu archivo de entorno:\n    *   `EMAIL_HOST`: Dirección del servidor de correo.\n    *   `EMAIL_PORT`: Puerto de salida (comúnmente 587 o 465).\n    *   `ALLOWED_HOSTS`: Debe incluir el dominio desde el cual se envían los correos.\n\n2.  **Revisar Logs de Error:**\n    Si el sistema intenta enviar el correo pero falla, quedará registrado. Por favor, revisa el archivo de log en la siguiente ruta:\n    *   `/var/log/producto/error.log`\n    *   Busca errores relacionados con el servidor de correo o fallos de autenticación SMTP.\n\n3.  **Diagnóstico de Red:**\n    Es posible que el firewall esté bloqueando la salida de correos. Verifica que los puertos **80, 443 y 8000** (y el puerto de tu servidor de email) estén abiertos. Puedes usar este comando para probar la salud de la API:\n    *   `curl -v https://api.ejemplo.com/health`\n\n4.  **Configuración de Notificaciones por Canal:**\n    Confirma en **Panel de Control > Configuración > Notificaciones** que el canal de **Email** esté configurado para el tipo de evento que esperas (por ejemplo, \"inmediato\" para actualizaciones de tickets).\n\n**Nota importante:** Si el sistema está en un entorno de desarrollo y la variable `DEBUG` está en `True`, algunos correos podrían no enviarse de la misma forma que en producción. Si estás en producción, asegúrate de que `DEBUG=False` y que cuentas con un certificado SSL válido, ya que el **HTTPS es obligatorio** para el correcto funcionamiento de todas las características.\n\n¿Tienes acceso a los archivos de configuración del servidor para revisar las variables `EMAIL_HOST` y `EMAIL_PORT`?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Mi correo es j.perez@empresa.com, es el corporativo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por confirmar tu correo corporativo, **j.perez@empresa.com**. Al tratarse de una cuenta de empresa, hay tres puntos críticos que debemos revisar según nuestra documentación técnica para asegurar que las notificaciones lleguen correctamente:\n\n1.  **Restricciones de Firewall Corporativo:**\n    Es muy común que los sistemas de seguridad de las empresas bloqueen correos automáticos de aplicaciones externas. Solicita a tu equipo de IT que verifique si los puertos **80, 443 y 8000** están abiertos y que permitan el tráfico desde el dominio `api.ejemplo.com`.\n\n2.  **Configuración de `ALLOWED_HOSTS`:**\n    Como administrador o usuario con acceso al Panel de Control, debes asegurarte de que el dominio `@empresa.com` esté permitido en la configuración del servidor. Verifica la variable de entorno:\n    *   `ALLOWED_HOSTS`: Debe incluir el dominio de tu organización para que el servidor acepte y procese las peticiones de envío hacia esos correos.\n\n3.  **Certificado SSL y HTTPS:**\n    Para correos corporativos, el sistema exige **HTTPS obligatorio** en producción. Si el certificado SSL de la plataforma ha expirado o no es válido, las notificaciones podrían fallar por seguridad. Puedes validar el estado del certificado con el comando:\n    *   `openssl s_client -connect dominio.com:443`\n\n4.  **Sincronización de Perfil:**\n    Asegúrate de que en **Configuración > Perfil Personal**, tu email coincida exactamente con `j.perez@empresa.com`. A veces, un espacio extra o un error tipográfico impide la salida del correo.\n\n**Un paso rápido de diagnóstico:**\nSi tienes acceso al servidor, revisa el log específico de red en:\n` /var/log/producto/network.log`\nAllí aparecerá si el servidor intentó enviar el correo a tu dirección y si fue rebotado por el servidor de tu empresa.\n\n¿Tienes contratado el **Plan Enterprise**? Si es así, recuerda que tienes una **línea directa 24/7** y soporte por **Slack privado** donde podemos revisar los logs de envío en tiempo real contigo.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No, no me ha llegado nada todavía.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que sigues sin recibir ninguna notificación después de las verificaciones anteriores, es muy probable que el problema no sea de tu configuración de usuario, sino un fallo en la **capa de comunicación del servidor**.\n\nComo tienes acceso al **Panel de Control**, te sugiero realizar estas acciones técnicas definitivas para identificar la causa raíz:\n\n1.  **Verificación de Variables de Entorno (Crítico):**\n    Es indispensable que un administrador revise que estas variables estén configuradas en el servidor. Si faltan o son incorrectas, el sistema no puede enviar correos:\n    *   `EMAIL_HOST`: Debe ser la dirección de tu servidor SMTP corporativo.\n    *   `EMAIL_PORT`: Generalmente 587 (TLS) o 465 (SSL).\n    *   `SECRET_KEY`: Debe ser única y estar configurada para que los tokens de seguridad funcionen.\n\n2.  **Revisión de Logs de Error Directos:**\n    Accede al servidor y busca errores específicos de envío en esta ruta:\n    *   `/var/log/producto/error.log`\n    *   Si ves un error **500 (Internal Server Error)**, revisa que la base de datos esté accesible y que no haya problemas de permisos en las carpetas de logs.\n\n3.  **Comprobación de Conectividad de Red:**\n    Ejecuta este comando desde la terminal del servidor para verificar si el sistema puede comunicarse con el exterior:\n    *   `curl -v https://api.ejemplo.com/health`\n    *   Si el comando falla, el problema es el **Firewall** o el **DNS** de tu empresa que está bloqueando la salida de datos.\n\n4.  **Estado del Certificado SSL:**\n    Si tu empresa usa HTTPS (obligatorio en producción), un certificado vencido detendrá el envío de notificaciones. Verifica la validez del certificado de tu dominio.\n\n5.  **Limpieza de Caché:**\n    A veces el sistema mantiene configuraciones antiguas. Intenta ejecutar el comando de limpieza:\n    *   `cache-clear` (o desde el Panel > Configuración > Sistema > Limpiar Caché).\n\n**¿Sabes si el sistema está instalado localmente en tus servidores o utilizan nuestra versión en la nube (Docker/Containerizada)?** Esto me permitiría darte los comandos exactos para reiniciar el servicio de mensajería.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ya intenté refrescar la página y nada.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Refrescar la página lamentablemente no solucionará el problema, ya que el envío de correos es un proceso que ocurre en el **servidor** y no en el navegador.\n\nSi el interruptor en el Panel de Control está en verde pero no recibes nada en tu correo `j.perez@empresa.com`, el problema está en la **infraestructura de salida**. Como administrador, debes realizar estos tres pasos técnicos definitivos:\n\n1.  **Verifica las Variables de Entorno (Acceso al Servidor):**\n    El sistema no podrá enviar correos si estas variables no están definidas en el archivo de configuración del servidor. Asegúrate de que existan:\n    *   `EMAIL_HOST`: (Ejemplo: smtp.empresa.com)\n    *   `EMAIL_PORT`: (Ejemplo: 587)\n    *   `DATABASE_URL`: Si la base de datos no está bien conectada, el sistema no puede leer quién debe recibir la notificación.\n\n2.  **Consulta los Logs de Error (Ruta del Servidor):**\n    Necesitas revisar el archivo de registro para ver el motivo exacto del fallo. Ejecuta este comando en la terminal de tu servidor:\n    *   `tail -f /var/log/producto/error.log`\n    *   Si ves errores de **\"SMTP Authentication Error\"** o **\"Connection Timeout\"**, el problema es la comunicación con tu servidor de correo corporativo.\n\n3.  **Verificación de SSL y HTTPS:**\n    Recuerda que para producción, **HTTPS es obligatorio**. Si el certificado SSL está vencido o mal configurado, el sistema bloquea las comunicaciones por seguridad. Puedes renovarlo (si usas Let's Encrypt) con:\n    *   `certbot renew`\n\n**Una pregunta clave para ayudarte mejor:** ¿El sistema está instalado mediante **Docker**?\nSi es así, puedes intentar reiniciar todos los servicios (incluyendo el gestor de tareas de correo) con:\n1. `docker-compose down`\n2. `docker-compose up -d`\n\nEsto suele solucionar procesos de envío que se han quedado \"congelados\" o bloqueados por la caché. Si tras reiniciar sigue fallando, el error estará detallado en el log que te mencioné en el punto 2.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:08:41.155942"
+}

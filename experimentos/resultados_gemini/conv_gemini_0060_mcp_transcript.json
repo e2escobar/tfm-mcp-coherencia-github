@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0060",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Manejo de errores en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, la API me está dando problemas.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo dificultades con la API. Para poder ayudarte de manera precisa, ¿podrías indicarme qué tipo de error estás recibiendo (por ejemplo, un código 401, 403, 500) o qué comportamiento observas?\n\nMientras tanto, aquí tienes los pasos iniciales de diagnóstico basados en nuestra documentación técnica:\n\n1.  **Errores de Autenticación (401/403):**\n    *   Verifica que tus credenciales sean correctas y que el token no haya expirado.\n    *   Asegúrate de que el usuario tenga los permisos necesarios para el endpoint que intentas consultar.\n2.  **Errores de Conexión:**\n    *   Comprueba tu conexión y firewall (puertos 80, 443).\n    *   Puedes probar la conectividad con el comando: `curl -v https://api.tu-dominio.com/health`.\n3.  **Errores del Servidor (500):**\n    *   Si tienes acceso al servidor, revisa los logs en `/var/log/producto/error.log`.\n    *   Verifica que la base de datos esté accesible y que haya espacio suficiente en disco.\n\nSi tienes un **número de ticket** relacionado o quieres que busquemos un error específico en la documentación, por favor compártelo conmigo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error cuando intento conectar mi CRM.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que estás teniendo problemas para vincular tu CRM. Para poder darte la solución exacta, ¿podrías decirme qué CRM estás intentando conectar (por ejemplo, Salesforce, HubSpot, Zoho, etc.) y si te aparece algún código de error específico?\n\nMientras tanto, te comparto los pasos generales de resolución para problemas de integración:\n\n1.  **Verificación de Credenciales:** Asegúrate de que las API Keys o tokens de OAuth generados en tu CRM tengan permisos de lectura/escritura y no hayan expirado.\n2.  **Whitelist de IPs:** Algunos CRM requieren que autorices las direcciones IP de nuestro servicio para permitir la conexión.\n3.  **Configuración de Webhooks:** Si la conexión falla al recibir datos, verifica que la URL del webhook en el CRM esté configurada correctamente.\n4.  **Logs de Integración:** Revisa la sección de \"Logs\" o \"Historial de API\" dentro de tu CRM para ver el detalle técnico del rechazo.\n\n**¿Tienes algún número de ticket abierto sobre este tema o prefieres que busquemos la guía de configuración específica para tu CRM?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es un error 500, pero solo pasa a veces.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Un error 500 (Internal Server Error) de carácter intermitente suele indicar un problema de recursos en el servidor o una saturación momentánea. Al ocurrir específicamente con la integración de tu CRM, es probable que se trate de un tiempo de espera agotado (timeout) o un problema de concurrencia.\n\nBasado en nuestra documentación técnica de troubleshooting, te recomiendo seguir estos pasos para identificar la causa raíz:\n\n1.  **Revisión de Logs (Prioridad Alta):**\n    *   Accede a tu servidor y revisa el archivo: `/var/log/producto/error.log`.\n    *   Busca entradas que coincidan con los momentos exactos en los que falló la conexión. Esto te dirá si el error es por falta de memoria, un proceso bloqueado o un error de código específico.\n\n2.  **Verificación de Recursos:**\n    *   **Espacio en disco:** Ejecuta `df -h` para asegurar que no haya particiones llenas (especialmente donde se guardan los logs o archivos temporales).\n    *   **Base de Datos:** Confirma que la base de datos no esté alcanzando su límite de conexiones simultáneas.\n\n3.  **Configuración de la Integración:**\n    *   Verifica si el error ocurre bajo una carga pesada (muchos registros sincronizándose a la vez).\n    *   Si tienes acceso al entorno de desarrollo, activa temporalmente `DEBUG=True` para obtener un rastreo (stack trace) más detallado del error 500.\n\n4.  **Conectividad de Red:**\n    *   Asegúrate de que no haya micro-cortes en el firewall o proxy. Puedes monitorear la salud del endpoint con:\n        `curl -v https://api.tu-dominio.com/health`\n\n**¿Podrías decirme qué CRM estás usando?** Esto me permitiría buscar si existe alguna limitación conocida o configuración específica (como límites de tasa/rate limits) para esa plataforma.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé los logs y no veo nada raro de mi lado, es vuestro servidor.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Si los logs de tu lado están limpios y el error 500 es intermitente, es muy probable que el problema resida en una saturación o un fallo puntual en nuestros servicios de procesamiento de integraciones.\n\nPara poder escalar esto de inmediato con nuestro equipo de ingeniería y revisar nuestros logs internos, necesito que realicemos lo siguiente:\n\n1.  **Identificador de la Solicitud (Request ID):** ¿Podrías proporcionarme el `X-Request-ID` o el `Trace-ID` de alguna de las peticiones que fallaron? Esto nos permite rastrear la transacción exacta en nuestro clúster.\n2.  **Endpoint afectado:** ¿A qué URL exacta estás apuntando (ej. `/v1/crm/sync`, `/v1/auth`)?\n3.  **Frecuencia:** ¿Has notado si ocurre en horas pico o tras enviar un volumen grande de datos?\n\n**Acciones que estoy tomando:**\n*   He consultado nuestra base de conocimientos técnica y, aunque no hay una alerta global reportada ahora mismo, los errores 500 intermitentes suelen estar ligados a **Rate Limiting** (límites de tasa) que devuelven un error genérico en lugar de un 429, o a **Timeouts** en el handshake con el CRM.\n*   Si no tienes un ticket abierto, te sugiero crear uno mencionando que ya verificaste tus logs locales y que el error es del lado del servidor. Si me proporcionas el número (**TKT-XXX**), puedo monitorear su estado por ti.\n\n**¿Deseas que verifique si hay algún ticket ya registrado con tu cuenta o prefieres proporcionarme los detalles del Request ID para investigar más a fondo?**",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto va a tardar esto? Me urge bastante.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente cuando se trata de una integración de CRM que afecta la operación diaria.\n\nDebido a que el error 500 es del lado del servidor y es intermitente, los tiempos de resolución dependen de la prioridad que se le asigne al caso tras el diagnóstico inicial:\n\n1.  **Diagnóstico Inicial (Nivel 1):** Generalmente toma de **1 a 4 horas**. En esta fase, el equipo de soporte verifica los logs internos del servidor para identificar si es un problema de saturación, una base de datos bloqueada o un fallo en el microservicio de integraciones.\n2.  **Escalación (Nivel 2/Ingeniería):** Si el problema requiere cambios en el código o ajustes en la infraestructura, la resolución suele tomar entre **12 y 24 horas hábiles**, dependiendo de la complejidad.\n3.  **SLA de Respuesta:** Según nuestras políticas generales para errores críticos de servidor (P1/P2), el primer contacto humano para seguimiento debería ocurrir en menos de **2 horas**.\n\n**Para acelerar este proceso ahora mismo, necesito que hagamos lo siguiente:**\n\n*   **¿Tienes ya un número de ticket (TKT-XXX)?** Si me lo proporcionas, puedo consultar su estado actual con la herramienta `check_ticket_status` y ver si ya hay un ingeniero asignado.\n*   **Si no tienes ticket:** Por favor, facilítame el **ID de tu cuenta** o el **endpoint exacto** que estás llamando. Con eso puedo intentar buscar registros de errores recientes en nuestra documentación de incidentes conocidos.\n\nSi la situación es crítica (bloqueo total de ventas o datos), te recomiendo abrir un ticket con la etiqueta **\"URGENTE: Producción Caída\"** para que entre directamente en la cola de prioridad máxima. \n\n¿Deseas que revise el estado de algún ticket específico?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que la situación persista y entiendo la frustración que genera un error 500 intermitente, especialmente cuando ya has descartado problemas en tu infraestructura.\n\nHe consultado nuestra documentación técnica y base de conocimientos interna. Aunque no hay una caída general reportada, los errores 500 intermitentes en integraciones suelen estar vinculados a tres causas específicas en nuestros servidores:\n\n1.  **Timeouts de Microservicios:** Si el CRM tarda más de lo esperado en responder a nuestra petición de sincronización, el servidor corta la conexión y devuelve un 500.\n2.  **Saturación de Worker Threads:** En momentos de alta carga, si todos los hilos de procesamiento están ocupados, las nuevas peticiones pueden fallar antes de ser procesadas.\n3.  **Problemas de Memoria en el Buffer de Integración:** Específicamente cuando se envían payloads muy grandes o adjuntos.\n\n**Para poder darte una solución definitiva ahora mismo, necesito escalar esto con un Request ID.** Sin este dato, nuestro equipo de ingeniería no puede localizar tu error específico entre los millones de logs.\n\n### ¿Cómo obtener el Request ID?\nSi estás usando herramientas como Postman, cURL o los logs de tu CRM, busca en los **Headers de respuesta** (Response Headers) alguno de estos campos:\n*   `X-Request-ID`\n*   `X-Correlation-ID`\n*   `cf-ray` (si usas Cloudflare)\n\n### Acciones inmediatas que te sugiero:\n*   **Proporcioname el Request ID:** Con eso puedo entrar directamente a ver qué pasó en nuestro servidor en ese milisegundo.\n*   **¿Tienes un ticket abierto?** Si me das el número (**TKT-XXX**), puedo usar mi herramienta para ver si ya hay una investigación técnica en curso y qué han descubierto.\n*   **Verifica el tamaño del Payload:** Si el error ocurre solo con ciertos registros, revisa si esos registros son más pesados que el resto.\n\n**¿Prefieres que busquemos el estado de un ticket o quieres que intentemos rastrear la petición con un ID de error?** Estoy listo para actuar en cuanto me des ese dato.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:07:17.406483"
+}

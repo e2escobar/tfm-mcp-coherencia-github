@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0124",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Manejo de errores en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API. Para poder ayudarte de manera más precisa, ¿podrías indicarme qué error estás recibiendo o qué endpoint estás intentando utilizar?\n\nMientras tanto, aquí tienes algunos de los problemas más comunes y sus soluciones según nuestra documentación técnica:\n\n### 1. Errores de Autenticación (401 / 403)\n*   **Verifica tu Token:** Asegúrate de que estás enviando el header correcto: `Authorization: Bearer <tu_token>`.\n*   **Expiración:** Si usas JWT u OAuth 2.0, comprueba si el token ha expirado.\n*   **Permisos:** Algunos endpoints (como la gestión de usuarios) requieren permisos de administrador.\n\n### 2. Límite de Peticiones (Error 429)\n*   Si recibes un error **429 Too Many Requests**, has excedido el límite de tu plan:\n    *   **Gratis:** 100 req/hora.\n    *   **Básico:** 1,000 req/hora.\n    *   **Pro:** 10,000 req/hora.\n*   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 3. Error Interno (Error 500)\nSi recibes un error 500, te recomiendo:\n1.  Verificar si la base de datos está accesible.\n2.  Comprobar si hay espacio suficiente en disco.\n3.  Revisar los logs del servidor en `/var/log/producto/error.log`.\n\n### 4. Problemas de Conexión\n*   Asegúrate de que el firewall permite tráfico en los puertos **80** y **443**.\n*   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/v1/health`.\n\n**¿Te aparece algún código de error específico o un mensaje en el cuerpo de la respuesta?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error 500 cada vez que intento hacer un POST al endpoint de usuarios.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, un error **500 (Internal Server Error)** al realizar un `POST` al endpoint `/users` generalmente indica un problema en el lado del servidor al procesar la solicitud.\n\nBasado en nuestra documentación técnica y guías de troubleshooting, aquí tienes los pasos para diagnosticar y solucionar este problema:\n\n### 1. Verificación de Permisos\nEl endpoint `POST /users` requiere **permisos de administrador**. Asegúrate de que el token que estás utilizando pertenezca a una cuenta con el rol `admin`. Si el token no tiene los privilegios suficientes, a veces el servidor puede fallar internamente en lugar de devolver un 403 si hay una mala configuración en la lógica de validación.\n\n### 2. Revisión de Logs (Paso Crítico)\nPara identificar la causa exacta, es necesario revisar los logs del servidor. Si tienes acceso al servidor, ejecuta:\n```bash\ntail -f /var/log/producto/error.log\n```\nBusca cualquier *Stack Trace* o mensaje de error que ocurra justo en el momento en que realizas la petición.\n\n### 3. Causas Comunes de Error 500 en Creación de Usuarios\n*   **Base de Datos:** Verifica que la base de datos esté accesible y que no haya bloqueos en las tablas de usuarios.\n*   **Campos Obligatorios:** Asegúrate de que el cuerpo (payload) de tu JSON incluya todos los campos requeridos. Un campo faltante que la base de datos espera como `NOT NULL` podría causar este error.\n*   **Espacio en Disco:** Ejecuta `df -h` para confirmar que el servidor tiene espacio suficiente, ya que la creación de registros y logs puede fallar si el disco está lleno.\n*   **Variables de Entorno:** Verifica que las variables relacionadas con el servicio de correo (si se envía invitación al crear el usuario) estén correctamente configuradas.\n\n### 4. Prueba de Diagnóstico\nSi estás en un entorno de desarrollo, puedes intentar activar el modo depuración temporalmente cambiando la variable de entorno a `DEBUG=True` para obtener un mensaje de error más detallado en la respuesta de la API.\n\n**Para ayudarte mejor, ¿podrías proporcionarme lo siguiente?**\n1. ¿Qué cuerpo (JSON) estás enviando en la petición? (Por favor, omite contraseñas o datos sensibles).\n2. ¿Tienes acceso a los logs del servidor para compartir el mensaje de error específico?\n3. ¿Estás utilizando la versión v1 o v2 de la API? (Recuerda que la v1 está deprecada según las últimas actualizaciones).\n\n*Fuente: Documentación técnica de Endpoints de Usuarios (api_endpoints_usuarios) y Guía de Errores 500 (trouble_errores_500).*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ayer funcionaba perfecto, no he cambiado nada en mi código.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que el problema se deba a una actualización reciente en el sistema, ya que mencionas que ayer funcionaba correctamente y no has realizado cambios en tu código.\n\nSegún nuestra documentación de **Breaking Changes (doc_id: update_breaking_changes)**, hay dos causas principales que podrían estar provocando este error 500 en el endpoint de usuarios:\n\n### 1. Depreciación de la API v1 (Versión 3.0)\nSi estás utilizando la versión **v1** de la API, esta ha sido marcada como **deprecada** en la versión 3.0. Se recomienda encarecidamente migrar a la **v2**.\n*   **Acción:** Verifica la URL a la que estás haciendo el POST. Si es `https://api.ejemplo.com/v1/users`, intenta cambiarla a `https://api.ejemplo.com/v2/users`.\n\n### 2. Migración de Base de Datos Pendiente (Versión 2.5)\nLa versión 2.5 introdujo cambios estructurales en el esquema de la base de datos específicamente para la tabla de usuarios. Si el servidor se actualizó automáticamente pero no se ejecutó la migración, cualquier intento de crear un usuario fallará con un error interno (500).\n*   **Acción:** Si tienes acceso al servidor, ejecuta el comando de migración:\n    ```bash\n    producto migrate\n    ```\n*   **Nota:** Asegúrate de realizar un backup de tu base de datos antes de ejecutar este comando.\n\n### 3. Requisito de Redis (Versión 2.0)\nA partir de la versión 2.0, la arquitectura cambió a microservicios y ahora **Redis es obligatorio** para la gestión de sesiones y colas de usuarios.\n*   **Acción:** Verifica que el servicio de Redis esté corriendo:\n    ```bash\n    systemctl status redis\n    ```\n\n**Para confirmar cuál es el problema, ¿podrías decirme?**\n1. ¿Qué versión de la API estás llamando (v1 o v2)?\n2. ¿Sabes si se realizó alguna actualización de versión en el servidor entre ayer y hoy?\n3. Si tienes acceso a los logs (`/var/log/producto/error.log`), ¿aparece algún mensaje relacionado con \"column does not exist\" o \"connection refused\"?\n\n*Fuente: Documentación de Actualizaciones (update_breaking_changes) y Guía de Errores 500 (trouble_errores_500).*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé el token de autenticación y está vigente.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si el token es válido y el código no ha cambiado desde ayer, es muy probable que el error 500 se deba a un cambio en el entorno del servidor o a una actualización reciente de la plataforma.\n\nSegún nuestra documentación de **Breaking Changes (doc_id: update_breaking_changes)**, hay tres causas probables que podrían estar afectando el endpoint de usuarios desde ayer:\n\n### 1. Depreciación de la API v1 (Versión 3.0)\nSi tu código apunta a la versión **v1** de la API, esta ha sido marcada como **deprecada** en la actualización 3.0 lanzada recientemente.\n*   **Solución:** Verifica la URL de tu petición. Si es `.../v1/users`, intenta cambiarla a `.../v2/users`.\n\n### 2. Migración de Base de Datos Pendiente (Versión 2.5)\nLa versión 2.5 introdujo cambios obligatorios en el esquema de la base de datos para la creación de usuarios. Si el servidor se actualizó automáticamente pero no se ejecutó la migración, el `POST` fallará con un error 500.\n*   **Acción:** Si tienes acceso al servidor, intenta ejecutar:\n    ```bash\n    producto migrate\n    ```\n\n### 3. Requisito de Redis (Versión 2.0)\nA partir de la versión 2.0, el sistema de usuarios requiere que **Redis** esté activo para gestionar las colas de creación y envío de correos de bienvenida.\n*   **Acción:** Verifica que el servicio de Redis esté corriendo en el servidor.\n\n**Para poder darte una solución definitiva, ¿podrías confirmarme lo siguiente?**\n1.  ¿A qué versión de la API estás haciendo la petición (**v1** o **v2**)?\n2.  ¿Tienes acceso a los logs del servidor? Si es así, busca en `/var/log/producto/error.log` cualquier mensaje que diga `Column not found` o `Connection refused`.\n3.  ¿Tienes algún número de ticket abierto para este problema? (Ejemplo: **TKT-12345**) para que pueda revisar el historial técnico.\n\n*Fuente: Guía de Troubleshooting de Errores 500 (trouble_errores_500) y Actualizaciones de Versión (update_breaking_changes).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿pueden revisar si hay una caída del servicio?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "He verificado los reportes de estado y la base de conocimiento, y **no hay registros de una caída general del servicio en este momento**.\n\nDado que ayer funcionaba correctamente y no has cambiado tu código, es muy probable que el error 500 se deba a una actualización automática en el entorno o a una de las siguientes causas técnicas identificadas en nuestra documentación de **Breaking Changes (doc_id: update_breaking_changes)**:\n\n### 1. Depreciación de la API v1 (Versión 3.0)\nSi tu código está apuntando a la versión **v1** de la API, esta ha sido marcada como **deprecada** en la actualización 3.0.\n*   **Acción:** Revisa la URL de tu petición. Si es `https://api.ejemplo.com/v1/users`, cámbiala a `https://api.ejemplo.com/v2/users`.\n\n### 2. Migración de Base de Datos Pendiente (Versión 2.5)\nSi el servidor se actualizó a la versión 2.5, se requiere una migración manual del esquema de la base de datos para que el endpoint de usuarios funcione.\n*   **Acción:** Si tienes acceso al servidor, ejecuta:\n    ```bash\n    producto migrate\n    ```\n\n### 3. Requisito de Redis (Versión 2.0)\nA partir de la versión 2.0, el sistema de usuarios requiere que **Redis** esté activo para procesar las solicitudes. Si el servicio de Redis se detuvo, el endpoint devolverá un error 500.\n*   **Acción:** Verifica el estado del servicio: `systemctl status redis`.\n\n### 4. Diagnóstico Rápido\nPara descartar problemas de red o de tu instancia específica, puedes ejecutar este comando desde tu terminal:\n```bash\ncurl -v https://api.ejemplo.com/v2/health\n```\n*(Sustituye por la URL de tu API)*. Si el `/health` responde correctamente pero el `/users` falla, el problema es específico de la lógica de usuarios o la base de datos.\n\n**¿Podrías confirmarme lo siguiente para escalar tu caso?**\n1. ¿Qué versión de la API estás usando en la URL (**v1** o **v2**)?\n2. ¿Tienes algún número de ticket previo (ej. **TKT-12345**) para revisar si hay un mantenimiento programado en tu cuenta?\n3. Si tienes acceso a los logs, ¿aparece algún mensaje como `Connection refused` o `Column not found`?\n\n*Fuente: Documentación de Actualizaciones (update_breaking_changes) y Guía de Troubleshooting (trouble_errores_500).*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Necesito esto resuelto ya, es para producción.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia por tratarse de un entorno de producción. Dado que ayer funcionaba y no has cambiado el código, es muy probable que se deba a una actualización automática del sistema o a un problema de recursos en el servidor.\n\nBasado en nuestra documentación técnica (**doc_id: trouble_errores_500** y **update_breaking_changes**), sigue estos pasos de emergencia en orden:\n\n### 1. Verificación de Versión de API (Causa más probable)\nSi tu código está apuntando a la versión **v1** de la API, esta ha sido marcada como **deprecada** en la actualización 3.0 lanzada recientemente.\n*   **Acción inmediata:** Revisa la URL de tu petición. Si es `https://api.ejemplo.com/v1/users`, cámbiala a `https://api.ejemplo.com/v2/users`.\n\n### 2. Ejecutar Migraciones de Base de Datos\nLa versión 2.5 introdujo cambios obligatorios en el esquema de la tabla de usuarios. Si el servidor se actualizó pero no se ejecutó la migración, el `POST` fallará.\n*   **Acción:** Si tienes acceso a la consola del servidor, ejecuta:\n    ```bash\n    producto migrate\n    ```\n\n### 3. Revisión de Recursos Críticos\nUn error 500 persistente en producción suele estar ligado a:\n*   **Espacio en disco:** Verifica que el disco no esté lleno con `df -h`. Si está al 100%, la base de datos no podrá escribir nuevos usuarios.\n*   **Servicio Redis:** A partir de la versión 2.0, Redis es **obligatorio** para procesar usuarios. Verifica su estado:\n    ```bash\n    systemctl status redis\n    ```\n\n### 4. Diagnóstico por Logs\nPara identificar el error exacto (ej. una columna faltante o un fallo de conexión), revisa las últimas líneas del log de errores:\n```bash\ntail -n 50 /var/log/producto/error.log\n```\n\n**Si tras estos pasos el problema persiste:**\nPor favor, facilítame un **número de ticket (TKT-XXX)** si ya has abierto uno, o confírmame si has visto algún mensaje específico en los logs (como `Connection refused` o `Column not found`) para que pueda escalar esto con el equipo de infraestructura de inmediato.\n\n*Fuentes: Guía de Troubleshooting de Errores 500 y Documentación de Breaking Changes v3.0.*",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:38:17.383150"
+}

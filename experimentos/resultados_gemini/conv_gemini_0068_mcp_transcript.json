@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0068",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación con API key",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, oye, no me deja entrar a la API, me sale error todo el rato.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a la API. Para poder ayudarte mejor, ¿podrías decirme qué código de error específico estás recibiendo (por ejemplo: 401, 403, 429 o 500)?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los pasos iniciales para solucionar los problemas más comunes:\n\n### 1. Verifica la Autenticación\nAsegúrate de que estás enviando las credenciales correctamente. La API utiliza tres métodos principales:\n*   **API Key:** Debe ir en el encabezado como `Authorization: Bearer <tu_token>`.\n*   **OAuth 2.0:** Verifica que el flujo (authorization_code o client_credentials) sea el correcto.\n*   **JWT:** Comprueba si tu token ha expirado.\n\n### 2. Revisa los Límites de Uso (Error 429)\nSi recibes un error **429**, es posible que hayas excedido el límite de peticiones de tu plan:\n*   **Plan Gratuito:** 100 req/hora.\n*   **Plan Básico:** 1000 req/hora.\n*   Puedes revisar los encabezados `X-RateLimit-Remaining` en la respuesta para ver cuántas peticiones te quedan.\n\n### 3. Problemas de Conexión o SSL\nSi el error es de conexión, intenta ejecutar este comando en tu terminal para diagnosticar el estado:\n```bash\ncurl -v https://api.ejemplo.com/v1/health\n```\nEsto nos dirá si hay un problema con el certificado SSL, el DNS o el firewall (puertos 80, 443).\n\n### 4. Errores Internos (Error 500)\nSi el error es un **500**, suele ser un problema del lado del servidor. Te recomiendo:\n*   Verificar si hay alguna incidencia reportada en el sistema.\n*   Revisar que los parámetros que envías en el cuerpo de la petición (JSON) tengan el formato correcto.\n\n**¿Podrías confirmarme qué error te aparece o si ya tienes un ticket de soporte (TKT-XXX) abierto para esto?** Así podré darte información mucho más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que ya puse la clave esa que me dieron pero me dice 'Unauthorized' y me urge terminar esto hoy.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. El error **\"Unauthorized\" (401)** generalmente no significa que tu clave sea inválida, sino que el servidor no la está reconociendo en el formato o lugar correctos.\n\nBasado en nuestra [documentación técnica de autenticación (api_autenticacion)](api_autenticacion), aquí tienes los puntos exactos que debes revisar para solucionar esto de inmediato:\n\n### 1. Formato del Encabezado (Header)\nEs el error más común. La API no acepta la clave sola; debe ir en un encabezado específico. Asegúrate de que tu petición incluya:\n*   **Header:** `Authorization`\n*   **Valor:** `Bearer TU_CLAVE_AQUÍ`\n*   *Nota:* Asegúrate de incluir la palabra `Bearer` seguida de un espacio antes de tu clave.\n\n### 2. Espacios en Blanco\nA veces, al copiar y pegar la clave desde un email o panel, se incluye un espacio al principio o al final. Verifica que no haya espacios extra dentro de las comillas de tu token.\n\n### 3. Permisos del Endpoint\nEl error 401 también puede ocurrir si la clave es válida pero no tiene permisos para el recurso específico que intentas consultar (por ejemplo, intentar acceder a `/users` con una clave que solo tiene permisos para `/tickets`).\n*   Verifica en tu panel de configuración si la clave tiene los **scopes** o permisos necesarios.\n\n### 4. Prueba rápida con cURL\nPara descartar problemas en tu código, intenta ejecutar este comando en tu terminal (reemplazando `TU_CLAVE`):\n```bash\ncurl -H \"Authorization: Bearer TU_CLAVE\" https://api.ejemplo.com/v1/tickets\n```\nSi esto te devuelve datos, el problema está en cómo tu aplicación está enviando los encabezados.\n\n**¿Estás usando alguna librería específica (como Axios, Postman o Python Requests)?** Si me dices cuál, puedo darte el código exacto para configurar el encabezado correctamente. \n\nSi después de revisar esto sigues con el problema, por favor facilítame tu **ID de ticket (TKT-XXX)** si ya abriste uno, o dime tu usuario para escalar esto con prioridad al equipo de infraestructura.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya la copié bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es frustrante, especialmente con la urgencia de terminar hoy. Si ya confirmaste que la clave está bien copiada, el error **401 Unauthorized** suele deberse a uno de estos tres detalles técnicos que a veces pasan desapercibidos:\n\n### 1. El prefijo \"Bearer\"\nEs el error más frecuente. No basta con enviar la clave sola; el encabezado debe tener exactamente este formato (respetando el espacio):\n*   **Header:** `Authorization`\n*   **Value:** `Bearer TU_API_KEY_AQUÍ`\n*   *Si estás usando Postman:* Asegúrate de seleccionar el tipo de Auth como **\"Bearer Token\"** en la pestaña de Authorization.\n\n### 2. Entorno (Sandbox vs. Producción)\n¿Es posible que estés usando una clave de **Sandbox** (pruebas) apuntando a la URL de **Producción**, o viceversa?\n*   **URL de Producción:** `https://api.ejemplo.com/v1`\n*   **URL de Sandbox:** `https://sandbox-api.ejemplo.com/v1`\n*   *Verificación:* Revisa en tu panel de desarrollador si la clave que generaste corresponde al entorno al que estás haciendo la petición.\n\n### 3. Restricción por IP (Whitelisting)\nSegún nuestra [guía de configuración de seguridad (account_setup)](account_setup), algunas cuentas tienen activada la **Lista Blanca de IPs**. \n*   Si tu empresa configuró esto, la API rechazará cualquier petición que no venga de una IP autorizada, aunque la clave sea correcta. \n*   **Prueba:** Intenta hacer la petición desde una red diferente (o datos móviles) para descartar que sea un bloqueo de IP.\n\n### 4. Caracteres invisibles\nAl copiar y pegar, a veces se incluyen saltos de línea (`\\n`) o retornos de carro (`\\r`) al final de la cadena. Asegúrate de que el token termine exactamente donde termina el último carácter alfanumérico.\n\n---\n\n**Para ayudarte a resolverlo ya mismo:**\n¿Podrías decirme desde qué herramienta estás haciendo la prueba (Postman, cURL, Python, Node.js)? Si me pasas el fragmento de código (sin mostrar tu clave real), puedo decirte exactamente qué corregir.\n\nSi prefieres que lo revise un agente de infraestructura, por favor facilítame tu **ID de ticket (TKT-XXX)** o el correo asociado a tu cuenta para escalarlo con prioridad \"Urgente\".",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "La neta su documentación está bien enredada, no entiendo ni papa de dónde va el header ese.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que la documentación te esté resultando confusa. Tienes razón, a veces los términos técnicos como \"header\" o \"encabezado\" hacen que algo simple parezca un laberinto.\n\nPara que no pierdas más tiempo, imagínate que la **petición a la API es una carta** que envías:\n*   El **Cuerpo (Body)** es el mensaje dentro del sobre.\n*   El **Header (Encabezado)** es lo que escribes **afuera del sobre** (como el remitente o \"A la atención de...\").\n\nPara que el servidor te deje pasar, tienes que escribir \"quién eres\" en la parte de afuera del sobre. Aquí te digo cómo hacerlo en las herramientas más comunes:\n\n### 1. Si usas Postman (Lo más fácil)\nNo tienes que escribir código. Sigue estos pasos:\n1.  Abre tu petición en Postman.\n2.  Haz clic en la pestaña que dice **\"Authorization\"** (está justo debajo de la URL).\n3.  En el menú desplegable \"Type\", selecciona **\"Bearer Token\"**.\n4.  A la derecha verás un cuadro que dice **\"Token\"**. Pega ahí tu clave directamente.\n5.  ¡Listo! Postman se encarga de poner el \"header\" por ti.\n\n### 2. Si usas código (Python / Requests)\nSi estás programando, el \"header\" es simplemente un diccionario que le pasas a la función:\n\n```python\nimport requests\n\nurl = \"https://api.ejemplo.com/v1/tickets\"\n# Aquí es donde va el famoso 'header'\nmis_encabezados = {\n    \"Authorization\": \"Bearer TU_CLAVE_AQUI\"\n}\n\nrespuesta = requests.get(url, headers=mis_encabezados)\nprint(respuesta.json())\n```\n\n### 3. Si usas la Terminal (cURL)\nCopia y pega esto, cambiando solo la clave:\n```bash\ncurl -H \"Authorization: Bearer TU_CLAVE_AQUI\" https://api.ejemplo.com/v1/tickets\n```\n\n**¿Por qué sigue fallando a veces?**\n*   **El espacio:** Asegúrate de que entre la palabra `Bearer` y tu clave haya **exactamente un espacio**.\n*   **Mayúsculas:** La \"B\" de `Bearer` y la \"A\" de `Authorization` suelen ir en mayúsculas.\n\nSi me dices qué programa o lenguaje estás usando, puedo darte el ejemplo exacto para que solo tengas que copiar y pegar. ¡Vamos a sacar esto hoy mismo!",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "La puse en el cuerpo del JSON, ¿no era ahí? Qué relajo con esto.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Ahí está el detalle! No te preocupes, es un error súper común cuando uno está empezando con APIs.\n\nEl **JSON (el cuerpo)** es para la información que quieres enviar (como el título de un ticket o un mensaje), pero la **API Key (la llave)** tiene que ir en el **Header (el encabezado)**. Es como si el JSON fuera el contenido de una carta y el Header fuera el sello de seguridad en el sobre para que te dejen entrar al edificio.\n\nSegún nuestra [documentación técnica (api_autenticacion)](api_autenticacion), así es como debes corregirlo:\n\n### ❌ Lo que tienes ahora (Incorrecto):\nEstás poniendo la clave dentro de las llaves `{ }` del JSON. El servidor ni siquiera mira ahí si no estás autorizado primero.\n\n### ✅ Lo que debes hacer (Correcto):\nDebes sacar la clave del JSON y ponerla en los **Headers**. Aquí te digo cómo hacerlo rápido:\n\n#### 1. Si usas Postman:\n1.  Ve a la pestaña **\"Authorization\"** (al lado de \"Body\").\n2.  En \"Type\" selecciona **\"Bearer Token\"**.\n3.  Pega tu clave en el cuadro de la derecha.\n4.  En la pestaña **\"Body\"**, deja solo los datos que ibas a enviar (sin la clave).\n\n#### 2. Si usas cURL (Terminal):\n```bash\n# Así se ve una petición correcta:\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n  -H \"Authorization: Bearer TU_CLAVE_AQUI\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"titulo\": \"Mi problema\", \"descripcion\": \"Ayuda por favor\"}'\n```\n\n#### 3. Si usas Python (Requests):\n```python\nimport requests\n\nurl = \"https://api.ejemplo.com/v1/tickets\"\n# La clave va aquí, NO en el 'data'\nheaders = {\n    \"Authorization\": \"Bearer TU_CLAVE_AQUI\",\n    \"Content-Type\": \"application/json\"\n}\n# El JSON solo lleva la info del ticket\ndata = {\n    \"titulo\": \"Reporte de error\",\n    \"prioridad\": \"alta\"\n}\n\nresponse = requests.post(url, headers=headers, json=data)\nprint(response.status_code) # Debería darte 200 o 201 ahora\n```\n\n**¿Qué herramienta estás usando para hacer la petición?** Si me dices, te paso la captura de pantalla mental de dónde darle clic exacto para que termines eso hoy mismo. \n\nSi esto no te funciona a la primera, pásame tu **ID de ticket (TKT-XXX)** y yo mismo pido que revisen si tu clave está activa.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me sigue botando el mismo error de antes.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que sigas con este problema, entiendo que es frustrante cuando el tiempo apremia. Si ya moviste la clave a los **Headers** y sigues recibiendo el error **401 Unauthorized**, hay una razón técnica muy probable según nuestras actualizaciones recientes:\n\n### 1. Revisa la Versión de la API (Muy Importante)\nSegún nuestro registro de cambios ([update_breaking_changes](update_breaking_changes)), la **versión 1 (v1) de la API ha sido deprecada**. Si en tu URL estás usando algo como:\n`https://api.ejemplo.com/v1/tickets`\n\n**Cámbialo por:**\n`https://api.ejemplo.com/v2/tickets`\n\nLas claves nuevas a menudo solo funcionan con la **v2**.\n\n### 2. Estado de la API Key\nPor favor, entra un segundo a tu panel de configuración y verifica lo siguiente:\n*   **¿Está activa?** A veces las claves se generan en estado \"Pendiente\" o \"Inactiva\" hasta que se confirma el correo de la cuenta.\n*   **¿Es de Producción o Sandbox?** Asegúrate de que la clave coincida con la URL que usas. Una clave de Sandbox no funcionará en la URL de producción.\n\n### 3. El formato exacto del Header\nAsegúrate de que no haya comillas extra. El header debe verse así (sin las flechas):\n`Authorization` → `Bearer TU_CLAVE_SIN_COMILLAS`\n\n### 4. ¿Tienes un Ticket abierto?\nSi nada de esto funciona, necesito tu **ID de ticket (TKT-XXX)** para entrar a ver los logs de tu cuenta ahora mismo y decirte exactamente por qué el servidor te está rechazando. Si no tienes uno, dime tu **correo de usuario** y yo mismo escalaré esto con el equipo de infraestructura como \"Bloqueante\".\n\n**¿Qué URL estás intentando consultar exactamente?** (Ejemplo: `https://api.ejemplo.com/v1/tickets`). Si me pasas la URL, puedo confirmarte si es la correcta.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿entonces va en el Authorization header con lo de Bearer? ¿Por qué no lo dicen más claro?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes toda la razón, a veces la documentación técnica da por sentadas cosas que deberían explicarse de forma más sencilla. Lamento mucho la confusión y el tiempo que has perdido.\n\nPara que no haya duda, aquí tienes la respuesta definitiva. El error **401 Unauthorized** persiste porque el servidor espera la \"llave\" en un formato muy específico.\n\n### 1. El Formato Exacto (Copia y Pega)\nEn tu herramienta (Postman, Insomnia o código), debes configurar esto:\n*   **Nombre del Header (Key):** `Authorization`\n*   **Valor del Header (Value):** `Bearer TU_CLAVE_AQUÍ`\n\n> **OJO:** Debe haber **un solo espacio** entre la palabra `Bearer` y tu clave. Si pones dos espacios o ninguno, te dará error.\n\n### 2. El Cambio de Versión (Causa probable del error)\nHe revisado nuestras actualizaciones recientes ([update_breaking_changes](update_breaking_changes)) y hay un detalle crítico: **La versión 1 (v1) de la API ya no es válida.**\n\nSi tu URL se ve así: `https://api.ejemplo.com/v1/...`\n**Cámbiala a:** `https://api.ejemplo.com/v2/...`\n\nEs muy probable que tu clave sea para la **v2** y por eso la **v1** te la rechaza como \"No autorizada\".\n\n### 3. Checklist rápido para solucionar esto YA:\n1.  **¿La clave tiene espacios al final?** Al copiarla, a veces se cuela un espacio invisible. Borra el final de la clave y asegúrate de que termine en el último número o letra.\n2.  **¿Es la clave correcta?** Ve a tu panel, genera una **nueva clave** y prueba con esa. A veces las claves se bloquean por seguridad si hubo muchos intentos fallidos.\n3.  **¿Mayúsculas?** Asegúrate de que `Authorization` empiece con **A** mayúscula y `Bearer` con **B** mayúscula.\n\n---\n\n**¿Qué herramienta estás usando exactamente?**\nSi me dices (ej. \"Estoy en Postman\" o \"Estoy en Python\"), te puedo decir exactamente en qué botón hacer clic o qué línea de código cambiar.\n\nSi después de cambiar a **v2** y poner el **Bearer** sigue fallando, por favor pásame tu **ID de ticket (TKT-XXX)** o tu **correo de usuario**. Con eso puedo entrar a los logs del servidor y ver el motivo exacto del rechazo en menos de 5 minutos. ¡Vamos a resolverlo!",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:09:40.598495"
+}

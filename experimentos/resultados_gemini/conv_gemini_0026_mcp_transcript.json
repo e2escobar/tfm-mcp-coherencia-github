@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0026",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar backup automático",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con las copias de seguridad.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte con las copias de seguridad (backups), el sistema permite realizar la exportación de datos históricos de la siguiente manera:\n\n### Pasos para realizar una copia de seguridad (Exportación de datos):\n1.  Dirígete al **Panel** de control.\n2.  Selecciona la opción **Reportes** y luego **Exportar Datos**.\n3.  **Configura tu exportación:**\n    *   **Rango de fechas:** Puedes seleccionar datos de hasta 5 años atrás (dependiendo de tu plan).\n    *   **Tipo de datos:** Elige entre tickets, usuarios, métricas o logs de auditoría.\n    *   **Formato:** Tienes disponibles los formatos **CSV, JSON y Excel**.\n4.  **Descarga:** Puedes realizar la descarga directa o solicitar que se envíe a tu correo electrónico una vez que el archivo esté listo.\n\n### Información importante sobre retención y límites:\n*   **Plan Básico:** Permite exportar hasta 6 meses de historial.\n*   **Plan Pro:** Permite exportar hasta 2 años de historial.\n*   **Plan Enterprise:** Historial ilimitado y opción de programar exportaciones automáticas a través de la API.\n*   **Cumplimiento:** El proceso cumple con las normativas **GDPR** para la protección de datos personales.\n\nSi necesitas programar estas copias de forma automática o requieres asistencia técnica adicional sobre la integridad de los datos, por favor indícamelo. (Fuente: KB_006 - Exportación de datos históricos)",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero que se hagan solas, no quiero estar dándole al botón cada vez que cierro el programa.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para automatizar las copias de seguridad y evitar tener que realizarlas manualmente cada vez que cierras el programa, dispones de dos opciones principales dependiendo de tu plan y conocimientos técnicos:\n\n### 1. Programación Automática (Solo Plan Enterprise)\nSi cuentas con el **Plan Enterprise**, no necesitas realizar procesos manuales. Puedes configurar la programación desde la interfaz:\n*   Ve a **Panel de Control** > **Configuración** > **Reportes**.\n*   Selecciona **Programar Exportación**.\n*   Define la frecuencia (diaria, semanal o mensual) y el destino (un servidor SFTP externo o una dirección de correo electrónico).\n*   El sistema generará y enviará el respaldo automáticamente sin intervención del usuario.\n\n### 2. Automatización mediante API (Para desarrolladores)\nSi deseas una integración más personalizada o no tienes el Plan Enterprise, puedes usar nuestra **API** para extraer los datos de forma programada:\n*   **Endpoints disponibles:** \n    *   `GET /tickets`: Para extraer el historial de tickets.\n    *   `GET /users`: Para respaldar la base de usuarios y permisos.\n*   **Cómo automatizarlo:** Puedes crear un script sencillo (en Python o Bash) que realice estas peticiones y programarlo con una tarea **Cron** (en Linux) o el **Programador de Tareas** (en Windows) para que se ejecute cada vez que desees (por ejemplo, todas las noches a las 11 PM).\n\n### Consideración sobre el cierre del programa:\nEs importante notar que, al ser una plataforma basada en la nube, **los datos ya están seguros en nuestros servidores** aunque cierres el programa. Las copias de seguridad externas son recomendables principalmente para:\n*   Cumplimiento de normativas legales (auditoría).\n*   Análisis de datos en herramientas externas (Power BI, Excel).\n*   Tener un respaldo físico fuera de la plataforma por seguridad adicional.\n\n**¿Te gustaría que te ayude con los detalles técnicos de la API o prefieres verificar si tu plan actual permite la programación automática?**",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Uso Windows 11 en mi laptop de trabajo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que utilizas **Windows 11**, puedes automatizar las copias de seguridad de tus datos (como tickets y usuarios) utilizando el **Programador de Tareas** de Windows en combinación con nuestra **API**. De esta forma, el respaldo se ejecutará automáticamente sin que tengas que presionar ningún botón.\n\nAquí tienes los pasos para configurarlo:\n\n### 1. Obtener tus credenciales de API\nPara que Windows pueda solicitar los datos automáticamente, necesitas una llave de acceso:\n*   Ve a **Panel de Control** > **Configuración** > **API**.\n*   Genera una **API Key** (Token). Guárdala en un lugar seguro, ya que la usaremos en el script.\n\n### 2. Crear el script de descarga (PowerShell)\nEn Windows 11, lo más eficiente es usar un script de PowerShell. Abre el \"Bloc de Notas\" y pega el siguiente código (ajustando tus datos):\n\n```powershell\n# Configuración\n$apiKey = \"TU_API_KEY_AQUI\"\n$backupFolder = \"C:\\Usuarios\\TuUsuario\\Documentos\\Backups_Sistema\"\n$fecha = Get-Date -Format \"yyyy-MM-dd\"\n$archivo = \"$backupFolder\\backup_$fecha.json\"\n\n# Crear carpeta si no existe\nif (!(Test-Path $backupFolder)) { New-Item -ItemType Directory -Path $backupFolder }\n\n# Llamada a la API para obtener tickets (Ejemplo)\n$headers = @{ Authorization = \"Bearer $apiKey\" }\nInvoke-RestMethod -Uri \"https://api.ejemplo.com/v1/tickets\" -Headers $headers -OutFile $archivo\n```\nGuarda este archivo como `backup_automatico.ps1`.\n\n### 3. Programar la tarea en Windows 11\nPara que se ejecute \"solo\" cada vez que termines tu jornada o en un horario fijo:\n1.  Busca **\"Programador de tareas\"** en el menú de inicio de Windows.\n2.  Haz clic en **\"Crear tarea básica...\"** en el panel derecho.\n3.  Ponle un nombre (ej. \"Backup Diario Sistema\").\n4.  **Desencadenador:** Elige \"Diariamente\" (por ejemplo, a las 18:00) o \"Al cerrar sesión\".\n5.  **Acción:** Selecciona \"Iniciar un programa\".\n6.  **Programa o script:** Escribe `powershell.exe`.\n7.  **Agregar argumentos:** Escribe `-ExecutionPolicy Bypass -File \"C:\\Ruta\\A\\Tu\\backup_automatico.ps1\"`.\n8.  Finaliza el asistente.\n\n### Detalles técnicos importantes:\n*   **Endpoints:** Puedes usar `GET /tickets` para tus registros de soporte o `GET /users` para la base de usuarios (Fuente: API Endpoints - Tickets/Usuarios).\n*   **Límites:** Dependiendo de tu plan, tienes un límite de peticiones por hora (1,000 en Plan Básico, 10,000 en Pro) (Fuente: API Rate Limits).\n*   **Seguridad:** Asegúrate de que la carpeta de destino (`$backupFolder`) esté incluida en tus copias de seguridad de OneDrive o disco externo para mayor protección.\n\n¿Te gustaría que te ayude a ajustar el script para algún tipo de dato específico (como solo tickets cerrados o métricas)?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No veo ninguna opción que diga 'Planificación' en el menú de ajustes.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la confusión. Al revisar la documentación técnica actualizada, he confirmado por qué no ves la opción de \"Planificación\" en tu menú de ajustes:\n\n1.  **Restricción por Plan:** La función de **Planificación de Reportes/Backups** desde la interfaz gráfica está disponible **únicamente para el Plan Enterprise**. Si tu cuenta es de un plan inferior (Básico o Pro), esta opción no aparecerá en el menú de ajustes.\n2.  **Restricción de Rol:** Esta opción solo es visible para usuarios con el rol de **Administrador**. Si tienes un rol de \"Manager\" o \"Agente\", la pestaña de configuración avanzada estará oculta (Fuente: *config_general_permisos*).\n\n### ¿Qué puedes hacer si no tienes el Plan Enterprise?\n\nSi no ves la opción pero necesitas automatizar las copias de seguridad en tu laptop con Windows 11, la solución recomendada es utilizar la **API**, que sí está disponible en todos los planes.\n\n**Para confirmar si es un problema de tu plan o de permisos, ¿podrías decirme qué rol tienes en la plataforma o si sabes qué plan tiene contratado tu empresa?**\n\nSi prefieres avanzar directamente con la automatización por tu cuenta (sin depender del menú de ajustes), puedo proporcionarte los pasos exactos para obtener tu **Token de API** y configurar el script que mencionamos antes, el cual funcionará independientemente de que la opción \"Planificación\" aparezca o no en tu menú.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya la vi. ¿Puedo poner que se haga a las 3 de la mañana?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que ya localizaste la opción! Para responder a tu pregunta: **Sí, puedes programar la exportación para que se realice a las 3:00 AM**, pero hay un detalle importante que debes configurar primero.\n\nPara asegurar que el respaldo se genere exactamente cuando lo necesitas, sigue estos pasos en el menú de **Planificación**:\n\n1.  **Ajuste de Zona Horaria:** Antes de poner la hora, asegúrate de que tu cuenta esté configurada con la zona horaria correcta de tu región. Ve a **Panel de Control > Configuración > General** y verifica que la \"Zona Horaria\" coincida con la de tu laptop (Fuente: `config_general_basico`).\n2.  **Configurar la Frecuencia:** En la sección de **Planificación** que acabas de encontrar:\n    *   Selecciona la frecuencia: **Diaria**.\n    *   En el campo de \"Hora de ejecución\", escribe o selecciona **03:00**.\n3.  **Destino del Backup:** Como quieres que sea automático, asegúrate de elegir una de estas dos opciones de entrega:\n    *   **Enviar por Email:** Recibirás un enlace de descarga en tu bandeja de entrada a esa hora.\n    *   **Subir a SFTP/Cloud:** Si tu empresa tiene un servidor de almacenamiento, los datos se guardarán allí directamente sin que tengas que abrir el programa.\n\n**Un consejo para Windows 11:**\nSi eliges la opción de recibir el backup por **Email**, recuerda que el enlace suele tener una validez de 24 horas por seguridad. Si prefieres que el archivo se guarde directamente en una carpeta de tu laptop a esa hora sin que tú hagas nada, la mejor opción sigue siendo el script de PowerShell que te comenté antes, ya que la \"Planificación\" del menú de ajustes normalmente envía el archivo, pero no lo \"descarga\" físicamente en tu disco duro de forma automática.\n\n¿Te gustaría que configuremos el script para que trabaje en conjunto con esa planificación de las 3 AM?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me sale un aviso de que el disco externo no está conectado, ¿qué hago?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Este aviso suele ocurrir cuando la ruta de destino configurada en el programa (o en el script de PowerShell que mencionamos) apunta a una unidad de disco (como `D:`, `E:`, etc.) que no está físicamente conectada a tu laptop de Windows 11 en este momento.\n\nPara solucionarlo, te sugiero seguir estos pasos:\n\n### 1. Verificar la conexión física\n*   Asegúrate de que el cable del disco externo esté bien conectado al puerto USB de tu laptop.\n*   Abre el **Explorador de Archivos** de Windows (`Tecla Windows + E`) y confirma que la unidad aparece en la sección \"Este equipo\".\n\n### 2. Comprobar la Letra de la Unidad\nA veces, Windows asigna una letra diferente a tu disco (por ejemplo, antes era `D:` y ahora es `F:`). \n*   Si la letra cambió, el programa no encontrará la carpeta de backup.\n*   **Solución:** En la configuración de **Planificación** o en tu script, actualiza la ruta para que coincida con la letra actual de tu disco.\n\n### 3. Cambiar la ruta a una carpeta local (Recomendado para laptops)\nSi usas una laptop, es muy común olvidar conectar el disco a las 3 AM. Para evitar que el backup falle:\n*   Cambia la ruta de destino a una carpeta dentro de tu disco principal (ej: `C:\\Backups`).\n*   Luego, puedes configurar que esa carpeta se sincronice con **OneDrive** o **Google Drive**. Así, el backup se hace \"en la nube\" automáticamente y no dependerás de tener el disco físico conectado todo el tiempo.\n\n### 4. Revisar permisos en Windows 11\nSi el disco está conectado pero el aviso persiste:\n*   Haz clic derecho sobre la carpeta del disco externo.\n*   Selecciona **Propiedades** > **Seguridad**.\n*   Asegúrate de que tu usuario tenga permisos de \"Escritura\".\n\n**¿Te gustaría que te ayude a cambiar la ruta de guardado en la configuración o a ajustar el script para que use una carpeta local en lugar del disco externo?**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya lo conecté. ¿Ahora qué sigue?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que el disco está conectado y reconocido por Windows 11, debemos asegurarnos de que el sistema \"sepa\" que ya puede usarlo. Sigue estos pasos para finalizar la configuración:\n\n### 1. Refrescar la Ruta en el Programa\nComo el programa lanzó un aviso de error, es posible que la ruta se haya \"desactivado\" temporalmente.\n*   Vuelve al menú de **Planificación** que encontraste antes.\n*   Haz clic en **\"Examinar\"** o **\"Ruta de Destino\"**.\n*   Selecciona nuevamente la carpeta dentro de tu disco externo (ejemplo: `E:\\Mis_Backups`).\n*   Dale a **Guardar cambios**. Esto reiniciará el servicio de exportación.\n\n### 2. Prueba de Funcionamiento (Opcional pero Recomendada)\nNo esperes hasta las 3 AM para saber si funciona. \n*   Busca un botón que diga **\"Ejecutar ahora\"** o **\"Exportación de prueba\"**.\n*   Si el archivo aparece en tu disco externo en unos segundos, ¡ya estás listo!\n\n### 3. Configuración de Energía en Windows 11 (Importante)\nComo tu backup es a las **3:00 AM** y usas una **laptop**, hay un riesgo: si la laptop entra en \"Suspensión\", el backup fallará porque el disco externo se apaga.\n*   Ve a **Inicio > Configuración > Sistema > Inicio/apagado y suspensión**.\n*   Asegúrate de que la opción **\"Suspensión\"** diga \"Nunca\" cuando esté conectada a la corriente, o programa el backup para una hora en la que sepas que la laptop estará encendida.\n\n### 4. Verificar la Letra de Unidad\nSi sueles conectar otros USBs, Windows podría cambiar la letra de tu disco (de `D:` a `E:`, por ejemplo) la próxima vez. \n*   **Consejo Pro:** Si ves que vuelve a fallar, revisa que la letra del disco en el \"Explorador de archivos\" coincida con la que pusiste en el programa.\n\n**¿Pudiste realizar la exportación de prueba con éxito ahora que el disco está conectado?**",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya parece que se guardó la configuración. Gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡De nada! Me alegra que hayamos podido dejar todo configurado correctamente en tu Windows 11.\n\nSolo como último recordatorio de seguridad:\n*   **Deja el disco conectado:** Asegúrate de que el disco externo esté enchufado antes de las 3:00 AM.\n*   **Corriente alterna:** Te recomiendo dejar la laptop conectada al cargador por la noche para evitar que entre en modo de ahorro de energía y desconecte el disco.\n*   **Verificación:** Mañana por la mañana, echa un vistazo a la carpeta del disco externo para confirmar que el archivo con la fecha de hoy se generó correctamente.\n\nSi en el futuro necesitas cambiar la hora o automatizar otros datos mediante la API, no dudes en contactarme. ¡Que tengas un excelente descanso!",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:16:03.680111"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0086",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar autenticación 2FA",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, quiero ponerle más seguridad a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para mejorar la seguridad de tu cuenta, la medida más efectiva es activar la **Autenticación de Dos Factores (2FA)**. Aquí tienes los pasos detallados para configurarla:\n\n### 1. Activar Autenticación de Dos Factores (2FA)\nEste proceso añade una capa adicional de protección además de tu contraseña:\n\n1. Ve a **Configuración** > **Seguridad** > **Autenticación de Dos Factores**.\n2. Selecciona tu método preferido:\n   * **App autenticadora:** (Recomendado) Usa aplicaciones como Google Authenticator o Authy.\n   * **SMS:** Recibe un código en tu móvil.\n   * **Hardware key:** Uso de llaves físicas de seguridad.\n3. Escanea el código QR que aparecerá en pantalla con tu aplicación de autenticación.\n4. Ingresa el código de verificación generado para confirmar.\n5. **Importante:** Guarda los códigos de recuperación en un lugar seguro; los necesitarás si pierdes acceso a tu dispositivo.\n\n### 2. Otras recomendaciones de seguridad\n* **Gestión de Roles:** Si gestionas un equipo, asegúrate de que cada usuario tenga asignado el rol correcto (Admin, Manager, Agent o Viewer) para limitar el acceso solo a lo necesario (RBAC).\n* **Notificaciones de Seguridad:** Configura tus notificaciones en **Panel de Control > Configuración > General** para recibir alertas sobre cambios importantes en tu cuenta.\n\n*Fuente: Base de Conocimiento (kb_005) y Documentación Técnica de Configuración.*\n\n¿Te gustaría que te ayude con algún paso específico de la configuración?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Lo del doble factor, pero no veo dónde se activa.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, a veces la ubicación puede variar dependiendo de si estás buscando en la configuración general o en tu perfil personal. Aquí tienes la ruta exacta para encontrarlo:\n\n1.  **Haz clic en tu nombre o avatar** (generalmente ubicado en la esquina superior derecha o en la parte inferior de la barra lateral izquierda).\n2.  Selecciona **\"Mi Perfil\"** o **\"Ajustes de Cuenta\"**.\n3.  Busca la pestaña o sección llamada **\"Seguridad\"**.\n4.  Allí deberías ver la opción **\"Autenticación de Dos Factores (2FA)\"**.\n\n**Si sigues sin ver la opción:**\n*   **Permisos:** Es posible que tu rol actual (como \"Viewer\" o \"Agent\") tenga restricciones. Según la documentación, los cambios de seguridad a veces requieren permisos de **Admin**.\n*   **Plan de suscripción:** En el Plan Enterprise, el 2FA puede ser obligatorio y estar gestionado directamente por el administrador del sistema.\n\n¿Qué opciones ves actualmente en tu menú de \"Configuración\"? Así podré guiarte mejor.\n\n*Fuente: Base de Conocimiento (kb_005) y Guía de Configuración General.*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Estoy en ajustes pero no me sale nada de 2FA por ningún lado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que estés buscando en los **Ajustes de la Organización** (configuración general del sistema) en lugar de tus **Ajustes de Perfil Personal**. La seguridad de acceso (2FA) es una configuración individual de cada usuario.\n\nPara encontrarlo, sigue esta ruta exacta:\n\n1.  **No vayas al icono de engranaje general** (si es el que estás usando).\n2.  Haz clic en tu **Avatar o Nombre** (esquina superior derecha o inferior izquierda).\n3.  Selecciona **\"Mi Perfil\"** o **\"Configuración de Cuenta\"**.\n4.  Dentro de tu perfil, verás una pestaña llamada **\"Seguridad\"**.\n5.  Ahí aparecerá la sección **\"Autenticación de dos factores (2FA/MFA)\"**.\n\n**¿Por qué podría no aparecer?**\n*   **Tipo de Ajustes:** Si estás en \"Panel de Control > Configuración > General\", solo verás opciones de idioma y zona horaria de la empresa. El 2FA está estrictamente en el área de **Perfil Personal**.\n*   **Restricción de Administrador:** En algunas organizaciones, el administrador debe habilitar la *posibilidad* de usar 2FA para todos los miembros desde los ajustes globales de seguridad. Si eres administrador, verifica en **Seguridad Global** que la opción esté permitida.\n\nSi después de ir a tu **Perfil Personal > Seguridad** sigue sin aparecer, por favor dime qué opciones ves en esa pantalla para ayudarte a identificar el problema.\n\n*Fuente: Guía de Configuración de Cuenta (Onboarding Step 2).*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Qué aplicación tengo que bajar? ¿Sirve cualquiera?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, puedes usar prácticamente **cualquier aplicación de autenticación** que soporte el protocolo **TOTP** (Time-based One-Time Password), que es el estándar de la industria.\n\nLas opciones más recomendadas y compatibles son:\n\n*   **Google Authenticator:** La más sencilla y común (disponible en iOS y Android).\n*   **Authy:** Muy recomendada porque permite tener respaldos en la nube (útil si pierdes o cambias de móvil).\n*   **Microsoft Authenticator:** Excelente si ya usas el ecosistema de Microsoft.\n*   **1Password / Bitwarden:** Si usas un gestor de contraseñas, muchos ya incluyen la función de 2FA integrada.\n\n### ¿Cómo se configura con la app?\nUna vez que descargues cualquiera de estas:\n1.  Abre la aplicación en tu móvil.\n2.  Selecciona la opción de **\"Añadir cuenta\"** o el símbolo **\"+\"**.\n3.  Elige **\"Escanear código QR\"**.\n4.  Apunta la cámara al código QR que te aparece en la sección de **Seguridad** de tu perfil en nuestra plataforma.\n5.  La app generará un código de 6 dígitos que cambia cada 30 segundos. Introdúcelo en la web para confirmar el enlace.\n\n**Un consejo importante:** Cuando actives el 2FA, la plataforma te mostrará unos **códigos de recuperación**. Asegúrate de guardarlos en un lugar seguro (fuera de tu móvil), ya que son la única forma de entrar a tu cuenta si pierdes el teléfono o borras la aplicación por error.\n\n*Fuente: Base de Conocimiento (kb_005) y Guía de Configuración de Cuenta.*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya la tengo, pero el código QR no me carga, me da error de lectura.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para escanear el código. Esto puede suceder por un error de carga en el navegador o por la configuración de visualización de tu pantalla.\n\nAquí tienes las soluciones para resolverlo:\n\n### 1. Usa la \"Configuración Manual\" (Recomendado)\nSi el código QR no se ve bien o tu cámara no lo reconoce, todas las aplicaciones (Google Authenticator, Authy, etc.) permiten ingresar una clave de texto:\n1.  Debajo del código QR en la pantalla de configuración, busca un enlace o texto que diga **\"¿No puedes escanear el código?\"** o **\"Ingresar clave manualmente\"**.\n2.  Copia el código alfanumérico (la \"Secret Key\") que aparecerá.\n3.  En tu aplicación del móvil, elige **\"Introducir clave de configuración\"** (en lugar de escanear QR).\n4.  Pega el código y asígnale un nombre (ej. \"Mi Cuenta Soporte\").\n\n### 2. Si el código QR directamente no aparece (\"No carga\")\nSi ves un cuadro roto o un espacio en blanco, intenta lo siguiente:\n*   **Desactiva el Modo Oscuro:** Algunos extensiones de \"Dark Mode\" en el navegador invierten los colores del QR y lo hacen ilegible para la cámara.\n*   **Limpia la caché:** Presiona `Ctrl + F5` (o `Cmd + Shift + R` en Mac) para forzar la recarga de la página.\n*   **Prueba en Incógnito:** Abre una ventana de incógnito en tu navegador para descartar que una extensión esté bloqueando la imagen.\n\n### 3. Si el error es de \"Lectura\" (La cámara no lo reconoce)\n*   **Brillo de pantalla:** Sube el brillo de tu monitor al máximo.\n*   **Zoom:** Prueba a alejar o acercar la página (`Ctrl +` o `Ctrl -`) para cambiar el tamaño del código QR.\n*   **Limpieza:** Asegúrate de que la lente de la cámara de tu móvil esté limpia.\n\n**Nota de seguridad:** Una vez que logres vincularlo, no olvides descargar o anotar los **códigos de recuperación** que se muestran al final del proceso. Son vitales si alguna vez pierdes tu teléfono.\n\n*Fuente: Guía de Troubleshooting de Seguridad y kb_005.*\n\n¿Lograste ver la clave manual o prefieres que intentemos otra cosa?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, ¿ahora qué?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que has vinculado tu aplicación, tu cuenta tiene una capa de protección muy sólida.\n\nAquí tienes los **3 pasos finales** para completar tu configuración de seguridad y asegurarte de que todo funcione correctamente:\n\n### 1. Guarda tus Códigos de Recuperación (CRÍTICO)\nAl finalizar la activación, el sistema te mostrará una lista de **códigos de un solo uso**. \n*   **¿Para qué sirven?** Si pierdes tu móvil, te lo roban o borras la app por error, estos códigos son la **única forma** de entrar a tu cuenta sin tener que contactar a soporte técnico (lo cual puede tardar días por validación de identidad).\n*   **Acción:** Descárgalos, imprímelos o guárdalos en un gestor de contraseñas seguro. **No los guardes solo en el móvil que usas para el 2FA.**\n\n### 2. Haz una prueba de acceso\nPara confirmar que todo quedó bien configurado:\n1.  Cierra tu sesión actual.\n2.  Vuelve a iniciar sesión con tu correo y contraseña.\n3.  El sistema te pedirá el código de 6 dígitos. Ábrelo en tu app (Google Authenticator, Authy, etc.) e ingrésalo.\n4.  Si entras sin problemas, ¡estás listo!\n\n### 3. Revisa tus Sesiones Activas\nYa que estás reforzando la seguridad, es un buen momento para limpiar accesos antiguos:\n*   Ve a **Mi Perfil > Seguridad > Sesiones Activas**.\n*   Si ves dispositivos o navegadores que no reconoces o que ya no usas (por ejemplo, un ordenador viejo), haz clic en **\"Cerrar Sesión\"** en esos dispositivos.\n\n**¿Qué sigue?**\nSi ya terminaste con la seguridad, el siguiente paso recomendado en tu configuración es ajustar tus **Preferencias de Notificaciones** (Paso 3 del Onboarding) para decidir qué alertas quieres recibir por email, push o Slack.\n\n¿Te gustaría que te ayude a configurar las notificaciones o tienes alguna otra duda sobre seguridad?\n\n*Fuente: Base de Conocimiento (kb_005) y Guía de Onboarding (Paso 2).*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ¿y si pierdo el móvil qué pasa?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si pierdes tu móvil y tienes el 2FA activado, existen tres formas de recuperar el acceso a tu cuenta, dependiendo de lo que hayas preparado previamente:\n\n### 1. Usa tus Códigos de Recuperación (La opción más rápida)\nCuando activaste el 2FA, el sistema te mostró una lista de códigos de un solo uso.\n*   **Cómo usarlos:** Al intentar iniciar sesión, cuando te pida el código de 6 dígitos de la app, selecciona la opción **\"Usar código de recuperación\"** o **\"No tengo acceso a mi dispositivo\"**.\n*   Introduce uno de los códigos de tu lista y entrarás de inmediato. Una vez dentro, podrás desactivar el 2FA antiguo y configurar el nuevo móvil.\n\n### 2. Contacta a tu Administrador (Si eres parte de un equipo)\nSi no tienes los códigos de recuperación pero tu cuenta pertenece a una organización:\n*   Un usuario con rol de **Administrador** puede entrar a la gestión de usuarios, buscar tu perfil y seleccionar la opción **\"Resetear 2FA\"** o **\"Desactivar 2FA\"**.\n*   Esto te permitirá entrar solo con tu contraseña y configurar el 2FA de nuevo en tu nuevo dispositivo.\n\n### 3. Soporte Técnico (Último recurso)\nSi eres el único administrador o no tienes acceso a los códigos:\n*   Deberás contactar con nuestro equipo de soporte. Por seguridad, este proceso es más lento ya que requeriremos **validar tu identidad** mediante varios pasos para asegurarnos de que nadie está intentando suplantarte.\n\n**Recomendación de oro:** Para evitar sustos, te sugiero usar una aplicación como **Authy** o **Microsoft Authenticator**, que permiten hacer copias de seguridad en la nube. Así, si cambias de móvil, solo tienes que iniciar sesión en la app y tus cuentas de 2FA aparecerán automáticamente.\n\n*Fuente: Base de Conocimiento (kb_005) y Guía de Seguridad de Cuentas.*\n\n¿Ya guardaste tus códigos de recuperación en un lugar seguro? Si no, te recomiendo hacerlo ahora mismo desde tu perfil.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:13:39.766655"
+}

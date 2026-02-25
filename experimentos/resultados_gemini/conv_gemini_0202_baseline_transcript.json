@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0202",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar integración con Slack",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la integración de Slack.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Claro, estaré encantado de ayudarte con la integración de Slack. Para poder brindarte la mejor asistencia, necesito un poco más de contexto. ¿Podrías responder a las siguientes preguntas?\n\n1. **¿Qué tipo de integración necesitas?**  \n   - ¿Quieres conectar Slack con otro servicio (por ejemplo, GitHub, Jira, Google Workspace, etc.)?  \n   - ¿Quieres crear un bot personalizado o una aplicación en Slack?  \n   - ¿Quieres automatizar flujos de trabajo (como notificaciones, respuestas a mensajes, etc.)?  \n\n2. **¿Tienes experiencia técnica?**  \n   - ¿Sabes programar (por ejemplo, en Python, JavaScript, etc.)?  \n   - ¿Prefieres una solución sin código (como usar el marketplace de Slack o herramientas como Zapier)?  \n\n3. **¿Qué problema específico estás intentando resolver?**  \n   - ¿Necesitas enviar notificaciones automáticas?  \n   - ¿Quieres sincronizar datos entre Slack y otra plataforma?  \n   - ¿Quieres personalizar un bot o una aplicación existente?  \n\nCon esta información, podré darte pasos concretos, ejemplos de código (si es necesario) o guías detalladas. ¡Espero tu respuesta! 😊",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me aparece el botón para autorizar la app en mi espacio de trabajo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si no ves el botón para autorizar una aplicación en tu espacio de trabajo, sigue estos pasos para verificar y resolver el problema:\n\n1. **Verifica que la aplicación esté en la lista de integraciones soportadas**  \n   - Las aplicaciones compatibles incluyen: **Slack, Microsoft Teams, Jira, GitHub, Google Calendar, Outlook, Google Drive, Dropbox, OneDrive** (ver sección \"Integraciones\" en el onboarding).\n\n2. **Asegúrate de estar en la sección correcta de configuración**  \n   - Ve a **Configuración > Integraciones** (en la sección \"Paso 5: Integraciones Personales\" del onboarding).  \n   - Si la aplicación no aparece en esta lista, no está soportada o requiere una configuración adicional.\n\n3. **Revisa tus permisos**  \n   - Solo los **Administradores (Admin)** o **Gerentes (Manager)** pueden autorizar aplicaciones.  \n   - Si no tienes estos roles, contacta a un administrador de tu organización.\n\n4. **Comprueba si la integración ya está activa**  \n   - Si la aplicación ya está conectada, el botón de autorización podría no estar disponible.  \n   - Verifica en **Configuración > Integraciones** si la aplicación aparece como \"Conectada\".\n\n5. **Reinicia el proceso de integración**  \n   - Si la aplicación está en la lista pero no ves el botón:  \n     - Elimina la integración actual (si está presente).  \n     - Vuelve a intentar autorizarla desde cero, siguiendo las instrucciones de la sección \"Integraciones\" del onboarding.\n\n6. **Contacta al soporte técnico**  \n   - Si el problema persiste, proporciona detalles como:  \n     - Nombre de la aplicación.  \n     - Captura de pantalla del área donde intentas autorizarla.  \n     - Nivel de plan (ej.: Enterprise, Pro, etc.).  \n   - Enviar una solicitud a través de **Configuración > Soporte** (si está disponible).\n\n**Nota:** Si la aplicación no está en la lista de soporte, no podrá ser autorizada directamente en el sistema.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, soy el administrador, pero sigue sin salir nada en la pestaña de configuración.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si eres el administrador y la pestaña de configuración no muestra contenido, sigue estos pasos para resolverlo:\n\n1. **Verifica la compatibilidad del navegador**  \n   - Asegúrate de usar un navegador compatible (Chrome, Firefox, Edge, Safari).  \n   - Si usas un navegador móvil, intenta acceder desde un dispositivo de escritorio.  \n\n2. **Borra la caché del navegador**  \n   - Ve a **Configuración > Privacidad y seguridad > Borrar datos de navegación**.  \n   - Elimina la caché y los datos de sitio web, luego recarga la página.  \n\n3. **Comprueba la configuración inicial**  \n   - Asegúrate de haber completado los pasos de configuración de la cuenta:  \n     - **Perfil personal** (foto, información básica).  \n     - **Seguridad** (contraseña, 2FA).  \n     - **Notificaciones** (configuración por canal).  \n     - **Privacidad y datos** (visibilidad del perfil).  \n\n4. **Revisa los permisos del rol de administrador**  \n   - En **Configuración > Usuarios**, confirma que tu rol tiene acceso completo a la configuración.  \n   - Si hay roles personalizados, asegúrate de que no haya restricciones adicionales.  \n\n5. **Verifica la conexión a la base de datos**  \n   - Si la pestaña está vacía, podría ser un error técnico. Revisa los logs de conexión (si tienes acceso) o contacta al soporte técnico.  \n\n6. **Actualiza la aplicación**  \n   - Si usas la app móvil, asegúrate de tener la versión más reciente.  \n\nSi el problema persiste, contacta al soporte técnico con los siguientes detalles:  \n- Navegador y versión.  \n- Captura de pantalla del error.  \n- Paso exacto donde ocurre el problema.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, esto es un lío.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que puede ser frustrante cuando algo no funciona como esperamos. Para ayudarte mejor, ¿podrías indicarme qué problema estás intentando resolver? Por ejemplo:\n\n- ¿Estás teniendo dificultades con un ticket específico (como TKT-001 o TKT-042)?\n- ¿Es un problema de configuración (como roles, permisos o integraciones)?\n- ¿O algo relacionado con el onboarding (como creación de cuenta o personalización del workspace)?\n\nCon más contexto, puedo ofrecerte pasos concretos basados en la información disponible.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que tocar algo de los scopes de la API? Me suena que el problema va por ahí.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "En el contexto proporcionado, **no se menciona explícitamente la configuración de \"scopes\" de la API** como parte de los pasos de solución de problemas o configuración general. Sin embargo, si sospechas que el problema está relacionado con permisos o accesos a través de la API, podrías considerar lo siguiente:\n\n1. **Verifica los roles y permisos de los usuarios** (como se describe en la sección \"GESTIÓN DE EQUIPOS Y ROLES\"). Asegúrate de que los usuarios o aplicaciones que interactúan con la API tengan los permisos adecuados (por ejemplo, un \"Admin\" tiene acceso completo, mientras que un \"Viewer\" solo puede leer).\n\n2. **Revisa la configuración de API keys** (mencionada en \"CONFIGURACIÓN DE CUENTA DETALLADA, PASO 2\"). Si estás utilizando API keys, asegúrate de que estén correctamente configuradas y no expiren.\n\n3. **Consulta la documentación de la API** (no incluida en el contexto proporcionado). Si el problema persiste, es posible que necesites revisar los \"scopes\" definidos en la API para garantizar que los endpoints y acciones requeridos estén permitidos.\n\nSi no tienes acceso a la documentación de la API o no estás seguro de cómo proceder, te recomendaría contactar al soporte técnico o al equipo de desarrollo para revisar la configuración de permisos y scopes específicos.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Uso Chrome, pero ya probé en incógnito y tampoco rula.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya probaste en modo incógnito y el problema persiste, intenta los siguientes pasos:  \n\n1. **Borra caché y datos de navegación**  \n   - Ve a `Configuración > Privacidad y seguridad > Borrar datos de navegación`.  \n   - Selecciona \"Datos de navegación\" y \"Cache\" y haz clic en \"Borrar datos\".  \n\n2. **Desactiva extensiones**  \n   - En modo incógnito, las extensiones están desactivadas por defecto. Si el problema persiste, prueba en otro navegador (como Firefox o Edge) para descartar incompatibilidades.  \n\n3. **Verifica compatibilidad del navegador**  \n   - Asegúrate de que Chrome esté actualizado a la última versión.  \n\n4. **Prueba en otro dispositivo**  \n   - Si el problema ocurre en todos los dispositivos, podría ser un problema del servicio o de la red.  \n\nSi nada funciona, proporciona más detalles sobre el error específico que estás viendo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error que dice 'invalid_client', ¿qué significa?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"invalid_client\"** generalmente se refiere a un problema con las credenciales de autenticación de un cliente (como un ID de cliente o una clave secreta) al intentar acceder a una API o servicio protegido. En el contexto proporcionado, esto podría estar relacionado con:\n\n- **Configuración de API keys**: Si estás utilizando una API y has ingresado un **ID de cliente o clave secreta incorrecta**, este error se mostrará. Revisa la configuración de API en **Configuración > Seguridad** (mencionada en el onboarding) y asegúrate de que las credenciales sean válidas.\n\n- **Integraciones con SSO o OAuth**: Si estás configurando una integración con servicios como **Azure AD** (como en el ticket TKT-042), un error de \"invalid_client\" podría indicar que las credenciales del cliente (por ejemplo, en la configuración de SSO) no son válidas o están mal configuradas.\n\n**Acciones recomendadas**:\n1. Verifica que las credenciales de cliente (ID y clave secreta) sean correctas en la configuración de la API o integración.\n2. Si estás usando SSO, asegúrate de que la configuración de Azure AD o otro proveedor esté correctamente definida.\n3. Si el problema persiste, contacta al soporte técnico para revisar la configuración del cliente o la integración.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, lo intento de nuevo, pero decidme algo rápido que tengo prisa.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, lo siento. ¿Puedes decirme brevemente qué necesitas? Por ejemplo:  \n- ¿Ayuda con un ticket específico?  \n- ¿Configuración de cuenta?  \n- ¿Integración con una herramienta?  \n- ¿Algo relacionado con seguridad o permisos?  \n\nTe respondo rápido.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:53:59.064938"
+}

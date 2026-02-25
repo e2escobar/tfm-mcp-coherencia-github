@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0062",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar tema oscuro en interfaz",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "¿Me pueden decir cómo se cambia el color de la interfaz?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para cambiar el color o el tema de la interfaz, debes seguir estos pasos según la documentación técnica de personalización:\n\n1.  Inicia sesión en tu cuenta.\n2.  Dirígete al **Panel de Control**.\n3.  Navega a **Configuración** > **General**.\n4.  Busca la sección de **Personalización** o **Temas**.\n5.  Allí podrás elegir entre las opciones disponibles:\n    *   **Claro**\n    *   **Oscuro**\n    *   **Alto contraste**\n\nTambién puedes ajustar otros aspectos como el layout (compacto, cómodo o espacioso) y el comportamiento del panel lateral desde ese mismo menú.\n\n*Fuente: Documentación técnica (Personalización de Interfaz - config_general_personalizacion).*\n\n¿Hay algo más en lo que pueda ayudarte?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que me arden los ojos con tanto blanco, quiero poner el tema oscuro.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, el modo oscuro es mucho más cómodo para la vista en sesiones largas. Para activar el **Tema Oscuro**, sigue estos pasos detallados:\n\n1.  Ve al menú de **Configuración** (icono de engranaje) en la esquina superior derecha.\n2.  Selecciona la opción **General**.\n3.  Busca el apartado de **Personalización**.\n4.  En la sección de **Temas**, selecciona la opción **Oscuro**.\n5.  Haz clic en **Guardar cambios** al final de la página.\n\nLa interfaz se actualizará automáticamente a tonos oscuros para reducir la fatiga visual.\n\n*Fuente: Documentación técnica - Personalización de Interfaz (ID: config_general_personalizacion).*\n\n¿Te gustaría que te ayude con alguna otra configuración de la interfaz, como el tamaño de la letra o el diseño del panel?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en configuración y no me sale la opción.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que no encuentres la opción. Si no aparece en la ruta habitual (**Configuración > General > Personalización**), puede deberse a un problema de permisos o de caché del navegador.\n\nPor favor, intenta lo siguiente para solucionar el problema:\n\n1.  **Verifica tu Perfil Personal:** Asegúrate de estar buscando en tu **Perfil de Usuario** y no en la configuración global de la organización. A veces, el tema se cambia haciendo clic en tu foto de perfil o iniciales (esquina superior derecha) y seleccionando **\"Preferencias de Usuario\"**.\n2.  **Limpia la Caché del Navegador:** En ocasiones, la interfaz no carga todas las opciones nuevas por archivos temporales antiguos. Presiona `Ctrl + F5` (en Windows) o `Cmd + Shift + R` (en Mac) para forzar la recarga de la página.\n3.  **Revisa tu Rol de Usuario:** Según nuestra documentación de permisos (*Ref: config_general_permisos*), algunos roles como **\"Viewer\"** o ciertos perfiles restringidos podrían tener limitadas las opciones de personalización si la organización ha fijado un tema corporativo obligatorio.\n4.  **Prueba en Modo Incógnito:** Abre la plataforma en una ventana de incógnito. Si allí aparece la opción, el problema es definitivamente una extensión del navegador o la caché.\n\n**¿Podrías confirmarme qué rol tienes en el sistema o si eres el administrador de la cuenta?** Esto me ayudará a descartar si es una restricción de tu perfil.\n\n*Fuentes: Documentación técnica (ID: trouble_autenticacion, config_general_permisos).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy desde la computadora, no en el celular.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que estés buscando en la **Configuración de la Organización** (que es para ajustes globales) en lugar de tus **Preferencias de Usuario**. En la versión de escritorio, estas opciones suelen estar separadas.\n\nPara activar el **Tema Oscuro** en tu computadora, intenta esta ruta que es la específica para el perfil individual:\n\n1.  Haz clic en tu **foto de perfil o iniciales** que aparecen en la esquina superior derecha (o a veces en la parte inferior de la barra lateral izquierda).\n2.  Selecciona la opción **\"Mi Perfil\"** o **\"Preferencias\"**.\n3.  Busca la pestaña o sección llamada **\"Apariencia\"** o **\"Interfaz\"**.\n4.  Allí deberías ver el selector de **Temas**. Elige **\"Oscuro\"**.\n5.  Los cambios se aplicarán inmediatamente a tu sesión.\n\n**¿Por qué podría no aparecerte en \"Configuración > General\"?**\nEse menú suele estar reservado para administradores y controla aspectos como el idioma o la zona horaria de toda la empresa. La personalización visual (como el modo oscuro) es un ajuste **por usuario** y se encuentra en tu perfil personal.\n\n*Fuente: Documentación técnica - Personalización de Interfaz (ID: config_general_personalizacion).*\n\nSi después de revisar en tu perfil sigues sin ver la opción, por favor confírmame:\n*   ¿Ves tu nombre o foto en alguna esquina de la pantalla?\n*   ¿Qué opciones te aparecen al hacer clic ahí?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me aparece ese botón que dices.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, si estás en la versión de computadora y no ves el botón de perfil en la esquina superior, es muy probable que la barra de navegación esté en un formato distinto o colapsada.\n\nEn la versión de escritorio, intenta estos pasos alternativos:\n\n1.  **Barra Lateral Izquierda:** Busca en la parte inferior de la barra lateral izquierda. A veces, el nombre de usuario o el icono de engranaje de **\"Ajustes de Usuario\"** se encuentra allí, separado de la configuración general del sistema.\n2.  **Atajo de Teclado:** Prueba presionando `Ctrl + Shift + L` (en Windows) o `Cmd + Shift + L` (en Mac). En muchas de nuestras versiones de escritorio, este comando alterna directamente entre el modo claro y oscuro.\n3.  **Menú de Aplicación (Superior):** Si usas la aplicación instalada (no el navegador), revisa la barra de menús superior de tu sistema (donde dice *Archivo, Edición, Ver*). Busca en **Ver** o **Ventana** la opción \"Tema Oscuro\".\n\n**Si sigues sin verlo:**\n¿Podrías decirme qué ves en la esquina superior derecha o en la parte de abajo de la barra lateral? (Por ejemplo: ¿un signo de interrogación, una campana de notificaciones o solo el logo de la empresa?). Esto me ayudará a ubicarte exactamente.\n\n*Fuente: Documentación técnica - Personalización de Interfaz (ID: config_general_personalizacion).*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya lo vi, estaba dentro de Apariencia. Gracias.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Me alegra mucho que lo hayas encontrado. Efectivamente, en la versión de escritorio la opción se encuentra dentro de la sección **Apariencia** en tus preferencias de usuario.\n\nAhora tus ojos deberían descansar mucho mejor con el **Tema Oscuro** activado. \n\n¿Hay alguna otra configuración o duda técnica con la que pueda ayudarte hoy? Si necesitas revisar algún ticket o tienes preguntas sobre otras funciones, aquí estaré.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:30:08.721234"
+}

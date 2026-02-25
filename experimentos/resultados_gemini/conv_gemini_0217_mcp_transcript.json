@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0217",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problemas de autenticación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema para entrar.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para resolver el problema de inicio de sesión, sigue estos pasos:\n\n1. **Recuperación de contraseña** (basado en kb_001):\n   - Ve a la página de inicio de sesión: [https://app.ejemplo.com/login](https://app.ejemplo.com/login)\n   - Haz clic en **\"¿Olvidaste tu contraseña?\"**\n   - Ingresa tu email registrado\n   - Recibirás un enlace de reseteo por correo (válido 24 horas)\n   - Crea una nueva contraseña con los siguientes requisitos:\n     - Mínimo 8 caracteres\n     - Incluir mayúsculas, números y símbolos\n\n2. **Verifica el spam**:\n   - Si no recibes el email, revisa la carpeta de spam de tu cuenta\n   - Si el email no aparece, contacta a soporte técnico\n\n3. **Autenticación de dos factores** (si aplica, basado en kb_005):\n   - Si ya tienes 2FA activado y no puedes acceder, usa los códigos de recuperación guardados\n   - Si no tienes códigos, contacta a soporte para desactivar temporalmente 2FA\n\n¿Necesitas ayuda con alguno de estos pasos específicamente?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Pongo mi usuario y contraseña y me dice que los datos no son válidos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para resolver el error de credenciales inválidas, sigue estos pasos basados en la documentación y conocimiento técnico:\n\n---\n\n### **1. Verificar credenciales y restablecer contraseña**\n- **Revisa tu usuario y contraseña**: Asegúrate de que no haya errores de mayúsculas/minúsculas o espacios adicionales.\n- **Restablece tu contraseña** (basado en [kb_001](#)):\n  1. Ve a [https://app.ejemplo.com/login](https://app.ejemplo.com/login).\n  2. Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n  3. Ingresa tu email registrado.\n  4. Recibirás un enlace por correo (válido 24 horas).\n  5. Crea una nueva contraseña con **mínimo 8 caracteres**, incluyendo mayúsculas, números y símbolos.\n\n---\n\n### **2. Verificar estado de la cuenta**\n- **¿Tu cuenta está activa?** (basado en [trouble_autenticacion](#)):\n  - Si el usuario está **deshabilitado** o bloqueado, contacta a soporte.\n  - Verifica en la documentación si hay **políticas de bloqueo** por intentos fallidos (ej. 5 intentos bloquean la cuenta por 1 hora).\n\n---\n\n### **3. Limpiar caché y cookies del navegador**\n- **Borrar caché**: \n  - Chrome: `Ctrl + Shift + Delete` > Selecciona \"Cookies y datos de sitio web\" > \"Eliminar datos\".\n  - Firefox: `Ctrl + Shift + Delete` > \"Cookies\" > \"Eliminar\".\n- **Prueba en incógnito/privado**: Asegúrate de que no haya caché almacenado.\n\n---\n\n### **4. Verificar autenticación de dos factores (2FA)**\n- **Si tienes 2FA activado** (basado en [kb_005](#)):\n  - Usa los **códigos de recuperación** si no puedes acceder al dispositivo de autenticación.\n  - Si no tienes códigos, contacta a soporte para **desactivar temporalmente** 2FA.\n\n---\n\n### **5. Comprobar problemas técnicos del sistema**\n- **Error del servidor**: Si el mensaje es \"datos no válidos\" pero las credenciales son correctas, podría ser un error temporal del sistema. Intenta de nuevo en 10-15 minutos.\n- **Consultar logs** (para administradores, basado en [trouble_autenticacion](#)):\n  - Revisa `/var/log/producto/auth.log` para errores detallados.\n  - Verifica si hay **problemas de conexión a la base de datos** o fallos en el servicio de autenticación.\n\n---\n\n¿Necesitas ayuda con alguno de estos pasos específicamente?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya verifiqué que las mayúsculas no estén activadas y es la misma de siempre.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que ya verificaste que las mayúsculas no están activas y la contraseña es la misma de siempre, procedemos con pasos más avanzados:\n\n---\n\n### **1. Verificar el nombre de usuario**\n- **Confirma que el nombre de usuario es correcto**:\n  - A veces se confunden caracteres similares (ej: `0` vs `O`, `1` vs `I`).\n  - Verifica si hay espacios adicionales al inicio o final del nombre de usuario.\n\n---\n\n### **2. Verificar si la cuenta está bloqueada**\n- **Política de bloqueo por intentos fallidos** (basado en [trouble_autenticacion](#)):\n  - Si has intentado iniciar sesión **más de 5 veces** en poco tiempo, la cuenta podría estar bloqueada por 1 hora.\n  - **Solución**: Espera 1 hora y vuelve a intentar. Si el bloqueo persiste, contacta a soporte.\n\n---\n\n### **3. Probar en otro dispositivo o navegador**\n- **Prueba en otro dispositivo** (móvil, computadora diferente) o en **modo incógnito** del navegador actual.\n- **Elimina cookies y caché**:\n  - Chrome: `Ctrl + Shift + Delete` > Selecciona \"Cookies y datos de sitio web\" > \"Eliminar datos\".\n  - Firefox: `Ctrl + Shift + Delete` > \"Cookies\" > \"Eliminar\".\n\n---\n\n### **4. Contactar soporte técnico**\n- Si el problema persiste, **abre un ticket de soporte** con los siguientes detalles:\n  - Mensaje de error exacto (\"datos no válidos\").\n  - Nombre de usuario (sin mostrar la contraseña).\n  - Dispositivo y navegador usado.\n  - Captura de pantalla del error (si es posible).\n\n---\n\n### **5. Verificar estado de la cuenta (para administradores)**\n- Si eres administrador, revisa:\n  - `/var/log/producto/auth.log` para errores detallados.\n  - Configuración de políticas de autenticación en la documentación ([config_auth](#)).\n\n---\n\n¿Tienes un **ticket de soporte abierto** (ej: `TKT-1234`) relacionado con este problema? Si es así, puedo revisar su estado para ti.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no me llega ningún correo para cambiarla.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que no recibes el correo para restablecer la contraseña, seguimos con pasos más específicos:\n\n---\n\n### **1. Verificar la carpeta de spam/junk**\n- **Revisa la carpeta de spam** de tu cuenta de correo (incluyendo subcarpetas como \"Promociones\" o \"No deseados\").\n- **Busca el correo con asunto** \"Restablecer contraseña\" o \"Verificación de cuenta\".\n- Si lo encuentras, **marca el correo como \"no spam\"** para evitar que se filtre de nuevo.\n\n---\n\n### **2. Verificar la dirección de correo asociada a la cuenta**\n- **Confirma que el correo electrónico** que usas para iniciar sesión es el correcto.\n- Si no estás seguro, intenta con **otra dirección de correo** (si es posible) para ver si el sistema acepta cambios.\n- Si no puedes cambiar la dirección de correo, contacta a soporte técnico para corregir la información.\n\n---\n\n### **3. Verificar bloqueos del servidor de correo**\n- **Algunos proveedores de correo** (ej: Gmail, Outlook) pueden bloquear correos de dominios no verificados.\n- **Prueba con un correo temporal** (ej: [temp-mail.org](https://temp-mail.org)) para ver si el sistema envía el correo correctamente.\n- Si el correo se envía correctamente a una dirección temporal, contacta a soporte para actualizar tu correo principal.\n\n---\n\n### **4. Verificar la configuración del sistema**\n- **Revisa la documentación técnica** para ver si hay requisitos específicos para el correo de recuperación ([config_email](#)).\n- Si el sistema requiere **verificación de correo** antes de permitir cambios, asegúrate de haber completado ese paso.\n\n---\n\n### **5. Contactar soporte técnico**\n- Si el problema persiste, **abre un ticket de soporte** con los siguientes detalles:\n  - Mensaje de error: \"No se recibió el correo de recuperación\".\n  - Correo electrónico asociado a la cuenta.\n  - Captura de pantalla del proceso de restablecimiento (si es posible).\n\n---\n\n¿Tienes un **ticket de soporte abierto** (ej: `TKT-1234`) relacionado con este problema? Si es así, puedo revisar su estado para ti.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no llega nada ni a correo no deseado.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que **no recibes el correo en ningún lugar** (incluyendo spam, promociones, etc.), procedemos con pasos técnicos avanzados:\n\n---\n\n### **1. Verificar la dirección de correo y dominio**\n- **Confirma que el correo electrónico** esté escrito correctamente (ej: `usuario@dominio.com`).\n- **Verifica el dominio**: Algunos sistemas bloquean correos de dominios no verificados (ej: `correo@ejemplo.com` si no estás registrado en ese dominio).\n- **Prueba con un correo alternativo** (ej: `usuario@temp-mail.com`) para ver si el sistema acepta cambios. Si sí, contacta a soporte para actualizar tu correo principal.\n\n---\n\n### **2. Verificar bloqueos del servidor de correo**\n- **Algunos proveedores de correo** (ej: Gmail, Outlook) pueden bloquear correos de dominios no verificados o con baja reputación.\n- **Prueba con un servicio de correo temporal** (ej: [temp-mail.org](https://temp-mail.org)) para ver si el sistema envía el correo correctamente.\n  - Si el correo se envía a una dirección temporal, contacta a soporte para actualizar tu correo principal.\n  - Si **no se envía**, el problema podría estar en el servidor del sistema (ej: fallo en el envío de correos).\n\n---\n\n### **3. Verificar configuración del sistema (para administradores)**\n- **Revisa la documentación técnica** para ver si hay requisitos específicos para el correo de recuperación ([config_email](#)).\n- **Verifica logs del sistema** (ej: `/var/log/producto/email.log`) para ver si el correo fue generado pero no enviado (ej: error de conexión al servidor de correo).\n\n---\n\n### **4. Contactar soporte técnico (urgente)**\n- Si el problema persiste, **abre un ticket de soporte** con los siguientes detalles:\n  - Mensaje de error: \"No se recibió el correo de recuperación\".\n  - Correo electrónico asociado a la cuenta.\n  - Captura de pantalla del proceso de restablecimiento (si es posible).\n  - Resultado de intentar con un correo temporal (si lo hiciste).\n\n---\n\n### **5. Verificar estado de la cuenta**\n- **¿Tu cuenta está activa?** (basado en [trouble_autenticacion](#)):\n  - Si el usuario está **deshabilitado** o bloqueado, contacta a soporte.\n  - Verifica en la documentación si hay **políticas de bloqueo** por intentos fallidos (ej: 5 intentos bloquean la cuenta por 1 hora).\n\n---\n\n¿Tienes un **ticket de soporte abierto** (ej: `TKT-1234`) relacionado con este problema? Si es así, puedo revisar su estado para ti.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es que me urge entrar para ver un pago, ¿no pueden reiniciarla ustedes?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamentablemente, **no podemos reiniciar tu contraseña directamente** por razones de seguridad, pero podemos **acelerar el proceso** si abres un ticket de soporte con la siguiente información:\n\n---\n\n### **Pasos urgentes para resolver tu caso:**\n1. **Abre un ticket de soporte** con los siguientes detalles:\n   - **Usuario**: [Ingresa tu nombre de usuario].\n   - **Correo electrónico**: [Ingresa tu correo asociado a la cuenta].\n   - **Motivo**: \"No recibo el correo de recuperación de contraseña\" + \"Necesito acceso urgente para verificar un pago\".\n   - **Captura de pantalla**: Si es posible, incluye una imagen del error que ves al intentar iniciar sesión.\n\n2. **Prioridad alta**: Indica que el caso es urgente (ej: \"Pago pendiente, necesito acceso inmediato\").\n\n---\n\n### **¿Qué hacemos mientras?**\n- **Soporte técnico** revisará tu caso y **validará tu identidad** (ej: mediante preguntas de seguridad, documento oficial, etc.).\n- Una vez verificado, **reiniciarán tu contraseña** y te notificarán por correo o mensaje.\n\n---\n\n### **Opción alternativa (si no puedes crear un ticket):**\n- **Llama al soporte técnico** directamente (si tienes disponible el número de contacto) y explica tu situación.\n- Si no tienes contacto telefónico, **comparte este mensaje** con el equipo de soporte para que te asistan de inmediato.\n\n---\n\n¿Quieres que te ayude a **crear el ticket** ahora mismo? Solo necesito tu **nombre de usuario** y **correo electrónico** para iniciar el proceso.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Bueno, a ver, ¿qué otros pasos hay?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es urgente. Si no recibes el correo, aquí tienes **pasos adicionales y alternativos** que puedes intentar:\n\n---\n\n### **1. Verificar bloqueos del proveedor de correo**\n- **Contacta a tu proveedor de correo** (ej: Gmail, Outlook, etc.) para confirmar si están bloqueando correos de la dirección del sistema.\n  - Ejemplo: Si usas Gmail, ve a [https://mail.google.com](https://mail.google.com) > \"Configuración\" > \"Bloqueo de correos\" y verifica si hay algún filtro activo.\n\n---\n\n### **2. Usar un número de teléfono para recuperación**\n- **Si tienes un número de teléfono asociado a la cuenta**:\n  - En la página de inicio de sesión, busca la opción **\"Recuperar cuenta con teléfono\"**.\n  - Ingresa tu número de teléfono y espera un código por SMS.\n  - Usa el código para restablecer la contraseña.\n\n---\n\n### **3. Solicitar ayuda a un administrador (si aplica)**\n- **Si eres parte de una empresa o organización**:\n  - Contacta al administrador del sistema (ej: IT o responsable de cuentas).\n  - Proporciona tu nombre de usuario y explica que no recibes el correo de recuperación.\n\n---\n\n### **4. Revisar la configuración de notificaciones del sistema**\n- **Si tienes acceso a otro dispositivo o cuenta**:\n  - Ve a la configuración de notificaciones del sistema (ej: en la app o sitio web) y verifica si hay opciones para **cambiar la dirección de correo** o **activar notificaciones por SMS**.\n\n---\n\n### **5. Usar un servicio de verificación de identidad**\n- **Algunos sistemas permiten verificar la identidad** mediante documentos oficiales (ej: DNI, pasaporte).\n  - Si esto es posible, contacta a soporte y solicita **verificación de identidad** para restablecer tu cuenta.\n\n---\n\n### **6. Crear un ticket de soporte con detalles urgentes**\n- **Si no puedes crear un ticket directamente**, comparte esta información con el equipo de soporte:\n  - **Nombre de usuario**: [Ingresa tu usuario].\n  - **Correo electrónico**: [Ingresa tu correo].\n  - **Descripción del problema**: \"No recibo el correo de recuperación. Necesito acceso urgente para verificar un pago\".\n  - **Captura de pantalla**: Si es posible, incluye una imagen del error al intentar iniciar sesión.\n\n---\n\n### **7. Usar una dirección de correo alternativa (si está registrada)**\n- **Si tienes otra dirección de correo registrada** en la cuenta:\n  - Intenta restablecer la contraseña con esa dirección.\n  - Si no funciona, contacta a soporte para actualizar tu correo principal.\n\n---\n\n¿Quieres que te ayude a **crear el ticket de soporte** ahora mismo? Solo necesito tu **nombre de usuario** y **correo electrónico** para iniciar el proceso.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T21:03:25.962843"
+}

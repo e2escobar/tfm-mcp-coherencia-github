@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0063",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Entender estructura de permisos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, acabo de entrar y no entiendo nada de los permisos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! Es normal que al principio el sistema de permisos parezca un poco complejo, pero en realidad sigue una estructura muy clara basada en **Roles (RBAC)**.\n\nAquí tienes un resumen de cómo funcionan los permisos para que puedas orientarte:\n\n### 1. Roles Predefinidos\nEl sistema cuenta con cuatro niveles de acceso principales:\n*   **Admin (Administrador):** Tiene acceso total a todas las funciones, incluyendo la configuración del sistema y la gestión de facturación.\n*   **Manager (Gestor):** Enfocado en la gestión de equipos. Puede ver reportes y supervisar el trabajo de otros, pero no cambiar configuraciones críticas del sistema.\n*   **Agent (Agente):** Es el rol operativo básico. Puede crear, editar y gestionar tickets o tareas asignadas.\n*   **Viewer (Lector):** Acceso de \"solo lectura\". Ideal para personas que solo necesitan consultar información sin realizar cambios.\n\n### 2. Permisos Personalizables\nMás allá del rol asignado, los administradores pueden ajustar permisos específicos para:\n*   Crear, editar o eliminar tickets.\n*   Acceder a reportes y analíticas.\n*   Gestionar otros usuarios.\n*   Modificar integraciones.\n\n### 3. ¿Dónde se configuran?\nSi tienes permisos de administrador, puedes gestionar esto desde:\n1.  **Panel de Control**\n2.  **Configuración**\n3.  **Gestión de Usuarios / Roles**\n\n**Sugerencia para empezar:**\nSi acabas de entrar, te recomiendo revisar el **Paso 4 (Privacidad y Datos)** de tu configuración de cuenta para ver qué información es visible para tu equipo.\n\n¿Te gustaría saber qué permisos específicos tiene tu usuario actual o necesitas ayuda para cambiar el rol de alguien más?\n\n*Fuente: Documentación técnica - Sistema de Permisos y Roles (Doc ID: config_general_permisos)*",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me deja ver los proyectos de mi equipo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que esto se deba a una de estas tres razones relacionadas con la configuración inicial de tu cuenta:\n\n### 1. No has sido asignado al \"Equipo\" o \"Proyecto\"\nEn nuestro sistema, el acceso no es automático por el simple hecho de pertenecer a la organización. Un **Administrador** o **Manager** debe agregarte específicamente a cada proyecto o al equipo correspondiente.\n*   **Qué hacer:** Solicita a tu responsable que verifique si estás incluido en la lista de miembros del proyecto.\n\n### 2. Restricciones de tu Rol (RBAC)\nComo mencionamos antes, el sistema usa Roles (RBAC). Si tienes un rol de **Agent** o **Viewer**, es posible que solo puedas ver los proyectos donde eres un \"miembro activo\".\n*   **Admin/Manager:** Ven todos los proyectos de la organización.\n*   **Agent/Viewer:** Solo ven proyectos a los que han sido invitados.\n\n### 3. Problema de Sincronización o Caché\nSi ya confirmaron que tienes los permisos correctos y sigues sin ver nada, puede ser un problema de visualización local.\n*   **Solución rápida:** Intenta limpiar la caché de tu navegador o, si usas la consola de comandos del sistema, ejecuta `cache-clear`.\n*   **Verificación:** Revisa en tu perfil (**Paso 4: Privacidad y Datos**) si tu visibilidad está configurada correctamente para tu equipo.\n\n**¿Sabes qué rol tienes asignado actualmente?** Si me lo indicas, puedo decirte exactamente qué deberías poder ver según la documentación técnica (*Doc ID: config_general_permisos*).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me dice que 'no tengo nivel de acceso suficiente' pero soy nuevo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración. Ese mensaje de **\"no tengo nivel de acceso suficiente\"** es muy común cuando una cuenta es nueva y aún no se ha completado el proceso de \"aprovisionamiento\" (asignación de permisos).\n\nAquí tienes los pasos exactos para solucionar esto, basados en nuestra guía de **Configuración de Cuenta (Onboarding)** y los protocolos de **Troubleshooting**:\n\n### 1. Verifica tu Rol Actual\nComo eres nuevo, es posible que tu cuenta se haya creado con un **rol por defecto (Viewer)** o incluso sin rol asignado. \n*   **Acción:** Ve a tu **Perfil (Paso 1 del Onboarding)** y revisa qué etiqueta aparece bajo tu nombre. Si no aparece \"Admin\", \"Manager\" o \"Agent\", no podrás ver los proyectos de tu equipo por seguridad.\n\n### 2. Completa el Paso 4 de Configuración\nEn el proceso de inicio, el **Paso 4 (Privacidad y Datos)** es crucial. \n*   Debes asegurarte de que tu **Visibilidad de perfil** esté configurada para tu **Equipo** u **Organización**. Si está en \"Privado\", el sistema podría bloquear ciertas interacciones con proyectos grupales.\n\n### 3. Sincronización de Permisos (Caché)\nSi tu responsable ya te confirmó que te dio acceso pero el error persiste, puede ser un problema de sincronización local.\n*   **Solución técnica:** Ejecuta el comando `cache-clear` si tienes acceso a la consola, o simplemente cierra sesión y vuelve a entrar para forzar la actualización de tus permisos (tokens de acceso).\n\n### 4. Solicita Asignación a un \"Equipo\"\nEn este sistema, ser parte de la empresa no te da acceso automático a los proyectos. Un Administrador debe:\n1.  Darte un **Rol** (ej. Agent).\n2.  Añadirte a un **Equipo** específico.\n3.  Darte permiso de **Lectura/Escritura** en el proyecto que buscas.\n\n**¿Ya tienes un ticket de soporte abierto para esto?** Si es así, pásame el número (ej. **TKT-123**) y revisaré inmediatamente en qué estado se encuentra tu solicitud de acceso.\n\n*Fuentes: Guía de Onboarding (account_setup) / Doc ID: trouble_autenticacion*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Qué tipos de roles hay? Porque necesito editar cosas.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder **editar** información en el sistema, necesitas tener asignado un rol que no sea de \"solo lectura\". Según la documentación técnica (*Doc ID: config_general_permisos*), estos son los roles disponibles y sus capacidades de edición:\n\n### 1. Roles con capacidad de edición\n*   **Agent (Agente):** Es el nivel mínimo que necesitas para trabajar. Permite **crear, editar y eliminar tickets o tareas**. Si tu trabajo diario consiste en actualizar estados o responder a clientes, este es el rol que debes solicitar.\n*   **Manager (Gestor):** Además de lo que hace un Agente, puede editar la **configuración de los equipos** y acceder a reportes de rendimiento.\n*   **Admin (Administrador):** Tiene **acceso total**. Puede editar cualquier cosa en el sistema, desde la facturación hasta la gestión de otros usuarios y las integraciones de la API.\n\n### 2. Rol sin capacidad de edición\n*   **Viewer (Lector):** Este rol es estrictamente de **\"solo lectura\"**. Si actualmente no puedes editar nada, es muy probable que este sea el rol que tienes asignado por defecto al ser nuevo.\n\n### ¿Cómo conseguir permisos de edición?\nComo eres un usuario nuevo, debes seguir estos pasos:\n1.  **Contacta a tu Administrador:** Solo un usuario con rol de *Admin* puede cambiar tu nivel de acceso.\n2.  **Solicita el rol de \"Agent\":** Si tu función es operativa, este rol te dará los permisos necesarios para editar proyectos y tickets.\n3.  **Verifica tu asignación:** Una vez que te cambien el rol, te recomiendo cerrar sesión y volver a entrar para que los cambios se apliquen correctamente en tu perfil.\n\n**¿Sabes quién es el administrador de tu equipo?** Si no lo sabes, puedo ayudarte a buscar cómo contactar con el soporte interno de tu empresa.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, pero sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has contactado con tu administrador y te han confirmado el cambio de rol, pero el error de **\"no tengo nivel de acceso suficiente\"** persiste, es probable que estemos ante un problema de sincronización de la sesión o de configuración de privacidad.\n\nAquí tienes los pasos técnicos definitivos para resolverlo:\n\n### 1. Forzar la actualización de permisos (Caché)\nA veces, el sistema mantiene tu rol antiguo en la memoria local (caché) para ahorrar recursos.\n*   **Cierra sesión y vuelve a entrar:** Esto obliga al sistema a generar un nuevo \"token de acceso\" con tus permisos actualizados.\n*   **Limpieza profunda:** Si usas el navegador, presiona `Ctrl + F5` (o `Cmd + Shift + R` en Mac) para forzar una recarga completa.\n*   **Comando técnico:** Si tienes acceso a la consola, ejecuta el comando `cache-clear` para limpiar los datos temporales de tu perfil (*Ref: Doc ID: trouble_sincronizacion*).\n\n### 2. Revisa el Paso 4 de tu Configuración (Privacidad)\nSegún nuestra guía de **Onboarding (account_setup)**, existe una configuración que puede bloquear la visibilidad incluso con el rol correcto:\n*   Ve a **Configuración de Cuenta > Paso 4: Privacidad y Datos**.\n*   Asegúrate de que tu **Visibilidad de perfil** esté configurada como **\"Equipo\"** u **\"Organización\"**. Si está en \"Privado\", el sistema puede restringir tu acceso a proyectos compartidos por seguridad.\n\n### 3. Verificación de \"Miembro Activo\"\nPide a tu administrador que verifique no solo tu **Rol Global**, sino que también te haya añadido como **\"Miembro\"** dentro del proyecto específico. En este sistema, tener el rol de \"Agent\" te da el *permiso* para editar, pero necesitas estar *invitado* al proyecto para verlo.\n\n**¿Tienes algún número de ticket abierto para este problema?**\nSi ya has reportado esto al equipo de soporte técnico interno, por favor facilítame el ID (ejemplo: **TKT-12345**). Con ese número puedo consultar el estado exacto de tu cuenta y ver si hay algún error de sincronización en el servidor (*Ref: check_ticket_status*).\n\n*Fuentes: Guía de Onboarding (account_setup) / Documentación de Sincronización (Doc ID: trouble_sincronizacion)*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Entonces, ¿quién me tiene que autorizar eso?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para que puedas editar y ver los proyectos de tu equipo, la autorización debe venir de dos figuras clave dentro de tu organización, dependiendo de qué es lo que te esté bloqueando exactamente:\n\n### 1. El Administrador del Sistema (Admin)\nEs la única persona con poder para cambiar tu **Rol Global**. \n*   **Qué debe hacer:** Cambiar tu rol de `Viewer` (que es el que probablemente tienes por ser nuevo) a `Agent` o `Manager`.\n*   **Por qué es importante:** Sin este cambio, aunque te inviten a mil proyectos, el sistema no te dejará \"editar\" nada porque tu nivel de acceso base es de \"solo lectura\".\n\n### 2. El Responsable del Equipo o Proyecto (Manager)\nUna vez que ya eres \"Agent\", necesitas que alguien te dé acceso al **contenido específico**.\n*   **Qué debe hacer:** Añadirte manualmente como \"Miembro\" al proyecto o equipo de trabajo.\n*   **Por qué es importante:** Por seguridad, los proyectos no son públicos para todos los empleados. Debes estar en la lista de participantes.\n\n---\n\n### ¿Qué puedes hacer tú ahora mismo?\n\nSi ya hablaste con alguien y te dijeron que \"ya está listo\" pero sigues sin acceso, te recomiendo realizar estas tres comprobaciones técnicas:\n\n1.  **Cierra sesión y vuelve a entrar:** Los cambios de roles a menudo requieren que el sistema genere un nuevo \"token\" de seguridad para tu cuenta.\n2.  **Verifica tu \"Paso 4\" de Onboarding:** Entra en tu **Perfil > Configuración > Privacidad y Datos**. Asegúrate de que tu visibilidad esté marcada como **\"Equipo\"** u **\"Organización\"**. Si está en \"Privado\", podrías estar bloqueando tu propia inclusión en los proyectos.\n3.  **Limpia la caché:** Si tienes acceso a la consola, usa el comando `cache-clear`. Si no, usa `Ctrl + F5` en tu navegador para forzar la actualización de los datos de permisos (*Ref: Doc ID: trouble_sincronizacion*).\n\n**¿Tienes un número de ticket (TKT-XXX)?**\nSi el administrador te dio un número de seguimiento para este cambio, dímelo y revisaré si el proceso de actualización de tu cuenta se completó correctamente o si hubo algún error en el servidor.\n\n*Fuentes: Documentación de Roles (config_general_permisos) y Guía de Onboarding (account_setup).*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ¿dónde encuentro la lista de administradores?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para encontrar a las personas que pueden autorizar tus permisos (Administradores o Managers), puedes buscar en las siguientes secciones de la plataforma:\n\n### 1. Directorio de Equipo o Personas\nEn el menú lateral principal, busca una sección llamada **\"Equipo\"**, **\"Personas\"** o **\"Directorio\"**. \n*   Allí aparecerá la lista de todos los usuarios de tu organización.\n*   Busca a los usuarios que tengan la etiqueta de **\"Admin\"** o **\"Manager\"** junto a su nombre. Ellos son quienes tienen el poder de cambiar tu rol o añadirte a proyectos.\n\n### 2. Panel de Control (Si tienes acceso parcial)\nSi puedes entrar al **Panel de Control**, busca la opción **Configuración > Gestión de Usuarios**. Aunque no puedas editar nada, a veces el sistema permite ver quiénes son los administradores actuales (*Ref: Doc ID: config_general_permisos*).\n\n### 3. Tu Correo de Bienvenida\nNormalmente, el administrador que creó tu cuenta es quien te envió la invitación inicial por correo electrónico. Revisa tu bandeja de entrada; el remitente de ese correo suele ser el **Administrador Principal** o el responsable de IT.\n\n### 4. Soporte Interno\nSi no logras ver a nadie en el directorio (posiblemente porque tu rol de `Viewer` actual restringe la visibilidad), te recomiendo:\n*   Preguntar en el canal de comunicación de tu empresa (Slack, Teams, etc.).\n*   Contactar a tu **responsable directo (Manager)**, ya que él puede solicitar el cambio al departamento de IT.\n\n**¿Por qué no los ves?**\nSi el listado te aparece vacío, es probable que en tu **Paso 4 de Configuración (Privacidad y Datos)** tu visibilidad esté en \"Privado\" o que tu rol actual no tenga permiso para ver el directorio de usuarios (*Ref: account_setup*).\n\nSi tienes un número de ticket de tu proceso de alta (ej. **TKT-12345**), dímelo y puedo intentar rastrear quién fue el agente asignado para la creación de tu cuenta.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:31:46.437699"
+}

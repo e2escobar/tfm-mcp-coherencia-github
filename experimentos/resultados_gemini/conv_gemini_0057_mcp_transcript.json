@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0057",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problemas de autenticación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema para entrar a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a tu cuenta. Para poder ayudarte mejor, ¿podrías decirme si te aparece algún mensaje de error específico?\n\nMientras tanto, basándome en nuestra documentación técnica, te sugiero seguir estos pasos iniciales para intentar solucionar el problema:\n\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos (revisa si tienes activada la tecla Mayús).\n2.  **Limpia la caché y cookies:** A veces, datos antiguos en el navegador pueden causar conflictos en el inicio de sesión. Intenta limpiar la caché de tu navegador o prueba a entrar desde una ventana de incógnito.\n3.  **Estado de la cuenta:** Es posible que la cuenta esté deshabilitada o que los permisos hayan cambiado. Si eres parte de una organización, consulta con tu administrador.\n4.  **Conexión y Red:** Si usas una VPN o proxy, intenta desactivarlos temporalmente para descartar problemas de conexión.\n\nSi después de intentar esto sigues sin poder entrar, por favor confírmame el error exacto que visualizas para profundizar en la solución. (Fuente: *Errores de Autenticación - Doc ID: trouble_autenticacion*)",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dice que la contraseña es incorrecta pero estoy seguro de que es la que siempre uso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es frustrante cuando la contraseña que usas habitualmente no funciona. Basado en nuestra documentación técnica y guías de configuración, te sugiero seguir estos pasos para resolverlo:\n\n1.  **Restablecer Contraseña:** Dado que el sistema rechaza la clave actual, la forma más rápida de recuperar el acceso es usar la opción **\"¿Olvidaste tu contraseña?\"** en la pantalla de inicio de sesión. Esto te enviará un enlace de recuperación a tu correo electrónico registrado.\n2.  **Verificar Autenticación de Dos Factores (2FA):** Si tienes activado el 2FA, asegúrate de que el código que estás ingresando sea el correcto y no haya expirado. A veces, el sistema puede dar un error genérico de credenciales si el segundo factor falla (Fuente: *Guía de Configuración de Cuenta*).\n3.  **Estado de la Cuenta:** Existe la posibilidad de que tu cuenta haya sido deshabilitada temporalmente por seguridad o por un administrador. Si estás en una cuenta corporativa, te sugiero contactar al administrador de tu equipo para verificar que tu usuario esté \"Activo\" (Fuente: *Doc ID: trouble_autenticacion*).\n4.  **Limpieza Profunda del Navegador:** Intenta acceder desde una **ventana de incógnito** o borra específicamente las cookies del sitio. A veces, una sesión antigua mal cerrada interfiere con el nuevo inicio de sesión.\n\n**¿Ya has intentado restablecer la contraseña a través del correo?** Si ya lo hiciste y el problema persiste, o si tienes un número de ticket previo (ej. TKT-12345), por favor dímelo para revisar el estado actual de tu caso.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no me llega ningun correo de recuperacion.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que no estés recibiendo el correo de restablecimiento, lo cual es un inconveniente común pero frustrante. Basado en nuestra documentación técnica y guías de configuración de cuenta, aquí tienes los pasos para solucionar este problema:\n\n1.  **Revisa la carpeta de Spam/Correo no deseado:** Es la causa más frecuente. Asegúrate de marcar el remitente como \"seguro\" si lo encuentras allí.\n2.  **Verifica la dirección de correo:** Confirma que estás ingresando exactamente la misma dirección con la que te registraste. El sistema, por seguridad, no te dirá si el correo existe o no en nuestra base de datos.\n3.  **Preferencias de Notificaciones:** Según nuestra guía de *Configuración de Cuenta (PASO 3)*, las preferencias de correo pueden estar configuradas como \"desactivadas\" o en modo \"resumen\". Aunque los correos de sistema suelen saltarse esto, es un punto a verificar una vez recuperes el acceso.\n4.  **Estado de la Cuenta:** Si tu cuenta ha sido **deshabilitada** por un administrador o por seguridad (tras varios intentos fallidos), es posible que el sistema bloquee el envío de correos de recuperación automáticos (Fuente: *Doc ID: trouble_autenticacion*).\n5.  **Lista de Permitidos (Whitelisting):** Si usas un correo corporativo, el firewall de tu empresa podría estar bloqueando nuestros dominios. Pide a tu equipo de TI que permita los correos provenientes de nuestro dominio oficial.\n\n**¿Qué podemos hacer ahora?**\n*   **Espera 15 minutos:** A veces los servidores de correo tienen retrasos.\n*   **¿Tienes un ticket abierto?** Si ya reportaste esto antes, por favor dame el número (ej. **TKT-12345**) para revisar el estado con el equipo técnico.\n*   **¿Deseas que abra un reporte?** Si después de revisar el spam sigues sin recibirlo, puedo ayudarte a escalar esto indicándome tu nombre de usuario o correo afectado.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revise en spam y no hay nada, sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el correo no aparece en la carpeta de spam y ya has esperado un tiempo prudencial, es probable que estemos ante una de las siguientes situaciones técnicas según nuestra documentación:\n\n1.  **Cuenta Deshabilitada o Bloqueada:** Según el documento *trouble_autenticacion*, si un usuario ha sido deshabilitado por un administrador o por políticas de seguridad (por ejemplo, tras demasiados intentos fallidos), el sistema puede restringir el envío de correos automáticos de recuperación.\n2.  **Configuración de Notificaciones:** En la guía de *Configuración de Cuenta (PASO 3)*, existe una opción para marcar las notificaciones por email como \"desactivadas\". Si esta opción estaba marcada antes de perder el acceso, el sistema no enviará el correo de restablecimiento.\n3.  **Bloqueo de Dominio (Nivel IT):** Si usas un correo corporativo, es posible que el servidor de correo de tu empresa esté rechazando los mensajes de nuestro dominio antes de que lleguen a tu bandeja de entrada.\n\n**Para resolver esto, necesito que realicemos lo siguiente:**\n\n*   **¿Tienes un número de ticket previo?** Si ya abriste un caso con soporte (ej. **TKT-12345**), por favor proporciónamelo para consultar su estado actual y prioridad.\n*   **Verificación con Administrador:** Si perteneces a una organización, contacta a tu administrador de sistema para confirmar que tu usuario aparece como **\"Activo\"** y no tiene restricciones de acceso.\n*   **Escalación:** Si no tienes un ticket y eres el administrador de la cuenta o un usuario independiente, por favor confírmame tu **nombre de usuario o el correo afectado** (sin la contraseña) para que pueda registrar este incidente y escalarlo al equipo técnico para una revisión manual de los logs de envío.\n\n¿Deseas que verifiquemos algún ticket existente o prefieres que iniciemos el proceso de escalación?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es que me urge entrar porque tengo que descargar una factura hoy mismo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente tratándose de un tema de facturación que necesitas resolver hoy mismo.\n\nDado que no estás recibiendo el correo de recuperación y necesitas la factura con prioridad, aquí tienes las opciones más rápidas según nuestros procedimientos:\n\n1.  **Contacta a tu Administrador (Si aplica):** Si tu cuenta pertenece a una empresa u organización, el administrador de la cuenta tiene permisos para:\n    *   **Restablecer tu contraseña** manualmente desde el panel de control.\n    *   **Descargar la factura por ti** y enviártela directamente, ya que ellos tienen acceso a la sección de facturación global.\n2.  **Verifica la Configuración de Notificaciones:** Es posible que en tu perfil (PASO 3 de la configuración de cuenta) las notificaciones por email estén marcadas como **\"desactivadas\"**, lo que bloquea el envío de correos automáticos del sistema.\n3.  **Revisión de Estado de Cuenta:** Según el documento *trouble_autenticacion*, si tu cuenta aparece como \"deshabilitada\" por seguridad, los correos de recuperación no se enviarán. Esto requiere intervención técnica.\n\n**Para ayudarte a resolverlo YA:**\n\n*   **¿Tienes un número de ticket abierto?** Si ya reportaste esto, por favor dame el ID (ej. **TKT-12345**) para que pueda consultar su estado y solicitar que se priorice por ser un tema de facturación urgente.\n*   **Si no tienes un ticket:** Por favor, facilítame tu **nombre de usuario o el correo electrónico** afectado (solo el correo, nunca la contraseña). Con esto, puedo registrar el incidente de inmediato para que el equipo de soporte técnico y facturación lo revise manualmente y te envíen la factura o desbloqueen tu acceso.\n\n¿Deseas que verifique algún ticket o que procedamos con el reporte de urgencia?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿No pueden simplemente resetearla ustedes? Llevo media hora intentando.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia por la factura, pero por motivos de seguridad y protección de datos, **no tengo acceso directo para resetear contraseñas manualmente**. Este proceso debe ser realizado por el sistema o por un administrador de tu organización para garantizar que solo el dueño de la cuenta recupere el acceso.\n\nSin embargo, para resolver tu problema de la factura hoy mismo, te sugiero estas alternativas inmediatas basadas en nuestros protocolos:\n\n1.  **Contacta a tu Administrador:** Si tu cuenta es parte de una empresa, el administrador de tu equipo puede resetear tu contraseña desde el panel de control en segundos o descargar la factura por ti y enviártela.\n2.  **Verificación de Bloqueo:** Según el documento técnico *trouble_autenticacion*, si has intentado entrar muchas veces, tu cuenta podría estar bloqueada temporalmente. Esto también impide que lleguen los correos de recuperación.\n3.  **Escalación Prioritaria por Facturación:** Puedo abrir un ticket de soporte de **alta prioridad** ahora mismo indicando que es un tema de \"Urgencia de Facturación\". Para esto, por favor proporcióname:\n    *   Tu **correo electrónico** asociado a la cuenta.\n    *   El **nombre de la empresa** o razón social de la factura.\n\n**¿Tienes algún número de ticket previo (ej. TKT-12345)?** Si es así, dímelo para rastrearlo y pedir al equipo de soporte que te envíe la factura directamente a tu correo mientras se soluciona el acceso.\n\nSi prefieres que abra el reporte ahora, confírmame los datos anteriores y lo haré de inmediato.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, intentare una vez mas pero no creo que funcione.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, hagamos este último intento de la manera más efectiva posible. Antes de darle a \"Entrar\", asegúrate de seguir estos pasos técnicos que suelen resolver conflictos de última hora:\n\n1.  **Usa una Ventana de Incógnito:** Esto garantiza que no haya cookies antiguas o caché interfiriendo con el inicio de sesión (Fuente: *Doc ID: trouble_autenticacion*).\n2.  **Escribe la Contraseña Manualmente:** A veces los gestores de contraseñas autocompletan datos desactualizados.\n3.  **Verifica el Teclado:** Asegúrate de que no tengas el bloqueo de mayúsculas activado o un idioma de teclado distinto.\n\n**Si este intento falla, no perdamos más tiempo:**\n\nPara que yo pueda ayudarte a obtener esa factura **hoy mismo**, necesito que me proporciones:\n*   Tu **correo electrónico** asociado a la cuenta.\n*   El **nombre de tu empresa** (razón social).\n\nCon estos datos, puedo escalar tu caso de inmediato con la etiqueta de **\"Urgencia de Facturación\"**. El equipo de soporte puede enviarte la factura directamente a tu correo de forma manual mientras se soluciona el problema de acceso.\n\n¿Cómo te fue con este último intento? Si no funcionó, pásame los datos y abro el reporte ahora mismo.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:28:53.743136"
+}

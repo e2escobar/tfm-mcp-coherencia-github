@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0130",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con los avisos por correo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con los avisos por correo. Para poder ayudarte a resolverlo, necesito realizar algunas comprobaciones basadas en nuestra documentación técnica.\n\nPor favor, verifica los siguientes puntos iniciales:\n\n1.  **Configuración de Notificaciones:** Según nuestra [Guía de Configuración de Notificaciones](config_general_notificaciones), el sistema permite configurar la frecuencia (inmediato, resumen diario o semanal). Asegúrate de que el canal de **Email** esté activo y configurado para los eventos que necesitas (tickets, métricas, alertas, etc.).\n2.  **Carpeta de Spam:** Comprueba si los correos están llegando a la carpeta de correo no deseado o spam.\n3.  **Filtros de Red:** Si estás en una red corporativa, verifica con tu equipo de IT que los puertos necesarios (80, 443) y el dominio de nuestra API estén permitidos, ya que problemas de conectividad pueden afectar el envío (Ref: [Problemas de Conexión a Red](trouble_conexion_red)).\n\n**Para darte una solución más específica, ¿podrías decirme?:**\n*   ¿No recibes ningún correo o solo fallan algunos específicos?\n*   ¿Has verificado si tu dirección de correo es correcta en tu perfil?\n*   ¿Tienes algún número de ticket relacionado con este problema (ej. TKT-123)?\n\nSi tienes acceso al servidor, también podemos revisar los logs en `/var/log/producto/error.log` para identificar posibles errores de envío.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me llega nada de lo que pasa en mi cuenta y es un lío.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es no recibir las notificaciones importantes de tu cuenta. Vamos a resolverlo paso a paso revisando la configuración y posibles causas técnicas.\n\nDe acuerdo con nuestra **Guía de Configuración de Notificaciones (Ref: config_general_notificaciones)**, por favor realiza las siguientes comprobaciones:\n\n### 1. Verifica la Configuración de tu Cuenta\nEs posible que las notificaciones estén desactivadas o configuradas con una frecuencia que no esperas.\n1. Ve a **Panel de Control > Configuración > Notificaciones**.\n2. Asegúrate de que el canal **Email** esté activo (marcado).\n3. Revisa la **Frecuencia**: Si está en \"Resumen diario\" o \"Semanal\", no recibirás avisos inmediatos. Cámbialo a **Inmediato** si necesitas alertas al instante.\n4. Verifica que los eventos específicos (tickets, alertas, actualizaciones) estén seleccionados para el canal de Email.\n\n### 2. Comprobaciones Técnicas (Si eres administrador o tienes acceso al servidor)\nSi la configuración es correcta pero sigues sin recibir nada, el problema podría estar en el envío:\n*   **Variables de Entorno:** Verifica que las variables `EMAIL_HOST` y `EMAIL_PORT` estén correctamente configuradas en el servidor (Ref: **install_variables_entorno**).\n*   **Logs de Error:** Revisa el archivo de registro en `/var/log/producto/error.log`. Si hay fallos en la conexión con el servidor de correo (SMTP), aparecerán allí.\n*   **Filtros de Red:** Asegúrate de que los puertos de salida para el correo no estén bloqueados por un firewall.\n\n### 3. ¿Ya tienes un ticket abierto?\nSi ya has contactado con soporte anteriormente por este tema, por favor facilítame el número de ticket (ejemplo: **TKT-123**) para consultar su estado actual y ver qué pasos se han tomado.\n\n**¿Podrías confirmarme si has podido revisar la sección de \"Frecuencia\" en tu configuración?** Esto suele ser la causa más común cuando no llega \"nada\" de forma inmediata.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya miré en la carpeta de spam y tampoco hay nada ahí.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has revisado la carpeta de spam y no hay rastro de los correos, es probable que el problema esté en la configuración de tu perfil o en un bloqueo a nivel de servidor.\n\nBasado en nuestra **Guía de Configuración de Notificaciones (Ref: config_general_notificaciones)**, te sugiero seguir estos pasos en orden:\n\n### 1. Verifica tu Dirección de Correo y Canal Activo\nA veces el problema es tan simple como una errata en el perfil o que el canal de email no está marcado:\n*   Ve a **Panel de Control > Mi Perfil**. Confirma que tu dirección de correo sea la correcta.\n*   Entra en **Configuración > Notificaciones**.\n*   Asegúrate de que la casilla **\"Email\"** esté marcada (en color verde o con un check). Si está desactivada, no se enviará nada aunque ocurran eventos.\n\n### 2. Revisa la Frecuencia de Envío\nEn la misma sección de Notificaciones, comprueba el campo **\"Frecuencia\"**:\n*   Si está configurado como **\"Resumen diario\"** o **\"Semanal\"**, el sistema no te enviará correos individuales por cada suceso, sino un solo correo al final del periodo.\n*   Cámbialo a **\"Inmediato\"** para recibir avisos al instante.\n\n### 3. Configuración por Tipo de Evento\nEs posible que tengas activo el canal de Email, pero no para los eventos que te interesan.\n*   En el listado de eventos (Tickets, Métricas, Alertas de Sistema), asegúrate de que la columna de **Email** tenga seleccionados los avisos que necesitas recibir.\n\n### 4. Posible Bloqueo de Red (Para Administradores)\nSi eres el administrador del sistema o tienes acceso técnico, el problema podría ser la conexión con el servidor de salida:\n*   **SMTP:** Verifica que las credenciales y el host SMTP en la configuración del servidor sean correctos.\n*   **Logs:** Revisa el archivo `/var/log/producto/error.log`. Si ves errores tipo `ConnectionTimeout` o `AuthenticationFailed` relacionados con el correo, el problema es la comunicación con tu proveedor de email.\n\n**¿Has podido comprobar si la frecuencia está en \"Inmediato\"?** Si después de esto sigues sin recibir nada, por favor facilítame tu **número de ticket (TKT-XXX)** si ya tienes uno abierto, para que pueda revisar el historial técnico de tu cuenta.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿En qué parte de los ajustes se supone que está eso? No lo veo claro.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para encontrar los ajustes de notificaciones en tu cuenta, sigue estos pasos detallados según nuestra **Guía de Configuración de Cuenta (Ref: account_setup)**:\n\n### 1. Acceso a tu Perfil Personal\nLa mayoría de las alertas se gestionan desde tu propio perfil:\n1. Haz clic en tu **foto de perfil** o nombre (esquina superior derecha).\n2. Selecciona **\"Mi Perfil\"** o **\"Ajustes de Cuenta\"**.\n3. Busca la pestaña o sección llamada **\"Notificaciones\"**.\n\n### 2. Configuración del Canal de Email\nUna vez dentro de la sección de Notificaciones, verás una tabla con diferentes opciones. Asegúrate de lo siguiente:\n*   **Activar el Canal:** Busca la columna de **Email** y asegúrate de que el interruptor general esté en \"ON\" o marcado.\n*   **Frecuencia de Envío:** Verás un desplegable que dice \"Frecuencia\". Cámbialo a **\"Inmediato\"**. Si está en \"Resumen diario\" o \"Semanal\", no recibirás avisos al momento (Ref: **config_general_notificaciones**).\n\n### 3. Selección de Eventos\nDebajo de la configuración general, verás una lista de sucesos (ej. \"Nuevo ticket asignado\", \"Comentario en mi tarea\", \"Alerta de sistema\").\n*   Marca la casilla de la columna **Email** para cada evento del que quieras recibir avisos. Si estas casillas están vacías, no te llegará nada aunque el canal esté activo.\n\n### 4. Configuración de Administrador (Si aplica)\nSi eres el administrador de la organización y el problema es general para todos los usuarios:\n*   Ve a **Panel de Control > Configuración > General**.\n*   Revisa que el sistema de notificaciones global esté habilitado (Ref: **config_general_basico**).\n\n**¿Has podido localizar la pestaña de \"Notificaciones\" en tu perfil?** Si después de poner la frecuencia en \"Inmediato\" sigues sin recibir nada, por favor facilítame tu **número de ticket (TKT-XXX)** para que el equipo técnico revise si hay algún error en el servidor de correo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Solo quiero que me avise cuando haya una compra, lo demás me da igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar tu cuenta de modo que **solo recibas avisos de compras** y desactivar el resto de notificaciones, debes realizar un ajuste granular en tu perfil.\n\nBasado en nuestra **Guía de Configuración de Notificaciones (Ref: config_general_notificaciones)**, sigue estos pasos:\n\n### 1. Accede a la Configuración Granular\n1. Haz clic en tu **foto de perfil** (esquina superior derecha) y selecciona **\"Mi Perfil\"**.\n2. Entra en la pestaña **\"Notificaciones\"**.\n\n### 2. Desactiva lo que no necesites\nVerás una lista de eventos (Tickets, Métricas, Alertas de Sistema, etc.). Para dejar de recibir avisos innecesarios:\n*   **Desmarca** todas las casillas en la columna de **Email** para los eventos que no te interesen (como \"Actualizaciones de sistema\" o \"Nuevos tickets\").\n\n### 3. Activa solo las Compras/Pedidos\n1. Busca en la lista el evento específico relacionado con transacciones. Dependiendo de tu versión, puede aparecer como **\"Nuevas Ventas\"**, **\"Pedidos Realizados\"** o **\"Confirmación de Compra\"**.\n2. Asegúrate de que la casilla de la columna **Email** para ese evento esté **marcada**.\n3. En la columna de **Frecuencia** para ese evento, selecciona **\"Inmediato\"** para que el aviso te llegue en cuanto ocurra la compra.\n\n### 4. Guarda los cambios\nNo olvides pulsar el botón **\"Guardar\"** al final de la página para que se aplique el filtro.\n\n**Nota importante:** Si después de hacer esto sigues sin recibir los avisos de compras, es posible que haya un problema con el servidor de correo saliente (SMTP). En ese caso, por favor facilítame tu **número de ticket (TKT-XXX)** si ya tienes uno, o indícame si eres el administrador para darte los pasos de revisión técnica del servidor (Ref: **install_variables_entorno**).\n\n¿Has podido encontrar la opción de \"Ventas\" o \"Pedidos\" en tu lista de notificaciones?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo marqué pero sigue sin llegarme el email de confirmación.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has marcado la opción de **\"Ventas/Pedidos\"** y la frecuencia está en **\"Inmediato\"**, pero sigues sin recibir los correos, el problema es de carácter técnico y probablemente esté en el servidor de envío o en un bloqueo de red.\n\nBasado en nuestra documentación técnica, aquí tienes los pasos para diagnosticar y solucionar esto:\n\n### 1. Verificación para Administradores (Configuración SMTP)\nSi eres el administrador del sistema, el problema suele estar en las variables de entorno que gestionan el correo (Ref: **install_variables_entorno**). Por favor, verifica:\n*   **Variables de Servidor:** Asegúrate de que `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER` y `EMAIL_HOST_PASSWORD` sean correctos.\n*   **Logs de Error:** Revisa el archivo `/var/log/producto/error.log`. Si el sistema intenta enviar el correo y falla, verás un error tipo `SMTPConnectError` o `AuthenticationFailed` (Ref: **trouble_errores_500**).\n*   **Puertos de Red:** Verifica que el firewall permita la salida por los puertos de correo (habitualmente 25, 465 o 587) (Ref: **trouble_conexion_red**).\n\n### 2. Verificación para Usuarios (Filtros de Seguridad)\nSi no eres el administrador, es posible que tu servidor de correo corporativo esté bloqueando los mensajes antes de que lleguen a tu bandeja (incluso antes de la carpeta de spam):\n*   **Lista Blanca:** Pide a tu equipo de IT que añada nuestro dominio a la \"lista blanca\" (whitelist).\n*   **SPF/DKIM:** A veces los correos de confirmación de compra son rechazados si el servidor de envío no tiene correctamente configurados los registros de seguridad DNS.\n\n### 3. ¿Tienes un Ticket de Soporte?\nPara poder investigar tu caso específico en nuestros registros de envío, necesito saber si ya tienes un reporte abierto.\n*   **Si tienes un ticket:** Por favor, facilítame el número (ej. **TKT-123**) y usaré la herramienta de seguimiento para ver en qué estado se encuentra.\n*   **Si no tienes un ticket:** Te recomiendo abrir uno indicando la hora exacta de la última compra que no recibió notificación, para que podamos rastrear el log de ese envío específico.\n\n**¿Eres el administrador de la cuenta o un usuario final?** Esto me ayudará a darte las instrucciones exactas para revisar los logs del servidor si fuera necesario.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿tarda mucho en actualizarse o qué pasa?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Los cambios en la configuración de notificaciones suelen ser **inmediatos**. Una vez que pulsas \"Guardar\", el sistema ya sabe que debe enviarte un correo por cada compra.\n\nSin embargo, si te refieres a cuánto tarda en llegar el correo desde que se produce la compra, aquí tienes los tiempos habituales y posibles causas de retraso:\n\n### 1. Tiempo de Entrega (Latencia)\n*   **Normal:** El correo debería salir de nuestro sistema en **menos de 1 minuto** tras la compra.\n*   **Retraso por Cola (SMTP):** Si tu servidor de correo o el nuestro tiene mucha carga, puede tardar entre **5 y 15 minutos**.\n*   **Propagación de Ajustes:** El cambio que acabas de hacer en tu perfil se aplica al instante para las *nuevas* compras que ocurran a partir de ahora. No enviará notificaciones de compras pasadas de forma retroactiva.\n\n### 2. ¿Por qué podría no estar llegando?\nSi han pasado más de 15 minutos y no hay nada (ni en spam), lo más probable es que el envío esté fallando por una de estas razones técnicas:\n*   **Error en el Servidor de Correo:** Si eres administrador, revisa los logs en `/var/log/producto/error.log`. Si ves errores de conexión SMTP, el sistema no puede \"sacar\" el correo hacia tu bandeja (Ref: **trouble_errores_500**).\n*   **Bloqueo de Seguridad:** Algunos servidores corporativos retienen correos automáticos para inspeccionarlos, lo que puede causar retrasos de hasta 30 minutos o incluso el bloqueo total.\n\n### 3. Verificación de Estado\nSi ya tienes un reporte técnico sobre esto, por favor facilítame el **número de ticket (TKT-XXX)**. Con eso puedo ver exactamente si nuestro servidor registra un error al intentar enviarte el aviso de compra.\n\n**¿La compra se realizó justo después de cambiar el ajuste o ya había ocurrido antes?** Recuerda que el sistema solo notificará las compras que sucedan *después* de haber guardado la configuración como \"Inmediato\".",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, ahora sí me llegó. Gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué buena noticia! Me alegra mucho saber que ya estás recibiendo los avisos de compra correctamente.\n\nComo vimos, una vez que configuras la frecuencia en **\"Inmediato\"** y marcas el evento específico de **\"Ventas/Pedidos\"** en tu perfil, el sistema comienza a enviar las notificaciones de forma automática para cada nueva transacción.\n\n**Un par de recordatorios finales:**\n*   **Nuevos Eventos:** Si en el futuro necesitas avisos de otras cosas (como tickets o alertas), recuerda volver a esa misma sección de **Notificaciones** en tu perfil para activarlos.\n*   **Filtros:** Si dejas de recibirlos de repente, no olvides revisar de nuevo la carpeta de spam o contactar con tu equipo de IT para asegurar que no haya bloqueos en el servidor de correo (Ref: **trouble_conexion_red**).\n\nSi tienes cualquier otra duda con la configuración de tu cuenta o necesitas ayuda con algún proceso técnico, aquí estaré para ayudarte.\n\n¡Que tengas un excelente día!",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:51:02.933612"
+}

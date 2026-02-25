@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0214",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar autenticación 2FA",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, quiero ponerle más seguridad a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para mejorar la seguridad de su cuenta, le recomendamos activar la **Autenticación de Dos Factores (2FA)**, un método altamente efectivo contra accesos no autorizados. Según la base de conocimiento (kb_005):\n\n1. **Acceda a Configuración > Seguridad > Autenticación de Dos Factores**  \n2. **Elija un método** (App autenticadora como Google Authenticator/Authy, SMS, o clave hardware)  \n3. **Escaneé el código QR** con la aplicación seleccionada  \n4. **Ingrese el código de verificación** generado por la app  \n5. **Guarde los códigos de recuperación** en un lugar seguro (son únicos y no se pueden recuperar nuevamente)\n\n> ⚠️ **Nota:** En planes Enterprise, 2FA es obligatorio para administradores. También se pueden configurar múltiples métodos simultáneamente.\n\n¿Desea conocer otras medidas de seguridad disponibles (ej.: políticas de contraseña, monitoreo de actividad)?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo activo eso de los dos pasos?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para activar la **Autenticación de Dos Factores (2FA)**, siga estos pasos según la guía de la base de conocimiento (kb_005):\n\n1. **Acceda a la configuración de seguridad**:  \n   Vaya a **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n2. **Elija un método de verificación**:  \n   Seleccione una opción (ej.: App autenticadora como Google Authenticator/Authy, SMS, o clave hardware).\n\n3. **Escaneé el código QR**:  \n   Use la aplicación seleccionada para escanear el código QR mostrado en la pantalla.\n\n4. **Ingrese el código de verificación**:  \n   Introduzca el código generado por la app para confirmar el proceso.\n\n5. **Guarde los códigos de recuperación**:  \n   Al finalizar, guarde los códigos de recuperación en un lugar seguro. **Estos son únicos y no se pueden recuperar nuevamente**.\n\n> ⚠️ **Nota:** En planes **Enterprise**, la 2FA es obligatoria para administradores. También puede configurar múltiples métodos simultáneamente para mayor seguridad.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me salen varias opciones, ¿cuál es mejor?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para elegir el método de **Autenticación de Dos Factores (2FA)** más adecuado, considere lo siguiente según la base de conocimiento (kb_005):\n\n### **Opciones y recomendaciones:**\n1. **App autenticadora (ej.: Google Authenticator, Authy):**  \n   - **Ventajas:** Alta seguridad, no depende de la red móvil, funciona sin conexión a internet.  \n   - **Desventajas:** Requiere instalar una app y tener acceso al dispositivo.  \n   - **Recomendado para:** Usuarios que priorizan seguridad y tienen un teléfono inteligente.\n\n2. **SMS (mensaje de texto):**  \n   - **Ventajas:** Fácil de configurar, no requiere apps adicionales.  \n   - **Desventajas:** Menos seguro (riesgo de *SIM swapping*), depende de la cobertura de red.  \n   - **Recomendado para:** Usuarios que necesitan una solución rápida y sencilla.\n\n3. **Clave hardware (ej.: YubiKey):**  \n   - **Ventajas:** Máximo nivel de seguridad, resistente a ataques de phishing.  \n   - **Desventajas:** Requiere adquirir un dispositivo físico.  \n   - **Recomendado para:** Usuarios en entornos empresariales o con altos requisitos de seguridad.\n\n4. **Correo electrónico:**  \n   - **Ventajas:** No requiere apps ni dispositivos adicionales.  \n   - **Desventajas:** Menos seguro (cuentas de correo pueden ser comprometidas).  \n   - **Recomendado para:** Situaciones temporales o como método secundario.\n\n---\n\n### **¿Qué método es el \"mejor\"?**\n- **Seguridad máxima:** Clave hardware → App autenticadora → SMS → Correo.  \n- **Conveniencia:** SMS → App autenticadora → Clave hardware → Correo.  \n\n**Recomendación general:**  \nSi es posible, **use una app autenticadora o una clave hardware** para mayor protección. Si no, el SMS es una opción aceptable, pero **nunca** dependa exclusivamente de correo electrónico.\n\n¿Desea que le indique cómo configurar específicamente uno de estos métodos?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya bajé la app pero no me sale el código QR.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si al intentar configurar la **Autenticación de Dos Factores (2FA)** no aparece el **código QR**, puede haber varias causas. A continuación, le propongo soluciones paso a paso basadas en experiencias comunes:\n\n---\n\n### **1. Verifique que esté en la sección correcta**\n- Asegúrese de que esté en **Configuración > Seguridad > Autenticación de Dos Factores**.\n- Algunas plataformas tienen una sección específica para **activar 2FA** (no solo \"verificar\").\n\n---\n\n### **2. Reinicie la página o la aplicación**\n- **En el navegador:** Cierre la pestaña y vuelva a abrir la página de configuración.\n- **En la app autenticadora (ej.: Google Authenticator):** Quite la app del dispositivo y vuelva a instalarla.\n\n---\n\n### **3. Verifique compatibilidad del navegador**\n- Algunos navegadores (ej.: Internet Explorer o versiones antiguas de Firefox) pueden tener problemas con la generación de códigos QR.\n- **Prueba:** Use un navegador moderno como **Chrome, Firefox o Edge**.\n\n---\n\n### **4. Compruebe errores de conexión**\n- A veces, problemas de red o bloqueos de firewall pueden impedir la carga del código QR.\n- **Prueba:** Conéctese a una red diferente (ej.: WiFi en lugar de datos móviles) y vuelva a intentarlo.\n\n---\n\n### **5. Contacte al soporte técnico**\nSi el problema persiste, podría ser un **error del sistema**. Para agilizar la solución, **abra un ticket de soporte** con los siguientes detalles:\n- **Descripción del problema** (no aparece el código QR).\n- **Paso a paso** de lo que intentó.\n- **Capturas de pantalla** (si es posible).\n\nUna vez tenga el **número de ticket (ej.: TKT-12345)**, puede compartirlo aquí y le ayudaré a seguir el estado.\n\n¿Desea que le ayude a abrir un ticket de soporte?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue sin cargar, ¿qué hago ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el código QR sigue sin cargar después de intentar los pasos anteriores, siga estos pasos adicionales para diagnosticar y resolver el problema:\n\n---\n\n### **6. Verifique permisos del navegador**\n- **JavaScript habilitado:** Asegúrese de que **JavaScript esté activado** en su navegador (la generación de códigos QR depende de este).\n  - Para Chrome/Firefox: `Configuración > Privacidad y seguridad > Permisos > JavaScript`.\n- **Bloqueadores de anuncios:** Desactive temporalmente extensiones como **AdBlock** o **uBlock** que podrían bloquear elementos de la página.\n\n---\n\n### **7. Prueba en otro dispositivo**\n- Intente acceder a la configuración de 2FA desde **otro teléfono o computadora** para descartar problemas relacionados con el dispositivo actual.\n\n---\n\n### **8. Verifique la hora y la zona horaria**\n- El código QR puede fallar si la **hora del dispositivo** no está sincronizada con el servidor. Asegúrese de que:\n  - La hora y la zona horaria estén correctamente configuradas.\n  - No haya un retraso significativo entre el dispositivo y el servidor.\n\n---\n\n### **9. Use el modo de recuperación (si está disponible)**\n- Algunas plataformas ofrecen un **modo de recuperación** si el código QR no funciona. Busque opciones como:\n  - **\"Mostrar código de recuperación manual\"** o **\"Ingresar código por otro método\"**.\n\n---\n\n### **10. Abra un ticket de soporte técnico**\nSi nada funciona, **abra un ticket de soporte** con los siguientes detalles:\n- **Descripción del problema:** \"No se carga el código QR al activar 2FA\".\n- **Pasos realizados:** Liste los intentos que ya hizo (ej.: reiniciar, cambiar navegador, verificar permisos).\n- **Capturas de pantalla:** Incluya imágenes de la pantalla donde aparece el error o la sección de configuración.\n\nUna vez tenga el **número de ticket (ej.: TKT-12345)**, puede compartirlo aquí y le ayudaré a verificar su estado.\n\n¿Desea que le ayude a crear un ticket de soporte?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Dime cómo lo hago manual porque la cámara no sirve.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar la **Autenticación de Dos Factores (2FA)** **manualmente** sin usar la cámara, siga estos pasos:\n\n---\n\n### **Configuración manual de 2FA (sin QR):**\n\n1. **Acceda a la sección de 2FA:**  \n   Vaya a **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n2. **Busque el \"Código secreto\":**  \n   En lugar de un código QR, busque un **campo con un código de 6 a 8 dígitos** (ej.: `6QXK4Y3P`).\n\n3. **Ingrese el código manualmente en la app autenticadora:**  \n   - Abra la app (ej.: Google Authenticator, Authy).\n   - Seleccione **\"Añadir cuenta\"** > **\"Manualmente\"**.\n   - Ingrese el **código secreto** y el **nombre de la cuenta** (ej.: \"Mi Cuenta\").\n\n4. **Guarde los códigos de recuperación:**  \n   Al finalizar, guarde los códigos de recuperación en un lugar seguro. **Estos son únicos y no se pueden recuperar nuevamente**.\n\n---\n\n### **¿Por qué no funciona el QR?**\n- El error \"`toLowerCase`\" puede ser un **bug del sistema** o incompatibilidad con el navegador/app.  \n- Si el problema persiste, **abra un ticket de soporte** con:  \n  - Descripción del error.  \n  - Capturas de pantalla de la pantalla donde aparece el error.  \n  - Detalles del dispositivo y navegador utilizado.  \n\n¿Desea que le ayude a crear un ticket de soporte?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya quedó, ¿ahora qué sigue?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Ahora que ha activado correctamente la **Autenticación de Dos Factores (2FA)**, su cuenta está más segura. A continuación, le recomendamos estos pasos adicionales para asegurar su configuración:\n\n---\n\n### **Pasos siguientes:**\n1. **Guarde los códigos de recuperación**  \n   - Estos códigos le permitirán recuperar el acceso a su cuenta si pierde el dispositivo o la app autenticadora.  \n   - **Nota:** No se pueden recuperar nuevamente si los pierde, así que guárdelos en un lugar seguro (ej.: documento físico, billetera digital, o almacenamiento en la nube con cifrado).\n\n2. **Verifique que 2FA esté activo**  \n   - Intente cerrar sesión y volver a iniciar sesión. Debe aparecer la solicitud de código de 2FA (ya sea desde la app o manualmente).\n\n3. **Considere otras medidas de seguridad**  \n   - **Políticas de contraseña:** Asegúrese de que su contraseña sea fuerte y única.  \n   - **Monitoreo de actividad:** Revise periódicamente las sesiones activas en su cuenta (en **Configuración > Seguridad**).  \n   - **Notificaciones de seguridad:** Active alertas para cambios en la configuración o intentos de inicio de sesión sospechosos.\n\n4. **Mantenga actualizada la app autenticadora**  \n   - Asegúrese de que la app (ej.: Google Authenticator, Authy) esté en la última versión para evitar problemas de compatibilidad.\n\n---\n\n### **¿Necesita ayuda con algo más?**\n- Si quiere configurar **otros métodos de 2FA** (ej.: clave hardware, SMS), puede preguntarme.  \n- Si tiene dudas sobre **cómo usar los códigos de recuperación**, también le puedo guiar.\n\n¡Está listo! Si en algún momento necesita ayuda, no dude en contactarnos. 😊",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:28:22.205657"
+}

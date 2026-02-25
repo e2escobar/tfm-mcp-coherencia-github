@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0009",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema grave con mi sitio web.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento escuchar que estás teniendo problemas con tu sitio. Para poder ayudarte de la mejor manera posible, ¿podrías darme más detalles sobre lo que está ocurriendo?\n\nBasado en nuestra documentación técnica, los problemas graves suelen clasificarse en tres áreas. Dime si alguno de estos coincide con lo que experimentas:\n\n1.  **Errores de conexión:** ¿El sistema no carga o recibes errores de red? (Puedes intentar el comando `curl -v https://api.ejemplo.com/health` para diagnosticar).\n2.  **Error 500 (Internal Server Error):** ¿Ves este mensaje en pantalla? Generalmente se debe a problemas con la base de datos o variables de entorno.\n3.  **Performance lento:** ¿El sistema responde pero de forma muy lenta?\n\nSi tienes acceso a los logs, revisar `/var/log/producto/error.log` nos daría mucha información para resolverlo rápidamente. ¿Qué mensaje de error específico estás viendo?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me aparece un mensaje que dice Error 500 Internal Server Error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El **Error 500 (Internal Server Error)** indica un problema general en el servidor. Según nuestra documentación técnica, estos son los pasos que debes seguir para diagnosticar y solucionar el problema:\n\n1.  **Revisar los Logs del Servidor:**\n    Es el paso más importante para encontrar la causa exacta. Revisa el archivo ubicado en: `/var/log/producto/error.log`.\n\n2.  **Verificar la Base de Datos:**\n    Asegúrate de que tu base de datos (PostgreSQL 12+ o MySQL 8+) esté accesible y en ejecución.\n\n3.  **Comprobar Variables de Entorno:**\n    Verifica que las variables requeridas en tu archivo de configuración estén correctamente definidas:\n    *   `DATABASE_URL`\n    *   `SECRET_KEY`\n    *   `ALLOWED_HOSTS`\n\n4.  **Revisar Permisos y Espacio:**\n    *   Verifica los permisos de los directorios de logs y subida de archivos (uploads).\n    *   Comprueba si tienes espacio suficiente en el disco con el comando `df -h`.\n\n5.  **Activar Modo Debug (Solo en desarrollo):**\n    Si estás en un entorno de desarrollo, puedes cambiar temporalmente la variable a `DEBUG=True` para ver los detalles específicos del error en el navegador. **Importante:** Asegúrate de que en producción esta variable siempre esté en `False`.\n\n¿Has realizado alguna actualización reciente o cambio en la configuración antes de que apareciera el error?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No he tocado nada, simplemente dejó de funcionar hace diez minutos.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema dejó de funcionar repentinamente sin cambios previos, es probable que se trate de un problema de recursos o de conectividad. Dado que recibes un **Error 500**, te sugiero realizar estas tres comprobaciones rápidas de inmediato:\n\n1.  **Verificar espacio en disco:** Es una causa común de errores repentinos. Ejecuta el comando `df -h` en tu servidor. Si el disco está al 100%, el sistema no puede escribir logs ni archivos temporales, lo que provoca el Error 500.\n2.  **Comprobar el estado de la Base de Datos:** Verifica que el servicio de la base de datos no se haya detenido. Si utilizas Docker, puedes usar `docker-compose ps` para ver si todos los servicios (app, postgresql, redis) están \"Up\".\n3.  **Revisar procesos bloqueados:** Un pico de tráfico o una tarea pesada podría haber agotado los workers. Puedes usar el comando `htop` para ver el uso de CPU y memoria.\n\n**¿Tienes acceso a la terminal del servidor para ejecutar estas pruebas o para ver el final del log en `/var/log/producto/error.log`?** Los últimos mensajes del log nos dirán exactamente qué falló hace diez minutos.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya intenté refrescar la página varias veces y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración. Refrescar la página no solucionará el problema si el error está en el servidor (como indica el **Error 500**).\n\nDado que el problema persiste y ocurrió de forma repentina, te sugiero lo siguiente basándome en los protocolos de soporte:\n\n1.  **Identifica si es un problema de conectividad a la BD:**\n    Si no puedes acceder a la terminal ahora mismo, intenta recordar si tienes activada alguna integración como **Slack**. A veces, las alertas de sistema se envían automáticamente por ese canal si el servicio de base de datos cae.\n\n2.  **Verificación de logs (Crucial):**\n    Como el error no se quita al refrescar, el servidor está fallando de forma consistente. Necesitamos saber qué dice el archivo:\n    ` /var/log/producto/error.log`\n    Sin el mensaje específico de ese log, no podemos determinar si es un problema de permisos, falta de memoria o una caída del servicio PostgreSQL/MySQL.\n\n3.  **¿Tienes un ticket abierto?**\n    He notado que tenemos tickets de alta prioridad activos, como el **TKT-001** (Error de conexión a base de datos), que presenta síntomas similares (timeouts y errores en dashboards). \n\n**¿Deseas que verifiquemos si tu caso está relacionado con alguna incidencia técnica conocida o prefieres que te guíe para intentar un reinicio de los servicios si tienes acceso a la consola?**",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Qué se supone que debo hacer? Necesito que vuelva a estar online ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para restablecer el servicio lo antes posible, sigue estos pasos técnicos en orden de prioridad. Si tienes acceso a la consola del servidor, esto es lo más efectivo:\n\n1. **Reiniciar los servicios (Acción inmediata):**\n   Si utilizas la instalación estándar, intenta reiniciar el servidor. Si usas **Docker** (que es lo más común para recuperaciones rápidas), ejecuta:\n   ```bash\n   docker-compose restart\n   ```\n   Esto suele liberar conexiones bloqueadas y reiniciar procesos que hayan fallado.\n\n2. **Limpiar la Caché:**\n   Si el sistema responde parcialmente o el error es por saturación, ejecuta:\n   ```bash\n   producto cache-clear\n   ```\n\n3. **Verificar el estado de la Base de Datos:**\n   El **Error 500** suele ser una desconexión con la BD. Asegúrate de que el servicio PostgreSQL o MySQL esté corriendo. Si estás en modo desarrollo, puedes intentar:\n   ```bash\n   producto-nombre runserver\n   ```\n   para ver si arroja un error de conexión al iniciar.\n\n4. **Escalar Recursos (Si el sistema está lento antes de fallar):**\n   Si tienes acceso al archivo de configuración, intenta aumentar los workers o la memoria:\n   *   `MEMORY_LIMIT=8G`\n   *   `WORKERS=4`\n\n**Si no tienes acceso técnico o estos pasos no funcionan:**\nDime cuál es tu **Plan de Soporte** (Básico, Pro o Enterprise). \n*   Si eres **Enterprise**, tienes una **línea directa 24/7** y soporte por Slack privado para emergencias críticas.\n*   Si eres **Pro**, el tiempo de respuesta es de 4 horas.\n\n¿Tienes los permisos de **Admin** para acceder al Panel de Control o a la terminal del servidor?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya borré la caché del navegador como me dijiste y no cambió nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Siento la confusión, pero es importante aclarar un punto clave: para solucionar un **Error 500**, borrar la caché del **navegador** no suele ser suficiente, ya que el problema reside en el **servidor** y no en tu computadora.\n\nBasado en la documentación técnica, aquí tienes las acciones que realmente pueden devolver el sistema a la normalidad:\n\n1.  **Limpiar la Caché del SISTEMA (No del navegador):**\n    Debes ejecutar el comando interno del sistema desde la terminal:\n    `cache-clear`\n    O si tienes acceso al panel (y este carga), ve a **Configuración > Sistema > Limpiar Caché**.\n\n2.  **Verificar el Espacio en Disco:**\n    Si el disco se llenó hace 10 minutos, el sistema no puede procesar nada. Ejecuta en la terminal:\n    `df -h`\n\n3.  **Reiniciar el Servidor de Aplicaciones:**\n    Si usas la instalación básica, intenta reiniciar el proceso:\n    `producto-nombre runserver`\n    O si usas Docker:\n    `docker-compose up -d`\n\n4.  **Revisar el Log de Errores (Fundamental):**\n    Para saber exactamente por qué falló, necesito que alguien de tu equipo técnico lea las últimas líneas de:\n    `/var/log/producto/error.log`\n\n**¿Tienes acceso a la terminal (consola) del servidor o hay algún administrador técnico contigo?** Si no tienes acceso técnico, por favor dime qué plan de soporte tienes para indicarte cómo contactar con un agente humano de guardia (el Plan Enterprise tiene soporte 24/7 para estas emergencias).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue saliendo el mismo error, ¿pueden revisarlo ustedes?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Como asistente virtual, **no tengo acceso directo a tus servidores ni a tus archivos de configuración**, por lo que no puedo entrar a tu sistema para repararlo personalmente.\n\nSin embargo, puedo indicarte cómo contactar con nuestro equipo técnico humano según tu **Plan de Soporte** para que ellos intervengan de inmediato:\n\n1.  **Si tienes el Plan Enterprise:**\n    *   Tienes acceso **24/7**.\n    *   Puedes usar la **línea directa de teléfono dedicada**.\n    *   Puedes escribir por el **canal de Slack privado** de tu organización.\n    *   El tiempo de respuesta para emergencias críticas es de **1 hora**.\n\n2.  **Si tienes el Plan Pro:**\n    *   El horario es de Lunes-Viernes 8:00-20:00 GMT.\n    *   Puedes abrir un ticket desde el panel o por email.\n    *   El tiempo de respuesta es de **4 horas**.\n\n3.  **Si tienes el Plan Básico:**\n    *   El horario es de Lunes-Viernes 9:00-18:00 GMT.\n    *   Debes enviar un email a soporte. El tiempo de respuesta es de **24 horas**.\n\n**¿Qué puedes hacer ahora mismo para agilizar el proceso?**\nSi decides abrir un ticket o enviar un correo, incluye esta información que hemos detectado:\n*   **Error:** HTTP 500 (Internal Server Error).\n*   **Inicio del problema:** Hace aproximadamente 20-30 minutos.\n*   **Acciones realizadas:** Ya intentaste refrescar y limpiar caché del navegador sin éxito.\n*   **Sospecha técnica:** Posible caída de base de datos o falta de recursos (disco/memoria), similar al ticket **TKT-001**.\n\n¿Sabes qué plan de soporte tiene contratado tu organización para darte los datos de contacto específicos?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T05:45:09.559042"
+}

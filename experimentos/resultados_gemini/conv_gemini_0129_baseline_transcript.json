@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0129",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien? Mi sitio está caído.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, lamento mucho que estés experimentando problemas con tu sitio. Soy tu asistente de soporte técnico y voy a ayudarte a diagnosticar el problema basándome en nuestra documentación técnica.\n\nPara resolver problemas de conexión o caídas del sistema, te recomiendo seguir estos pasos de diagnóstico:\n\n### 1. Diagnóstico de Red y Conexión\nPrimero, debemos descartar problemas de conectividad:\n1.  **Verificar el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos.\n2.  **Comprobar el DNS:** Ejecuta un `ping api.ejemplo.com` para verificar la resolución de nombres.\n3.  **Revisar Proxy/VPN:** Si utilizas alguno, intenta desactivarlo para probar la conexión directa.\n4.  **Certificado SSL:** Verifica que no haya expirado y que la cadena de confianza sea válida.\n5.  **Comando de prueba:** Puedes ejecutar `curl -v https://api.ejemplo.com/health` para obtener detalles del error de conexión.\n6.  **Logs de red:** Revisa el archivo en `/var/log/producto/network.log`.\n\n### 2. Verificación de Errores Internos (Error 500)\nSi el servidor responde pero muestra un error, realiza lo siguiente:\n1.  **Revisar logs del servidor:** Consulta `/var/log/producto/error.log` para ver el detalle exacto del fallo.\n2.  **Estado de la Base de Datos:** Verifica que la base de datos (PostgreSQL o MySQL) esté accesible y aceptando conexiones.\n3.  **Espacio en disco:** Ejecuta `df -h` para asegurar que no te has quedado sin espacio.\n4.  **Variables de entorno:** Confirma que `DATABASE_URL` y `SECRET_KEY` estén correctamente configuradas.\n\n**Nota importante:** Actualmente tenemos registrado el ticket **TKT-001** relacionado con \"Error de conexión a base de datos en producción\" debido a timeouts en PostgreSQL. Si tus logs muestran errores similares, es posible que estés afectado por este incidente que ya está siendo atendido por nuestra agente Ana García.\n\n¿Podrías decirme si recibes algún código de error específico (como un 404, 500 o 502) o qué mensaje aparece en tus logs?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me aparece un error 500 en toda la pantalla.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, un **Error 500 (Internal Server Error)** indica un problema en el lado del servidor que impide procesar la solicitud. Para diagnosticar y solucionar esto rápidamente, te sugiero seguir estos pasos basados en nuestra documentación técnica:\n\n### Pasos de Diagnóstico para Error 500:\n\n1.  **Revisar los Logs del Servidor:**\n    Esta es la forma más rápida de encontrar la causa exacta. Consulta el archivo de registro en:\n    ` /var/log/producto/error.log`\n    Busca las últimas líneas para identificar si hay un fallo en el código o en la conexión.\n\n2.  **Verificar la Base de Datos:**\n    Asegúrate de que tu base de datos (PostgreSQL o MySQL) esté activa y sea accesible. \n    *   *Nota:* Actualmente tenemos abierto el **Ticket TKT-001** (Prioridad Alta) asignado a Ana García, que reporta errores 500 intermitentes debido a **timeouts en PostgreSQL**. Si ves errores de conexión en tus logs, es muy probable que sea este el motivo.\n\n3.  **Comprobar el Espacio en Disco:**\n    Un disco lleno puede causar fallos críticos. Ejecuta el comando:\n    `df -h`\n    Verifica que haya espacio disponible, especialmente en las particiones de logs y base de datos.\n\n4.  **Validar Variables de Entorno:**\n    Confirma que las variables requeridas en tu configuración no hayan cambiado o se hayan corrompido:\n    *   `DATABASE_URL` (Conexión a la BD)\n    *   `SECRET_KEY` (Seguridad)\n    *   `ALLOWED_HOSTS` (Dominios permitidos)\n\n5.  **Permisos de Archivos:**\n    Revisa que el usuario que ejecuta el servicio tenga permisos de escritura en las carpetas de logs y de subida de archivos (uploads).\n\n6.  **Modo Debug (Solo para Desarrollo):**\n    Si estás en un entorno de pruebas, puedes activar temporalmente `DEBUG=True` en tu configuración para ver el detalle del error directamente en el navegador. **No se recomienda hacer esto en producción por seguridad.**\n\n**¿Tienes acceso a los logs para decirme qué mensaje aparece al final del archivo `error.log`?** Esto me permitiría darte una solución mucho más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo que qué hice? Nada, simplemente dejó de funcionar de la nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando un sistema deja de funcionar \"de la nada\" sin que hayas realizado cambios manuales, suele deberse a factores externos o de infraestructura.\n\nBasado en nuestra documentación técnica y el estado actual del sistema, hay tres causas muy probables para que esto ocurra de forma repentina:\n\n1.  **Incidente Activo (Ticket TKT-001):**\n    Actualmente tenemos registrado un problema de **Prioridad Alta** (TKT-001) asignado a Ana García. Se trata de errores intermitentes y caídas en producción debido a **timeouts de conexión con PostgreSQL**. Si tu sitio utiliza esta base de datos, es muy probable que esta sea la razón de la caída repentina.\n\n2.  **Falta de Espacio en Disco:**\n    A veces los logs o archivos temporales llenan el almacenamiento sin previo aviso, lo que provoca un Error 500 inmediato. Puedes verificarlo rápidamente con este comando:\n    `df -h`\n    Si alguna partición está al 100%, el sistema dejará de funcionar.\n\n3.  **Límites de Memoria o Recursos:**\n    Si el tráfico aumentó o un proceso quedó colgado, el servidor pudo haberse quedado sin RAM. Según nuestros requisitos recomendados, el sistema necesita al menos **8GB de RAM** para un rendimiento óptimo.\n\n**¿Qué te sugiero hacer ahora mismo?**\n*   **No te preocupes por cambios que no hiciste:** Si es el problema de la base de datos (TKT-001), nuestro equipo ya está trabajando en ello.\n*   **Verifica los logs:** Si tienes acceso a la terminal, ejecuta:\n    `tail -n 50 /var/log/producto/error.log`\n    Si ves mensajes como *\"Connection timeout\"* o *\"No space left on device\"*, habremos encontrado la causa exacta.\n\n¿Tienes posibilidad de revisar ese archivo de log o prefieres que verifiquemos si tu cuenta está asociada al incidente del ticket TKT-001?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya probé desde el móvil y pasa lo mismo, no es mi internet.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Tienes toda la razón. Al confirmarme que el error persiste desde diferentes dispositivos (móvil y ordenador), queda descartado que sea un problema de tu conexión local. Un **Error 500** es estrictamente un problema del lado del servidor.\n\nDado que el fallo ocurrió \"de la nada\", lo más probable es que se trate de una de estas dos situaciones documentadas:\n\n1.  **Incidente Crítico en la Base de Datos (Ticket TKT-001):**\n    Como te mencioné anteriormente, tenemos un reporte activo de **Prioridad Alta** asignado a Ana García. Este incidente está causando **timeouts de conexión en PostgreSQL**, lo que genera exactamente el Error 500 que estás viendo en pantalla. Si tu sistema utiliza PostgreSQL, es casi seguro que esta es la causa raíz.\n\n2.  **Agotamiento de Recursos del Servidor:**\n    Si no es el problema de la base de datos, es posible que el servidor se haya quedado sin recursos críticos de forma repentina:\n    *   **Espacio en disco:** Si el disco se llena al 100% (por logs o archivos temporales), el sistema colapsa. Puedes verificarlo con: `df -h`.\n    *   **Memoria RAM:** Si el uso de memoria excedió los límites (mínimo 4GB, recomendado 8GB), el proceso del servidor puede detenerse.\n\n### ¿Qué puedes hacer ahora?\n\nSi tienes acceso a la terminal del servidor, te sugiero realizar estas tres comprobaciones rápidas para confirmar si es el incidente general o algo específico de tu instancia:\n\n1.  **Ver los últimos errores:**\n    `tail -f /var/log/producto/error.log`\n    *(Si ves mensajes de \"Connection timeout\" o \"Database connection failed\", confirma que estás afectado por el ticket TKT-001).*\n\n2.  **Verificar el espacio en disco:**\n    `df -h`\n\n3.  **Reiniciar el servicio (si el error es por un proceso colgado):**\n    `producto-nombre runserver` (o el comando que utilices para tu entorno de producción).\n\n**¿Sabes si tu configuración utiliza PostgreSQL como base de datos?** Si es así, puedo confirmarte que nuestro equipo técnico ya está trabajando en la resolución del ticket TKT-001 para restablecer el servicio lo antes posible.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no carga. Necesito esto funcionando ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia de tu situación. Un **Error 500** persistente en producción es una situación crítica.\n\nBasado en la documentación técnica y el estado actual de los servicios, todo indica que tu sitio está siendo afectado por el incidente **TKT-001**, el cual es de **Prioridad Alta** y está siendo atendido actualmente por nuestra ingeniera **Ana García**.\n\n### Acciones inmediatas que puedes tomar:\n\nSi tienes acceso a la terminal del servidor, realiza estas tres comprobaciones rápidas para intentar mitigar el problema mientras se resuelve el incidente de la base de datos:\n\n1.  **Limpiar la Caché:**\n    A veces, una caché corrupta mantiene el error incluso si el servicio intenta recuperarse. Ejecuta:\n    `cache-clear`\n    *(O desde el Panel > Configuración > Sistema > Limpiar Caché si logras entrar).*\n\n2.  **Verificar Espacio Crítico:**\n    Si el servidor no puede escribir logs, fallará con un Error 500. Ejecuta:\n    `df -h`\n    Asegúrate de que ninguna partición esté al 100%.\n\n3.  **Revisar el Log de Sincronización:**\n    Si el problema es de datos, el log en `/var/log/producto/sync.log` podría darte una pista de si hay un bloqueo de base de datos (locks).\n\n### Información sobre el Soporte Directo:\n\nDependiendo de tu plan, puedes escalar esto para obtener una respuesta más rápida de un agente humano:\n\n*   **Plan Enterprise:** Tienes soporte **24/7** con línea telefónica dedicada y Slack privado. El tiempo de respuesta es de **1 hora**.\n*   **Plan Pro:** Soporte vía chat y tickets (L-V 8:00-20:00 GMT). Tiempo de respuesta: **4 horas**.\n*   **Plan Básico:** Soporte vía email/tickets (L-V 9:00-18:00 GMT). Tiempo de respuesta: **24 horas**.\n\n**¿Sabes qué plan tienes contratado o tienes acceso a la terminal para pasarme las últimas 5 líneas de tu `/var/log/producto/error.log`?** Con esas líneas puedo confirmarte si es exactamente el fallo de PostgreSQL del ticket TKT-001 o si es un problema de memoria que podrías solucionar ajustando la variable `MEMORY_LIMIT=8G` en tu configuración.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No entiendo eso de los logs de PHP, ¿no pueden verlo ustedes desde allá?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que esto puede ser confuso y frustrante. Permíteme aclararte un par de puntos importantes para ayudarte mejor:\n\n1.  **Sobre el acceso a tus datos:** Como asistente virtual, **no tengo acceso directo a tu servidor, a tus archivos privados ni a tus logs**. Esto es por razones de seguridad y privacidad de tu organización. Solo puedo ver la información que tú compartas conmigo aquí y la documentación técnica general.\n2.  **Sobre la tecnología:** Según nuestra documentación, el sistema está basado en **Python 3.10+** (no en PHP). Por eso, los registros de errores no son \"logs de PHP\", sino que se encuentran en la ruta: `/var/log/producto/error.log`.\n\n### ¿Qué podemos hacer si no puedes revisar los logs?\n\nSi no tienes conocimientos técnicos para acceder a los archivos del servidor, no te preocupes. Basándome en lo que me has contado (Error 500 repentino en todos los dispositivos), lo más probable es que tu sitio esté sufriendo el problema de **Prioridad Alta** que tenemos registrado actualmente:\n\n*   **Incidente TKT-001:** \"Error de conexión a base de datos en producción\".\n*   **Causa:** Timeouts intermitentes en PostgreSQL.\n*   **Estado:** En investigación por la agente **Ana García**.\n\nSi este es el caso, **el equipo técnico ya está trabajando para solucionarlo desde nuestra infraestructura central** y el servicio debería restablecerse automáticamente una vez que reparen la conexión con la base de datos.\n\n### ¿Cómo obtener ayuda directa?\n\nSi necesitas que un técnico entre a revisar tu configuración específica, esto depende de tu plan de soporte:\n\n*   **Si tienes el Plan Enterprise:** Tienes una **línea telefónica dedicada 24/7** y un canal de **Slack privado**. Te recomiendo contactarlos por esa vía ahora mismo, ya que tienen un tiempo de respuesta de **1 hora**.\n*   **Si tienes el Plan Pro:** Puedes abrir un chat en vivo (disponible de 8:00 a 20:00 GMT) y un agente humano podrá asistirte en un máximo de **4 horas**.\n*   **Si tienes el Plan Básico:** Debes esperar a la resolución del ticket general o enviar un email a soporte, con un tiempo de respuesta de **24 horas**.\n\n**¿Sabes qué plan de soporte tiene tu organización?** Si no lo sabes, puedo indicarte cómo verlo en el panel de control si logras recuperar el acceso. Por ahora, lo más probable es que debas esperar unos minutos a que el equipo de infraestructura resuelva el fallo de la base de datos (TKT-001).",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:45:06.054941"
+}

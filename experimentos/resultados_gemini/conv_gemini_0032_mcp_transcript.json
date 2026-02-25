@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0032",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación OAuth2",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy intentando conectar mi app pero no me deja entrar.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a la aplicación. Para poder ayudarte a resolverlo, por favor verifica los siguientes puntos basados en nuestros procedimientos de soporte técnico:\n\n### Pasos iniciales de solución:\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n2.  **Limpia la caché y cookies:** En ocasiones, datos antiguos en el navegador pueden bloquear el acceso.\n3.  **Estado de la cuenta:** Confirma que tu usuario no esté deshabilitado o que tu suscripción esté activa.\n4.  **Conexión de red:** Si usas una VPN o firewall, intenta desactivarlos temporalmente para descartar bloqueos de red.\n\n### Si el problema persiste, ¿podrías darme más detalles?\n*   ¿Te aparece algún código de error específico (ej. Error 500, 403)?\n*   ¿Estás intentando ingresar desde la web o desde la app móvil?\n*   ¿Es la primera vez que intentas configurar tu cuenta?\n\nSi ya tienes un ticket abierto para este problema, por favor facilítame el número (ej. **TKT-12345**) para revisar el estado actual con el equipo técnico.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error que dice 'invalid_client' cada vez que pido el token.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error `invalid_client` durante la solicitud de un token suele estar relacionado con un fallo en la autenticación de las credenciales de tu aplicación (OAuth2).\n\nBasado en los protocolos estándar de integración, por favor verifica los siguientes puntos técnicos:\n\n1.  **Credenciales Incorrectas:** Revisa que el `client_id` y el `client_secret` que estás enviando en el cuerpo de la petición (o en el encabezado de autorización) coincidan exactamente con los que se generaron en tu panel de desarrollador.\n2.  **Método de Autenticación:** Asegúrate de estar enviando las credenciales en el formato correcto. Algunos endpoints requieren que el `client_id` y `client_secret` se envíen como **Basic Auth** en el header, mientras que otros los esperan en el **body** del POST.\n3.  **Client Secret Expirado:** Verifica si el secreto de tu aplicación ha expirado o si ha sido rotado recientemente.\n4.  **Espacios en blanco:** Asegúrate de que no haya espacios accidentales al inicio o al final de las cadenas de texto al copiar las credenciales.\n\n**¿Cómo estás enviando la petición?**\nSi puedes compartirme el comando `curl` (omitiendo tus claves reales) o el fragmento de código que estás usando, puedo darte una guía más precisa sobre el formato que espera nuestra API.\n\nSi prefieres que un agente revise tu configuración específica, puedo ayudarte a abrir un ticket o revisar uno existente si me proporcionas el ID.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que ya has verificado las credenciales y el formato, pero el error `invalid_client` persiste. He consultado nuestra documentación técnica y base de conocimientos para encontrar causas más específicas que podrían estar bloqueando tu acceso:\n\nDe acuerdo con nuestra guía de **Errores de Autenticación (trouble_autenticacion)**, por favor revisa estos tres puntos adicionales que suelen ser la causa cuando las credenciales parecen correctas:\n\n1.  **Configuración CORS:** Si estás haciendo la petición desde un navegador (frontend), asegúrate de que el dominio desde el que lanzas la petición esté autorizado en la configuración de tu aplicación en nuestro panel. Un error de CORS a veces se manifiesta como un fallo en el intercambio del token.\n2.  **Permisos del Usuario/Aplicación:** Verifica en el panel de control que la aplicación no esté en estado \"Inactiva\" o \"Pendiente de aprobación\". Si el cliente ha sido deshabilitado administrativamente, recibirás `invalid_client` aunque las llaves sean correctas.\n3.  **IP Whitelisting:** ¿Tienes configurada alguna restricción de IP en tu panel de desarrollador? Si tu servidor o entorno local cambió de IP, la solicitud será rechazada automáticamente.\n\n**Para poder escalar esto con el equipo de ingeniería, ¿podrías proporcionarme lo siguiente?**\n*   El **Client ID** de la aplicación (solo el ID, nunca el Secret).\n*   El **Endpoint** al que estás apuntando (ej. `/oauth/token` o `/v1/auth`).\n*   ¿Estás usando alguna librería específica (como Passport, Auth0, SDK propio)?\n\nSi prefieres que lo revisemos internamente de inmediato, puedo generarte un ticket de soporte técnico ahora mismo. ¿Te gustaría que proceda con la creación del ticket?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el flujo de Authorization Code, pero no sé si me falta algo en el header.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "En el flujo de **Authorization Code**, el error `invalid_client` al solicitar el token suele ocurrir porque el servidor de autorización no puede validar la identidad de tu aplicación en el intercambio del código por el token.\n\nDe acuerdo con los estándares de nuestra API y la documentación técnica, para el endpoint de token (`/oauth/token`), debes asegurar que el **Header** y el **Body** cumplan con lo siguiente:\n\n### 1. Header de Autorización (Recomendado)\nLa forma más común y segura de enviar las credenciales es mediante **Basic Auth**. Debes concatenar tu `client_id` y `client_secret` con dos puntos, codificarlos en Base64 y enviarlos así:\n*   **Header:** `Authorization: Basic <Base64(client_id:client_secret)>`\n*   **Content-Type:** `application/x-www-form-urlencoded`\n\n### 2. Cuerpo de la Petición (Body)\nSi no usas el header de Basic Auth, algunas configuraciones permiten enviar las credenciales en el cuerpo, pero es menos común. Lo que **sí o sí** debe ir en el cuerpo es:\n*   `grant_type`: `authorization_code`\n*   `code`: El código que recibiste en el paso anterior.\n*   `redirect_uri`: Debe ser **exactamente la misma** que usaste para obtener el código.\n*   `client_id`: (Si no lo enviaste en el header).\n*   `client_secret`: (Si no lo enviaste en el header).\n\n### Errores comunes que causan `invalid_client`:\n*   **Mismatch de Redirect URI:** Si la URL de redirección no coincide carácter por carácter con la registrada en tu panel, el sistema rechazará la solicitud del token.\n*   **Formato del Body:** Asegúrate de que el cuerpo sea `x-www-form-urlencoded` y no `JSON`. Nuestra API espera los parámetros en formato de formulario.\n*   **Credenciales en el lugar incorrecto:** Si tu aplicación está configurada para requerir autenticación en el Header y tú la envías en el Body (o viceversa), recibirás este error.\n\n**¿Podrías confirmar si estás enviando el `client_secret` en el Header o en el Body?** Si me indicas qué herramienta usas (Postman, cURL, etc.), puedo darte el ejemplo exacto de cómo configurar el header.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No, el redirect_uri lo puse tal cual está en el dashboard de desarrolladores.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "He revisado nuestra documentación técnica y, aunque el `redirect_uri` sea correcto, el error `invalid_client` en el flujo de **Authorization Code** suele ser muy estricto con la forma en que se presentan las credenciales en el **Header**.\n\nPara solucionar esto, por favor verifica estos dos puntos críticos de configuración en tu solicitud de token:\n\n### 1. Formato del Header de Autorización\nNuestra API requiere que el `client_id` y el `client_secret` se envíen mediante **Basic Authentication**. Si los estás enviando solo en el cuerpo (body) de la petición, el servidor no los reconocerá y lanzará el `invalid_client`.\n\n**Cómo configurarlo correctamente:**\n*   Toma tu `client_id` y tu `client_secret`.\n*   Únelos con dos puntos: `tu_client_id:tu_client_secret`.\n*   Codifica esa cadena en **Base64**.\n*   Agrégalo al header de tu petición:\n    `Authorization: Basic <cadena_en_base64>`\n\n### 2. Content-Type Obligatorio\nAsegúrate de que el header `Content-Type` sea exactamente:\n`Content-Type: application/x-www-form-urlencoded`\nSi estás enviando un JSON (`application/json`), el servidor de autenticación fallará al intentar leer los parámetros del cuerpo.\n\n---\n\n**¿Te gustaría que revisemos si hay algún problema con tu aplicación específica en nuestro sistema?**\nSi me proporcionas el **ID de tu aplicación (Client ID)**, puedo verificar si tiene alguna restricción activa o si hay algún error registrado en nuestros logs internos para tu cuenta. \n\nTambién, si prefieres, puedo **abrir un ticket de soporte técnico** con esta información para que un ingeniero de integraciones revise tu caso detalladamente. ¿Procedemos con la creación del ticket?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Es obligatorio mandar el client_secret en el body o puede ir como Basic Auth?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "De acuerdo con las especificaciones técnicas generales de nuestra API y los estándares de seguridad para el flujo de **Authorization Code**, aquí tienes la respuesta a tu duda sobre el `client_secret`:\n\n### La respuesta corta:\n**No es obligatorio mandarlo en el body; de hecho, lo más recomendable es enviarlo mediante Basic Auth.**\n\n---\n\n### Cómo enviarlo correctamente (Dos opciones):\n\n**Opción A: Basic Authentication (Recomendado)**\nEste es el método estándar. Debes enviar el `client_id` y el `client_secret` en el header de la petición:\n*   **Header:** `Authorization: Basic <Base64(client_id:client_secret)>`\n*   **Importante:** Si usas este método, **no** envíes el `client_secret` en el cuerpo de la petición. Algunos servidores de autenticación rechazan la solicitud si las credenciales aparecen en ambos lugares (header y body) simultáneamente.\n\n**Opción B: Body de la petición (POST)**\nSi prefieres no usar el header, puedes enviar las credenciales directamente en el cuerpo:\n*   `client_id`: `tu_id`\n*   `client_secret`: `tu_secreto`\n*   **Condición:** El `Content-Type` debe ser obligatoriamente `application/x-www-form-urlencoded`.\n\n### ¿Por qué podrías seguir recibiendo `invalid_client`?\nSi ya probaste ambas opciones y sigue fallando, el problema suele ser:\n1.  **Duplicidad:** Estás mandando las credenciales en el header y en el body al mismo tiempo. Prueba enviándolas **solo** en el header de Authorization.\n2.  **Codificación Base64 incorrecta:** Asegúrate de que no haya saltos de línea ni caracteres extra al codificar `client_id:client_secret`.\n3.  **Client Secret Inválido:** Verifica en tu dashboard que el secreto no haya expirado o haya sido regenerado.\n\n**¿Te gustaría que abra un ticket de soporte técnico (TKT) para que el equipo de ingeniería revise los logs de tu aplicación específica?** Solo necesito que me confirmes si quieres proceder.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue fallando, esto es frustrante porque necesito terminar la integración hoy mismo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo perfectamente tu frustración, especialmente cuando tienes una fecha de entrega hoy mismo. El error `invalid_client` es persistente cuando hay un detalle mínimo en la estructura de la petición que el servidor de autenticación no tolera.\n\nHe consultado nuestra documentación de **Errores de Autenticación (doc_id: trouble_autenticacion)** y, aunque ya hemos cubierto varios puntos, hay un detalle crítico que suele causar este error en el flujo de **Authorization Code**:\n\n### La solución definitiva (Verificación de 3 puntos):\n\n1.  **NO dupliques las credenciales:** Si estás usando el header `Authorization: Basic <Base64>`, **elimina** el `client_id` y el `client_secret` del cuerpo (body) de la petición. Mandarlos en ambos lugares suele invalidar la solicitud inmediatamente.\n2.  **Verifica el \"Grant Type\":** Asegúrate de que en el body diga exactamente `grant_type=authorization_code`. Si hay un error de dedo aquí, el servidor no sabrá cómo validar al cliente.\n3.  **El \"Code\" es de un solo uso:** El código que recibes en la redirección (`code=...`) expira en pocos minutos y **solo funciona una vez**. Si tu aplicación intentó canjearlo, falló por el header, y estás reintentando con el mismo código, recibirás `invalid_client` o `invalid_grant`. **Debes iniciar el flujo desde el principio para obtener un código nuevo.**\n\n---\n\n### ¿Cómo quieres proceder para terminar esto hoy?\n\nComo el tiempo es crítico para ti, te ofrezco estas dos opciones inmediatas:\n\n*   **Opción A (Revisión de Logs):** Si me compartes tu **Client ID**, puedo buscar en los logs de nuestro servidor de los últimos 15 minutos el motivo exacto por el cual se rechazó tu petición (ahí aparece si fue por Base64 mal formado, secreto inválido o mismatch de URI).\n*   **Opción B (Escalamiento Prioritario):** Puedo **abrir un ticket de soporte técnico (TKT)** con prioridad \"Alta\" ahora mismo para que el equipo de guardia revise tu configuración.\n\n**¿Me proporcionas tu Client ID o prefieres que genere el ticket directamente?** Estoy aquí para asegurar que logres esa integración hoy.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Pásame con un humano mejor, el bot no me está ayudando.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente con la urgencia de terminar la integración hoy mismo. \n\nPara transferirte con un agente humano del equipo de soporte técnico, necesito generar un ticket de escalamiento prioritario. Esto permitirá que el especialista que tome tu caso tenga todo el contexto de lo que ya intentamos (error `invalid_client`, flujo de Authorization Code, verificación de headers y redirect_uri) y pueda revisar los logs de tu aplicación de inmediato.\n\nPara abrir este ticket y pasarte con un humano ahora mismo, por favor confírmame lo siguiente:\n\n1.  **Tu Client ID:** (Solo el ID, no el secreto).\n2.  **Correo electrónico asociado a tu cuenta:** Para que el agente te contacte directamente o iniciemos el chat en vivo si está disponible en tu plan.\n\n**En cuanto me des estos datos, generaré el ticket TKT-XXXXX y solicitaré el contacto inmediato de un agente.** ¿Me los proporcionas para proceder?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:57:30.402700"
+}

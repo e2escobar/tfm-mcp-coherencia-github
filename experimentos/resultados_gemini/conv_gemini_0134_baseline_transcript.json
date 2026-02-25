@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0134",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar permisos de usuario",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la configuración de la cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con la configuración de tu cuenta. Para realizar una configuración completa y segura, te recomiendo seguir estos 5 pasos detallados:\n\n1.  **Perfil Personal:**\n    *   Sube una foto de perfil (formato JPG/PNG, máx. 2MB).\n    *   Completa tu información básica: nombre, email y teléfono.\n    *   Ajusta tu zona horaria personal si es distinta a la de tu organización.\n    *   Define tus preferencias de notificaciones por canal.\n\n2.  **Configuración de Seguridad:**\n    *   Establece una contraseña segura (mínimo 12 caracteres recomendado).\n    *   Activa la **Autenticación de dos factores (2FA/MFA)** en el apartado de Seguridad.\n    *   Revisa y cierra sesiones antiguas en el apartado de \"Sesiones activas\".\n    *   Genera tus API keys personales si planeas usar la API.\n\n3.  **Preferencias de Notificaciones:**\n    *   **Email:** Elige entre inmediato, resumen diario, semanal o desactivado.\n    *   **Push:** Configura avisos para navegador y móvil (requiere la app).\n    *   **Slack/Teams:** Configura si quieres recibir todas las alertas o solo menciones.\n    *   **Eventos:** Selecciona qué te notificará (tickets asignados, menciones, actualizaciones o comentarios).\n\n4.  **Privacidad y Datos:**\n    *   Configura la visibilidad de tu perfil (equipo, organización o público).\n    *   Decide si quieres compartir tus estadísticas de actividad.\n    *   Revisa la retención de datos según tu plan o solicita la exportación de datos personales (GDPR).\n\n5.  **Integraciones Personales:**\n    *   Conecta tu calendario (Google Calendar, Outlook).\n    *   Vincula servicios de almacenamiento (Google Drive, Dropbox, OneDrive).\n    *   Configura tus herramientas de comunicación personal como Slack.\n\nSi acabas de crear tu cuenta, recuerda que el tiempo total estimado para completar el onboarding inicial es de unos **55 minutos**. ¿Necesitas ayuda con algún paso específico de estos o prefieres que te guíe en la configuración general de la organización?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que mi compañero no puede entrar a ver las facturas, dice que no tiene permiso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El problema se debe probablemente al rol que tiene asignado tu compañero. Según nuestro sistema de permisos, el acceso a la **facturación y el plan** es exclusivo del rol de **ADMIN**.\n\nAquí te detallo por qué los otros roles no pueden verlo:\n*   **MANAGER:** Gestiona equipos y reportes, pero no tiene acceso a la configuración global ni a la facturación.\n*   **AGENT:** Solo gestiona tickets y no tiene acceso a ninguna configuración.\n*   **VIEWER:** Es de solo lectura para tickets y reportes básicos.\n\n**Para solucionar esto, un Administrador debe seguir estos pasos:**\n1. Iniciar sesión con una cuenta de **Admin**.\n2. Navegar a **Panel de Control > Configuración > Usuarios**.\n3. Buscar al compañero en la lista de usuarios.\n4. Editar su perfil y cambiar su rol a **ADMIN**.\n5. Guardar los cambios.\n\nUna vez actualizado el rol, tu compañero podrá acceder a la sección de facturación sin problemas. ¿Deseas que te ayude con alguna otra configuración de roles o permisos?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué en Ajustes pero no me sale nada de roles.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. Es muy probable que no veas la opción de roles por una de estas dos razones:\n\n1.  **No tienes el rol de Administrador:** Solo los usuarios con el rol **Admin** pueden ver y gestionar la sección de usuarios y permisos. Si tu rol actual es Manager, Agent o Viewer, estas opciones estarán ocultas para ti.\n2.  **Ruta de navegación:** Asegúrate de estar siguiendo la ruta exacta que indica el sistema:\n    *   Primero, ve al **Panel de Control**.\n    *   Luego, entra en **Configuración**.\n    *   Busca la pestaña o sección específica llamada **Usuarios**.\n\n**Dentro de \"Usuarios\" es donde podrás:**\n*   Ver la lista de todo tu equipo.\n*   Seleccionar a tu compañero.\n*   Cambiar su rol actual a **Admin** (que es el único que permite gestionar la **Facturación y el plan**).\n\nSi estás seguro de que eres Administrador y aun así no visualizas la opción, verifica que no estés en tu \"Perfil Personal\", sino en la configuración global de la organización. \n\n¿Te aparece la opción de **\"Usuarios\"** dentro del menú de **Configuración**?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Soy el administrador, debería poder cambiarlo yo mismo, ¿no?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Efectivamente, como **Admin** tienes acceso completo y eres el único con el poder de gestionar usuarios, permisos y la facturación de la organización.\n\nSi no visualizas la opción de roles, es muy probable que estés en la pestaña de **Configuración > General** (donde solo se ve el idioma y la zona horaria). Para cambiar el rol de tu compañero, debes seguir esta ruta exacta:\n\n1.  Entra al **Panel de Control**.\n2.  Ve a **Configuración**.\n3.  Busca específicamente la sección de **Usuarios** (está separada de la configuración General).\n4.  En la lista de usuarios, selecciona a tu compañero.\n5.  Cambia su rol actual a **Admin**.\n6.  Haz clic en **Guardar**.\n\n**¿Por qué es necesario que sea Admin?**\nSegún la documentación de **Gestión de Equipos y Roles**, solo el rol de **ADMIN** tiene permisos para:\n*   Gestión de usuarios y permisos.\n*   **Facturación y plan.**\n*   Integraciones y webhooks.\n\nSi tu compañero tiene el rol de *Manager*, *Agent* o *Viewer*, la sección de facturas simplemente no le aparecerá. Una vez que lo cambies a **Admin**, podrá entrar a ver las facturas de inmediato.\n\n¿Lograste encontrar la pestaña de **Usuarios** ahora?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "A ver, espera... me sale un error de acceso denegado cuando intento guardar los cambios.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo un error de **\"Acceso Denegado\"** a pesar de ser Administrador, esto suele deberse a un problema de sesión o de sincronización de permisos.\n\nTe sugiero seguir estos pasos de diagnóstico basados en nuestra guía de **Solución de Problemas**:\n\n1.  **Verifica tu propio Rol:**\n    *   Ve a **Perfil > Información básica** y asegúrate de que tu rol aparezca efectivamente como **ADMIN**. Si por error estás como *Manager*, no podrás guardar cambios en la configuración de otros usuarios.\n\n2.  **Limpia el Caché del Sistema:**\n    *   A veces los permisos antiguos se quedan guardados en el navegador o en el servidor.\n    *   Ve a **Configuración > Sistema > Limpiar Caché** (o ejecuta el comando `cache-clear` si tienes acceso a la consola).\n\n3.  **Refresca tu Sesión:**\n    *   Cierra sesión completamente en la plataforma.\n    *   Limpia las cookies de tu navegador.\n    *   Vuelve a iniciar sesión. Esto forzará al sistema a renovar tu token de autenticación y tus permisos.\n\n4.  **Verifica la Autenticación de Dos Factores (2FA):**\n    *   Si tu organización está en el **Plan Enterprise**, el 2FA es **obligatorio para todos los Admins**. Si no lo tienes activo, el sistema podría restringir ciertas acciones administrativas por seguridad. Puedes activarlo en **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n5.  **Conflictos de Concurrencia:**\n    *   Si otro administrador está realizando cambios al mismo tiempo, puede haber un bloqueo temporal. Espera unos minutos e intenta de nuevo.\n\nSi después de cerrar sesión y limpiar el caché el error persiste, es posible que necesitemos revisar los logs de sincronización (`/var/log/producto/sync.log`) para ver si hay un fallo en la base de datos.\n\n**¿Has intentado ya cerrar sesión y volver a entrar?** Es el paso más efectivo para resolver errores de permisos denegados.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, esto es desesperante.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Siendo Administrador, no deberías tener este problema. El error de **\"Acceso Denegado\"** al intentar guardar cambios suele indicar un fallo de comunicación entre tu sesión y la base de datos, o una restricción de seguridad a nivel de servidor.\n\nVamos a realizar un diagnóstico técnico más profundo basado en nuestra documentación de **Solución de Problemas**:\n\n### 1. Verifica el estado del servidor (Si tienes acceso técnico)\nSi el sistema no puede escribir el cambio en la base de datos, lanzará un error de permisos.\n*   **Espacio en disco:** Ejecuta el comando `df -h`. Si el disco está lleno, la base de datos no podrá actualizar el rol del usuario.\n*   **Logs de error:** Revisa el archivo `/var/log/producto/error.log`. Allí verás el motivo exacto por el cual el servidor rechaza la petición de guardado.\n*   **Sincronización:** Revisa `/var/log/producto/sync.log` para ver si hay bloqueos de base de datos (*locks*) o problemas con el *connection pool*.\n\n### 2. Verifica tu estado de Administrador\nEs posible que tu cuenta tenga un conflicto de permisos:\n*   Ve a **Configuración > Seguridad > Sesiones activas** y cierra todas las sesiones excepto la actual.\n*   Asegúrate de que tu usuario no esté marcado como \"deshabilitado\" en una pestaña diferente por otro administrador (esto causaría errores de autenticación inmediatos).\n\n### 3. Intenta la actualización vía API (Alternativa rápida)\nSi la interfaz gráfica (UI) está fallando, puedes intentar cambiar el rol de tu compañero usando la API REST:\n*   **Endpoint:** `PATCH /v1/users/{id_de_tu_compañero}`\n*   **Cuerpo (JSON):** `{\"role\": \"admin\"}`\n*   **Header:** `Authorization: Bearer <tu_api_key>`\n*   *Nota: Puedes obtener tu API Key en Configuración > Seguridad.*\n\n### 4. Configuración de Seguridad (2FA)\nSi tu organización está en el **Plan Enterprise**, el sistema bloquea cualquier cambio administrativo si el Administrador que lo intenta no tiene activo el **2FA (Autenticación de Dos Factores)**. \n*   Ve a **Configuración > Seguridad > Autenticación de Dos Factores** y asegúrate de que esté configurado y activo.\n\n### 5. Soporte Directo\nSi nada de esto funciona y estás en un plan superior:\n*   **Plan Pro:** Puedes contactarnos por el chat en vivo (disponible de 8:00 a 20:00 GMT).\n*   **Plan Enterprise:** Tienes soporte **24/7** y una línea telefónica dedicada o Slack privado para resolver esto de inmediato.\n\n**¿Tienes acceso a los logs del servidor o prefieres que intentemos revisar la configuración de tu 2FA primero?**",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:50:14.176627"
+}

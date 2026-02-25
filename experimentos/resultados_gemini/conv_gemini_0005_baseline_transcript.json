@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0005",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problema de performance lento",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien ahí? Mi equipo va fatal hoy.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento mucho que tu equipo esté teniendo dificultades hoy. Estoy aquí para ayudarte a resolver cualquier inconveniente técnico o duda que tengas.\n\nSi el problema es que el **sistema está funcionando lento**, aquí tienes algunas soluciones inmediatas basadas en nuestra documentación:\n\n1.  **Limpiar la caché:** Ve a `Configuración > Sistema > Limpiar Caché`.\n2.  **Cerrar sesiones inactivas:** Esto puede liberar recursos del sistema.\n3.  **Reducir widgets:** Si el panel principal está muy cargado, intenta desactivar algunos widgets.\n\nSi eres administrador y el problema persiste, podrías considerar:\n*   **Verificar el uso de recursos:** En el `Panel > Métricas` puedes ver el uso de CPU y memoria en tiempo real.\n*   **Escalar recursos:** Se recomienda un mínimo de 8GB de RAM y verificar si es necesario incrementar el número de workers (configuración `WORKERS=4`).\n\n¿Podrías darme más detalles sobre lo que está fallando? Por ejemplo, ¿hay algún error específico (como un Error 500), problemas con la base de datos o fallos en las integraciones? Quedo atento para ayudarte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no puedo ni abrir el navegador sin que se quede pillado todo, es una tortura.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés pasando por esa situación; entiendo lo frustrante que es cuando las herramientas no responden.\n\nSi el sistema está tan lento que incluso el navegador se bloquea, te sugiero revisar estos puntos de diagnóstico rápido basados en nuestra documentación técnica:\n\n1.  **Uso de Recursos del Sistema:**\n    *   Verifica si tu equipo cumple con los **requisitos mínimos** (4GB RAM, aunque recomendamos 8GB para un rendimiento fluido).\n    *   Revisa el uso de CPU y memoria (puedes usar el comando `htop` si estás en Linux/macOS o el Administrador de Tareas en Windows).\n\n2.  **Optimización Inmediata:**\n    *   **Limpiar caché y cookies:** A veces el navegador se satura. Intenta limpiar los datos de navegación.\n    *   **Cerrar sesiones:** Si tienes muchas pestañas o sesiones inactivas del panel, ciérralas para liberar memoria.\n    *   **Configuración de Interfaz:** Si logras entrar a la configuración de usuario, cambia el layout a **\"compacto\"** y oculta el panel lateral para reducir la carga gráfica.\n\n3.  **Diagnóstico de Red:**\n    *   Si el bloqueo ocurre al intentar cargar la aplicación, verifica si hay algún firewall o proxy interfiriendo. Puedes usar el comando `curl -v https://api.ejemplo.com/health` para descartar problemas de conexión externa.\n\n4.  **Configuración del Servidor (Si eres Administrador):**\n    *   Si el problema es generalizado en tu organización, es posible que necesites **incrementar la memoria asignada** (configuración `MEMORY_LIMIT=8G`) o habilitar **Redis** para mejorar la velocidad de respuesta.\n\n¿Te aparece algún código de error específico (como un Error 500 o 429) o simplemente se queda la pantalla congelada? Si puedes proporcionarme más detalles, podré darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Eso ya lo hice antes de escribirte y sigue igual de lento, no me vaciles.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración y te pido disculpas si las soluciones iniciales te parecieron insuficientes. Si ya has realizado la limpieza de caché y verificado los recursos básicos sin éxito, debemos pasar a un diagnóstico técnico más profundo según nuestra documentación:\n\nPara resolver problemas de **performance crítico** cuando las medidas básicas fallan, te sugiero revisar estos puntos específicos:\n\n1.  **Optimización del Lado del Servidor (Si tienes acceso de Admin):**\n    *   **Escalar Workers:** Verifica en tu configuración si puedes incrementar el número de workers (ej. `WORKERS=4`).\n    *   **Caché de Redis:** Confirma si la variable `REDIS_URL` está configurada correctamente. Sin Redis, el sistema depende totalmente de la base de datos, lo que ralentiza drásticamente la carga.\n    *   **Slow Query Log:** Si el sistema se queda \"pillado\", es probable que haya consultas a la base de datos bloqueadas. Revisa los logs en `/var/log/producto/sync.log` para identificar conflictos de concurrencia.\n\n2.  **Diagnóstico de Conectividad:**\n    *   Ejecuta el comando `curl -v https://api.ejemplo.com/health`. Si el tiempo de respuesta es superior a **200ms**, el problema podría estar en la cadena de confianza del certificado SSL o en el proxy inverso (Nginx/Apache).\n\n3.  **Configuración de Interfaz Crítica:**\n    *   Si el navegador se congela por la carga de datos, intenta acceder con un usuario que tenga el **rol de Viewer** (solo lectura). Esto carga menos widgets y procesos en segundo plano que una cuenta de Admin o Agent.\n\n4.  **Revisión de Logs de Error:**\n    *   Busca errores específicos en `/var/log/producto/error.log`. Si encuentras errores **HTTP 500**, verifica si hay espacio suficiente en disco con `df -h`.\n\nSi nada de esto funciona, ¿podrías decirme si esto le sucede a todo tu equipo simultáneamente o solo a algunos usuarios? Esto me ayudará a determinar si es un problema de la instancia central o de la red local.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Literalmente tardo 10 minutos en cargar un Excel, estoy perdiendo toda la mañana con esta basura.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Perder 10 minutos esperando a que cargue un archivo es inaceptable para el flujo de trabajo.\n\nBasado en nuestra documentación técnica, el problema que mencionas con los archivos **Excel** es un fallo conocido que ya tiene una solución documentada:\n\n1.  **Causa del problema (Bug Identificado):**\n    Existe un error registrado (similar al del ticket **TKT-003**) donde la exportación o carga de reportes grandes en formato Excel falla o consume excesiva memoria debido a la librería `openpyxl`.\n\n2.  **Solución Inmediata (Workaround):**\n    *   **Usa el formato CSV:** La documentación indica que el sistema funciona correctamente con CSV para archivos grandes, evitando el bloqueo de memoria que causa el Excel.\n    *   **Reduce el rango de datos:** Si es posible, intenta exportar o cargar los datos en bloques más pequeños (por ejemplo, filtrando por un rango de fechas menor en `Panel > Reportes > Exportar Datos`).\n\n3.  **Solución Técnica (Requiere actualización):**\n    Este problema específico de memoria con Excel fue corregido en la **versión 2.5.1**. Si tu sistema sigue lento, es muy probable que estés en una versión anterior. \n    *   **Para actualizar:** 1) Haz backup, 2) Ejecuta `pip install --upgrade producto`, 3) Ejecuta `producto migrate`.\n\n4.  **Optimización de Performance (Largo plazo):**\n    Si el sistema se queda \"pillado\" procesando estos archivos, necesitas:\n    *   Habilitar **Redis** para el manejo de tareas asíncronas (`REDIS_URL`).\n    *   Incrementar la memoria del servidor a **8GB SSD** (recomendado).\n\nSi no tienes permisos de administrador para actualizar a la versión 2.5.1, te recomiendo encarecidamente que uses el formato **CSV** por ahora para que puedas seguir trabajando sin esos 10 minutos de espera. ¿Tienes acceso para intentar la descarga en CSV?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No sé, supongo que la última versión, se actualizó ayer solo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si la actualización se realizó ayer de forma automática, es muy probable que estés en una de las versiones más recientes (posiblemente la **v3.0** o una versión superior del **Plan Enterprise**, que es el único que cuenta con actualizaciones automáticas).\n\nSin embargo, las actualizaciones recientes introdujeron cambios críticos que podrían estar causando esta lentitud extrema si no se ajustó la infraestructura:\n\n1.  **Cambio de Arquitectura (v2.0+):** A partir de esta versión, **Redis es obligatorio**. Si tras la actualización de ayer el servicio de Redis no está corriendo o no está bien configurado (`REDIS_URL`), el sistema intentará procesar tareas pesadas (como generar un Excel) de forma síncrona, bloqueando el navegador y el servidor.\n\n2.  **Requisitos de Python (v3.0+):** La versión 3.0 requiere **Python 3.10+**. Si el entorno no se actualizó correctamente, el rendimiento cae drásticamente.\n\n3.  **Proceso de Verificación (Si eres Admin):**\n    *   **Ejecutar Migraciones:** A veces la actualización automática descarga los archivos pero no completa la base de datos. Ejecuta: `producto migrate`.\n    *   **Reiniciar Servicios:** Es fundamental reiniciar el servidor WSGI (Gunicorn/uWSGI) y el proxy (Nginx) tras la actualización de ayer.\n    *   **Revisar Logs:** Mira en `/var/log/producto/error.log` si hay errores de \"Connection Refused\" hacia Redis o la Base de Datos.\n\n4.  **Acción inmediata para ti:**\n    Como el Excel te está bloqueando 10 minutos, intenta realizar la misma operación pero selecciona **formato CSV** en `Panel > Reportes > Exportar Datos`. El CSV no utiliza la librería de procesamiento de Excel que suele causar estos cuelgues de memoria.\n\nSi el sistema sigue \"pillado\" tras intentar con CSV, es posible que la actualización de ayer haya dejado procesos colgados. ¿Tienes acceso a la consola para ejecutar un `cache-clear` o verificar si el servicio de Redis está activo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Mira, pásame con un humano o algo porque esto no avanza y me urge.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia y la frustración de que el sistema no responda cuando más lo necesitas.\n\nComo asistente virtual, no tengo la capacidad de transferirte directamente a una llamada telefónica, pero según nuestro **protocolo de soporte**, aquí tienes las opciones para contactar con un humano de inmediato dependiendo de tu plan:\n\n1.  **Plan Enterprise (Soporte 24/7):**\n    *   **Teléfono:** Tienes una línea directa dedicada disponible las 24 horas.\n    *   **Slack:** Puedes escribir directamente en el canal privado de Slack que tenemos con tu organización.\n    *   **Tiempo de respuesta:** 1 hora para casos críticos.\n\n2.  **Plan Pro (Lunes-Viernes 8:00-20:00 GMT):**\n    *   **Chat en vivo:** Accede desde el panel de control para hablar con un agente.\n    *   **Email:** Envía un correo y recibirás respuesta en un máximo de 4 horas.\n\n3.  **Plan Básico (Lunes-Viernes 9:00-18:00 GMT):**\n    *   **Tickets:** Abre un ticket en la plataforma. El tiempo de respuesta es de hasta 24 horas.\n\n**Recomendación inmediata para agilizar tu caso:**\nSi decides abrir un ticket o enviar un email, incluye que el sistema se queda bloqueado por **10 minutos al cargar archivos Excel** y menciona que sospechas de un problema tras la **actualización automática de ayer**. Esto ayudará al equipo técnico a identificar si es un error de la librería `openpyxl` o un fallo en el servicio de **Redis** tras el update.\n\nSi me indicas qué plan tienes, puedo darte detalles más específicos sobre cómo contactarlos ahora mismo.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:37:53.583729"
+}

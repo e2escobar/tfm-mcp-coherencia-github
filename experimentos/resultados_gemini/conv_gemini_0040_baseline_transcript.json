@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0040",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Uso de endpoints de tickets",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que estás teniendo inconvenientes con la API. Para poder ayudarte mejor, ¿podrías indicarme qué tipo de error estás recibiendo o qué acción intentas realizar?\n\nBasado en la documentación técnica, aquí tienes algunos puntos clave que podrían ayudarte a identificar el problema:\n\n*   **Autenticación:** Asegúrate de estar enviando el token en el header correctamente: `Authorization: Bearer <tu_token>`.\n*   **Endpoints:** Recuerda que la URL base es `https://api.ejemplo.com/v1`.\n*   **Rate Limiting:** Si recibes un error **429**, has excedido el límite de peticiones. Los límites varían según tu plan:\n    *   Gratis: 100 req/hora.\n    *   Básico: 1,000 req/hora.\n    *   Pro: 10,000 req/hora.\n*   **Conectividad:** Puedes verificar el estado de la conexión con el comando:\n    `curl -v https://api.ejemplo.com/health`\n\nSi tienes un código de error específico (como un 401, 403 o 500) o estás trabajando con un recurso en particular (tickets, usuarios, webhooks), por favor dímelo para darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy tratando de usar los endpoints de tickets pero me da error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver el error con los endpoints de tickets, ¿podrías confirmarme qué código de error HTTP estás recibiendo (por ejemplo, 401, 403, 404 o 500)?\n\nMientras tanto, te comparto los puntos clave de la documentación para asegurar que la configuración sea correcta:\n\n### 1. Verificación de Endpoints y Métodos\nAsegúrate de estar usando las rutas correctas para la **v1**:\n*   **Listar tickets:** `GET /tickets` (puedes usar parámetros como `?page=N&per_page=M`).\n*   **Crear un ticket:** `POST /tickets`.\n*   **Ver detalle:** `GET /tickets/{id}`.\n*   **Actualizar:** `PATCH /tickets/{id}`.\n*   **Eliminar:** `DELETE /tickets/{id}`.\n\n### 2. Causas comunes de error\n*   **Error 401 (Unauthorized):** El token JWT ha expirado o la API Key en el header `Authorization: Bearer <token>` es incorrecta.\n*   **Error 403 (Forbidden):** Tu rol actual (ej. Viewer) no tiene permisos para realizar esa acción (crear, editar o eliminar).\n*   **Error 429 (Too Many Requests):** Has superado el límite de tu tier. Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n*   **Error 500 (Internal Server Error):** Puede haber un problema de conexión con la base de datos o variables de entorno mal configuradas (como `DATABASE_URL`).\n\n### 3. Diagnóstico rápido\nSi tienes acceso al servidor, puedes revisar el log específico de red en:\n`/var/log/producto/network.log`\n\n¿Qué acción específica intentabas hacer (listar, crear, etc.) cuando apareció el error?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es el de POST /v1/tickets.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo un error al intentar crear un ticket mediante `POST /tickets`, el problema suele estar relacionado con la **autenticación**, los **permisos del rol** o la **configuración del servidor**.\n\nAquí tienes los pasos para diagnosticar y solucionar el error según la documentación técnica:\n\n### 1. Verifica los Permisos de tu Rol\nNo todos los usuarios pueden crear tickets. Asegúrate de que el token que estás usando pertenezca a un usuario con los permisos adecuados:\n*   **Roles que SÍ pueden crear:** Admin, Manager, Agent.\n*   **Roles que NO pueden crear:** Viewer (solo lectura).\n\n### 2. Validación del Header de Autenticación\nAsegúrate de que el formato de tu petición sea el correcto:\n*   **Header:** `Authorization: Bearer <tu_token_o_api_key>`\n*   **Content-Type:** `application/json`\n\n### 3. Posibles Códigos de Error y Soluciones\n*   **Error 401 (Unauthorized):** Tu token ha expirado. Si usas JWT, recuerda que la expiración es configurable.\n*   **Error 403 (Forbidden):** Estás autenticado, pero tu rol no tiene el permiso `crear tickets`.\n*   **Error 429 (Too Many Requests):** Has excedido el límite de tu plan (ej. 100 req/hora en el plan Gratis). Revisa el header `X-RateLimit-Reset` para saber cuándo intentar de nuevo.\n*   **Error 500 (Internal Server Error):** Si eres el administrador del sistema, revisa el log en `/var/log/producto/error.log`. Esto suele ocurrir por:\n    *   Falta de conexión a la base de datos (**PostgreSQL** o **MySQL**).\n    *   Falta de espacio en disco (`df -h`).\n    *   Variables de entorno como `DATABASE_URL` o `SECRET_KEY` mal configuradas.\n\n### 4. Prueba de Diagnóstico\nPuedes intentar realizar la petición básica desde la terminal para descartar problemas en tu código:\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer <TU_TOKEN>\" \\\n     -H \"Content-Type: application/json\" \\\n     -d '{\"title\": \"Ticket de prueba\", \"description\": \"Descripción del problema\"}'\n```\n\n¿Qué código de error específico te devuelve el servidor (401, 403, 500, etc.)?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me sale un 400 Bad Request y no entiendo por qué.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Un error **400 Bad Request** significa que el servidor no puede procesar la solicitud porque el formato de los datos que estás enviando es incorrecto o faltan campos obligatorios.\n\nBasado en la documentación del sistema de tickets, aquí están las causas más probables y cómo solucionarlo:\n\n### 1. Campos obligatorios faltantes\nPara que el `POST /tickets` sea exitoso, asegúrate de incluir al menos los campos básicos. Aunque la documentación no detalla todos los campos del JSON, los tickets del sistema (como el **TKT-001**) siempre requieren:\n*   **Título** (Title)\n*   **Descripción** (Description)\n\n### 2. Formato JSON Inválido\nAsegúrate de que el cuerpo de tu petición sea un JSON válido. Un error común es olvidar las comillas o tener una coma extra al final.\n*   **Correcto:** `{\"title\": \"Mi problema\", \"description\": \"Detalle del error\"}`\n*   **Incorrecto:** `{\"title\": Mi problema, description: \"Detalle del error\"}` (Faltan comillas en los valores o llaves).\n\n### 3. Header `Content-Type`\nEs fundamental que incluyas el header:\n`Content-Type: application/json`\nSi no lo envías, el servidor podría no entender cómo procesar el cuerpo de la petición.\n\n### 4. Valores de Campos Predefinidos\nSi estás intentando asignar valores específicos, asegúrate de que existan en el sistema:\n*   **Prioridad:** Debe ser uno de los niveles soportados (ej: `high`, `medium`, `low`).\n*   **Estado:** Al crear un ticket nuevo, el estado por defecto suele ser `open`.\n*   **Asignado a:** Si incluyas un responsable, el nombre o ID debe existir en la lista de usuarios (`GET /users`).\n\n### Ejemplo de petición correcta (CURL):\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer <TU_TOKEN>\" \\\n     -H \"Content-Type: application/json\" \\\n     -d '{\n          \"title\": \"Error de acceso\",\n          \"description\": \"No puedo acceder al dashboard desde la oficina\",\n          \"priority\": \"medium\"\n         }'\n```\n\n**Sugerencia de diagnóstico:**\nSi el error persiste, intenta enviar solo el `title` y la `description`. Si eso funciona, ve agregando otros campos (como tags o prioridad) uno por uno para identificar cuál está causando el conflicto.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el JSON y parece estar bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el JSON es estructuralmente correcto y el error **400 Bad Request** persiste, el problema suele estar en los **valores de los campos** o en la configuración de la organización.\n\nAquí hay 3 puntos específicos de la documentación que podrían estar causando el error 400:\n\n1.  **Campos Customizados no definidos:**\n    En el paso 3 del Onboarding (**Personalizar Workspace**), se menciona la creación de \"categorías de tickets personalizadas\" y \"campos customizados\". Si tu JSON incluye un campo que no ha sido definido previamente en el Panel de Control, el servidor rechazará la petición con un error 400.\n\n2.  **Mapeo de Roles o Prioridades:**\n    Si estás enviando una prioridad o un estado que no coincide con los definidos en tu flujo de trabajo (Workflow), la API fallará. Asegúrate de usar valores estándar como:\n    *   **Prioridad:** `high`, `medium`, `low`.\n    *   **Estado:** `open` (estado inicial por defecto).\n\n3.  **Límites de Caracteres o Archivos:**\n    *   **Descripción/Título:** Verifica que no excedan los límites razonables de longitud.\n    *   **Attachments:** Si estás intentando enviar un archivo adjunto en la misma petición POST, recuerda que el límite por archivo es de **2MB** (según la configuración de perfil).\n\n**¿Qué puedes intentar ahora?**\n*   **Simplifica al máximo:** Intenta enviar una petición con **solo el título**, sin prioridades, tags ni asignados:\n    `{\"title\": \"Test simple\"}`\n*   **Revisa los Tags:** Si estás usando etiquetas (como `database` o `production` que vemos en el TKT-001), asegúrate de que se envíen como una lista de strings: `\"tags\": [\"tag1\", \"tag2\"]`.\n*   **Verifica el usuario asignado:** Si incluyes un campo `assignee`, asegúrate de que el nombre coincida exactamente con un usuario activo (ej: \"Ana García\" o \"Carlos López\").\n\nSi después de simplificar la petición a solo el título sigue fallando, es posible que haya una restricción a nivel de organización en **Configuración > General** que requiera un campo específico obligatoriamente.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Estoy mandando el 'subject' y la 'description', ¿falta algo más?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Ahí podría estar el problema. Según la documentación técnica y los ejemplos de tickets del sistema (como el **TKT-001**, **TKT-002** y **TKT-003**), el campo correcto para el encabezado del ticket es **`title`**, no `subject`.\n\nLa API del sistema espera una estructura específica. Intenta cambiar tu JSON de esta forma:\n\n**JSON Actual (Incorrecto):**\n```json\n{\n  \"subject\": \"Mi problema\",\n  \"description\": \"Detalle del error\"\n}\n```\n\n**JSON Corregido (Correcto):**\n```json\n{\n  \"title\": \"Mi problema\",\n  \"description\": \"Detalle del error\"\n}\n```\n\n### ¿Por qué te da un Error 400?\nEl servidor recibe `subject`, no lo reconoce como un campo válido para la creación del ticket y, al mismo tiempo, detecta que el campo obligatorio **`title`** está ausente. Por eso rechaza la petición como una \"Solicitud Incorrecta\" (Bad Request).\n\n**Prueba con este comando simplificado:**\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n     -H \"Authorization: Bearer <TU_TOKEN>\" \\\n     -H \"Content-Type: application/json\" \\\n     -d '{\"title\": \"Prueba de conexión\", \"description\": \"Probando el endpoint con el campo title\"}'\n```\n\nSi esto funciona y necesitas agregar más detalles, recuerda que también puedes incluir:\n*   **priority:** (`high`, `medium`, `low`)\n*   **tags:** (como una lista, ej: `[\"api\", \"test\"]`)\n*   **assignee:** (nombre del agente, ej: \"Ana García\")",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, ¿tengo que pasar el ID de categoría obligatoriamente? No lo dice en la documentación básica.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "De acuerdo con la **Documentación Técnica Completa** y la **Guía de Inicio Rápido** proporcionada:\n\n1.  **No es obligatorio por defecto:** La documentación de la API para `POST /tickets` no lista un `category_id` como un campo mandatorio para que la petición sea exitosa.\n2.  **Configuración de la Organización:** Sin embargo, en el punto 3 de la guía de onboarding (**Personalizar Workspace**), se menciona que el administrador puede \"Crear categorías de tickets personalizadas\" y \"Personalizar campos customizados\". \n\n**¿Qué está pasando?**\nSi tu administrador configuró el sistema para que cada ticket deba pertenecer obligatoriamente a una categoría (por ejemplo: Soporte, Ventas, Técnico), la API devolverá un **Error 400** si el campo falta.\n\n**Cómo proceder:**\n*   **Prueba sin el campo:** Primero asegúrate de haber cambiado `subject` por `title`. Si solo con `title` y `description` funciona, la categoría no era obligatoria.\n*   **Si sigue fallando:** Es probable que tu organización sí lo requiera. Para obtener los IDs o nombres de las categorías válidas, deberías consultar la configuración en el **Panel de Control > Configuración > General** o, si tienes permisos de Admin, revisar la sección de categorías.\n\n**Nota sobre campos personalizados:**\nSi estás en el **Plan Pro+**, recuerda que el sistema permite \"Configuración granular\" y \"Campos customizados\", lo que podría hacer que otros campos también sean obligatorios según cómo se haya configurado tu instancia específica.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, voy a probar con eso ahora.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto. Recuerda que el cambio clave es usar **`title`** en lugar de `subject`.\n\nSi tras realizar ese cambio el error persiste, te sugiero estos dos pasos rápidos de comprobación basados en la documentación:\n\n1.  **Verificación de campos mínimos:** Intenta la petición solo con `title` y `description`.\n2.  **Verificación de sesión:** Si el error cambia a un **401**, es posible que tu token haya expirado y necesites renovarlo (puedes revisar la expiración en *Configuración > Seguridad*).\n\nQuedo atento por si necesitas ayuda con los parámetros de prioridad (`high`, `medium`, `low`) o con cualquier otra integración como Slack o Jira una vez que logres crear el ticket. ¡Mucha suerte!",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:54:25.091955"
+}

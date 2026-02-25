@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0214",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar autenticación 2FA",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, quiero ponerle más seguridad a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para mejorar la seguridad de tu cuenta, sigue estos pasos:\n\n1. **Activar Autenticación de Dos Factores (2FA)**  \n   - Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.  \n   - Elige un método (app autenticadora como Google Authenticator, SMS o clave hardware).  \n   - Escanea el código QR con la app seleccionada e ingresa el código de verificación.  \n   - Guarda los **códigos de recuperación** en un lugar seguro (son necesarios si pierdes el dispositivo).  \n   *(Recomendado para todos los usuarios, obligatorio en Plan Enterprise)*.\n\n2. **Revisar Sesiones Activas**  \n   - En **Configuración > Seguridad**, verifica las sesiones activas.  \n   - Cierra sesiones antiguas o sospechosas.  \n\n3. **Configurar Notificaciones de Seguridad**  \n   - En **Configuración > Notificaciones**, activa alertas para:  \n     - Intentos fallidos de inicio de sesión.  \n     - Cambios en la configuración de seguridad.  \n     - Uso de nuevos dispositivos.  \n   - Selecciona canales (email, push, Slack/Teams).  \n\n4. **Gestionar API Keys Personales**  \n   - Si usas la API, asegúrate de que tus **API keys** estén encriptadas y no compartidas.  \n   - Revísalas en **Configuración > Seguridad > API Keys**.  \n\n5. **Habilitar Bloqueo Automático**  \n   - En **Configuración > Seguridad**, activa el **bloqueo automático** tras 5 intentos fallidos de inicio de sesión.  \n\nEstos pasos están documentados en [kb_005](#kb_005) y en la sección de **Configuración de Cuenta** del onboarding.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo activo eso de los dos pasos?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para activar la **autenticación de dos pasos (2FA)**, sigue estos pasos:\n\n1. **Accede a la configuración de seguridad**  \n   - Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n2. **Elige un método de verificación**  \n   - **App autenticadora** (recomendado): Usa apps como **Google Authenticator**, **Authy** o **Microsoft Authenticator**.  \n   - **SMS**: Recibirás un código por mensaje de texto (requiere número de teléfono verificado).  \n   - **Clave hardware** (opcional): Usa dispositivos como YubiKey (disponible en Plan Enterprise).\n\n3. **Configura el método seleccionado**  \n   - Si usas una **app autenticadora**:  \n     - Escanea el código QR mostrado en la pantalla con la app.  \n     - Ingresa el código de 6 dígitos generado por la app para verificar.  \n   - Si usas **SMS**:  \n     - Ingresa tu número de teléfono verificado.  \n     - Recibirás un código por mensaje y lo ingresarás en el sistema.\n\n4. **Guarda los códigos de recuperación**  \n   - Después de configurar 2FA, se mostrarán **códigos de recuperación** (6 códigos de 8 dígitos).  \n   - **Guárdalos en un lugar seguro** (ej. documento físico, contraseña manager).  \n   - Estos códigos son esenciales si pierdes el dispositivo o app de autenticación.\n\n5. **Verifica y activa**  \n   - Confirma que el método funciona ingresando el código generado.  \n   - Una vez activado, **todos los accesos a tu cuenta requerirán 2FA** (excepto en Plan Básico, donde es opcional).\n\n> ⚠️ **Nota**: En Plan Enterprise, 2FA es **obligatorio** para administradores y usuarios con acceso a datos sensibles.  \n> 📌 Más detalles en [kb_005](#kb_005).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me salen varias opciones, ¿cuál es mejor?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Aquí te explico las **ventajas y desventajas** de cada opción para que elijas según tus necesidades:\n\n---\n\n### ✅ **1. App autenticadora (recomendado)**  \n**Ejemplos**: Google Authenticator, Authy, Microsoft Authenticator.  \n**Ventajas**:  \n- **Más seguro** que SMS (no depende de redes móviles ni números de teléfono).  \n- No requiere conexión a internet (funciona offline).  \n- Soporta múltiples cuentas en una sola app.  \n- **Disponible en todos los planes**.  \n\n**Desventajas**:  \n- Requiere un **smartphone** con la app instalada.  \n- Si pierdes el dispositivo, necesitas los **códigos de recuperación**.  \n\n---\n\n### ✅ **2. SMS (método básico)**  \n**Ventajas**:  \n- **Fácil de configurar** (solo necesitas un número de teléfono).  \n- No requiere apps adicionales.  \n\n**Desventajas**:  \n- **Menos seguro** (puede ser interceptado o víctima de *SIM swapping*).  \n- Depende de la red móvil y la cobertura.  \n- **No disponible en Plan Enterprise** (solo para usuarios básicos).  \n\n---\n\n### ✅ **3. Clave hardware (YubiKey, etc.)**  \n**Ventajas**:  \n- **Más seguro que todo** (usa criptografía y no se puede phishing).  \n- No depende de internet ni dispositivos.  \n- Ideal para **ambientes empresariales** (Plan Enterprise).  \n\n**Desventajas**:  \n- **Requiere un dispositivo físico** (YubiKey, etc.).  \n- **Solo disponible en Plan Enterprise**.  \n\n---\n\n### 📌 **Recomendación**  \n- **Si tienes un smartphone**: Usa una **app autenticadora** (es el equilibrio ideal entre seguridad y comodidad).  \n- **Si no tienes smartphone o prefieres simplicidad**: Usa **SMS** (aunque sea menos seguro).  \n- **Si estás en Plan Enterprise**: Opta por **clave hardware** (YubiKey) para máxima seguridad.  \n\n> ⚠️ **Importante**: En todos los casos, **guarda los códigos de recuperación** en un lugar seguro (ej. documento físico, contraseña manager).  \n> 📌 Más detalles en [kb_005](#kb_005).",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya bajé la app pero no me sale el código QR.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya bajaste la app pero **no ves el código QR**, sigue estos pasos para solucionarlo:\n\n---\n\n### 🔍 **Paso 1: Verifica que estás en la sección correcta**  \n- Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.  \n- Asegúrate de que **has seleccionado el método \"App autenticadora\"** (no SMS ni hardware).  \n- Si no ves el código QR, **intenta recargar la página** o reiniciar la app.  \n\n---\n\n### 🔄 **Paso 2: Reinicia el proceso de configuración**  \n1. **Elimina la configuración actual** (si existe):  \n   - En **Configuración > Seguridad**, busca una opción como **\"Eliminar configuración de 2FA\"** o **\"Reiniciar proceso\"**.  \n   - Confirma la acción (esto no eliminará tu cuenta, solo la configuración de 2FA).  \n\n2. **Vuelve a activar 2FA**:  \n   - Regresa a **Configuración > Seguridad > Autenticación de Dos Factores**.  \n   - Elige nuevamente **\"App autenticadora\"** y **escanea el nuevo código QR**.  \n\n---\n\n### 🛠️ **Paso 3: Verifica requisitos del sistema**  \n- **Compatibilidad de la app**: Asegúrate de que la app autenticadora (ej. Google Authenticator) esté actualizada.  \n- **Conexión a internet**: Algunas apps requieren conexión para generar el código QR.  \n- **Permisos del navegador**: Si usas un navegador para escanear, asegúrate de que tenga permisos para acceder a la cámara.  \n\n---\n\n### 📌 **Si el problema persiste**  \n- **Verifica logs del sistema**: En **Panel > Configuración > Logs**, busca errores relacionados con 2FA.  \n- **Contacta soporte**: Si no ves el código QR incluso después de reiniciar, es posible que haya un problema técnico.  \n  - En **Plan Enterprise**: Contacta al soporte técnico directamente.  \n  - En otros planes: Envía un ticket desde **Panel > Soporte > Nueva Solicitud**.  \n\n> ⚠️ **Nota**: Si no puedes escanear el código QR, puedes ingresar manualmente el código de 6 dígitos que se muestra en la pantalla (si está disponible).  \n> 📌 Más detalles en [kb_005](#kb_005).",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue sin cargar, ¿qué hago ahora?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el código QR **sigue sin cargar** después de intentar los pasos anteriores, prueba estas soluciones adicionales:\n\n---\n\n### 🔄 **Paso 1: Reinicia la app y el dispositivo**  \n- **Cierra completamente la app de autenticación** (no solo minimizarla).  \n- **Reinicia tu dispositivo** (celular o computadora).  \n- Vuelve a intentar escanear el código QR desde **Configuración > Seguridad > Autenticación de Dos Factores**.\n\n---\n\n### 📱 **Paso 2: Verifica compatibilidad de la app**  \n- **Asegúrate de que la app esté actualizada** (ej. Google Authenticator, Authy).  \n- Si usas una app de terceros, prueba con **Google Authenticator** (es el más compatible).  \n- Si la app no soporta QR, ingresa manualmente el **código de 6 dígitos** que se muestra en la pantalla (si está disponible).\n\n---\n\n### 🧹 **Paso 3: Limpia caché de la app**  \n- **En Android**:  \n  - Ve a **Configuración > Aplicaciones > [Nombre de la app] > Almacenamiento > Limpiar caché**.  \n- **En iOS**:  \n  - Elimina la app y vuelve a instalarla (no se pierden los datos de 2FA, solo la caché).  \n\n---\n\n### 🌐 **Paso 4: Usa otro navegador o dispositivo**  \n- Si estás en un **navegador web** (ej. Chrome, Firefox), intenta con otro navegador.  \n- Si estás en un **celular**, prueba en una **computadora** o viceversa.  \n- Asegúrate de que el navegador tenga permisos para acceder a la **cámara** (si es necesario).\n\n---\n\n### 🛠️ **Paso 5: Verifica configuración del sistema**  \n- **Permisos del sistema**:  \n  - En Android: **Configuración > Aplicaciones > [App] > Permisos > Cámara**.  \n  - En iOS: **Configuración > [App] > Permisos > Cámara**.  \n- **Firewall/Proxy**: Si estás en una red corporativa, podría bloquear la generación del QR. Prueba en una red pública o con conexión directa.\n\n---\n\n### 📌 **Si nada funciona**  \n1. **Contacta al soporte técnico**:  \n   - En **Plan Enterprise**: Usa el canal de soporte directo (teléfono, Slack privado).  \n   - En otros planes: Envía un ticket desde **Panel > Soporte > Nueva Solicitud**.  \n   - **Incluye**:  \n     - Mensaje de error (si lo ves).  \n     - Pasos que ya intentaste.  \n     - Captura de pantalla (si es posible).  \n\n2. **Usa códigos de recuperación**:  \n   - Si ya guardaste los **códigos de recuperación** (6 códigos de 8 dígitos), puedes usarlos para acceder a tu cuenta temporalmente.  \n   - **No los uses a menos que sea necesario** (son para emergencias).  \n\n---\n\n> ⚠️ **Nota**: Si no puedes escanear el QR y no tienes códigos de recuperación, contacta al soporte inmediatamente para evitar bloqueos de cuenta.  \n> 📌 Más detalles en [kb_005](#kb_005).",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Dime cómo lo hago manual porque la cámara no sirve.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si **no puedes usar la cámara** para escanear el código QR, puedes configurar la autenticación de dos pasos (2FA) **manualmente** ingresando el **código secreto** directamente en la app de autenticación. Sigue estos pasos:\n\n---\n\n### 🔐 **Paso 1: Obtén el código secreto manualmente**  \n1. Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.  \n2. Busca una opción como **\"Ver código secreto\"** o **\"Mostrar clave manual\"**.  \n   - Si no ves esta opción, **contacta al soporte técnico** (ver instrucciones más abajo).  \n3. **Copia el código secreto** (es un string de 16 a 32 caracteres, ej: `JBSWY3DPEHPK3PXP`).  \n   - **Importante**: El código es **case-sensitive** (distingue mayúsculas/minúsculas).  \n\n---\n\n### 📱 **Paso 2: Ingresa el código secreto en la app de autenticación**  \n1. Abre la app de autenticación (ej: Google Authenticator, Authy).  \n2. **Agrega una nueva cuenta**:  \n   - En Google Authenticator:  \n     - Toca **\"+\"** > **\"Escanea un código QR\"** > **\"Ingresar manualmente\"**.  \n   - En Authy:  \n     - Toca **\"+\"** > **\"Agregar cuenta manualmente\"**.  \n3. **Ingresa el código secreto** que copiaste en el paso anterior.  \n4. **Guarda la cuenta**.  \n\n---\n\n### 🛠️ **Paso 3: Verifica la configuración**  \n- La app de autenticación generará un código de 6 dígitos cada 30 segundos.  \n- **Ingresa este código** en la pantalla de configuración de 2FA para completar el proceso.  \n\n---\n\n### 📌 **Si no ves el código secreto**  \n1. **Verifica logs del sistema**:  \n   - En **Panel > Configuración > Logs**, busca errores relacionados con 2FA.  \n2. **Contacta al soporte técnico**:  \n   - En **Plan Enterprise**: Usa el canal de soporte directo (teléfono, Slack privado).  \n   - En otros planes: Envía un ticket desde **Panel > Soporte > Nueva Solicitud**.  \n   - **Incluye**:  \n     - Mensaje de error (si lo ves).  \n     - Pasos que ya intentaste.  \n     - Captura de pantalla (si es posible).  \n\n---\n\n### ⚠️ **Nota importante**  \n- Si **no tienes el código secreto** y no puedes usar la cámara, **usa los códigos de recuperación** que guardaste previamente (6 códigos de 8 dígitos).  \n- **No los uses a menos que sea necesario** (son para emergencias).  \n\n> 📌 Más detalles en [kb_005](#kb_005).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya quedó, ¿ahora qué sigue?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Ahora que has activado la **autenticación de dos pasos (2FA)**, sigue estos pasos para asegurarte de que todo está configurado correctamente y para completar la seguridad de tu cuenta:\n\n---\n\n### ✅ **1. Verifica que 2FA esté activo**  \n- **Cierra sesión** y vuelve a iniciar sesión en tu cuenta.  \n- Al iniciar sesión, **deberás ingresar el código de 6 dígitos** generado por la app de autenticación (ej: `123456`).  \n- Si el código funciona, significa que **2FA está activo correctamente**.  \n\n---\n\n### ✅ **2. Guarda los códigos de recuperación**  \n- Si aún no los has guardado, **vuelve a la sección de 2FA** y **copia los 6 códigos de recuperación** (ej: `ABC123`, `DEF456`, etc.).  \n- **Guárdalos en un lugar seguro** (ej: documento físico, contraseña manager, o en un lugar seguro de tu computadora).  \n- **No los compartas** ni los uses a menos que sea absolutamente necesario.  \n\n---\n\n### ✅ **3. Revisa sesiones activas**  \n- Ve a **Configuración > Seguridad** y **verifica las sesiones activas**.  \n- Si hay sesiones antiguas o sospechosas, **ciérrelas manualmente**.  \n\n---\n\n### ✅ **4. Configura notificaciones de seguridad (opcional pero recomendado)**  \n- En **Configuración > Notificaciones**, activa alertas para:  \n  - **Intentos fallidos de inicio de sesión**.  \n  - **Cambios en la configuración de seguridad**.  \n  - **Uso de nuevos dispositivos**.  \n- Selecciona los canales que prefieras (email, push, Slack/Teams).  \n\n---\n\n### ✅ **5. Si estás en Plan Enterprise: Activa 2FA para tu equipo**  \n- Como administrador, ve a **Configuración > Usuarios**.  \n- **Forza la activación de 2FA** para todos los miembros del equipo.  \n- Esto garantiza que **todos los usuarios tengan 2FA activo** (requisito para Plan Enterprise).  \n\n---\n\n### 📌 **¿Qué hacer si pierdes el dispositivo con la app de autenticación?**  \n- Usa los **códigos de recuperación** que guardaste.  \n- Si no los tienes, **contacta al soporte técnico** inmediatamente para evitar bloqueos de cuenta.  \n\n---\n\n### 📚 **Más información**  \n- Para detalles adicionales, consulta el artículo: [kb_005](#kb_005).  \n\n¡Tu cuenta ahora está más segura! Si tienes dudas, no dudes en preguntar. 😊",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:19:48.918576"
+}

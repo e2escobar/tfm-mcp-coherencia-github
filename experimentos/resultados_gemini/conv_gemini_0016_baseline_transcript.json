@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0016",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Webhooks para eventos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con las notificaciones.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Entiendo que tienes inconvenientes con las notificaciones. Para poder ayudarte mejor, ¿podrías indicarme qué tipo de problema estás experimentando?\n\nEl sistema cuenta con una **Configuración de Notificaciones** granular que puedes revisar siguiendo estos puntos:\n\n1.  **Canales disponibles:**\n    *   **Email:** Puedes configurar envíos inmediatos, resúmenes diarios o semanales.\n    *   **SMS:** Reservado únicamente para alertas urgentes.\n    *   **Push:** Notificaciones en el navegador o dispositivos móviles.\n    *   **Slack/Teams:** Integraciones para entornos empresariales.\n\n2.  **Configuración por Evento:**\n    Puedes activar o desactivar alertas específicas para:\n    *   Creación o actualización de tickets.\n    *   Métricas y alertas del sistema.\n    *   Menciones y comentarios.\n\n3.  **Verificación de Preferencias Personales:**\n    Si eres un usuario individual, te recomiendo revisar tu perfil en:\n    *   **Paso 3 de la Configuración de Cuenta:** Ve a tus preferencias y asegúrate de que el canal (Email, Push, Slack) no esté desactivado para el tipo de evento que esperas recibir.\n\nSi el problema persiste, por favor confírmame si no estás recibiendo los avisos en un canal específico o si se trata de un error de configuración en tu organización.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que los webhooks no me están llegando al servidor.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si los webhooks no están llegando a tu servidor, te recomiendo seguir este proceso de diagnóstico basado en nuestra documentación técnica:\n\n### 1. Verificación de la Configuración\nAsegúrate de que el webhook esté correctamente configurado en el panel:\n*   **URL de destino:** Debe ser una dirección **HTTPS** obligatoria.\n*   **Eventos:** Confirma que has seleccionado los eventos correctos (ej. `ticket.created`, `ticket.updated`).\n*   **Estado:** Verifica si el webhook está activo en **Panel > Integraciones > Webhooks**.\n\n### 2. Diagnóstico de Red y Conectividad\nEl problema podría estar en la comunicación entre nuestro sistema y tu servidor:\n*   **Firewall:** Verifica que tu servidor permita tráfico entrante en los puertos **80** y **443**.\n*   **Certificado SSL:** Comprueba que el certificado de tu servidor sea válido y no esté expirado. Puedes usar el comando `openssl s_client -connect tu-dominio.com:443` para validarlo.\n*   **Logs de Entrega:** Revisa los logs de \"deliveries\" en el panel de webhooks (disponibles por 30 días) para ver si hay errores específicos.\n\n### 3. Seguridad y Firmas\nSi las peticiones llegan pero tu servidor las rechaza:\n*   Verifica el header **X-Webhook-Signature**. Si configuraste un *Secret*, debes validar la firma **HMAC-SHA256** para confirmar que la petición es legítima.\n*   Revisa el header **X-Event-Type** para asegurar que tu servidor sabe cómo procesar ese evento específico.\n\n### 4. Reintentos Automáticos\nTen en cuenta que nuestro sistema tiene una política de reintento automático si falla la entrega inicial:\n*   Realiza **3 reintentos** con un retroceso exponencial (*exponential backoff*) en los siguientes intervalos: **1 minuto, 5 minutos y 15 minutos**.\n\n**Herramienta de prueba rápida:**\nEn la configuración del webhook, utiliza el botón **\"Enviar Evento de Prueba\"** para forzar un envío y verificar la respuesta inmediata de tu servidor.\n\n¿Has revisado ya los logs de red de tu servidor para ver si hay algún intento de conexión fallido?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé mi endpoint y está activo, pero no recibo nada de su parte.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si tu endpoint está activo y correctamente configurado en **HTTPS**, pero sigues sin recibir datos, te sugiero realizar las siguientes comprobaciones técnicas basadas en nuestra documentación de red y webhooks:\n\n### 1. Verificación de logs de entrega\nAntes de revisar el código, accede a **Panel > Integraciones > Webhooks > Logs**.\n*   Allí podrás ver el historial de los últimos **30 días**.\n*   Busca el **X-Delivery-ID** de los intentos fallidos.\n*   Si el log muestra un error **429**, es posible que estés excediendo el **Rate Limit** (límite de ráfaga de 20 req/minuto).\n*   Si muestra un error **500**, el problema reside en el procesamiento de tu servidor.\n\n### 2. Diagnóstico de Red (Capa de Transporte)\nEs posible que las peticiones estén siendo bloqueadas antes de llegar a tu aplicación:\n*   **Firewall/Puertos:** Asegúrate de que los puertos **80** y **443** estén abiertos para recibir tráfico externo.\n*   **Certificado SSL:** Ejecuta el comando `openssl s_client -connect tu-dominio.com:443` para confirmar que la cadena de confianza sea válida. Si el certificado es auto-firmado o está incompleto, el webhook fallará por seguridad.\n*   **DNS:** Verifica que el dominio configurado en el webhook apunte correctamente a la IP de tu servidor mediante un `ping` o `curl -v`.\n\n### 3. Prueba de Conectividad Manual\nIntenta simular la llamada de nuestro sistema desde una red externa usando `curl` para descartar problemas en tu servidor:\n```bash\ncurl -v -X POST https://tu-endpoint.com/webhook -H \"Content-Type: application/json\" -d '{\"event\": \"test\"}'\n```\nSi esta prueba manual falla o da timeout, el problema es de red o configuración de tu servidor (Nginx/Apache/Firewall).\n\n### 4. Reintentos y Backoff\nRecuerda que si tu servidor falló momentáneamente, el sistema aplicará un **retry automático** 3 veces (a los 1, 5 y 15 minutos). Si después de estos intentos sigue fallando, la entrega se marcará como fallida definitivamente.\n\n**¿Qué código de respuesta HTTP ves en los logs de entrega del panel de control?** Esto nos daría la pista definitiva sobre por qué no se completa la comunicación.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, el de pagos.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, te refieres a la integración con el sistema de pagos. Sin embargo, revisando la **Documentación Técnica Completa** y la **Base de Conocimiento** disponibles, no cuento con información específica sobre una integración nativa de \"Pagos\" o webhooks específicos para transacciones financieras.\n\nLas integraciones y webhooks documentados en mi sistema son:\n\n*   **Integraciones soportadas:** Slack, Jira, GitHub y Salesforce (mencionada en el ticket TKT-002).\n*   **Eventos de Webhooks disponibles:** `ticket.created`, `ticket.updated`, `ticket.closed`, `user.created` y `comment.added`.\n*   **Planes y Facturación:** Se menciona que el rol de **ADMIN** gestiona la facturación y el plan, pero no se detallan webhooks de pasarelas de pago externas (como Stripe o PayPal).\n\nSi estás intentando configurar un webhook para recibir notificaciones de pago, por favor verifica lo siguiente:\n\n1.  **Origen del Webhook:** Asegúrate de que el webhook que esperas provenga de nuestro sistema y no de un proveedor de pagos externo.\n2.  **Eventos configurados:** Si el \"pago\" está vinculado a una actualización de ticket (por ejemplo, un ticket de soporte de facturación), asegúrate de haber seleccionado `ticket.updated` en **Panel > Integraciones > Webhooks**.\n3.  **Logs de Terceros:** Si el webhook es enviado por una plataforma externa hacia nuestra API, recuerda que nuestra API REST está en `https://api.ejemplo.com/v1` y requiere autenticación mediante **API Key** o **OAuth 2.0**.\n\nSi dispones de un número de ticket o una referencia específica de la configuración de pagos en nuestro panel, por favor compártela para poder darte detalles más precisos basados en la documentación.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Uso Node.js y el log no muestra ni un 200, nada.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás usando **Node.js** y no ves absolutamente ninguna entrada en tus logs (ni siquiera un error 404 o 500), el problema es de **conectividad de red** o de **configuración del servidor web** (Nginx/Apache) que actúa como proxy inverso antes de llegar a tu aplicación Node.\n\nBasado en la sección de **Solución de Problemas de Conexión a Red**, te sugiero realizar este diagnóstico paso a paso:\n\n### 1. Verificación del Firewall y Puertos\nEs probable que las peticiones estén siendo bloqueadas antes de tocar tu código Node.js:\n*   Asegúrate de que los puertos **80** y **443** estén abiertos en tu servidor.\n*   Si usas un servicio de nube (AWS, Azure, GCP), verifica los **Security Groups** o reglas de firewall externas.\n\n### 2. Validación del Certificado SSL (Crítico)\nNuestro sistema requiere **HTTPS obligatorio** para webhooks. Si el certificado no es válido o la cadena está incompleta, la conexión se cerrará antes de enviar los datos:\n*   Ejecuta desde una terminal externa: `openssl s_client -connect tu-dominio.com:443`\n*   Verifica que la fecha no haya expirado y que el dominio coincida exactamente con el configurado en el panel.\n\n### 3. Revisión del Proxy Inverso (Nginx/Apache)\nSi usas Node.js, lo habitual es tener un proxy delante:\n*   Revisa los logs de acceso de tu servidor web (ej. `/var/log/nginx/access.log` o `error.log`).\n*   Si el log de Nginx muestra la petición pero el de Node no, el problema está en la configuración `proxy_pass`.\n*   Si el log de Nginx **tampoco** muestra nada, la petición no está llegando al servidor (problema de DNS o Firewall).\n\n### 4. Prueba de Salud (Health Check)\nIntenta realizar una petición manual desde fuera de tu red para descartar que el servidor solo acepte conexiones locales:\n*   Comando: `curl -v https://tu-dominio.com/webhook-endpoint`\n*   Si recibes un \"Connection refused\" o \"Timeout\", confirma que tu servidor está escuchando en la IP pública.\n\n### 5. Configuración CORS (Si aplica)\nAunque los webhooks son peticiones *server-to-server*, si tu servidor tiene políticas de seguridad muy restrictivas, verifica que no esté rechazando peticiones de dominios desconocidos.\n\n**Dato importante del Panel:**\nPor favor, ve a **Panel > Integraciones > Webhooks** y haz clic en **\"Enviar Evento de Prueba\"**. Si el panel te devuelve un error inmediato de \"Connection Timeout\" o \"SSL Error\", confirma que el problema es de infraestructura y no de tu código Node.js.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me urge arreglar esto porque estamos perdiendo registros de ventas.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia, especialmente tratándose de registros de ventas que afectan directamente a tu operación. Dado que estás usando **Node.js** y no recibes ninguna señal en los logs, vamos a realizar una intervención rápida basada en los puntos críticos de nuestra documentación técnica:\n\n### 1. Acción Inmediata: Prueba de Conectividad Externa\nSi Node.js no registra nada, el tráfico se está perdiendo antes de llegar a tu aplicación. Ejecuta este comando desde una máquina externa (o una herramienta como Postman) para ver si tu servidor responde:\n```bash\ncurl -i -X POST https://tu-dominio.com/tu-endpoint-webhook \\\n-H \"Content-Type: application/json\" \\\n-d '{\"test\": \"priority_check\"}'\n```\n*   **Si recibes un error de \"Connection Refused\" o \"Timeout\":** El problema es tu **Firewall** o el puerto **443** no está abierto.\n*   **Si recibes un error de SSL:** Tu certificado está mal configurado. El sistema requiere **HTTPS obligatorio** con una cadena de confianza válida.\n\n### 2. Verificación de Infraestructura (Nginx/Proxy)\nSi usas un proxy inverso antes de Node.js, el bloqueo suele estar ahí. Revisa los logs del sistema (fuera de Node):\n*   **Nginx:** `/var/log/nginx/error.log`\n*   **Apache:** `/var/log/apache2/error.log`\nSi ves errores ahí, es posible que el tamaño de la petición sea muy grande o que el certificado SSL haya expirado.\n\n### 3. Configuración en el Panel de Control\nPara asegurar que el sistema está intentando enviar los datos:\n1.  Ve a **Panel > Integraciones > Webhooks**.\n2.  Selecciona el webhook de ventas/tickets.\n3.  Haz clic en **\"Enviar Evento de Prueba\"**.\n    *   **Si el Panel muestra un error inmediato:** El problema es de red/DNS/SSL en tu servidor.\n    *   **Si el Panel dice \"Enviado\":** Revisa los **Logs de Deliveries** (disponibles por 30 días) para ver el código de error exacto (4xx o 5xx) que devolvió tu servidor.\n\n### 4. Posible Causa: Rate Limiting\nSi estás teniendo un volumen muy alto de ventas, podrías estar excediendo el **Rate Limit** del tier básico:\n*   **Límite de ráfaga:** 20 req/minuto.\n*   **Tier Básico:** 1000 req/hora.\nSi excedes esto, el sistema devolverá un **Error 429**. Los headers `X-RateLimit-Remaining` te indicarán si esta es la causa.\n\n### 5. Contingencia: Exportación Manual\nMientras solucionas la conexión, no pierdas la información. Puedes recuperar los registros de ventas (si están asociados a tickets o eventos) manualmente:\n*   Ve a **Panel > Reportes > Exportar Datos**.\n*   Selecciona el rango de fechas de hoy y el formato **CSV o Excel**.\n*   Esto te permitirá procesar las ventas que no llegaron vía webhook.\n\n**¿Qué error específico te muestra el botón \"Enviar Evento de Prueba\" en nuestro panel?** Con ese dato puedo decirte exactamente qué configuración de red ajustar.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿qué más necesitas que te diga?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder darte la solución definitiva y desbloquear tus registros de ventas, necesito que verifiques **un solo dato** en nuestro panel de control:\n\n### 1. El código de error en los \"Logs de Deliveries\"\nVe a **Panel > Integraciones > Webhooks** y busca la sección de historial/logs. Necesito saber qué aparece en la columna de **Estado/Código HTTP**:\n\n*   **Si aparece \"Connection Timeout\" o \"DNS Error\":** El problema es tu **Firewall**. Debes autorizar el tráfico entrante en el puerto 443.\n*   **Si aparece \"SSL Error\":** Tu servidor Node.js (o Nginx) tiene un certificado inválido o incompleto. El sistema cancela la conexión por seguridad antes de enviar los datos.\n*   **Si aparece \"429 (Too Many Requests)\":** Estás superando el límite de 20 peticiones por minuto. Necesitarías escalar a un plan Pro/Enterprise o implementar una cola de mensajes.\n*   **Si aparece \"403 Forbidden\":** Tu servidor está rechazando la conexión, posiblemente por una configuración de **CORS** o una regla de seguridad que bloquea IPs desconocidas.\n\n---\n\n### Mientras tanto, haz esto para no perder más ventas:\n\nSi la urgencia es crítica, puedes usar la **API REST** para recuperar lo que no llegó por webhook:\n\n1.  **Consulta los últimos eventos:**\n    Usa un `GET /tickets` (o el objeto que represente tus ventas) filtrando por fecha:\n    `GET https://api.ejemplo.com/v1/tickets?sort_by=created_at&order=desc`\n2.  **Autenticación:**\n    Usa tu **API Key** en el header: `Authorization: Bearer <tu_token>`.\n\n**¿Puedes confirmarme qué error ves en el historial de Webhooks del panel?** Con eso identificamos si el bloqueo está en tu certificado SSL, en tu Firewall o en los límites de tu plan actual.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:38:51.278443"
+}

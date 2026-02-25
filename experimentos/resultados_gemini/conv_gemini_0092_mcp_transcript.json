@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0092",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Manejo de errores en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API. Para poder ayudarte de manera más precisa, ¿podrías indicarme qué error estás recibiendo o qué endpoint estás intentando utilizar?\n\nMientras tanto, aquí tienes algunos de los problemas más comunes y sus soluciones según nuestra documentación técnica:\n\n### 1. Errores de Autenticación (401 / 403)\n*   **Verifica tu Token:** Asegúrate de que estás enviando el header correcto: `Authorization: Bearer <tu_token>`.\n*   **Expiración:** Si usas JWT u OAuth 2.0, comprueba si el token ha expirado.\n*   **Permisos:** Algunos endpoints (como la gestión de usuarios) requieren permisos de administrador.\n\n### 2. Límite de Peticiones (Error 429)\n*   Si recibes un error **429 Too Many Requests**, has excedido el límite de tu plan:\n    *   **Gratis:** 100 req/hora.\n    *   **Básico:** 1,000 req/hora.\n    *   **Pro:** 10,000 req/hora.\n*   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 3. Error Interno (Error 500)\nSi recibes un error 500, te recomiendo:\n1.  Verificar si la base de datos está accesible.\n2.  Comprobar si hay espacio suficiente en disco.\n3.  Revisar los logs del servidor en `/var/log/producto/error.log`.\n\n### 4. Problemas de Conexión\n*   Asegúrate de que el firewall permite tráfico en los puertos **80** y **443**.\n*   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/v1/health`.\n\n**¿Te aparece algún código de error específico o un mensaje en el cuerpo de la respuesta?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error 403 todo el tiempo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error **403 Forbidden** indica que el servidor entiende tu solicitud, pero se niega a autorizarla. A diferencia del error 401 (que es por falta de autenticación), el 403 suele estar relacionado con **permisos insuficientes** o restricciones de acceso.\n\nBasado en nuestra documentación técnica, aquí tienes los pasos para solucionar este problema:\n\n### 1. Verifica los Permisos de tu Rol\nSegún la documentación de endpoints (`api_endpoints_usuarios`), muchas operaciones requieren privilegios específicos:\n*   **Endpoints de Usuarios:** La mayoría de las operaciones en `/users` requieren **permisos de administrador**. Si tu token pertenece a un usuario con rol \"Standard\", recibirás un 403 al intentar listar o crear usuarios.\n*   **Endpoints de Tickets:** Asegúrate de que tu usuario tenga acceso al departamento o equipo asignado al ticket que intentas consultar o modificar.\n\n### 2. Revisa el Formato del Token\nConfirma que estás enviando el token correctamente en el header de la petición:\n*   **Header:** `Authorization`\n*   **Valor:** `Bearer <tu_token_aquí>`\n*   *Nota:* Asegúrate de que no haya espacios extra o caracteres especiales al final del token.\n\n### 3. Restricciones de IP o CORS\nSi estás realizando la petición desde un navegador o un servidor específico:\n*   **CORS:** Verifica si el dominio desde el que haces la petición está permitido en la configuración de seguridad de tu cuenta.\n*   **Whitelist de IP:** Comprueba si tienes activada alguna restricción por IP en el panel de administración que pueda estar bloqueando el acceso desde tu ubicación actual.\n\n### 4. Estado de la Cuenta/Usuario\nEl error 403 también puede ocurrir si:\n*   El usuario asociado al token ha sido **deshabilitado**.\n*   Tu suscripción ha expirado o ha sido suspendida (puedes verificar esto en la sección de facturación).\n\n**Para ayudarte mejor, ¿podrías confirmarme lo siguiente?**\n1.  ¿Qué **endpoint** estás intentando llamar? (Ej: `GET /v1/users` o `POST /v1/tickets`)\n2.  ¿Qué **herramienta** estás usando para la petición? (Postman, cURL, una librería de código...)\n3.  ¿Tienes un **ID de ticket de soporte** previo relacionado con este tema? (Si es así, por favor facilítame el número TKT-XXX).",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé la API key y parece estar bien.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si tu API key es válida pero sigues recibiendo un **error 403 (Forbidden)**, el problema no es la identidad (quién eres), sino los **permisos** (qué tienes permitido hacer).\n\nBasado en la documentación técnica (`api_endpoints_usuarios` y `trouble_autenticacion`), aquí están las causas más probables y cómo solucionarlas:\n\n### 1. Falta de Permisos de Administrador\nMuchos de nuestros endpoints tienen restricciones según el rol del usuario:\n*   **Endpoints restringidos:** Si estás intentando acceder a `/users` (listar, crear o editar usuarios), necesitas **permisos de administrador**. Un token de usuario \"Standard\" devolverá un 403 automáticamente.\n*   **Acceso a recursos ajenos:** Si intentas consultar un ticket (`GET /tickets/{id}`) que no está asignado a tu equipo o departamento, el sistema denegará el acceso.\n\n### 2. Formato del Header de Autenticación\nAsegúrate de que el header se esté enviando exactamente así:\n*   **Key:** `Authorization`\n*   **Value:** `Bearer TU_API_KEY_AQUÍ`\n*   *Nota:* Es común olvidar la palabra `Bearer` antes del token o tener un espacio extra al final.\n\n### 3. Restricciones de IP o CORS\n*   **Whitelist:** Revisa en el panel de administración si tienes activada una lista blanca de IPs. Si tu servidor o equipo local no está en esa lista, la API rechazará la conexión con un 403.\n*   **CORS:** Si haces la petición desde un navegador (frontend), el dominio debe estar autorizado en la configuración de seguridad de la API.\n\n### 4. Estado de la Cuenta\nVerifica que la cuenta asociada a esa API key no esté:\n*   Deshabilitada por un administrador.\n*   En estado de mora (facturación pendiente), lo cual puede restringir el acceso a ciertos servicios.\n\n**Para darte una solución definitiva, ¿podrías decirme:**\n1.  ¿A qué **endpoint** exacto estás haciendo la petición? (Ej: `GET /v1/users`)\n2.  ¿Qué **rol** tiene el usuario dueño de esa API key?\n3.  ¿Tienes algún **ticket abierto** sobre esto? Si me das el número (ej: **TKT-12345**), puedo revisar el historial técnico.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el endpoint de /v1/orders y me rebota el token de portador.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que estás intentando acceder al endpoint `/v1/orders` y recibes un error **403 Forbidden** con tu token de portador (Bearer token).\n\nTras revisar la documentación técnica oficial y la base de conocimientos, he identificado lo siguiente:\n\n### 1. Disponibilidad del Endpoint\nActualmente, los endpoints documentados en nuestra API REST (`https://api.ejemplo.com/v1`) son:\n*   **/v1/tickets:** Gestión de tickets (crear, listar, actualizar).\n*   **/v1/users:** Gestión de usuarios y perfiles.\n\n**No se encuentra registro de un endpoint `/v1/orders`** en la documentación estándar de la API. Esto podría significar dos cosas:\n*   El endpoint pertenece a un **módulo o integración específica** (como Shopify o WooCommerce) que requiere una configuración adicional.\n*   Podría haber una confusión con el nombre del recurso (por ejemplo, si te refieres a \"tickets de pedido\").\n\n### 2. Causas del Error 403 en este contexto\nSi el endpoint existe para tu cuenta específica (por ser un desarrollo a medida o una beta), el error 403 indica que el token es válido pero **no tiene permisos suficientes**:\n*   **Scopes/Alcances:** Tu API Key debe tener habilitado el scope de \"Orders\" o \"E-commerce\". Puedes revisar esto en tu panel de administración en `Configuración > API Keys`.\n*   **Rol del Usuario:** Asegúrate de que el usuario que generó el token tenga un rol de **Administrador** o un rol personalizado con permisos de lectura/escritura en pedidos.\n*   **Plan de Suscripción:** Algunas funciones avanzadas de la API están limitadas a los planes **Pro** o **Enterprise**.\n\n### 3. Pasos Recomendados\n1.  **Verifica el Endpoint:** Confirma si el recurso que buscas no está bajo `/v1/tickets` con alguna categoría específica.\n2.  **Revisa los Permisos:** Accede al panel de control y asegúrate de que tu API Key tenga marcados todos los permisos necesarios.\n3.  **Prueba con `/v1/users/me`:** Realiza una petición `GET` a este endpoint con el mismo token. Si recibes un 200 OK, el token funciona y el problema es específicamente el permiso sobre `/orders`.\n\n**¿Podrías confirmarme si este endpoint es parte de una integración externa o si tienes un número de ticket (TKT-XXX) donde se te haya proporcionado esta URL?** Esto me permitiría investigar si hay alguna configuración especial para tu cuenta.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es que esto funcionaba ayer, ¿cambiaron algo en producción sin avisar?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que el problema esté relacionado con la reciente actualización a la **versión 3.0** de nuestra plataforma, la cual incluye cambios importantes en la API que podrían estar afectando tu integración.\n\nSegún nuestra documentación de actualizaciones (`update_breaking_changes`), se han implementado los siguientes cambios críticos:\n\n### 1. Depreciación de la API v1\nLa **API v1 ha sido oficialmente marcada como obsoleta** en favor de la **v2**. Si tu sistema sigue apuntando a `/v1/orders`, es posible que el acceso haya sido restringido o desactivado recientemente en producción.\n*   **Solución:** Intenta cambiar el endpoint en tu petición a `/v2/orders`.\n\n### 2. Nuevo Requisito de MFA (Autenticación de Múltiple Factor)\nA partir de la versión 3.0, la autenticación para ciertos endpoints **ahora requiere MFA**. Un error 403 puede ocurrir si el token que estás usando no fue generado con un flujo que incluya este factor de seguridad adicional, o si la política de seguridad de tu cuenta se actualizó ayer para exigir MFA en todas las conexiones de API.\n\n### 3. Sobre el endpoint `/v1/orders`\nEs importante notar que en nuestra documentación estándar de la API (`api_endpoints_tickets`, `api_endpoints_usuarios`), los recursos principales son `/tickets` y `/users`. Si `/orders` es un endpoint que utilizas habitualmente, podría ser parte de una **integración específica** (como un módulo de e-commerce) o una funcionalidad personalizada.\n\n**Pasos recomendados para solucionar esto ahora mismo:**\n\n1.  **Prueba la versión 2:** Cambia la URL de tu petición a `https://api.ejemplo.com/v2/orders` y verifica si el error persiste.\n2.  **Verifica el estado de MFA:** Entra al panel de administración y revisa si se ha activado la obligatoriedad de MFA para usuarios de API. Si es así, deberás regenerar tu token siguiendo el nuevo flujo de seguridad.\n3.  **Revisa el Health Check:** Ejecuta un `GET` a `/v1/users/me`. Si este también te devuelve un 403, el problema es definitivamente el token o la versión de la API. Si este funciona pero `/v1/orders` no, el problema es específico de ese recurso.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto sobre esta integración?** Si me lo proporcionas, puedo verificar si hubo una migración específica programada para tu cuenta ayer.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que el problema esté directamente relacionado con la **actualización a la versión 3.0** de nuestra plataforma, la cual se implementó recientemente y trajo cambios estructurales en la API.\n\nTras revisar la documentación de cambios críticos (`update_breaking_changes`), he identificado dos motivos principales por los que tu integración pudo dejar de funcionar ayer:\n\n### 1. Depreciación de la API v1\nLa versión 1 de la API ha sido marcada como **obsoleta**. Aunque mencionas que probaste con la v2, es importante notar que el endpoint `/orders` no aparece en nuestra documentación estándar actual (`api_endpoints_tickets`, `api_endpoints_usuarios`). \n*   **Posible solución:** Si `/orders` era un endpoint personalizado o de una integración específica, es posible que el recurso haya cambiado de nombre o de estructura en la v2. Te sugiero probar con el endpoint estándar de tickets: `GET /v2/tickets` para verificar si el problema es el recurso o la autenticación.\n\n### 2. Nuevo Requisito de MFA (Autenticación de Múltiple Factor)\nEste es el cambio más importante: **A partir de la v3.0, la autenticación de la API ahora requiere MFA**. \n*   Si tu API Key o Token fue generado antes de este cambio o sin pasar por el flujo de MFA, el servidor devolverá un **403 Forbidden** aunque la clave sea válida.\n*   **Solución:** Debes ingresar al panel de administración, verificar que tu usuario tenga el MFA activo y **generar un nuevo token de acceso** que cumpla con los nuevos requisitos de seguridad.\n\n### 3. Verificación de Permisos (RBAC)\nLa actualización también reforzó el sistema de Control de Acceso Basado en Roles (RBAC). \n*   Asegúrate de que tu rol (Admin, Manager o Agent) tenga explícitamente habilitado el permiso para el módulo que estás consultando. Puedes revisar esto en `Panel de Control > Configuración > Permisos`.\n\n**Para darte una respuesta definitiva y escalar esto si es necesario:**\n1.  ¿Podrías intentar una petición a `GET /v2/users/me`? Si esta funciona, el problema es específicamente el permiso sobre el recurso de pedidos.\n2.  **¿Tienes un número de ticket (TKT-XXX)?** Si me lo proporcionas, puedo revisar si hay una incidencia reportada específicamente para tu cuenta o si tu empresa tiene una configuración de API personalizada que haya sido afectada por la migración.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Necesito que alguien lo mire ya, estamos perdiendo ventas.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; perder ventas es una situación crítica. Dado que el error **403** comenzó ayer tras la actualización a la **v3.0**, el problema es de **autorización (permisos)**, no de conexión.\n\nAunque el endpoint `/orders` no es parte de nuestra API estándar (que usa `/tickets` y `/users`), es muy probable que sea un **módulo de e-commerce o una integración personalizada** que se vio afectada por el endurecimiento de la seguridad en la v3.0.\n\n### Acciones inmediatas para restaurar el servicio:\n\n1.  **Revisar los \"Scopes\" (Alcances) de la API Key:**\n    Con la v3.0, los permisos se volvieron más granulares. Ve a **Configuración > API Keys**, selecciona tu clave y asegúrate de que el permiso de **\"Orders\"** o **\"E-commerce\"** esté marcado. Si no lo está, actívalo y guarda los cambios.\n\n2.  **Generar un nuevo Token con MFA:**\n    Si tu cuenta ahora exige MFA (Autenticación de Múltiple Factor), los tokens antiguos o generados sin este factor pueden ser rechazados con un 403 para endpoints sensibles como el de ventas. **Genera una nueva API Key** desde una sesión que haya validado el MFA.\n\n3.  **Verificar el Rol del Usuario:**\n    Asegúrate de que el usuario dueño de la API Key tenga asignado el rol de **\"Administrador\"** o un rol con acceso total a ventas. La v3.0 reseteó algunos permisos personalizados a sus valores por defecto por seguridad.\n\n### Para escalar esto ahora mismo:\n\nSi ya realizaste lo anterior y sigues con el error, necesito que me proporciones el **número de ticket (TKT-XXX)** que tengas abierto. Si no tienes uno:\n\n*   **Crea un ticket inmediatamente** con el asunto: `\"URGENTE: Error 403 en /orders - Impacto en Ventas\"`.\n*   **Adjunta el ID del ticket aquí** y yo podré consultar su estado y escalarlo con el equipo de infraestructura de guardia.\n\n**¿Tienes algún número de ticket de soporte previo o el ID de uno nuevo para que pueda revisarlo en el sistema?**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:29:39.397549"
+}

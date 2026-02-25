@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0108",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, oye, mi app se cayó de la nada y no entiendo por qué.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés experimentando este inconveniente con tu aplicación. Para poder ayudarte a identificar la causa de la caída, basándome en nuestra documentación técnica de diagnóstico, te sugiero seguir estos pasos iniciales:\n\n### Pasos de Diagnóstico Rápido\n1.  **Revisa los Logs del Servidor:** Es el primer lugar donde buscar. Verifica el archivo en `/var/log/producto/error.log` para ver si hay mensajes de error específicos (como un Error 500).\n2.  **Verifica la Base de Datos:** Asegúrate de que el servicio de la base de datos esté activo y sea accesible desde la aplicación.\n3.  **Espacio en Disco:** Ejecuta el comando `df -h` para confirmar que el servidor no se haya quedado sin espacio, lo cual es una causa común de caídas repentinas.\n4.  **Variables de Entorno:** Comprueba que todas las variables de configuración sigan siendo válidas y no hayan expirado (como tokens o llaves de API).\n5.  **Conectividad:** Si sospechas de un problema de red, puedes usar `curl -v https://tu-api-url.com/health` para verificar el estado del endpoint.\n\n**¿Podrías decirme si visualizas algún código de error específico (como 500, 502 o 404) o si tienes algún mensaje de los logs que me puedas compartir?**\n\nSi ya has abierto un ticket de soporte para este problema, por favor compárteme el número (ej. **TKT-12345**) y con gusto revisaré el estado actual de la investigación.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error raro de 'Too many requests' cada que intento conectar, ¿qué onda con eso?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"Too many requests\" (HTTP 429)** indica que tu aplicación ha excedido el límite de peticiones permitido para tu nivel de suscripción en un periodo de tiempo determinado.\n\nDe acuerdo con nuestra documentación técnica sobre **Límites y Quotas de la API**, aquí están los detalles clave:\n\n### 1. Límites por Plan\nDependiendo de tu plan actual, estos son los límites establecidos:\n*   **Gratis:** 100 peticiones por hora.\n*   **Básico:** 1,000 peticiones por hora.\n*   **Pro:** 10,000 peticiones por hora.\n*   **Enterprise:** Ilimitado.\n*   **Nota:** Todos los planes tienen un \"Burst allowance\" (margen de ráfaga) de **20 peticiones por minuto**.\n\n### 2. Cómo verificar tu estado\nPuedes revisar los encabezados (headers) de la respuesta HTTP que recibes de la API para obtener información exacta:\n*   `X-RateLimit-Limit`: El límite total de peticiones permitido.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan en el periodo actual.\n*   `X-RateLimit-Reset`: El tiempo exacto (en formato Unix timestamp) en el que se reiniciará tu contador.\n\n### 3. Recomendaciones para solucionar esto:\n1.  **Implementa un \"Backoff\" exponencial:** Si recibes un error 429, haz que tu aplicación espere un tiempo antes de reintentar, incrementando el tiempo de espera en cada intento fallido.\n2.  **Revisa bucles infinitos:** Asegúrate de que tu código no esté realizando llamadas repetitivas innecesarias (por ejemplo, dentro de un `useEffect` o un ciclo sin control).\n3.  **Caché:** Si consultas datos que no cambian frecuentemente, considera almacenarlos localmente para reducir las llamadas a la API.\n\n**¿Sabes en qué plan te encuentras actualmente?** Si crees que este límite es insuficiente para tu operación, puedo ayudarte a escalar tu plan o investigar si hay algún proceso bloqueado. (Fuente: *Doc ID: api_rate_limits*)",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya sé que es el límite, pero no he mandado casi nada hoy. Se supone que tengo el plan pro.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente si cuentas con el **Plan Pro** que debería ofrecerte un margen mucho más amplio (10,000 peticiones por hora).\n\nAl revisar nuestra documentación técnica sobre **Límites y Quotas de la API (Doc ID: api_rate_limits)**, existen dos razones principales por las que podrías estar viendo este error 429 a pesar de tener un volumen bajo de tráfico hoy:\n\n### 1. El \"Burst Allowance\" (Límite de Ráfaga)\nAunque tu plan permite 10,000 peticiones por hora, todos los planes tienen un **límite de ráfaga de 20 peticiones por minuto**. \n*   **Qué significa:** Si tu aplicación intenta realizar 25 peticiones en un solo segundo (por ejemplo, al iniciar o sincronizar datos masivamente), el sistema bloqueará las excedentes temporalmente, aunque no hayas llegado al límite de la hora.\n\n### 2. Verificación del Tier (Nivel de Plan)\nEs posible que tu API Key no esté reconociendo correctamente el Plan Pro. Te sugiero realizar esta prueba rápida:\n*   Realiza una petición y revisa el encabezado **`X-RateLimit-Limit`** en la respuesta.\n    *   Si el valor es **100**, el sistema te está tratando como usuario **Gratis**.\n    *   Si el valor es **10,000**, el sistema sí reconoce tu plan **Pro** y el problema es la frecuencia (ráfaga).\n\n### ¿Cómo solucionarlo ahora mismo?\n1.  **Revisa los Headers:** Confirma qué valor aparece en `X-RateLimit-Limit` y `X-RateLimit-Remaining`.\n2.  **Implementa un Delay:** Si estás haciendo peticiones en un bucle, añade un pequeño retraso entre ellas para no superar las 20 por minuto.\n3.  **Verificación de Cuenta:** Si acabas de subir de plan, la actualización puede tardar hasta 15 minutos en propagarse a todos los nodos de la API.\n\n**¿Tienes algún número de ticket (ej. TKT-12345) abierto para esto?** Si me lo proporcionas, puedo revisar si hay algún bloqueo administrativo en tu cuenta o si hay una incidencia reportada en tu región. (Fuente: *Doc ID: api_rate_limits*)",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja hacer ni un solo fetch aunque espere.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que esto es frustrante, especialmente cuando estás en el **Plan Pro** y no has realizado peticiones recientemente. Si el error **429 (Too Many Requests)** persiste incluso después de esperar, es probable que no se trate de un simple exceso de tráfico momentáneo.\n\nBasado en nuestra documentación técnica (**Doc ID: api_rate_limits**), aquí hay tres razones críticas por las que esto sucede y cómo puedes diagnosticarlo ahora mismo:\n\n### 1. Bloqueo por Dirección IP (Shared IP)\nSi estás detrás de un **VPN, Proxy o en una red corporativa/compartida**, es posible que el límite se esté aplicando a la dirección IP pública y no solo a tu API Key. \n*   **Prueba:** Intenta realizar la petición desde una red distinta (por ejemplo, usando los datos de tu móvil) para descartar un bloqueo de IP.\n\n### 2. Fuga de API Key (Uso no autorizado)\nSi alguien más obtuvo tu API Key, podría estar consumiendo tu cuota sin que te des cuenta.\n*   **Acción:** Te recomiendo **rotar tu API Key** inmediatamente desde el panel de configuración de tu cuenta. Esto invalidará la anterior y detendrá cualquier proceso externo que esté agotando tus peticiones.\n\n### 3. El encabezado `X-RateLimit-Reset`\nEste es el dato más importante para saber qué está pasando. Por favor, revisa los headers de la respuesta fallida:\n*   Busca el valor de **`X-RateLimit-Reset`**. Es un número (Unix timestamp). \n*   Si ese número es muy lejano en el futuro, tu cuenta podría tener un **bloqueo administrativo** por seguridad o un problema con el método de pago del Plan Pro.\n\n### ¿Qué podemos hacer ahora?\nPara darte una solución definitiva, necesito verificar tu caso específico en el sistema:\n1.  **¿Tienes un número de ticket (TKT-XXXXX)?** Si ya lo abriste, dímelo para revisar la respuesta del equipo de infraestructura.\n2.  **¿Podrías confirmarme el valor de `X-RateLimit-Limit` que recibes?** Si dice `100`, el sistema no está reconociendo tu Plan Pro y es un problema de aprovisionamiento de cuenta.\n\n**Si no tienes un ticket aún, por favor indícame tu ID de cuenta o el correo asociado (sin la contraseña) para que pueda escalar esto como una prioridad de \"Servicio Caído\".**",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el dashboard y dice que estoy al 100%, pero es imposible, no hemos tenido tanto tráfico.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy inusual que el dashboard marque un **100% de uso** (10,000 peticiones en una hora para el Plan Pro) si no has tenido tráfico real. Esto suele indicar que algo está consumiendo tu cuota en segundo plano.\n\nBasado en nuestra documentación de **Límites y Quotas (Doc ID: api_rate_limits)** y protocolos de seguridad, aquí te presento las causas más probables y los pasos inmediatos que debes tomar:\n\n### 1. Posible Filtración de API Key (Uso no autorizado)\nSi tu API Key fue expuesta (por ejemplo, subida a un repositorio público de GitHub o usada en el frontend sin protección), terceros podrían estar usándola.\n*   **Acción Urgente:** Ve a tu panel de configuración y **genera una nueva API Key**. Esto invalidará la anterior inmediatamente y detendrá cualquier uso no autorizado.\n\n### 2. Bucles Infinitos en el Código\nA veces, un error en el código (como un `useEffect` en React sin dependencias correctas o un reintento automático mal configurado) puede disparar miles de peticiones en segundos.\n*   **Acción:** Revisa tus logs locales o de servidor para ver si hay una ráfaga de peticiones salientes hacia `api.ejemplo.com`.\n\n### 3. Webhooks o Tareas Programadas (Cron Jobs)\nVerifica si tienes algún script automático o integración que se haya quedado \"pegado\" intentando sincronizar datos.\n\n### 4. Verificación Técnica de los Headers\nPara confirmar qué está viendo el servidor, realiza un `curl` y fíjate en estos valores:\n*   `X-RateLimit-Limit`: Debe decir `10000`. Si dice `100`, hay un error de sincronización con tu plan.\n*   `X-RateLimit-Remaining`: Si es `0`, la cuota está agotada.\n*   `X-RateLimit-Reset`: Te dirá exactamente en cuántos segundos se liberará tu cuota.\n\n**¿Podrías proporcionarme tu ID de cuenta o un número de ticket (TKT-XXXXX)?** \nSi el dashboard marca 100% y tú no has hecho esas peticiones, necesito escalar esto con el equipo de infraestructura para identificar la IP de origen de esas llamadas y confirmar si hay un error en el contador de tu cuenta. \n\n*(Fuente: Doc ID: api_rate_limits / api_autenticacion)*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Subanme la cuota ya, neta estoy perdiendo usuarios por este error de su parte.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la gravedad de la situación y el impacto que esto tiene en tus usuarios. En el **Plan Pro**, el límite técnico es de **10,000 peticiones por hora**. Si el dashboard marca un **100% de uso** sin que hayas generado ese tráfico, estamos ante una situación crítica que requiere intervención inmediata.\n\nComo asistente, no tengo permisos para modificar cuotas directamente, pero puedo **escalar este caso con prioridad de \"Servicio Caído\"** al equipo de infraestructura siguiendo estos pasos:\n\n### 1. Acción Inmediata (Tú)\nSi el uso es del 100% y no es tuyo, es muy probable que tu **API Key haya sido comprometida**.\n*   **Genera una nueva API Key** desde tu panel de control ahora mismo. Esto detendrá cualquier consumo externo no autorizado y debería liberar tu cuota para la nueva llave.\n\n### 2. Escalación de Emergencia (Yo)\nPara que el equipo de soporte técnico fuerce un reinicio de tu contador o asigne una cuota de emergencia, necesito que me proporciones **uno** de los siguientes datos:\n*   **ID de tu Cuenta** (lo encuentras en la configuración del perfil).\n*   **Número de Ticket (TKT-XXXXX)** si ya abriste uno.\n*   **Correo electrónico** asociado a la cuenta Pro.\n\n### 3. Verificación de Bloqueo\nMientras me pasas esos datos, verifica si el error 429 viene acompañado de un mensaje sobre el **\"Burst Allowance\"**. Recuerda que aunque tengas 10,000 por hora, el sistema bloquea si haces más de **20 peticiones en un solo minuto**.\n\n**Por favor, pásame tu ID de cuenta o Ticket de inmediato para marcarlo como PRIORIDAD ALTA y solicitar el desbloqueo manual.** (Fuente: *Doc ID: api_rate_limits*)",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Es en serio que tengo que esperar? Necesito una solución ahora mismo o me cambio de proveedor.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia y lamento mucho que estés pasando por esto. Como usuario del **Plan Pro**, tienes derecho a **Soporte Prioritario**, y lo que describes (100% de uso sin tráfico real) es una anomalía crítica que debemos resolver de inmediato.\n\nPara solucionar esto **AHORA MISMO**, por favor sigue estos pasos en este orden:\n\n### 1. Acción Inmediata: Rotar tu API Key\nSi el dashboard marca 100% de uso y tú no has hecho las peticiones, es casi seguro que tu **API Key ha sido comprometida** o hay un proceso \"fantasma\" usándola.\n*   Ve a tu **Dashboard > Configuración de API**.\n*   Haz clic en **\"Regenerar API Key\"** (o \"Rotate Key\").\n*   **Esto detendrá instantáneamente cualquier consumo externo** y te dará una llave limpia con la que deberías poder operar de inmediato (siempre que el sistema no haya bloqueado la cuenta completa por la hora actual).\n\n### 2. Escalación de Emergencia\nPara que yo pueda solicitar al equipo de infraestructura un **reinicio manual de tu cuota (Quota Reset)** o investigar si hay un error en nuestro contador, necesito que me proporciones **tu ID de Cuenta o el correo asociado**. \n\nSin ese dato, no puedo localizar tu instancia en el servidor para forzar el desbloqueo. En cuanto me lo des:\n1.  Abriré un reporte de **\"Incidencia Crítica de Nivel 1\"**.\n2.  Solicitaré la revisión de los logs de origen para ver desde qué IP se consumió tu cuota.\n3.  Pediré el restablecimiento de tus 10,000 peticiones para esta hora.\n\n### 3. Canal Directo para Plan Pro\nSi prefieres hablar con un humano de inmediato, los usuarios Pro tienen acceso al **Chat en Vivo** dentro del dashboard (icono de burbuja abajo a la derecha) o pueden enviar un correo a `priority-support@ejemplo.com` con el asunto **\"URGENTE: ERROR 429 PLAN PRO\"**.\n\n**Por favor, pásame tu ID de cuenta o correo ahora mismo para que pueda actuar por ti.** No quiero que pierdas más usuarios por este problema.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:48:03.583700"
+}

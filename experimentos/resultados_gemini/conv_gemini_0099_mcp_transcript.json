@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0099",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Nuevo usuario configurando cuenta",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Estoy aquí para ayudarte. Como asistente especializado en soporte técnico, puedo asistirte en diversas áreas.\n\nPara poder brindarte la mejor información, ¿podrías decirme qué necesitas? Por ejemplo, puedo ayudarte con:\n\n*   **Configuración e Instalación:** Guías paso a paso para configurar productos o integraciones.\n*   **Resolución de Problemas (Troubleshooting):** Ayuda con errores técnicos o comportamientos inesperados.\n*   **Estado de Tickets:** Si tienes un ticket de soporte (ej. TKT-12345), puedo consultar su estado actual.\n*   **Onboarding:** Información para nuevos usuarios y primeros pasos en la plataforma.\n*   **Consultas Generales:** Preguntas sobre qué es una funcionalidad específica o cómo funciona un proceso.\n\n¿En qué puedo apoyarte hoy?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No puedo entrar a mi cuenta nueva, me da error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a tu nueva cuenta. Para poder ayudarte a resolverlo rápidamente, ¿podrías decirme si te aparece algún mensaje o código de error específico (por ejemplo: \"Error 500\", \"Credenciales inválidas\", o un problema de conexión)?\n\nMientras tanto, basándome en nuestra documentación técnica de **Errores de Autenticación**, te sugiero seguir estos pasos iniciales:\n\n1.  **Verifica tus credenciales:** Asegúrate de que el correo electrónico y la contraseña sean los correctos. Recuerda que las contraseñas distinguen entre mayúsculas y minúsculas.\n2.  **Limpiar Cookies y Caché:** A veces el navegador guarda información antigua que interfiere con el inicio de sesión. Intenta limpiar la caché o abrir una ventana en **modo incógnito**.\n3.  **Confirmación de Cuenta:** Como es una cuenta nueva, asegúrate de haber completado el **Paso 2 de configuración (Seguridad)**, que incluye la creación de una contraseña segura y, en algunos casos, la verificación de tu correo electrónico a través de un enlace enviado a tu bandeja de entrada.\n4.  **Estado del Usuario:** Si el error persiste, es posible que la cuenta aún no esté habilitada por un administrador o que haya un problema con los permisos iniciales.\n\nSi recibes un código de error como el **Error 500**, esto suele indicar un problema temporal en el servidor o en la base de datos, y te recomendaría intentar de nuevo en unos minutos.\n\n¿Qué mensaje exacto te muestra la pantalla al intentar entrar?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el correo y no me llega nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es no recibir el correo de activación, especialmente cuando intentas configurar una cuenta nueva.\n\nBasado en los procedimientos de **Configuración de Cuenta** y **Troubleshooting de Autenticación**, te sugiero seguir estos pasos para localizar el correo o resolver el problema:\n\n1.  **Revisa la carpeta de Spam o Correo No Deseado:** Es la causa más común. Busca correos provenientes de nuestro dominio oficial.\n2.  **Verifica la dirección de correo:** Asegúrate de que no haya errores tipográficos en el email que registraste. Si el correo es incorrecto, el sistema no podrá entregarlo.\n3.  **Filtros de Empresa/Firewall:** Si usas un correo corporativo, a veces los servidores de seguridad de tu empresa bloquean correos automáticos. Consulta con tu equipo de IT si hay correos retenidos en el \"quarantine\".\n4.  **Tiempo de espera:** Aunque suelen ser inmediatos, en momentos de alta carga el correo puede tardar hasta 15 minutos en llegar.\n5.  **Configuración de Notificaciones:** Según nuestra guía de **Configuración de Notificaciones**, el sistema está diseñado para enviar alertas inmediatas para eventos de cuenta. Si no llega, podría haber un problema con el proveedor de servicios de email (SMTP).\n\n**¿Qué puedes hacer ahora?**\n*   **Intenta reenviar el correo:** Si hay una opción de \"Reenviar correo de verificación\" en la pantalla de error, por favor úsala.\n*   **Prueba con una ventana de incógnito:** A veces la caché del navegador muestra un estado de error desactualizado.\n\nSi después de 15 minutos y de revisar el spam sigues sin recibirlo, por favor facilítame tu **nombre de usuario o el correo electrónico** con el que intentas registrarte (sin la contraseña) para que pueda escalar este caso con el equipo técnico o verificar si hay algún bloqueo en nuestro sistema.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es que el link de activación no me sirve, me dice que ya expiró y acabo de registrarme.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es un problema frustrante, pero suele ocurrir por razones técnicas específicas relacionadas con la seguridad de tu correo o el manejo de los enlaces. Según nuestra documentación de **Errores de Autenticación**, aquí te explico por qué sucede y cómo solucionarlo:\n\n### ¿Por qué dice que expiró?\n1.  **Escaneos de Seguridad (Causa más común):** Algunos servicios de correo corporativo (como Outlook/Office 365) o firewalls escanean automáticamente los enlaces para verificar que no sean maliciosos. Al hacerlo, \"hacen clic\" en el enlace antes que tú, y como estos enlaces son de **un solo uso**, cuando tú intentas entrar, el sistema lo detecta como ya utilizado o expirado.\n2.  **Múltiples solicitudes:** Si hiciste clic varias veces en el botón de registro o \"Reenviar\", es posible que estés abriendo un correo anterior. Solo el enlace del **último correo recibido** es el que funciona.\n\n### Pasos para solucionarlo:\n1.  **Solicita un nuevo enlace:** Ve a la página de inicio de sesión y selecciona \"Olvidé mi contraseña\" o \"Reenviar correo de activación\". Esto generará un **token nuevo** (como se sugiere en nuestra guía de *Troubleshooting de Autenticación*).\n2.  **Cierra sesiones previas:** Asegúrate de cerrar cualquier pestaña del navegador donde hayas intentado entrar antes.\n3.  **Usa el Modo Incógnito:** Abre tu correo en una ventana de incógnito, solicita el nuevo enlace y haz clic desde allí. Esto evita que la caché del navegador interfiera.\n4.  **Copia y pega:** En lugar de hacer clic directamente, intenta copiar la URL del enlace y pegarla manualmente en la barra de direcciones de tu navegador.\n\n**Una vez que logres entrar:**\nRecuerda completar el **Paso 2 de Configuración de Seguridad** (según nuestra guía de Onboarding), donde podrás establecer tu contraseña definitiva y configurar la autenticación de dos factores (2FA) para evitar problemas de acceso en el futuro.\n\nSi después de intentar esto el problema persiste, por favor confírmame y procederé a abrir un ticket de soporte técnico para que un agente revise tu cuenta manualmente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿me lo puedes mandar otra vez?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que el problema persiste y que el enlace sigue apareciendo como expirado. Como asistente virtual, no tengo la capacidad técnica para enviar correos electrónicos directamente desde el sistema, pero puedo indicarte cómo forzar el envío de uno nuevo y qué hacer si eso falla.\n\nBasado en nuestra guía de **Errores de Autenticación**, aquí tienes los pasos definitivos para solucionar esto:\n\n1.  **Usa la función \"Olvidé mi contraseña\":**\n    Esta es la forma más efectiva de generar un nuevo token de acceso válido. Ve a la página de inicio de sesión y haz clic en **\"¿Olvidaste tu contraseña?\"**. Ingresa tu correo y el sistema te enviará un enlace nuevo que anulará los anteriores.\n2.  **Evita el \"clic automático\" de seguridad:**\n    Si usas un correo corporativo, es muy probable que tu antivirus esté \"quemando\" el enlace antes de que tú lo abras. Para evitarlo:\n    *   Solicita el nuevo enlace (paso 1).\n    *   Cuando llegue el correo, **no hagas clic**.\n    *   Haz clic derecho sobre el botón o enlace, selecciona **\"Copiar dirección de enlace\"**.\n    *   Abre una ventana en **Modo Incógnito** en tu navegador.\n    *   Pega el enlace directamente en la barra de direcciones y presiona Enter.\n\n### Si esto no funciona:\nEs posible que haya un bloqueo a nivel de servidor o que tu cuenta necesite una activación manual por parte de un administrador. \n\n**¿Te gustaría que abra un ticket de soporte técnico ahora mismo?** \nSi es así, por favor confírmame tu **correo electrónico** y el **nombre de tu organización/empresa**. Con eso, el equipo de soporte podrá activar tu cuenta manualmente y te enviaré el número de ticket (TKT-XXX) para que puedas darle seguimiento.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ahora sí me dejó entrar. ¿Cómo subo mi foto de perfil?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que ya pudiste entrar! Ahora que tienes acceso, configurar tu foto de perfil es muy sencillo.\n\nDe acuerdo con nuestra guía de **Configuración de Cuenta (Paso 1: Perfil Personal)**, estos son los pasos que debes seguir:\n\n1.  **Accede a tu Perfil:** Una vez dentro de la plataforma, haz clic en tu nombre o en el icono de usuario (generalmente ubicado en la esquina superior derecha).\n2.  **Entra en Configuración:** Selecciona la opción **\"Mi Perfil\"** o **\"Configuración de Cuenta\"**.\n3.  **Sube la Imagen:** Busca la sección de **\"Foto de perfil\"**. Verás un botón para \"Subir\" o \"Cambiar imagen\".\n4.  **Selecciona el archivo:** Elige la foto desde tu computadora. Ten en cuenta los siguientes requisitos técnicos:\n    *   **Formatos permitidos:** JPG o PNG.\n    *   **Tamaño máximo:** 2 MB.\n5.  **Guarda los cambios:** No olvides hacer clic en el botón **\"Guardar\"** al final de la página para que la imagen se actualice correctamente.\n\n**Tip adicional:** Si estás en la pantalla principal, también puedes ir directamente a **Panel de Control > Configuración > General** para ajustar otros detalles como tu zona horaria o preferencias de idioma.\n\n¿Hay algo más en lo que te pueda ayudar para terminar de configurar tu cuenta?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:39:33.031739"
+}

@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0115",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy intentando configurar mi workspace pero me perdí.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! No te preocupes, es normal al principio. Para configurar tu workspace de manera efectiva, te recomiendo seguir estos pasos que forman parte de nuestra guía de inicio rápido (el tiempo estimado es de unos 15 minutos):\n\n1.  **Personalización del Workspace:**\n    *   **Crea categorías de tickets:** Define las áreas o temas bajo los cuales se agruparán las solicitudes.\n    *   **Define workflows y estados:** Establece el flujo que seguirá un ticket desde que se abre hasta que se cierra (ej. Abierto, En progreso, Pendiente, Resuelto).\n    *   **Configura prioridades y SLAs:** Determina qué tan urgente es cada ticket y los tiempos de respuesta esperados.\n    *   **Personaliza campos customizados:** Agrega campos específicos que necesites recolectar en tus tickets.\n\n2.  **Configuración Inicial (si aún no lo has hecho):**\n    *   Ve a **Configuración > General** para ajustar el idioma, la zona horaria y el formato de fecha.\n    *   Ve a **Configuración > Usuarios** para invitar a los miembros de tu equipo.\n\n3.  **Gestión de Equipos:**\n    *   Puedes organizar a tu personal por departamentos (Soporte, Ventas, Técnico).\n    *   Configura el método de asignación (como Round-robin o carga balanceada) para distribuir el trabajo automáticamente.\n\nSi necesitas ayuda con un paso específico, como la creación de roles o la integración con alguna herramienta como Slack o Jira, dime y con gusto te detallo el proceso.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me aparece la opción de 'Primeros pasos' en el menú lateral.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. En la interfaz del sistema, **\"Primeros pasos\" no aparece como una opción de menú específica**, sino que es el nombre de nuestra guía de inicio rápido que te resumí anteriormente.\n\nPara realizar las configuraciones que necesitas en tu workspace, debes dirigirte a las siguientes secciones del menú:\n\n1.  **Panel de Control > Configuración > General:** Aquí es donde ajustas el idioma, la zona horaria y el formato de fecha.\n2.  **Panel de Control > Configuración > Usuarios:** Desde aquí puedes invitar a tu equipo y asignarles roles (Admin, Manager, Agent, Viewer).\n3.  **Panel de Control > Configuración > Seguridad:** Para configurar la autenticación de dos factores (2FA).\n\nSi no logras ver el panel lateral o alguna de estas opciones, verifica lo siguiente:\n*   **Estado del panel:** El panel lateral puede estar configurado como **colapsable o incluso oculto**. Revisa si hay algún icono de flecha o menú (hamburguesa) para expandirlo.\n*   **Permisos:** Asegúrate de haber iniciado sesión como **Administrador (Admin)**, ya que los roles de Agent o Viewer no tienen acceso a estas secciones de configuración.\n\nSi prefieres ver material visual, puedes consultar los videos tutoriales en: `https://ejemplo.com/tutorials`\n\n¿Hay alguna configuración específica (como crear categorías o invitar a alguien) en la que te pueda guiar paso a paso?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya refresqué la página y sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si después de refrescar la página sigues sin ver las opciones de configuración, es muy probable que el problema se deba a uno de los siguientes factores:\n\n1.  **Permisos de Usuario (Rol):**\n    Esta es la causa más común. Para ver y modificar el workspace (Configuración > General, Usuarios, etc.), **debes haber iniciado sesión con el rol de Admin**.\n    *   Si tu rol es **Agent** o **Viewer**, el sistema oculta automáticamente estas opciones de configuración por seguridad.\n    *   Si eres **Manager**, tienes acceso a reportes y equipos, pero no a la configuración global del sistema.\n\n2.  **Estado del Panel Lateral:**\n    La interfaz permite personalizar el panel lateral como **fijo, colapsable o incluso oculto**. \n    *   Busca un icono de tres líneas (menú hamburguesa) o una flecha pequeña en los bordes de la pantalla para expandir el panel si está colapsado.\n\n3.  **Caché del Navegador:**\n    A veces, el navegador mantiene una versión antigua de la interfaz. Te sugiero:\n    *   **Limpiar las cookies y la caché** de tu navegador.\n    *   Intentar acceder desde una **ventana de incógnito** para descartar problemas de extensiones o caché.\n\n4.  **Problemas de Autenticación:**\n    Si tu sesión ha expirado o hay un conflicto de permisos, intenta **cerrar sesión y volver a entrar**.\n\n**¿Qué ves exactamente en tu pantalla?**\n*   ¿Ves el menú lateral pero está vacío?\n*   ¿No ves el menú lateral en absoluto?\n*   ¿Ves opciones como \"Tickets\" pero no \"Configuración\"?\n\nSi confirmas que eres el administrador y el problema persiste, podrías estar experimentando un **Error 500 (Internal Server Error)**. En ese caso, si tienes acceso al servidor, te recomendaría revisar los logs en `/var/log/producto/error.log`.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ok, ya lo encontré. Estaba escondido en los ajustes de cuenta.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que lo encontraste! Efectivamente, dentro de los **Ajustes de Cuenta** es donde puedes gestionar tu perfil personal y las preferencias de seguridad antes de pasar a la configuración global del equipo.\n\nYa que estás en esa sección, te recomiendo completar estos **5 pasos clave** para dejar tu cuenta lista:\n\n1.  **Perfil Personal:** Sube tu foto (máximo 2MB en JPG/PNG) y verifica que tu nombre, email y zona horaria personal sean correctos.\n2.  **Seguridad:** Configura una contraseña segura (mínimo 12 caracteres) y activa la **Autenticación de dos factores (2FA)** usando una app como Google Authenticator o Authy. Es muy recomendable para proteger tu acceso.\n3.  **Preferencias de Notificaciones:** Elige cómo quieres recibir alertas (Email, Push o Slack/Teams) y para qué eventos (tickets asignados, menciones, etc.).\n4.  **Privacidad y Datos:** Define quién puede ver tu perfil (equipo u organización) y revisa las opciones de retención de datos.\n5.  **Integraciones Personales:** Si usas Google Calendar, Outlook o herramientas de almacenamiento como Drive o Dropbox, puedes conectarlas aquí mismo.\n\nUna vez que termines con tu perfil personal, recuerda que para configurar el **Workspace del equipo** (categorías de tickets, SLAs y roles), deberás ir a **Panel de Control > Configuración**.\n\n¿Hay algo específico de estos pasos en lo que necesites ayuda, como la configuración del 2FA o las notificaciones?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Oye, ¿por qué me pide verificar el dominio si solo somos 3 personas?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Aunque sean un equipo pequeño de 3 personas, la verificación del dominio es un paso fundamental por varias razones técnicas y de seguridad detalladas en nuestra documentación:\n\n1.  **Seguridad (ALLOWED_HOSTS):** El sistema requiere configurar la variable de entorno `ALLOWED_HOSTS`. Esta es una medida de seguridad obligatoria para definir qué dominios específicos tienen permiso para acceder al servidor y evitar ataques de redirección.\n2.  **Uso de HTTPS:** Para despliegues en producción, el uso de **HTTPS es obligatorio**. La verificación del dominio es necesaria para validar los certificados SSL (asegurando que la fecha y la cadena de confianza sean correctas).\n3.  **Integraciones y Webhooks:** Si planeas conectar herramientas como Slack, Jira o usar Webhooks, el sistema exige una **URL de destino HTTPS válida**. Sin un dominio verificado, estas comunicaciones en tiempo real no funcionarán correctamente.\n4.  **Entregabilidad de Emails:** Para que las notificaciones de tickets y los links de reseteo de contraseña lleguen correctamente a los correos de tu equipo (y no caigan en spam), el sistema necesita confirmar que el dominio desde el que se envían es legítimo.\n\nSi estás en la etapa de **Instalación Básica**, recuerda que este proceso suele tomar entre 10 y 15 minutos. Puedes verificar la conectividad de tu dominio usando el comando:\n`curl -v https://tu-dominio.com/health`\n\n¿Estás teniendo algún error específico al intentar verificarlo, como un fallo de DNS o de certificado SSL?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice. ¿Ahora qué sigue para invitar a los demás?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que el dominio está listo, el siguiente paso es armar tu equipo. Para invitar a las otras 2 personas, sigue este procedimiento:\n\n1.  **Navega a la sección de Usuarios:**\n    Ve a **Panel de Control > Configuración > Usuarios**.\n\n2.  **Envía las invitaciones:**\n    Busca la opción de \"Invitar\" o \"Nuevo Usuario\" e ingresa sus correos electrónicos.\n\n3.  **Asigna un Rol:**\n    Es fundamental que elijas el nivel de acceso adecuado para cada uno. Los roles predefinidos son:\n    *   **Admin:** Acceso total (como tú), incluyendo facturación y configuración global.\n    *   **Manager:** Puede gestionar equipos, ver reportes y asignar tickets, pero no cambia la configuración del sistema.\n    *   **Agent:** El rol operativo básico. Puede responder, actualizar y cerrar los tickets que tenga asignados.\n    *   **Viewer:** Solo lectura. Útil si alguien solo necesita supervisar sin intervenir.\n\n4.  **Verificación por Email:**\n    Tus compañeros recibirán un correo con un enlace de registro. **Ten en cuenta que este link expira en 24 horas**, por lo que deben completar su registro pronto.\n\n**Un consejo adicional:**\nUna vez que acepten la invitación, puedes ir a la misma sección de Usuarios para organizarlos en **Equipos** (por ejemplo, \"Soporte\" o \"Ventas\"). Esto te permitirá usar funciones como el *Round-robin* para que los tickets se asignen automáticamente entre ellos de forma balanceada.\n\n¿Quieres que te ayude a configurar las categorías de los tickets ahora que vas a tener al equipo a bordo?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:11:42.891546"
+}

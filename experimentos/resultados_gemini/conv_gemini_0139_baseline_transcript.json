@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0139",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, ¿cómo va? Necesito meter a gente en la plataforma.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Todo bien por aquí, gracias por preguntar. Para añadir a tu equipo a la plataforma, tienes principalmente dos caminos dependiendo de si prefieres hacerlo de forma manual desde la interfaz o mediante la API.\n\nAquí te detallo los pasos:\n\n### 1. Desde el Panel de Control (Recomendado)\nPara invitar a nuevos usuarios manualmente, sigue estos pasos:\n1. Inicia sesión con una cuenta que tenga rol de **Admin**.\n2. Navega a **Configuración > Usuarios**.\n3. Selecciona la opción para invitar o crear un nuevo usuario.\n4. Deberás asignarles uno de los **roles predefinidos** según lo que necesiten hacer:\n   *   **Admin:** Acceso total a configuración, gestión de usuarios y facturación.\n   *   **Manager:** Gestión de equipos, asignaciones y acceso a reportes.\n   *   **Agent:** Operación básica, gestión de tickets asignados y comentarios.\n   *   **Viewer:** Solo lectura de tickets y reportes básicos.\n\n### 2. Mediante la API (Para automatizaciones)\nSi necesitas añadir usuarios de forma masiva o desde otro sistema, puedes usar el endpoint:\n*   **Endpoint:** `POST /users`\n*   **Requisito:** Necesitas permisos de administrador y autenticación mediante API Key o JWT.\n\n### 3. Organización por Equipos\nUna vez que los hayas invitado, puedes organizarlos en **Equipos** (por ejemplo: Soporte, Ventas o Técnico) desde la misma sección de configuración. Esto te permitirá:\n*   Asignar tickets automáticamente.\n*   Configurar métodos de asignación como Round-robin.\n*   Ver métricas específicas por departamento.\n\n**Nota importante:** Si los usuarios van a configurar su perfil por primera vez, diles que pueden personalizar su foto (JPG/PNG, máx 2MB) y su zona horaria en la sección de **Perfil Personal**.\n\n¿Necesitas ayuda con la configuración de algún rol específico para estos nuevos usuarios?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Pues a mi equipo, somos 5 personas en total.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, para un equipo de 5 personas la gestión es bastante sencilla y rápida. Aquí tienes una propuesta de cómo organizarlos basándome en las capacidades del sistema:\n\n### 1. Invitación de los 4 integrantes restantes\nComo tú ya estás dentro, solo necesitas invitar a los otros 4 desde **Configuración > Usuarios**. El proceso te tomará unos 10 minutos.\n\n### 2. Asignación de Roles Sugerida\nPara un equipo de este tamaño, podrías distribuirlos así:\n*   **Tú (Admin):** Acceso total a la configuración, facturación e integraciones.\n*   **1 Manager:** Para que te ayude con la gestión de equipos, asignaciones y revisión de reportes/analíticas.\n*   **3 Agents:** Para la operación diaria, responder tickets y actualizaciones.\n\n### 3. Creación del Equipo\nTe recomiendo agruparlos en un solo equipo (por ejemplo, \"Soporte Principal\" o \"Equipo Técnico\") para aprovechar estas funciones:\n*   **Asignación Automática:** Puedes configurar el sistema en modo **Round-robin** o **Carga balanceada** para que los tickets que lleguen se repartan equitativamente entre los 5.\n*   **Métricas:** Podrás ver el rendimiento específico de tu equipo de 5 personas desde el panel de reportes.\n\n### 4. Configuración de Notificaciones\nDiles a tus compañeros que, una vez acepten la invitación, entren a su **Perfil Personal** para configurar cómo quieren recibir avisos:\n*   **Email:** Pueden elegir entre avisos inmediatos o un resumen diario/semanal.\n*   **Push:** Si usan la app móvil o el navegador.\n*   **Slack/Teams:** Si ya tienes estas herramientas integradas, pueden recibir menciones allí directamente.\n\n**Un detalle importante:** Si planeas que todos tengan acceso a la API para desarrollos internos, recuerda que cada uno puede generar sus propias **API Keys personales** desde su configuración de seguridad.\n\n¿Te gustaría que te explique cómo configurar la asignación automática (Round-robin) para que los tickets se repartan solos entre ellos?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy en la parte de miembros, pero no veo cómo ponerles cargos.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, en la plataforma los \"cargos\" se gestionan bajo el nombre de **Roles**. Para asignarlos a los miembros de tu equipo desde la sección donde te encuentras (**Configuración > Usuarios**), sigue estos pasos:\n\n### Cómo asignar los Roles:\n1.  En la lista de miembros, busca el nombre del usuario al que quieres asignarle el cargo.\n2.  Haz clic en el usuario o busca un menú desplegable (generalmente una columna llamada **\"Rol\"** o **\"Permisos\"**).\n3.  Selecciona uno de los **4 roles predefinidos** según la responsabilidad que quieras darle:\n    *   **Admin (Administrador):** Para quien necesite control total (configuración, facturación, gestión de otros usuarios).\n    *   **Manager (Gerente):** Ideal para quien supervise al equipo, asigne tickets y revise reportes, pero no necesite tocar la configuración global.\n    *   **Agent (Agente):** El rol estándar para quienes resolverán los tickets y añadirán comentarios.\n    *   **Viewer (Observador):** Solo para lectura; pueden ver tickets y reportes pero no pueden editar nada.\n\n### Detalles a tener en cuenta:\n*   **RBAC:** El sistema utiliza un modelo de *Role-Based Access Control*, lo que significa que los permisos están atados estrictamente al rol que elijas.\n*   **Permisos Personalizados:** Si tienes el **Plan Pro o superior**, verás una opción para crear roles customizados o ajustar permisos granulares por módulo si los roles básicos no se ajustan exactamente a lo que necesitas.\n*   **Equipos:** Una vez que tengan su rol, no olvides que también puedes agruparlos en **Equipos** (Soporte, Ventas, etc.) desde esa misma pantalla para facilitar la asignación de tickets.\n\nSi no te aparece la opción para cambiar el rol, asegúrate de que tu usuario actual tenga permisos de **Admin**, ya que es el único rol que puede gestionar los permisos de los demás.\n\n¿Te gustaría que te detalle qué puede hacer exactamente cada rol para decidir mejor cuál asignar a cada uno de tus 5 compañeros?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Qué diferencia hay entre colaborador y administrador?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "En nuestra plataforma, el término \"colaborador\" no es un rol técnico específico, pero generalmente se refiere a los roles de **Agent (Agente)** o **Manager (Gerente)**, que son quienes trabajan en el día a día.\n\nAquí tienes las diferencias clave comparándolos con el **Admin (Administrador)**:\n\n### 1. Administrador (Admin) - El \"Dueño\" del sistema\nEs el rol con poder total. Sus funciones exclusivas son:\n*   **Gestión de Usuarios:** Es el único que puede invitar a gente, borrar usuarios o cambiar sus roles (como lo que estás haciendo ahora).\n*   **Configuración Global:** Puede cambiar el idioma de la organización, la zona horaria y el formato de fecha.\n*   **Facturación:** Gestiona el plan y los pagos.\n*   **Seguridad e Integraciones:** Configura webhooks, API keys globales y conecta herramientas externas como Slack, Jira o GitHub.\n\n### 2. Agente (El \"Colaborador\" estándar)\nEs el rol operativo para los miembros de tu equipo que resolverán los tickets:\n*   **Acceso:** Solo puede gestionar los tickets que tiene asignados o los de su equipo.\n*   **Acciones:** Puede comentar, actualizar estados y cerrar tickets.\n*   **Restricción:** **No tiene acceso a la configuración** del sistema ni puede ver datos de facturación o gestionar a otros usuarios.\n\n### 3. Manager (El \"Colaborador\" con mando)\nSi tienes a alguien que coordine a los otros 4, este es su rol:\n*   **Gestión de Equipos:** Puede asignar tickets a otros y mover cargas de trabajo.\n*   **Reportes:** Tiene acceso a analíticas y métricas de rendimiento.\n*   **Workflows:** Puede configurar estados y flujos de trabajo, pero **no puede modificar la configuración global** ni la seguridad que maneja el Admin.\n\n---\n\n**Resumen para tu equipo de 5:**\n*   **Tú deberías ser el Admin** para mantener el control de la cuenta.\n*   **Tus compañeros deberían ser Agents** si solo van a responder tickets.\n*   **Si uno de ellos te ayuda a supervisar**, asígnale el rol de **Manager**.\n\n¿Te queda clara la distinción o hay alguna función específica que quieras saber quién puede realizar?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Vale, pero quiero que uno solo vea y no toque nada.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para ese caso específico, el rol que debes asignar es el de **Viewer (Observador)**.\n\nEste rol está diseñado precisamente para personas que necesitan estar al tanto de lo que ocurre sin intervenir en la operación. Aquí te detallo lo que podrá y no podrá hacer ese miembro de tu equipo:\n\n### Lo que SÍ puede hacer un Viewer:\n*   **Lectura de tickets:** Ver todos los tickets asignados a su equipo u organización.\n*   **Consultar reportes:** Acceder a las métricas y analíticas básicas para ver el rendimiento general.\n*   **Seguimiento:** Estar al tanto de los estados, comentarios y actualizaciones de los casos.\n\n### Lo que NO puede hacer (No puede \"tocar\" nada):\n*   **No puede comentar:** No tiene permisos para añadir notas o respuestas en los tickets.\n*   **No puede modificar:** No puede cambiar estados, prioridades ni reasignar tickets.\n*   **Sin acceso a configuración:** No puede tocar nada del panel de control, usuarios o integraciones.\n*   **No puede eliminar:** No tiene permisos de borrado de ningún tipo.\n\n### Cómo asignarlo:\nEn la pantalla de **Configuración > Usuarios** donde estás ahora:\n1. Busca a la persona en la lista.\n2. En el desplegable de **Rol**, selecciona **Viewer** (u **Observador**).\n3. Guarda los cambios.\n\nEste rol es ideal para jefes de área o \"stakeholders\" que solo necesitan supervisar el avance del equipo de 5 personas sin riesgo de que modifiquen accidentalmente la información.\n\n¿Necesitas ayuda para configurar los roles de los otros 4 integrantes?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No me deja invitar a uno, dice que el correo ya existe.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Este error ocurre porque el correo electrónico que intentas registrar ya se encuentra en la base de datos del sistema. Aquí tienes los pasos para solucionar este inconveniente con ese integrante de tu equipo:\n\n### 1. Revisa la lista de usuarios actuales\nEs posible que el usuario ya haya sido invitado o creado previamente. \n*   En la sección **Configuración > Usuarios**, busca el correo en la lista completa.\n*   Asegúrate de revisar si hay filtros aplicados (como \"Solo Activos\"). A veces el usuario está en estado **\"Pendiente\"** (esperando verificar su email) o **\"Inactivo\"**.\n\n### 2. El usuario ya tiene una cuenta independiente\nSi esa persona ya se registró por su cuenta en la plataforma (por ejemplo, en https://app.ejemplo.com/signup), no podrás \"crearlo\" de nuevo. \n*   En este caso, simplemente debes buscarlo en tu panel de administración para **vincularlo a tu organización** y asignarle el rol que desees (como el de Viewer que mencionaste antes).\n\n### 3. Recuperación de acceso\nSi el usuario no recuerda haber creado una cuenta o no tiene la contraseña, debe seguir el proceso de reseteo [kb_001]:\n1.  Ir a la página de login: **https://app.ejemplo.com/login**.\n2.  Hacer clic en **\"¿Olvidaste tu contraseña?\"**.\n3.  Ingresar su email. Recibirá un enlace válido por **24 horas**.\n4.  Una vez que recupere el acceso, podrás gestionarlo normalmente desde tu panel.\n\n### 4. Verificación de Invitación\nSi acabas de enviarle la invitación y te da el error al intentar enviarla de nuevo, es probable que el sistema ya la haya procesado. Pídele que revise su bandeja de entrada (y la carpeta de spam) para confirmar el correo de verificación.\n\n**Dato adicional:** Si el problema persiste y no aparece en tu lista de usuarios, podría ser que el usuario pertenezca a otra organización dentro del sistema. En ese caso, el administrador de esa organización tendría que liberarlo o tú tendrías que usar un alias de correo diferente para él.\n\n¿Logras ver a este usuario en tu lista de \"Miembros\" aunque sea con otro estado?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Y qué hago entonces? No me deja avanzar con ese usuario.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, ese error suele ser frustrante cuando intentas configurar todo rápido. Si el sistema dice que el correo **\"ya existe\"** pero tú no lo ves en tu lista de miembros, hay tres formas de desbloquear esto ahora mismo:\n\n### 1. Revisa los filtros de tu lista (Lo más probable)\nEs posible que el usuario ya esté en tu sistema pero no lo veas a simple vista.\n*   En **Configuración > Usuarios**, busca una barra de búsqueda o filtros.\n*   Asegúrate de que no esté filtrado por \"Solo Activos\". Busca en **\"Invitaciones Pendientes\"** o **\"Usuarios Inactivos\"**.\n*   Si aparece ahí, simplemente haz clic en su nombre y cámbiale el rol a **Viewer**.\n\n### 2. El \"Truco del Alias\" (Solución inmediata)\nSi necesitas que esa persona entre **ya mismo** y no logras encontrar el correo viejo, puedes usar un alias (si usan Gmail o Outlook).\n*   Al invitarlo, añade un `+1` antes del `@`. Por ejemplo: si su correo es `juan@empresa.com`, invítalo como `juan+1@empresa.com`.\n*   El sistema lo tomará como un correo nuevo, pero los mensajes le llegarán a su bandeja de entrada normal. Una vez dentro, le asignas el rol de **Viewer**.\n\n### 3. Que el usuario intente \"Recuperar Contraseña\"\nSi el sistema dice que existe, es porque ese correo ya tiene una cuenta creada en la plataforma (quizás la creó él mismo antes de que tú lo invitaras).\n*   Dile que vaya a **https://app.ejemplo.com/login**.\n*   Que haga clic en **\"¿Olvidaste tu contraseña?\"**.\n*   Una vez que entre, él podrá ver si tiene una invitación pendiente de tu organización o si está en una cuenta \"vacía\".\n\n### ¿Por qué pasa esto?\nEl sistema no permite dos cuentas con el mismo email por seguridad y para evitar duplicidad de datos. Si esa persona trabajó antes en otra empresa que usaba esta misma plataforma, su correo ya está registrado en la base de datos global.\n\n**Mi recomendación:** Prueba primero a buscarlo en la lista de **\"Pendientes\"** dentro de tu panel. Si no aparece, usa el **truco del alias (punto 2)** para saltarte el bloqueo y terminar de configurar a tus 5 personas hoy mismo.\n\n¿Pudiste encontrarlo en la lista de pendientes o prefieres probar lo del alias?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:55:31.985450"
+}

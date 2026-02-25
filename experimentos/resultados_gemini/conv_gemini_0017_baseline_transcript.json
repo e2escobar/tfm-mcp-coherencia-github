@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0017",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problemas de autenticación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, no me deja entrar a mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que tengas problemas para acceder a tu cuenta. Para poder ayudarte a resolverlo, te sugiero seguir estos pasos de diagnóstico y solución basados en nuestra documentación de errores de autenticación:\n\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean los correctos.\n2.  **Reseteo de contraseña:** Si no recuerdas tu clave, puedes solicitar una nueva:\n    *   Ve a la página de inicio de sesión: `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu email registrado para recibir un enlace de recuperación (válido por 24 horas).\n3.  **Limpieza del navegador:** Intenta limpiar las cookies y el caché de tu navegador, o intenta ingresar desde una ventana de incógnito.\n4.  **Verificación de 2FA:** Si tienes activada la autenticación de dos factores, asegúrate de tener a mano tu aplicación autenticadora o tus códigos de recuperación.\n5.  **Estado del usuario:** Es posible que tu usuario haya sido deshabilitado o que el token haya expirado. Si eres parte de una organización, un administrador puede revisar tu estado en el panel de **Gestión de Usuarios**.\n\nSi después de intentar estos pasos sigues sin poder entrar, ¿te aparece algún código de error específico o un mensaje en pantalla? Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dice que el usuario no existe, pero es el mismo de siempre.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema indica que el usuario no existe a pesar de ser el que utilizas habitualmente, te recomiendo realizar las siguientes verificaciones basadas en nuestra documentación técnica:\n\n1.  **Verificación de Email:** Asegúrate de que no haya errores tipográficos y de que sea exactamente el mismo correo con el que te registraste (revisa si es un correo corporativo o personal).\n2.  **Estado de la Organización:** Si formas parte de una organización, contacta a un **Admin** (Administrador). Ellos pueden verificar desde `Panel de Control > Configuración > Usuarios` si tu cuenta sigue activa o si hubo algún cambio en tu rol o permisos.\n3.  **Confirmación de Registro:** Si es una cuenta nueva, verifica que hayas completado el paso de **Verificación de Email** tras el registro, ya que el link de confirmación expira en 24 horas.\n4.  **Migración de Datos:** Si tu cuenta es antigua, cabe mencionar que estamos trabajando en procesos de migración (como el caso del ticket **TKT-015**). Si tu usuario pertenecía a un sistema legacy, es posible que el mapeo de tu cuenta aún esté en proceso.\n5.  **Entorno Correcto:** Asegúrate de estar intentando acceder a la URL de producción `https://app.ejemplo.com/login` y no a un entorno de desarrollo o API.\n\nSi confirmas que los datos son correctos y el problema persiste, ¿podrías decirme si recientemente hubo cambios en el dominio de correo de tu empresa o si recibiste alguna notificación de actualización del sistema?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No, no me llegó nada al spam. Ya revisé mil veces.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si ya has revisado la carpeta de spam y el correo de recuperación no llega, y el sistema sigue indicando que el usuario no existe, es probable que estemos ante una de las siguientes situaciones técnicas detalladas en nuestra documentación:\n\n1. **Error de Configuración de Dominio (ALLOWED_HOSTS):** Si tu organización utiliza dominios personalizados, asegúrate de que el dominio esté correctamente configurado en las variables de entorno del sistema.\n2. **Problema de Sincronización de Datos:** Según el log de errores de sincronización (`/var/log/producto/sync.log`), puede haber conflictos de concurrencia o un caché desactualizado. Si eres administrador, puedes intentar ejecutar el comando `cache-clear` para refrescar los datos del sistema.\n3. **Expiración del Link de Registro:** Si tu cuenta es muy reciente, recuerda que el link de verificación enviado al registrarse expira en **24 horas**. Si no se activó a tiempo, el usuario podría no aparecer como creado en la base de datos de producción.\n4. **Restricción por Firewall o VPN:** En algunos casos, problemas de red o firewalls pueden bloquear la comunicación con el servidor de autenticación (puertos 80, 443). Intenta realizar un diagnóstico rápido con el comando: `curl -v https://api.ejemplo.com/health`.\n\n**¿Qué puedes hacer ahora?**\n* **Contactar a un Administrador:** Un usuario con rol de **Admin** puede entrar a `Panel de Control > Configuración > Usuarios` y confirmar manualmente si tu email aparece en la lista de usuarios activos o si tu cuenta ha sido deshabilitada por error.\n* **Verificar el Plan de Soporte:** Si tu organización cuenta con el **Plan Enterprise**, tienes acceso a una **línea telefónica dedicada 24/7** y un canal de Slack privado para resolver este tipo de bloqueos de acceso de forma inmediata.\n\nSi eres el administrador principal y no puedes entrar, por favor confírmame si tienes acceso al servidor para revisar los logs de error en `/var/log/producto/error.log`.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es un bajón esto, siempre que hay una actualización se rompe todo el sistema.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Según nuestra documentación técnica, las actualizaciones mayores (como el paso de la **v2 a la v3**) o incluso versiones menores como la **v2.5** han introducido cambios significativos que podrían estar afectando tu acceso:\n\n1.  **Cambios en la Autenticación (v3.0):** Esta versión ahora requiere obligatoriamente **MFA (Autenticación de Múltiples Factores)** para administradores. Si tu cuenta tiene este rol y no se configuró el 2FA, podrías experimentar bloqueos.\n2.  **Migración de Schema (v2.5):** Esta versión incluyó cambios en el esquema de la base de datos. Si la migración no se completó correctamente con el comando `producto-nombre db migrate`, algunos usuarios podrían no ser reconocidos por el sistema.\n3.  **Dependencia de Redis (v2.0):** Desde esta versión, el sistema requiere **Redis** para el manejo de sesiones y caché. Si el servicio de Redis está caído, el sistema no puede validar las sesiones de usuario.\n\n**Pasos recomendados si tienes acceso al servidor:**\n*   **Revisar Logs:** Verifica `/var/log/producto/error.log` para confirmar si hay un error HTTP 500 o fallos de conexión a la base de datos.\n*   **Verificar Migraciones:** Ejecuta `producto migrate` para asegurar que todas las tablas de usuarios estén actualizadas.\n*   **Rollback:** Si la actualización falló críticamente, el procedimiento oficial es:\n    1. Restaurar el backup de la BD.\n    2. Reinstalar la versión anterior: `pip install producto==VERSION_ANTERIOR`.\n    3. Reiniciar los servicios.\n\nSi no tienes acceso técnico y eres un usuario final, te sugiero contactar al administrador de tu organización para que verifique si el ticket de actualización se completó con éxito o si necesitan escalar el caso con nuestro soporte (Plan Pro/Enterprise).",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has realizado los pasos técnicos de verificación (migraciones, revisión de logs y el proceso de rollback) y el sistema sigue sin reconocer tu usuario, es probable que estemos ante un problema de **corrupción de datos en la base de datos** o un fallo en el **mapeo de usuarios** tras la actualización.\n\nDado que ya agotaste las soluciones de primer nivel, aquí tienes las opciones finales según nuestra documentación:\n\n1.  **Verificación Manual en Base de Datos:**\n    Si tienes acceso a la base de datos (PostgreSQL 12+ o MySQL 8+), verifica manualmente si tu registro existe en la tabla de usuarios. Un error común en la **v2.5** es que el schema de la BD cambie y requiera una migración especial que no se ejecuta con el comando estándar.\n\n2.  **Revisión de Logs Específicos:**\n    Busca errores críticos en `/var/log/producto/sync.log`. Si ves errores de **\"locks\"** o **\"concurrency conflicts\"**, es posible que tu registro de usuario esté bloqueado por un proceso de sincronización inacabado.\n\n3.  **Escalamiento por Plan de Soporte:**\n    Si tu organización cuenta con el **Plan Enterprise**, te recomiendo usar la **línea directa 24/7** o el **Slack privado**, ya que el tiempo de respuesta para emergencias críticas es de **1 hora**. \n\n4.  **Tickets Relacionados:**\n    Actualmente tenemos el ticket **TKT-015** abierto precisamente por problemas en la **migración de datos legacy** (50,000 tickets y 500 usuarios). Si tu cuenta formaba parte de una migración masiva reciente, es posible que tu caso esté vinculado a este bug de mapeo de campos customizados.\n\n**¿Eres el administrador del sistema o un agente?** Si eres el administrador y el sistema sigue caído tras el rollback, el siguiente paso es restaurar el **backup completo de la BD** previo a la actualización, como indica el protocolo de seguridad.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me deja pasar de la pantalla de carga ahora.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ahora el sistema se queda bloqueado en la **pantalla de carga**, el problema ha pasado de ser un fallo de credenciales a un **error de performance o conectividad del frontend**, probablemente causado por la actualización.\n\nBasado en nuestra documentación de **Performance Lento** y **Errores de Red**, sigue estos pasos técnicos para desbloquear la interfaz:\n\n### 1. Diagnóstico de Navegador (Inmediato)\n*   **Limpiar Caché del Navegador:** Es muy probable que el navegador esté intentando cargar archivos JavaScript antiguos de la versión anterior.\n*   **Verificar Consola:** Presiona `F12` y revisa si aparecen errores **HTTP 404** (archivos no encontrados) o **500** (error de servidor).\n*   **CORS/SSL:** Verifica si hay errores de certificado SSL. Un certificado expirado o una cadena de confianza incompleta detendrá la carga de la interfaz.\n\n### 2. Optimización del Lado del Servidor (Si eres Admin)\nSi la pantalla de carga no avanza, el servidor podría estar saturado o mal configurado:\n*   **Incrementar Memoria:** Asegúrate de que el servidor tenga al menos **8GB de RAM** (recomendado). Edita la configuración: `MEMORY_LIMIT=8G`.\n*   **Escalar Workers:** Si el sistema está procesando muchas peticiones tras la actualización, aumenta los workers en la configuración: `WORKERS=4`.\n*   **Reiniciar Redis:** Si el caché de Redis está corrupto, la sesión no cargará. Ejecuta un reinicio del servicio Redis o el comando `cache-clear`.\n\n### 3. Verificación de logs de Red\nRevisa el archivo `/var/log/producto/network.log` para buscar timeouts. Si el sistema usa un **proxy inverso (Nginx/Apache)**, asegúrate de que no esté bloqueando las peticiones de los assets estáticos.\n\n### 4. Posible Bug de Exportación/Memoria\nSi intentaste cargar un reporte grande justo antes del fallo, podrías estar experimentando el bug del ticket **TKT-003** (error de memoria en exportaciones grandes), lo cual puede dejar la sesión colgada.\n\n**¿Qué plan de soporte tiene tu organización?**\n*   **Plan Pro:** El tiempo de respuesta es de **4 horas** vía chat.\n*   **Plan Enterprise:** Tienes una **línea directa 24/7**. Si esto es una caída total del servicio tras la actualización, te sugiero contactar por el teléfono dedicado inmediatamente para una intervención técnica manual.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Mirá, si no lo arreglamos ahora voy a tener que pedir la baja, me urge entrar.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo perfectamente la urgencia y lamento los inconvenientes que esto te está causando, especialmente tras una actualización. Siendo que necesitas una solución **ahora mismo** para evitar la baja del servicio, vamos a realizar las acciones definitivas basadas en nuestro protocolo de recuperación de desastres:\n\n### 1. Acción Inmediata para Administradores (Recuperación Total)\nSi tienes acceso al servidor, la única forma de garantizar el acceso inmediato tras una actualización fallida que bloquea la pantalla de carga es el **Rollback de Emergencia**:\n1.  **Restaurar el Backup de la BD:** Utiliza la copia de seguridad realizada justo antes de la actualización (paso obligatorio en nuestro protocolo).\n2.  **Reinstalar Versión Estable:** Ejecuta `pip install producto==[VERSION_ANTERIOR]`.\n3.  **Revertir Migraciones:** Ejecuta `producto migrate [APP_NAME] [MIGRATION_NAME]` para asegurar que el esquema de la base de datos coincida con la versión anterior.\n4.  **Limpiar Caché Crítico:** Ejecuta `cache-clear` y reinicia el servicio **Redis**.\n\n### 2. Bypass de Interfaz (Si el problema es el Navegador)\nSi el servidor responde pero la pantalla de carga se congela, intenta acceder directamente a la API para verificar que tus datos siguen ahí:\n*   Realiza una petición de prueba: `curl -v https://api.ejemplo.com/v1/users/me -H \"Authorization: Bearer <tu_token>\"`\n*   Si la API responde con tus datos, el problema es estrictamente de la **Interfaz (Nginx/Assets)** y no de tu cuenta.\n\n### 3. Soporte de Alta Prioridad\nSi tu organización está en el **Plan Enterprise**, no esperes más:\n*   **Línea Directa 24/7:** Llama al teléfono dedicado de tu plan para una intervención manual de nuestros ingenieros (Tiempo de respuesta: **1 hora**).\n*   **Slack Privado:** Escribe en el canal compartido; los agentes de nivel 3 pueden revisar tus logs de `/var/log/producto/error.log` en tiempo real.\n\n### 4. Verificación de Bloqueos de Seguridad\nSi el sistema te \"sacó\" y no te reconoce, verifica si el **Ticket TKT-042 (SSO con Azure AD)** o cambios en la **v3.0 (MFA obligatorio)** afectaron tu método de entrada. Si eres Admin, intenta entrar con una **API Key** o una cuenta de respaldo que no tenga SSO activo.\n\n**¿Qué versión intentaste instalar y qué plan de soporte tienes?** Si me confirmas esto, puedo darte el comando exacto para el rollback o el número de contacto de emergencia según tu contrato.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:39:39.320899"
+}

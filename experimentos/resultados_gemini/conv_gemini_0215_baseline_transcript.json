@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0215",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Conectar primera integración",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿cómo conecto mi primera integración?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para conectar tu primera integración, sigue estos pasos generales (usando Slack como ejemplo, ya que está detallado en la documentación):\n\n1. **Accede al Panel de Integraciones**  \n   - Navega a **Panel de Control > Integraciones** en la aplicación.\n\n2. **Selecciona la Integración Deseada**  \n   - Por ejemplo, elige **Slack** para notificaciones en tiempo real.\n\n3. **Configura la Integración**  \n   - **Slack**:  \n     a. Crea una **Slack App** en [api.slack.com](https://api.slack.com).  \n     b. Obten el **OAuth token** después de autorizar la app.  \n     c. En la configuración de la app, selecciona los **canales** donde se enviarán las notificaciones.  \n   - **Otras integraciones** (Jira, GitHub, etc.): Sigue instrucciones similares en la sección correspondiente del Panel.\n\n4. **Guarda y Prueba**  \n   - Guarda la configuración y prueba enviando un evento (ej.: creando un ticket) para verificar que la integración funcione.\n\n**Otras integraciones disponibles**:  \n- **Jira**: Sincronización bidireccional (tickets, comentarios, estado).  \n- **GitHub**: Conexión de repositorios y enlace de commits a tickets (formato `#TKT-123`).  \n- **Webhooks**: Configura URLs para recibir eventos en tiempo real (ver kb_008 para detalles).  \n\nSi necesitas ayuda con una integración específica, ¡avísame!",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es Salesforce.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Actualmente, la documentación proporcionada **no incluye pasos específicos para integrar con Salesforce**. Sin embargo, puedes seguir un enfoque general basado en las integraciones similares (como Jira o GitHub) y adaptarlo:\n\n### Pasos Generales para Integración con Salesforce (basado en patrones similares):\n1. **Accede a la Sección de Integraciones**  \n   - Ve a **Panel de Control > Integraciones** en la aplicación.\n\n2. **Configura la Integración con Salesforce**  \n   - **Genera un token de API** en Salesforce (en **Settings > Developer Console > Create REST API**).  \n   - **Autoriza la conexión** en la aplicación, ingresando el token y configurando permisos (ej.: acceso a objetos como `Leads` o `Opportunities`).  \n   - **Mapea campos** (ej.: sincronizar `Lead Name` con `Usuario` en tu sistema).\n\n3. **Prueba la Integración**  \n   - Envía un evento de prueba (ej.: crear un lead en Salesforce) y verifica que se refleje en tu sistema.  \n   - Revisa logs en **Panel > Integraciones > Logs** para errores.\n\n4. **Configura Sincronización Automática**  \n   - Activa opciones como **sincronización bidireccional** (actualizaciones en tiempo real) si es necesario.\n\n---\n\n### Notas Importantes:\n- **No hay detalles específicos en la documentación** para Salesforce. Si necesitas integración avanzada, consulta el **CHANGELOG** o contacta al soporte para guías personalizadas.  \n- **Integraciones similares disponibles**:  \n  - **Jira** (sincronización de tickets, comentarios, estado).  \n  - **GitHub** (enlace de commits a tickets con `#TKT-123`).  \n  - **Slack** (notificaciones en tiempo real).  \n\n¿Deseas ayuda con alguna de estas integraciones en su lugar?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de permisos cuando intento loguearme.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo un **error de permisos al intentar iniciar sesión**, sigue estos pasos para diagnosticar y resolver el problema:\n\n---\n\n### **Paso 1: Verificar credenciales**\n1. Asegúrate de que el **correo electrónico y la contraseña** sean correctos.  \n2. Si usas **Autenticación de Dos Factores (2FA)**, verifica que el código generado por tu app de autenticación (ej.: Google Authenticator) sea válido.  \n3. Si el error persiste, intenta **reiniciar tu contraseña** (ver kb_001 para instrucciones).\n\n---\n\n### **Paso 2: Verificar estado de la cuenta**\n1. **¿Está tu cuenta deshabilitada?**  \n   - Contacta al administrador de tu organización para confirmar que tu cuenta esté activa.  \n2. **¿Expiró tu token de sesión?**  \n   - Si usas un token de acceso (ej.: OAuth, API Key), asegúrate de que no haya expirado. Renueva el token si es necesario.\n\n---\n\n### **Paso 3: Limpiar caché y cookies del navegador**\n1. **Borra caché y cookies** del navegador (especialmente si usas un navegador compartido o en un entorno corporativo).  \n2. Intenta iniciar sesión en un **nuevo navegador o en modo incógnito** para descartar conflictos con extensiones o configuraciones locales.\n\n---\n\n### **Paso 4: Revisar permisos del usuario**\n1. **¿Tienes permisos para iniciar sesión?**  \n   - Si eres un **Viewer** o **Agent**, asegúrate de que tu rol tenga permisos de acceso a la interfaz (ver sección de permisos y roles en la documentación).  \n   - Si no estás seguro, contacta al **administrador de tu organización** para revisar tus permisos.  \n2. **¿Hay restricciones de IP o dominio?**  \n   - Revisa la configuración de **ALLOWED_HOSTS** en las variables de entorno (si eres administrador).  \n\n---\n\n### **Paso 5: Verificar configuración de CORS (si es un error de API)**\n1. Si estás usando la **API REST** y recibes un error de permisos, asegúrate de que:  \n   - El **dominio desde el cual haces la solicitud** esté incluido en `ALLOWED_HOSTS`.  \n   - La **cabecera de autenticación** (`Authorization: Bearer <token>`) sea válida y no expirada.  \n\n---\n\n### **Paso 6: Consultar logs de autenticación**\n1. Si tienes acceso a los logs del sistema (ej.: `/var/log/producto/auth.log`), revisa entradas relacionadas con tu intento de inicio de sesión.  \n2. Busca mensajes como:  \n   - `Permission denied: User <correo> has no access`  \n   - `Invalid token: <token>`  \n   - `Account locked: <correo>`  \n\n---\n\n### **Si el problema persiste:**\n- **Contacta al soporte técnico** de tu organización o al equipo de soporte del producto (según el plan que tengas activo).  \n- Proporciona detalles como:  \n  - El mensaje exacto del error.  \n  - El navegador y sistema operativo que usas.  \n  - Capturas de pantalla si es posible.  \n\n¿Necesitas ayuda con alguno de estos pasos?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé eso y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya revisaste las credenciales, limpiaste caché, verificaste el estado de la cuenta y el error persiste, es posible que el problema esté relacionado con **configuraciones del sistema** o **restricciones de acceso**. Aquí te propongo pasos adicionales:\n\n---\n\n### **Paso 1: Verificar restricciones de IP o dominio**\n1. **¿Está tu IP bloqueada?**  \n   - Si tu organización usa **IP whitelisting**, verifica que tu dirección IP esté permitida en `ALLOWED_HOSTS` (configuración del servidor).  \n   - Si no estás seguro, contacta al administrador de tu organización.  \n\n2. **¿El dominio está permitido?**  \n   - Revisa la variable `ALLOWED_HOSTS` en las variables de entorno del servidor. Si estás intentando acceder desde un subdominio o dominio no autorizado, el sistema podría bloquear la conexión.\n\n---\n\n### **Paso 2: Revisar configuración de autenticación (para usuarios avanzados)**\n1. **¿Usas OAuth o API Key?**  \n   - Si estás usando **OAuth 2.0** o **API Key**, asegúrate de que:  \n     - El **token no haya expirado** (verifica la fecha de vencimiento).  \n     - El **cliente autorizado** (app, servicio) tenga permisos para acceder al recurso.  \n\n2. **¿Hay conflictos con el sistema de autenticación?**  \n   - Si usas **SSO (Single Sign-On)**, verifica que:  \n     - La configuración de **SSO** (ej.: con Azure AD, SAML) esté correctamente configurada en el servidor.  \n     - Tu cuenta esté mapeada correctamente en el proveedor de identidad.  \n\n---\n\n### **Paso 3: Verificar logs del sistema (si tienes acceso)**\n1. **Accede a los logs de autenticación** (si eres administrador):  \n   - Revisa `/var/log/producto/auth.log` o `/var/log/producto/error.log` para mensajes como:  \n     - `Permission denied: User <correo> has no access`  \n     - `Invalid token: <token>`  \n     - `Account locked: <correo>`  \n\n2. **Busca errores relacionados con permisos** o **restricciones de acceso**.  \n\n---\n\n### **Paso 4: Contactar al administrador de la organización**\n1. **¿Tienes un administrador?**  \n   - Si estás en un entorno corporativo, contacta al **administrador de tu organización** para:  \n     - Verificar si tu cuenta está **bloqueada o deshabilitada**.  \n     - Revisar si hay **restricciones de permisos** en el sistema (ej.: roles, permisos de acceso).  \n     - Revisar si hay **configuraciones de seguridad** (ej.: bloqueo de IPs, restricciones de dominio).  \n\n---\n\n### **Paso 5: Contactar al soporte técnico**\n1. **Si eres usuario de un plan Enterprise o Pro**, contacta al soporte técnico con:  \n   - El **mensaje exacto del error**.  \n   - Capturas de pantalla del error (si es posible).  \n   - Detalles del entorno (navegador, sistema operativo, red).  \n\n2. **Si eres usuario de un plan Básico**, envía un ticket de soporte a través de la aplicación (Panel > Soporte > Crear Ticket) con la misma información.  \n\n---\n\n### **Ejemplo de mensaje para soporte:**\n> \"Estoy intentando iniciar sesión, pero recibo un error de permisos. Ya verifiqué mis credenciales, limpié caché y cookies, y mi cuenta está activa. ¿Podrían revisar si hay restricciones de IP, permisos de usuario o configuraciones del sistema que estén bloqueando mi acceso?\"\n\n¿Necesitas ayuda para redactar un mensaje de soporte o verificar alguna de estas configuraciones?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No encuentro dónde está el botón de configuración que dices.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si no puedes encontrar el **botón de configuración**, es posible que estés en una versión diferente de la aplicación o que el menú esté organizado de manera distinta. Aquí te explico cómo acceder a la configuración según la documentación disponible:\n\n---\n\n### **Paso 1: Acceder al Panel de Control**\n1. **Inicia sesión** en la aplicación.  \n2. Una vez dentro, busca el **Panel de Control** (en inglés, **Dashboard** o **Admin Panel**).  \n   - En la mayoría de las interfaces, el **Panel de Control** se encuentra en el menú lateral izquierdo o en un icono de \"Configuración\" (un engranaje ⚙️).  \n   - Si no ves el menú lateral, intenta buscar un **icono de menú** (tres líneas horizontales ☰) en la parte superior o inferior de la pantalla.\n\n---\n\n### **Paso 2: Navegar a Configuración**\n1. En el **Panel de Control**, busca una opción llamada:  \n   - **Configuración** (en inglés, **Settings** o **Configuration**).  \n   - **General** (para ajustes básicos como idioma, zona horaria, etc.).  \n   - **Permisos y Roles** (si necesitas ajustar permisos de usuarios).  \n   - **Notificaciones** (para configurar alertas por email, SMS, etc.).  \n\n2. **Ejemplo de ruta**:  \n   - **Panel de Control > Configuración > General** (para ajustes básicos).  \n   - **Panel de Control > Configuración > Usuarios** (para gestionar permisos).  \n   - **Panel de Control > Configuración > Notificaciones** (para ajustes de alertas).  \n\n---\n\n### **Paso 3: Si no ves el menú de configuración**\n1. **¿Estás en modo \"Viewer\" o \"Agent\"?**  \n   - Si tu rol es **Viewer** o **Agent**, es posible que no tengas acceso a la configuración general.  \n   - Contacta al **administrador de tu organización** para que te otorgue permisos de **Administrador** si es necesario.  \n\n2. **¿Estás en una versión móvil o app?**  \n   - En apps móviles, la configuración suele estar en un **menú lateral** (icono ☰) o en la **sección de perfil** (icono de usuario).  \n   - Si no la ves, intenta buscar \"Configuración\" en la barra de búsqueda de la app.  \n\n---\n\n### **Paso 4: Verificar si hay errores de interfaz**\n1. **¿El menú está bloqueado o no responde?**  \n   - Reinicia la aplicación o el navegador.  \n   - Si usas un navegador, intenta en **modo incógnito** para descartar conflictos con extensiones.  \n\n2. **¿El sistema está en modo mantenimiento?**  \n   - Revisa si hay un mensaje de mantenimiento en la pantalla principal.  \n\n---\n\n### **Si sigues sin encontrarlo:**\n- **Captura una imagen del menú principal** (sin información sensible) y envíala al soporte técnico.  \n- **Describe exactamente** qué ves en la interfaz (ej.: \"Solo veo un menú con tickets, no hay opción de configuración\").  \n\n¿Necesitas ayuda para localizar el menú en una captura de pantalla específica?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me puedes pasar el enlace directo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamentablemente, **no existe un enlace directo público** a la configuración del sistema, ya que su ubicación depende del **entorno específico** (instalación local, SaaS, o versión del producto) y de los **permisos del usuario**. Sin embargo, aquí te explico cómo acceder a la configuración desde la interfaz:\n\n---\n\n### **Ruta estándar para acceder a la configuración:**\n1. **Inicia sesión** en la aplicación.  \n2. En la **interfaz principal**, busca un **menú lateral** (generalmente en el lado izquierdo).  \n3. En el menú, busca una opción como:  \n   - **Panel de Control** (en inglés, **Dashboard** o **Admin Panel**).  \n   - **Configuración** (en inglés, **Settings** o **Configuration**).  \n4. Dentro de **Configuración**, encontrarás opciones como:  \n   - **General** (idioma, zona horaria, etc.).  \n   - **Usuarios** (gestión de roles y permisos).  \n   - **Notificaciones** (configuración de alertas).  \n\n---\n\n### **Si no ves el menú de configuración:**\n- **¿Tienes permisos para acceder?**  \n  - Si eres **Viewer** o **Agent**, es posible que no tengas acceso a la configuración. Contacta al **administrador** para revisar tus permisos.  \n- **¿Estás en una versión móvil o app?**  \n  - En apps móviles, la configuración suele estar en un **menú lateral** (icono ☰) o en la **sección de perfil** (icono de usuario).  \n\n---\n\n### **Si el problema persiste:**\n- **Captura una imagen del menú principal** (sin información sensible) y envíala al soporte técnico.  \n- **Describe exactamente** qué ves en la interfaz (ej.: \"Solo veo un menú con tickets, no hay opción de configuración\").  \n\n¿Necesitas ayuda para localizar el menú en una captura de pantalla específica?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya funcionó, gracias.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "You're welcome! Let me know if you need any further assistance. Have a great day! 😊",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:26:45.161156"
+}

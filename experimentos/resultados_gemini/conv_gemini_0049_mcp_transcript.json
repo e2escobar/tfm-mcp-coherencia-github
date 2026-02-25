@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0049",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi página no carga.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para cargar tu página. Para poder ayudarte mejor, ¿podrías decirme si te aparece algún mensaje o código de error específico (como Error 500, 404, o un mensaje de \"Conexión rechazada\")?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los pasos iniciales para diagnosticar y solucionar los problemas de carga más comunes:\n\n### 1. Verificaciones básicas del navegador\n*   **Limpiar caché y cookies:** A veces, datos antiguos pueden causar conflictos. Intenta cargar la página en una ventana de **incógnito**.\n*   **Conexión a red:** Verifica si tienes una VPN activa o un firewall que pueda estar bloqueando el acceso a los puertos 80 o 443.\n\n### 2. Problemas de Conexión y SSL\n*   **DNS:** Intenta hacer un `ping` a tu dominio para confirmar que resuelve correctamente.\n*   **Certificado SSL:** Si ves un error de \"Conexión no segura\", verifica que tu certificado no haya expirado. Puedes usar el comando: `openssl s_client -connect tudominio.com:443`.\n\n### 3. Errores del Servidor (Si ves un Error 500)\nSi tienes acceso al servidor, te recomiendo revisar lo siguiente:\n*   **Logs de error:** Revisa el archivo en `/var/log/producto/error.log` para identificar la causa exacta.\n*   **Espacio en disco:** Ejecuta `df -h` para asegurarte de que el servidor no se haya quedado sin espacio.\n*   **Base de datos:** Verifica que el servicio de base de datos esté activo y aceptando conexiones.\n\n### 4. Problemas de Autenticación\n*   Si la página carga pero se queda en blanco o te redirige, verifica que tu sesión no haya expirado o que tu usuario mantenga los permisos necesarios.\n\n**¿Podrías confirmarme si ves algún código de error o si esto sucede en todos los navegadores?** Si ya tienes un ticket abierto sobre este tema, por favor compárteme el número (ej. TKT-123) para revisar su estado.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error 500 en toda la pantalla.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El **Error 500 (Internal Server Error)** es un error genérico que indica que algo salió mal en el servidor, pero este no puede especificar exactamente qué.\n\nBasado en nuestra documentación técnica de resolución de problemas, aquí tienes los pasos específicos que debes seguir para identificar la causa:\n\n### Pasos de Diagnóstico (Uso de Servidor)\nSi tienes acceso al servidor o al entorno de desarrollo, realiza lo siguiente:\n\n1.  **Revisar los Logs del Servidor:** Esta es la forma más rápida de encontrar el error real. Consulta el archivo de registro en:\n    *   Ruta: `/var/log/producto/error.log`\n2.  **Verificar la Base de Datos:** Asegúrate de que el servicio de base de datos esté activo y que las credenciales de conexión sean correctas.\n3.  **Comprobar el Espacio en Disco:** Un disco lleno puede impedir que el servidor escriba archivos temporales o logs.\n    *   Comando: `df -h`\n4.  **Revisar Permisos de Archivos:** Verifica que las carpetas de logs y de subida de archivos (`uploads`) tengan los permisos de escritura correctos.\n5.  **Variables de Entorno:** Asegúrate de que todas las variables de entorno necesarias estén configuradas correctamente en tu archivo `.env` o configuración del sistema.\n6.  **Modo Debug (Solo para Desarrollo):** Si estás en un entorno de pruebas, puedes activar temporalmente `DEBUG=True` para ver el detalle del error directamente en el navegador. *No hagas esto en producción por seguridad.*\n\n**¿Tienes acceso a los logs del servidor o prefieres que revisemos si hay algún reporte general de caída del servicio?** Si ya has abierto un ticket para esto, por favor facilítame el número (ej. TKT-123) para ver si hay actualizaciones del equipo de infraestructura.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No tengo idea, simplemente dejó de funcionar hace un rato.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, es frustrante cuando algo deja de funcionar de repente sin una razón aparente. Un **Error 500** repentino suele estar relacionado con un problema en el servidor que ocurrió \"detrás de escena\".\n\nBasado en nuestra documentación técnica de soporte, estas son las 3 causas más comunes para que esto suceda de un momento a otro:\n\n1.  **Agotamiento de recursos:** El servidor se quedó sin espacio en disco o sin memoria RAM. Esto impide que el sistema escriba archivos temporales o procese nuevas solicitudes.\n2.  **Caída de la Base de Datos:** El servicio que maneja los datos pudo haberse detenido o reiniciado, rompiendo la conexión con la página.\n3.  **Actualización automática fallida:** Si hubo una actualización de software o de un plugin recientemente, esto pudo causar un conflicto de código.\n\n### ¿Qué podemos hacer ahora?\n\n*   **Si tienes acceso técnico:** Te sugiero revisar el archivo de registro de errores en `/var/log/producto/error.log`. Allí aparecerá la línea exacta de código o el servicio que está fallando.\n*   **Si no tienes acceso técnico:** Lo ideal es que nuestro equipo de infraestructura lo revise directamente.\n\n**¿Te gustaría que verifique si ya hay un ticket abierto para tu cuenta o prefieres que te ayude a generar la información necesaria para abrir uno nuevo?**\n\nSi decides abrir un ticket, por favor incluye:\n*   La hora exacta en que dejó de funcionar.\n*   Si realizaste algún cambio justo antes del error.\n*   Una captura de pantalla o el texto completo del error (si muestra algo más que \"Error 500\").\n\n*Fuente: Documentación técnica de Troubleshooting (ID: trouble_errores_500)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no es mi navegador.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, si ya descartaste el navegador, el problema es definitivamente del lado del servidor. Como el **Error 500** es interno, la solución requiere revisar la infraestructura.\n\nSi no tienes acceso técnico para ver los logs o la base de datos, lo más probable es que haya ocurrido una de estas tres cosas:\n1.  **El servidor se quedó sin espacio en disco** (esto impide que la aplicación funcione).\n2.  **El servicio de la base de datos se detuvo** inesperadamente.\n3.  **Hubo una actualización automática** que falló o requiere una migración manual.\n\n### ¿Cómo procedemos?\n\nPara poder ayudarte a resolverlo de inmediato, necesito saber:\n*   **¿Tienes un número de ticket (TKT-XXX)?** Si ya reportaste esto, puedo consultar el estado actual y ver qué ha detectado el equipo de infraestructura.\n*   **¿Tienes acceso al panel de control o consola del servidor?** Si es así, podrías intentar reiniciar el servicio o ejecutar `df -h` para ver el espacio en disco.\n\n**Si no tienes un ticket abierto aún, por favor facilítame tu nombre de usuario o el dominio afectado.** Con eso puedo escalar el caso internamente para que un técnico revise los logs del sistema (`/var/log/producto/error.log`) y restablezca el servicio.\n\n*Fuente: Guía técnica de resolución de errores críticos (ID: trouble_errores_500)*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el servidor de producción, necesito ayuda urgente.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia al tratarse de un entorno de producción. Si ya descartaste el navegador, debemos enfocarnos directamente en la infraestructura del servidor.\n\nBasado en nuestro protocolo de recuperación para **Errores 500 en Producción** (Doc: `trouble_errores_500`), por favor realiza estas 5 verificaciones críticas de inmediato:\n\n1.  **Revisar Logs de Error (Paso Crítico):**\n    Accede por SSH y revisa el archivo: `/var/log/producto/error.log`.\n    *   Busca las últimas líneas con el comando: `tail -n 50 /var/log/producto/error.log`.\n    *   *Cualquier mensaje de \"Fatal error\" o \"Connection refused\" nos dará la causa exacta.*\n\n2.  **Verificar Espacio en Disco:**\n    Si el disco está al 100%, el servidor no puede procesar solicitudes.\n    *   Ejecuta: `df -h` y verifica que la partición principal tenga espacio disponible.\n\n3.  **Estado de la Base de Datos:**\n    Confirma que el servicio de base de datos esté corriendo y aceptando conexiones. Un error 500 suele ser una falla de conexión a la DB.\n\n4.  **Permisos de Archivos:**\n    Asegúrate de que las carpetas de la aplicación (especialmente `logs/` y `uploads/`) tengan permisos de escritura para el usuario del servidor web.\n\n5.  **Variables de Entorno:**\n    Verifica que el archivo de configuración (ej. `.env`) no haya sido modificado recientemente y que todas las credenciales sean correctas.\n\n**¿Has podido identificar algún mensaje específico en los logs (`/var/log/producto/error.log`)?**\n\nSi no tienes acceso para realizar estas pruebas o si los logs no muestran nada claro, **necesito que me proporciones tu ID de cliente o el número de un ticket (TKT-XXX)** si ya lo abriste, para escalar esto de inmediato con el equipo de infraestructura de guardia.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me pueden dar una solución ya? Mis clientes no pueden entrar.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la gravedad de la situación al tratarse de tu entorno de producción. Un **Error 500** significa que el servidor encontró una condición inesperada que le impide cumplir con la solicitud, y para solucionarlo de inmediato debemos identificar la causa raíz.\n\nBasado en nuestro protocolo de **Recuperación de Desastres en Producción** (Doc: `trouble_errores_500`), estas son las acciones que debes realizar **AHORA MISMO**:\n\n### 1. Identificar el error real (Paso Crítico)\nEl \"Error 500\" es solo una máscara. Para ver qué está pasando realmente, accede a tu servidor por SSH y ejecuta este comando para ver las últimas 50 líneas del log de errores:\n*   **Comando:** `tail -n 50 /var/log/producto/error.log`\n*   *Busca palabras como \"Fatal error\", \"Connection refused\" o \"Out of memory\".*\n\n### 2. Verificar recursos del sistema\nSi el servidor se quedó sin espacio o memoria, la aplicación se detendrá.\n*   **Espacio en disco:** Ejecuta `df -h`. Si alguna partición está al 100%, borra logs antiguos o archivos temporales.\n*   **Memoria RAM:** Ejecuta `free -m` para ver si el sistema está saturado.\n\n### 3. Estado de la Base de Datos\nConfirma que el servicio de base de datos esté activo. Un error 500 suele ocurrir cuando la aplicación no puede conectar con los datos.\n*   Intenta conectar manualmente a la DB o reinicia el servicio de base de datos si es necesario.\n\n### 4. Permisos y Configuración\n*   Verifica que el archivo de configuración (ej. `.env`) no haya sido modificado.\n*   Asegúrate de que las carpetas de la aplicación tengan los permisos correctos (especialmente la carpeta de logs).\n\n---\n\n**¿Cómo puedo ayudarte a escalar esto ya?**\n\n1.  **¿Tienes un número de ticket (TKT-XXX)?** Si me lo proporcionas, puedo contactar directamente al equipo de infraestructura de guardia para que intervengan de inmediato.\n2.  **Si no tienes un ticket:** Por favor, dime tu **ID de cliente o dominio afectado**. Con eso puedo buscar si hay una incidencia masiva reportada o abrir un caso de prioridad \"Crítica\" para ti.\n\n*Fuente: Documentación Técnica de Troubleshooting (ID: trouble_errores_500)*",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:24:52.583504"
+}

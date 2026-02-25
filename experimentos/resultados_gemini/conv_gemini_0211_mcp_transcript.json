@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0211",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con la configuración inicial.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece haber un error al intentar recuperar la información de configuración. Por favor, intenta nuevamente más tarde o contacta a soporte técnico para asistencia inmediata.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que intento crear el workspace y no me deja avanzar de la primera pantalla.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré información específica sobre la creación de workspaces en la documentación. Para ayudarte mejor, te sugiero:\n\n1. **Verificar credenciales**: Asegúrate de que tu usuario y contraseña sean correctos, y que no haya expirado tu token de sesión.\n2. **Comprobar conexión**: Asegúrate de que tu red permita conexiones a los dominios y puertos necesarios (como `api.ejemplo.com` en 443).\n3. **Limpiar caché**: Elimina caché del navegador o intenta en incógnito para descartar problemas locales.\n\nSi el problema persiste, por favor proporciona más detalles o abre un ticket técnico (TKT-XXX) para que nuestro equipo lo revise. ¿Te gustaría que te guíe para crear un ticket?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me dice que el nombre no es válido, pero es el nombre de mi empresa.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "No encontré información específica sobre restricciones de nombres de workspaces en la documentación ni en la base de conocimiento. Para resolver esto, te sugiero:\n\n1. **Verificar caracteres especiales**: Asegúrate de que el nombre no contenga caracteres como: `! @ # $ % ^ & * ( ) _ + = [ ] { } | ; : , . / ?`  \n   Ejemplo válido: `MiEmpresa`  \n   Ejemplo inválido: `Mi Empresa!`  \n\n2. **Longitud del nombre**: Algunos sistemas limitan la longitud a 60 caracteres.  \n\n3. **Nombre único**: Verifica que el nombre no esté ya registrado en la plataforma.  \n\nSi el problema persiste, por favor proporciona:  \n- El nombre exacto que intentas usar  \n- Captura de pantalla del error (si es posible)  \n\n¿Deseas que te ayude a crear un ticket técnico con estos detalles?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya probé quitando los espacios y sigue igual, me estoy desesperando un poco.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que esto puede ser frustrante. Vamos a abordar esto paso a paso. Primero, necesito más detalles para ayudarte mejor:\n\n1. **Nombre exacto que estás intentando usar** (ejemplo: \"MiEmpresa2023\" o \"Sociedad LTDA\").\n2. **Caracteres especiales**: ¿Usas letras acentuadas (á, é, í, ó, ú), guiones (-), puntos (.), o símbolos como `_`?\n3. **Error exacto**: ¿El mensaje dice \"nombre no válido\" o algo más específico (ej: \"nombre ya registrado\", \"formato incorrecto\")?\n\nPor ejemplo:\n- ✅ Nombre válido: `MiEmpresa2023`\n- ❌ Nombre inválido: `Mi Empresa!` (espacio y signo de exclamación)\n- ❓ Caso sospechoso: `Sociedad LTDA` (espacio entre palabras)\n\nSi prefieres, puedo generar un ticket técnico (TKT-XXX) para que nuestro equipo lo revise. Solo dime el nombre exacto y el error completo. ¿Qué prefieres hacer?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ah, no sabía que no podía llevar símbolos especiales.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que puede ser frustrante cuando las restricciones no están claras. Para asegurarnos de que el nombre sea válido, verifica estos puntos:\n\n### ✅ **Requisitos para nombres de workspace**:\n1. **Caracteres permitidos**:  \n   - Letras (a-z, A-Z)  \n   - Números (0-9)  \n   - Guiones (`-`) y puntos (`.`) **(algunas plataformas permiten estos)**  \n   - **No permitidos**: Espacios, acentos (á, é, í, ó, ú), símbolos (`!@#$%^&*()_+=[]{}|;:,./?`).\n\n2. **Ejemplos válidos**:  \n   - `MiEmpresa2023`  \n   - `Sociedad-LTDA` (si se permite el guion)  \n   - `Sociedad.LTDA` (si se permite el punto).\n\n3. **Longitud**: Generalmente, **máximo 60 caracteres**.\n\n---\n\n### 🛠️ **Pasos para corregir el error**:\n1. **Elimina todos los espacios y símbolos**. Por ejemplo:  \n   - ❌ `Mi Empresa LTDA` → ✅ `MiEmpresaLTDA`.\n\n2. **Reemplaza acentos** por su versión sin acento:  \n   - ❌ `Sociedad LTDA` → ✅ `SociedadLTDA`.\n\n3. **Prueba con un nombre simple** (ej: `Empresa123`) para ver si el error persiste.\n\n---\n\nSi después de esto aún no funciona, **por favor comparte**:  \n- El nombre exacto que estás usando.  \n- El mensaje de error completo (ej: \"nombre no válido\", \"formato incorrecto\", etc.).  \n\nEsto me ayudará a generar un ticket técnico (TKT-XXX) para que nuestro equipo lo revise. ¿Quieres que te ayude con eso?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya pasó. ¿Ahora cómo invito a mi equipo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece que hubo un error al intentar acceder a la documentación. Para ayudarte con la invitación de tu equipo, aquí tienes los pasos generales que suelen aplicarse en este tipo de plataformas:\n\n### 📌 **Cómo invitar a tu equipo**:\n1. **Accede a la administración del workspace**:  \n   - Ve a la sección **\"Configuración\"** o **\"Administración\"** en el menú principal.\n\n2. **Navega a \"Invitaciones\" o \"Miembros\"**:  \n   - Busca una opción como **\"Invitar a nuevos miembros\"** o **\"Gestionar equipo\"**.\n\n3. **Ingresa los correos electrónicos**:  \n   - Añade los correos de los miembros que deseas invitar.  \n   - Puedes asignarles roles (ej: **Administrador**, **Miembro**, **Solo lectura**).\n\n4. **Envía las invitaciones**:  \n   - Confirma y envía las invitaciones. Los usuarios recibirán un correo con un enlace para unirse.\n\n---\n\n### ❓ **¿Qué hacer si no ves la opción?**:\n- Verifica que seas **administrador del workspace**.\n- Asegúrate de que el workspace esté **completamente configurado** (nombre válido, integraciones activas, etc.).\n- Si el problema persiste, abre un ticket técnico (TKT-XXX) indicando:  \n  - El nombre del workspace.  \n  - El error exacto que ves (si lo hay).  \n\n¿Prefieres que te ayude a crear un ticket con estos detalles?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que agregarlos uno por uno o puedo subir un Excel?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré información específica sobre la importación masiva de usuarios en la documentación. Para resolver esto, te sugiero:\n\n### ✅ **Opciones comunes para agregar múltiples miembros**:\n1. **Archivo CSV/Excel** (si la plataforma lo permite):  \n   - Ve a la sección **\"Invitaciones\"** o **\"Gestionar equipo\"**.  \n   - Busca una opción como **\"Importar desde archivo\"** o **\"Carga masiva\"**.  \n   - Descarga una plantilla (si es necesario) y sube el archivo con los correos y roles.\n\n2. **Agregar uno por uno**:  \n   - Si no hay opción de importación, tendrás que agregar a los miembros **individualmente** desde la interfaz.\n\n---\n\n### ❓ **¿Qué hacer si no ves la opción?**:\n- Verifica que seas **administrador del workspace**.  \n- Asegúrate de que el workspace esté **completamente configurado** (nombre válido, integraciones activas, etc.).  \n- Si el problema persiste, abre un ticket técnico (TKT-XXX) indicando:  \n  - El nombre del workspace.  \n  - El error exacto que ves (si lo hay).  \n\n¿Prefieres que te ayude a crear un ticket con estos detalles?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, lo intento luego que ahora tengo una reunión.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Claro, no hay problema. ¡Espero que tu reunión vaya muy bien! Si necesitas ayuda con algo más después, estaré aquí. 😊",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:52:38.367819"
+}

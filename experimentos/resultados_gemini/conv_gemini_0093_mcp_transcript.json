@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0093",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Certificados SSL expirados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas tardes, tengo un problema urgente con mi sitio web.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés experimentando problemas urgentes con tu sitio web. Para poder ayudarte de la manera más rápida y precisa posible, ¿podrías darme más detalles sobre lo que está sucediendo?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí hay algunos puntos críticos que podrías revisar de inmediato:\n\n1.  **Errores de Conexión:**\n    *   Verifica si el firewall permite el tráfico en los puertos **80, 443 o 8000**.\n    *   Comprueba si hay problemas de **DNS** realizando un `ping` a tu dominio.\n    *   Si usas una VPN o Proxy, intenta desactivarlos para descartar bloqueos.\n\n2.  **Certificados SSL:**\n    *   ¿Ves un error de \"Sitio no seguro\"? Verifica que el certificado no haya expirado y que la cadena de confianza sea válida.\n\n3.  **Sincronización y Caché:**\n    *   Si el sitio carga pero los datos no se ven actualizados, intenta limpiar la caché del sistema.\n\n**Para darte una solución exacta, por favor confírmame:**\n*   ¿Qué mensaje de error específico aparece (ej. Error 404, 500, Connection Refused)?\n*   ¿Has realizado algún cambio reciente en la configuración o el código?\n*   ¿Tienes algún número de ticket (**TKT-XXX**) abierto previamente para este caso?\n\nQuedo atento a tu respuesta para escalar o resolver esto de inmediato.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de privacidad en el navegador y mis clientes no pueden entrar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Un \"error de privacidad\" generalmente indica un problema con el **certificado SSL/TLS** de tu sitio web, lo que hace que los navegadores lo marquen como \"No seguro\".\n\nBasado en nuestra documentación técnica de resolución de problemas (**doc_id: trouble_ssl_certificados**), aquí tienes los pasos que debes seguir para solucionar esto de inmediato:\n\n### 1. Diagnóstico Rápido\nPara identificar la causa exacta, puedes ejecutar este comando en una terminal (o pedirle a tu equipo técnico que lo haga):\n`openssl s_client -connect tudominio.com:443`\n\n### 2. Causas y Soluciones Comunes\n*   **Certificado Expirado:** Es la causa más frecuente. Si usas Let's Encrypt, intenta renovarlo ejecutando:\n    `certbot renew`\n*   **Dominio no coincide:** Asegúrate de que el certificado fue emitido exactamente para el dominio que estás usando (ej. que cubra tanto `tudominio.com` como `www.tudominio.com`).\n*   **Cadena de confianza incompleta:** A veces falta el \"certificado intermedio\" en la configuración de tu servidor web (Nginx o Apache).\n*   **Fecha/Hora del Servidor:** Verifica que la fecha y hora de tu servidor sean correctas, ya que una discrepancia puede invalidar la validación del certificado.\n\n### 3. Verificación de Configuración\nRevisa los archivos de configuración de tu servidor:\n*   **Nginx:** Verifica las líneas `ssl_certificate` y `ssl_certificate_key`.\n*   **Apache:** Revisa las directivas `SSLCertificateFile` y `SSLCertificateKeyFile`.\n\n**¿Podrías confirmarme si has intentado renovar el certificado recientemente o si el sitio funcionaba bien hasta hace unas horas?** Si me proporcionas tu dominio, puedo ayudarte a verificar el estado público del certificado.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice que el certificado de seguridad ha caducado, pero se supone que se renovaba solo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy común que la renovación automática falle por pequeños cambios en la infraestructura. Según nuestra documentación técnica (**doc_id: trouble_ssl_certificados** y **trouble_conexion_red**), aquí te explico por qué pudo fallar y cómo solucionarlo ahora mismo:\n\n### 1. Solución Inmediata (Forzar Renovación)\nSi usas **Certbot** (el estándar para renovaciones automáticas), intenta ejecutar este comando en tu servidor con permisos de administrador:\n```bash\nsudo certbot renew\n```\n*   **Si el comando tiene éxito:** Reinicia tu servidor web (`sudo systemctl restart nginx` o `apache2`).\n*   **Si el comando falla:** El error que aparezca en la terminal nos dirá exactamente qué está pasando.\n\n### 2. ¿Por qué falló la renovación automática?\nBasado en los problemas más frecuentes reportados, revisa estos 3 puntos:\n\n*   **Puerto 80 bloqueado:** Para renovar el certificado, el validador (como Let's Encrypt) necesita acceder a tu servidor por el **puerto 80**. Si recientemente cerraste este puerto en tu firewall o grupo de seguridad (AWS/GCP/Azure) dejando solo el 443, la renovación fallará.\n*   **Cambios en el DNS:** Si cambiaste la IP de tu servidor o moviste el dominio a otro proveedor (como Cloudflare) recientemente, el proceso de validación automática podría estar apuntando a una dirección antigua.\n*   **Fallo en la tarea programada (Cron Job):** La renovación automática depende de un \"cron job\" o un \"systemd timer\". Puedes verificar si está activo con:\n    `systemctl list-timers | grep certbot`\n\n### 3. Próximos pasos recomendados:\n1.  **Revisa los logs:** Ejecuta `sudo tail -n 50 /var/log/letsencrypt/letsencrypt.log` para ver el motivo exacto del último fallo.\n2.  **Verifica el Firewall:** Asegúrate de que el puerto 80 esté abierto temporalmente para la validación.\n\n**¿Tienes acceso a la terminal de tu servidor para intentar el comando de renovación?** Si me compartes el error que te arroja el comando `certbot renew`, puedo decirte exactamente qué ajustar.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el panel de control y no veo dónde forzar la renovación.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que no sea evidente a simple vista. Dependiendo del panel de control que estés utilizando, la opción de renovación puede estar en diferentes secciones.\n\nPara poder guiarte paso a paso, **¿podrías decirme qué panel de control utilizas?** (Ejemplos: cPanel, Plesk, Cloudflare, AWS, o un panel propio).\n\nMientras me confirmas, aquí te indico dónde suele encontrarse esta opción en los paneles más comunes:\n\n### 1. Si usas cPanel:\n*   Busca la sección **\"Seguridad\"**.\n*   Haz clic en **\"SSL/TLS Status\"**.\n*   Allí verás una lista de tus dominios. Selecciona el dominio con el problema y haz clic en el botón **\"Run AutoSSL\"**. Esto forzará la renovación inmediata.\n\n### 2. Si usas Plesk:\n*   Ve a **\"Sitios web y dominios\"**.\n*   Busca la opción **\"Certificados SSL/TLS\"**.\n*   Si usas Let's Encrypt, verás un botón que dice **\"Renovar\"** o **\"Reemitir certificado\"**.\n\n### 3. Si usas Cloudflare:\n*   Ve a la pestaña **\"SSL/TLS\"** > **\"Edge Certificates\"**.\n*   Verifica que el estado sea \"Active\". Si hay un error, podrías intentar desactivar y volver a activar el modo \"Full (strict)\".\n\n### 4. Si es un panel personalizado o VPS:\nSi no ves estas opciones, es probable que la renovación deba hacerse por línea de comandos (como mencioné anteriormente con `certbot renew`).\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto sobre este tema?** Si es así, dímelo y puedo revisar el estado actual y las notas de los técnicos para darte una respuesta más específica.\n\nSi prefieres, dime el nombre de tu panel y te daré la ruta exacta según nuestra guía de configuración (**doc_id: config_general_basico**).",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el dominio principal, el que termina en .com. ¿Pueden revisarlo?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder revisar el estado de tu dominio principal y ayudarte a solucionar el error de privacidad, **necesito que me proporciones el nombre del dominio (ejemplo: `tusitio.com`) o un número de ticket (TKT-XXX)** si ya tienes uno abierto.\n\nSin embargo, basándome en nuestra documentación técnica (**doc_id: trouble_ssl_certificados**), aquí tienes los pasos exactos que puedes seguir ahora mismo para intentar solucionarlo:\n\n### 1. Verifica el estado del certificado\nPuedes comprobar qué está fallando ejecutando este comando en una terminal:\n`openssl s_client -connect tudominio.com:443`\n*(Sustituye `tudominio.com` por tu dominio real).*\n\n### 2. Causas comunes de fallo en la renovación automática:\n*   **Puerto 80 bloqueado:** La mayoría de los sistemas de renovación (como Let's Encrypt) necesitan que el **puerto 80** esté abierto en tu firewall para validar el dominio. Si lo cerraste recientemente, la renovación fallará.\n*   **Configuración de DNS:** Si cambiaste de proveedor de DNS o de servidor hace poco, el sistema de renovación automática podría estar intentando validar una IP antigua.\n*   **Servidor Web detenido:** Asegúrate de que tu servidor (Nginx o Apache) esté funcionando correctamente.\n\n### 3. Cómo forzar la renovación (si tienes acceso al servidor):\nSi usas **Certbot**, ejecuta:\n```bash\nsudo certbot renew\n```\nLuego, reinicia tu servidor web:\n*   **Nginx:** `sudo systemctl restart nginx`\n*   **Apache:** `sudo systemctl restart apache2`\n\n**¿Podrías decirme el nombre de tu dominio o si tienes un ticket abierto?** Con esa información podré verificar directamente en nuestros sistemas qué está impidiendo la renovación automática y darte una solución definitiva.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, el error persiste en Chrome y Safari.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error persiste en Chrome y Safari después de intentar la renovación, es muy probable que el certificado se haya generado correctamente pero **el servidor web (Nginx o Apache) aún no esté utilizando los nuevos archivos**, o que haya un problema en la **cadena de confianza**.\n\nBasado en nuestra guía técnica de resolución de problemas (**doc_id: trouble_ssl_certificados**), por favor realiza estas tres comprobaciones críticas:\n\n### 1. Reinicia tu servidor web (Paso Obligatorio)\nIncluso si el certificado se renovó, los cambios no se aplicarán hasta que el servicio se reinicie. Ejecuta el comando que corresponda a tu servidor:\n*   **Si usas Nginx:** `sudo systemctl restart nginx`\n*   **Si usas Apache:** `sudo systemctl restart apache2`\n\n### 2. Verifica qué certificado está \"viendo\" el mundo\nPara descartar que sea un problema de caché de tu navegador, puedes usar esta herramienta desde tu terminal:\n`openssl s_client -connect tudominio.com:443 -servername tudominio.com | openssl x509 -noout -dates`\n*(Sustituye `tudominio.com` por tu dominio real).*\n\n*   **Si la fecha de \"notAfter\" es futura:** El certificado está bien instalado y solo debes limpiar la caché de tu navegador o esperar unos minutos.\n*   **Si la fecha sigue siendo pasada:** El servidor sigue apuntando a los archivos viejos.\n\n### 3. Revisa la ruta de los archivos en tu configuración\nAsegúrate de que tu archivo de configuración (`/etc/nginx/sites-available/default` o similar) apunte a los archivos correctos. A veces, al renovar, se crean carpetas nuevas (ej. `live/dominio-0001/`) y la configuración sigue apuntando a la carpeta original.\n\n**¿Podrías proporcionarme tu dominio o el número de ticket (TKT-XXX) si ya abriste uno?** Con el dominio puedo hacer una prueba externa inmediata para confirmarte si el problema es la configuración del servidor o la propagación del certificado.\n\nSi no tienes acceso a la terminal, dime qué panel de control usas y te indicaré cómo reiniciar el servicio desde la interfaz.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto más va a tardar esto? Estoy perdiendo ventas por este aviso de sitio no seguro.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la gravedad de la situación; cada minuto con el sitio caído representa una pérdida real para tu negocio. Para resolver esto de inmediato, necesitamos identificar si el problema es que el certificado **no se renovó** o si **el servidor no lo está cargando**.\n\nBasado en nuestra guía de resolución de problemas (**doc_id: trouble_ssl_certificados**), por favor realiza estos 3 pasos críticos ahora mismo:\n\n### 1. Reinicia tu servidor web (Paso Crucial)\nEs muy común que el certificado se renueve en el disco, pero el servidor (Nginx o Apache) siga usando la versión antigua que tiene en memoria. Ejecuta el comando que corresponda:\n*   **Si usas Nginx:** `sudo systemctl restart nginx`\n*   **Si usas Apache:** `sudo systemctl restart apache2`\n\n### 2. Verifica la \"Cadena de Confianza\"\nA veces el certificado principal es válido, pero falta el \"Certificado Intermedio\" (CA Bundle). Esto hace que Chrome y Safari marquen el sitio como no seguro. \n*   Asegúrate de que en tu configuración de SSL estés usando el archivo `fullchain.pem` (en Let's Encrypt) y no solo el `cert.pem`.\n\n### 3. Comprobación Externa (Dime tu dominio)\nSi me proporcionas el **nombre de tu dominio (ej. misitio.com)**, puedo realizar una inspección técnica externa en este momento para confirmarte:\n1.  La fecha exacta de expiración que detecta el mundo exterior.\n2.  Si hay un error de coincidencia de nombre (mismatch).\n3.  Si la cadena de certificados está incompleta.\n\n**¿Tienes algún número de ticket (TKT-XXX) abierto?** Si me lo das, puedo contactar directamente al equipo de infraestructura para que fuercen la actualización de tu certificado en nuestros balanceadores de carga si fuera necesario.\n\n**Si prefieres hacerlo tú mismo**, ejecuta este comando en tu terminal y dime qué fecha aparece en `notAfter`:\n`openssl s_client -connect tudominio.com:443 -servername tudominio.com | openssl x509 -noout -dates`\n\nQuedo a la espera de tu dominio o ticket para actuar de inmediato.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:31:00.808201"
+}

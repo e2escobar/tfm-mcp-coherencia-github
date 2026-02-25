@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0103",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes. Tengo un problema con mi primer proyecto.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Con gusto te ayudo a resolver los inconvenientes que estés teniendo con tu primer proyecto.\n\nPara poder brindarte la información exacta, ¿podrías decirme en qué paso te encuentras o qué problema específico estás experimentando? \n\nAquí te comparto algunas de las situaciones comunes durante el inicio:\n\n*   **Instalación:** ¿Tienes problemas con los comandos de Python (`pip install`), la base de datos o Docker?\n*   **Configuración Inicial:** ¿Necesitas ayuda configurando el idioma, la zona horaria o las variables de entorno (`DATABASE_URL`, `SECRET_KEY`)?\n*   **Onboarding:** ¿Estás siguiendo la **Guía de Inicio Rápido** y te has detenido en algún punto (creación de cuenta, personalización del workspace o integración de canales)?\n*   **Errores específicos:** ¿Ves algún código de error (como un Error 500 o problemas de conexión)?\n\nSi me das más detalles, podré guiarte paso a paso según la documentación técnica.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me deja avanzar a la siguiente etapa.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a desbloquear el proceso, necesito saber exactamente en qué paso te encuentras. Dependiendo de si estás realizando la **instalación técnica** o la **configuración inicial (Onboarding)**, los pasos son distintos:\n\n### 1. Si estás en la Guía de Inicio Rápido (Onboarding):\n¿En cuál de estos puntos te has detenido?\n1.  **Crear tu cuenta:** ¿Recibiste el email de verificación? (Recuerda que el link expira en 24h).\n2.  **Configuración inicial:** ¿Estás intentando configurar el idioma o invitar a tu equipo?\n3.  **Personalizar Workspace:** ¿Tienes problemas definiendo categorías o workflows?\n4.  **Integraciones:** ¿Estás intentando conectar el email o Slack?\n5.  **Primer Ticket:** ¿Te da algún error al intentar crear el ticket de prueba?\n\n### 2. Si estás en la Instalación Técnica:\n¿En qué comando te da error?\n1.  `pip install producto-nombre`\n2.  `producto-nombre init` (Creación de configuración)\n3.  `producto-nombre db migrate` (Configuración de base de datos)\n4.  `producto-nombre runserver` (Inicio del servidor)\n\n**¿Te aparece algún mensaje de error específico en la pantalla o en la consola?** Si me compartes el mensaje o el número de paso, podré darte la solución exacta que figura en la documentación técnica.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un mensaje de error en rojo arriba.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, ese tipo de notificaciones suelen indicar un error crítico del sistema o de validación. Para poder darte la solución exacta, **¿podrías decirme qué texto aparece en el mensaje?**\n\nMientras me confirmas el texto, aquí te detallo las causas más comunes de errores visuales durante la configuración inicial según nuestra documentación técnica:\n\n### 1. Si el error es un \"Error 500 (Internal Server Error)\"\nEsto suele ocurrir durante la instalación o el primer inicio. Los pasos para diagnosticarlo son:\n*   **Revisar la base de datos:** Asegúrate de que esté accesible y que hayas ejecutado el comando `producto-nombre db migrate`.\n*   **Variables de entorno:** Verifica que `DATABASE_URL` y `SECRET_KEY` estén correctamente configuradas.\n*   **Espacio en disco:** Ejecuta `df -h` para confirmar que tienes los 2GB mínimos requeridos.\n\n### 2. Si el error es de \"Autenticación\" o \"Permisos\"\nSi estás intentando acceder al Panel de Control:\n*   **Sesión expirada:** Intenta limpiar las cookies y el caché del navegador, luego inicia sesión de nuevo.\n*   **Verificación de Email:** Si acabas de crear la cuenta, recuerda que el link de verificación expira en **24 horas**. Si ha pasado más tiempo, deberás solicitar uno nuevo.\n*   **2FA:** Si activaste la autenticación de dos factores, asegúrate de que el código sea el correcto.\n\n### 3. Si el error es de \"Conexión\"\n*   **Firewall:** Verifica que los puertos **80, 443 o 8000** no estén bloqueados.\n*   **SSL:** Si ves un error relacionado con certificados, comprueba que la fecha de tu sistema sea correcta y que el certificado no haya expirado.\n\n### 4. Si estás en la fase de \"Personalizar Workspace\"\n*   **Campos obligatorios:** Asegúrate de haber completado todos los campos requeridos al crear categorías o workflows.\n\n**¿El mensaje menciona algo sobre la base de datos, el servidor o tus credenciales?** Quedo atento a tu respuesta para guiarte mejor.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista. Para poder darte una solución definitiva, necesito que me confirmes **exactamente qué dice el mensaje en rojo** o en qué paso de la **Guía de Inicio Rápido** estás (¿Creando cuenta? ¿Configurando base de datos? ¿Integrando Slack?).\n\nSi ya intentaste los pasos anteriores y el error continúa, por favor verifica estos 4 puntos técnicos críticos que suelen ser la causa de bloqueos persistentes:\n\n1.  **Revisión de Logs:** Si tienes acceso al servidor, revisa el archivo `/var/log/producto/error.log`. Allí aparecerá el detalle técnico exacto del error (especialmente si es un Error 500).\n2.  **Variables de Entorno:** Asegúrate de que las variables obligatorias estén configuradas. Sin ellas, el sistema no avanzará:\n    *   `DATABASE_URL` (Conexión a la base de datos).\n    *   `SECRET_KEY` (Seguridad).\n    *   `ALLOWED_HOSTS` (Dominios permitidos).\n3.  **Requisitos de Sistema:** Confirma que tu entorno cumple con lo mínimo:\n    *   **Python 3.10+** (Versiones anteriores como 3.8 ya no son compatibles desde la v3.0).\n    *   **4GB de RAM** mínimo (8GB recomendados para evitar lentitud).\n    *   **2GB de espacio** en disco.\n4.  **Estado de la Base de Datos:** Si el error ocurre al iniciar, intenta ejecutar nuevamente el comando de migración para asegurar que las tablas existan:\n    *   `producto-nombre db migrate`\n\n**¿Podrías decirme si estás instalando el sistema de forma local o usando Docker?** Esto me ayudará a darte el comando exacto para ver qué está fallando.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de que el formato no es compatible, pero es un PDF normal.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo el problema. El error de \"formato no compatible\" con un archivo PDF suele ocurrir en dos situaciones específicas dentro de nuestra plataforma, según la documentación técnica:\n\n### 1. Configuración del Perfil Personal (Paso 1 del Onboarding)\nSi estás intentando subir el PDF como tu **foto de perfil**, el sistema lo rechazará. \n*   **Formatos permitidos:** Únicamente **JPG** o **PNG**.\n*   **Tamaño máximo:** 2MB.\n*   **Solución:** Asegúrate de usar una imagen en lugar de un documento PDF para tu avatar.\n\n### 2. Exportación de Datos (KB_006)\nSi estás intentando generar un reporte o exportar información histórica y esperas un PDF:\n*   **Formatos soportados:** La plataforma solo exporta datos en **CSV, JSON y Excel**.\n*   **Solución:** Selecciona uno de estos tres formatos en el menú de exportación (Panel > Reportes > Exportar Datos).\n\n### 3. Adjuntos en Tickets\nSi estás intentando adjuntar el PDF a un **ticket** (como en el Paso 5 de la Guía de Inicio Rápido):\n*   Aunque el sistema soporta adjuntos, si el error persiste, verifica que el archivo no esté bloqueado por tu firewall o que no exceda los límites de subida de tu plan.\n*   Si estás usando la integración con **Jira**, recuerda que los archivos se sincronizan bidireccionalmente, pero deben cumplir con las reglas de ambas plataformas.\n\n**¿En qué sección específica estás intentando cargar el archivo PDF?** Esto me permitirá confirmarte si ese módulo acepta ese formato o si debes convertirlo a otro.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Por qué es tan complicado esto?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Configurar una herramienta nueva puede ser un proceso detallado al principio, pero el objetivo es que una vez que termines, todo funcione de forma automática y segura.\n\nEl error del PDF suele ser el obstáculo más común en el **Paso 1 (Perfil Personal)** de la configuración inicial. El sistema es estricto con los formatos por razones de seguridad y visualización:\n\n1.  **¿Por qué no acepta el PDF?** El sistema espera una imagen para tu avatar (foto de perfil). Los archivos PDF no se pueden mostrar como imágenes de usuario, por lo que solo acepta **JPG o PNG** (máximo 2MB).\n2.  **¿Cómo avanzar rápido?** Si cambias ese archivo por una imagen simple, podrás completar el perfil y pasar al siguiente paso de inmediato.\n\nPara que no sientas que es un proceso interminable, aquí tienes el mapa de lo que te falta para terminar el **Onboarding (55 min en total)**:\n\n*   **Paso 1: Perfil Personal** (donde estás ahora): Solo sube una foto JPG/PNG.\n*   **Paso 2: Seguridad:** Configura tu contraseña y el 2FA (muy importante para proteger tus datos).\n*   **Paso 3: Notificaciones:** Elige si quieres recibir alertas por Email, Slack o Push.\n*   **Paso 4: Privacidad:** Define quién puede ver tu actividad.\n*   **Paso 5: Integraciones:** Conecta tus herramientas (como Google Drive o Slack).\n\n**Un consejo:** Si no tienes una imagen a mano ahora mismo, puedes saltarte la subida de la foto y completar el resto de la configuración para empezar a usar el sistema. Podrás subir la foto más tarde desde **Perfil > Información básica**.\n\n¿Te gustaría que te guíe en el siguiente paso (Seguridad y 2FA) una vez que logres pasar el del perfil?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ok, voy a intentar subirlo de nuevo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Recuerda estos dos puntos clave para que el sistema no te vuelva a dar el error de formato:\n\n1.  **Formato:** Asegúrate de que el archivo sea una imagen **JPG** o **PNG**.\n2.  **Tamaño:** El archivo debe pesar menos de **2MB**.\n\nSi logras subirlo correctamente, habrás completado el **Paso 1 (Perfil Personal)**. El siguiente paso recomendado en la configuración de tu cuenta es el **Paso 2: Seguridad**, donde deberás:\n\n*   Configurar una contraseña segura (mínimo 12 caracteres recomendado).\n*   Activar la **Autenticación de dos factores (2FA/MFA)** en *Configuración > Seguridad*.\n\nQuedo atento por si el sistema te da algún otro mensaje o si necesitas ayuda para configurar el 2FA con Google Authenticator o Authy. ¡Avísame si pudiste avanzar!",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Ya funcionó, gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué bueno que funcionó! Me alegra que hayas podido superar ese paso.\n\nAhora que ya tienes listo tu **Perfil Personal (Paso 1)**, lo más recomendable es continuar con el **Paso 2: Configuración de Seguridad**. Esto es fundamental para proteger tu cuenta y la de tu organización.\n\nAquí tienes lo que debes hacer a continuación:\n\n1.  **Contraseña Segura:** Asegúrate de que tenga al menos **12 caracteres** (recomendado).\n2.  **Activar 2FA (Autenticación de Dos Factores):**\n    *   Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.\n    *   Elige tu método preferido (App como Google Authenticator/Authy, SMS o Hardware key).\n    *   Escanea el código QR y guarda tus **códigos de recuperación** en un lugar seguro.\n3.  **Revisar Sesiones Activas:** Puedes ver desde dónde has iniciado sesión y cerrar las antiguas si es necesario.\n\nRecuerda que si eres el administrador de la organización, el **Plan Enterprise** requiere obligatoriamente el uso de 2FA.\n\n¿Te gustaría que te ayude con el siguiente paso de **Preferencias de Notificaciones** o prefieres configurar la seguridad primero?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:57:28.115376"
+}

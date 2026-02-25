@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0091",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, me dijeron que para empezar el onboarding tengo que generar un ticket de prueba.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente iniciativa! Generar un ticket de prueba es, de hecho, el paso final de nuestra **Guía de Inicio Rápido (Primeros Pasos)** para asegurar que todo esté configurado correctamente.\n\nAquí tienes la ruta completa para completar tu onboarding:\n\n### Guía de Inicio Rápido (Onboarding)\n\n1.  **Crear tu cuenta (5 min):** Regístrate en [app.ejemplo.com/signup](https://app.ejemplo.com/signup) y verifica tu email.\n2.  **Configuración Inicial (10 min):** Ajusta el idioma, zona horaria y activa la seguridad 2FA en el menú de *Configuración > General*.\n3.  **Personalizar Workspace (15 min):** Define tus categorías de tickets, estados y niveles de prioridad (SLAs).\n4.  **Integraciones (20 min):** Conecta tu email de soporte o herramientas como Slack/Teams para recibir notificaciones.\n5.  **Generar el Ticket de Prueba (5 min):**\n    *   **Desde el Panel:** Busca el botón de \"Nuevo Ticket\" o \"Crear\" (asegúrate de tener rol de Admin, Manager o Agent).\n    *   **Desde Slack:** Si ya realizaste la integración, puedes usar el comando `/ticket`.\n    *   **Acciones recomendadas:** Asígnalo a un compañero, añade un comentario de prueba y finalmente cámbialo al estado \"Cerrado\" para verificar el flujo completo.\n\n**Nota técnica:** Si prefieres hacerlo vía API, puedes usar el endpoint `POST /tickets` (requiere token de autenticación).\n\n¿Necesitas ayuda con alguno de estos pasos específicos o quieres que verifiquemos el estado de algún ticket que ya hayas creado?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no veo dónde está el botón para eso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para que el botón de **\"Nuevo Ticket\"** sea visible, es fundamental revisar tu rol dentro de la plataforma, ya que la interfaz cambia según tus permisos.\n\nAquí te detallo por qué podrías no estar viéndolo y dónde debería aparecer:\n\n### 1. Verifica tu Rol de Usuario\nSegún nuestra documentación de [Gestión de Equipos y Roles], solo ciertos perfiles tienen permiso para crear tickets:\n*   **Admin, Manager y Agent:** Tienen permisos para crear, editar y gestionar tickets.\n*   **Viewer (Observador):** Este rol es de **solo lectura**. Si tienes este perfil, el botón de \"Nuevo Ticket\" no aparecerá en tu interfaz.\n\n**¿Cómo solucionarlo?** \nSi eres un usuario nuevo en proceso de onboarding, es posible que se te haya asignado el rol de *Viewer* por defecto. Debes solicitar a un **Administrador** de tu cuenta que cambie tu rol a *Agent* o superior en el menú de `Configuración > Usuarios`.\n\n### 2. Ubicación del Botón\nSi ya confirmaste que tienes los permisos correctos (Admin, Manager o Agent), el botón debería estar en una de estas ubicaciones:\n*   **Panel Principal (Dashboard):** Generalmente un botón destacado de color (azul o verde) que dice **\"+ Nuevo Ticket\"** o simplemente **\"Crear\"**, ubicado en la esquina superior derecha.\n*   **Barra Lateral:** En algunos layouts personalizados, aparece como un icono de \"+\" en el menú de navegación izquierdo, justo al lado de la sección \"Tickets\".\n\n### 3. Pasos para tu Onboarding\nUna vez que visualices el botón, sigue estos pasos para completar tu prueba:\n1.  Haz clic en **\"+ Nuevo Ticket\"**.\n2.  Completa los campos obligatorios (Asunto, Descripción, Prioridad).\n3.  Asígnatelo a ti mismo o a un compañero.\n4.  Añade un comentario interno de prueba.\n5.  Cambia el estado a **\"Cerrado\"** para finalizar el flujo.\n\nSi después de verificar con tu administrador sigues sin ver la opción, por favor facilítame tu ID de usuario o el nombre de tu organización para investigar más a fondo.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale. Pero me pide un código de proyecto, ¿qué pongo ahí?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El **Código de Proyecto** es un identificador único (generalmente de 3 a 5 letras) que se utiliza para organizar los tickets dentro de un área específica de tu empresa (por ejemplo: `SOP` para Soporte, `IT` para Sistemas o `MKT` para Marketing).\n\nSi estás en la fase de onboarding y el sistema te solicita este código, es probable que aún no se haya creado el primer proyecto en tu organización. Aquí te explico cómo proceder:\n\n### 1. ¿Qué código poner?\nSi solo estás haciendo una prueba, puedes usar un código genérico como:\n*   **`TEST`**\n*   **`DEMO`**\n*   **`PRB`** (Prueba)\n\n### 2. Cómo encontrar o crear tu Código de Proyecto\nSi los códigos anteriores no funcionan, es porque debes definir el proyecto primero. Sigue estos pasos (requiere rol de **Administrador**):\n\n1.  Ve al menú de **Configuración** (icono de engranaje).\n2.  Selecciona la sección **Proyectos** o **Workspace**.\n3.  Haz clic en **\"Crear Nuevo Proyecto\"**.\n4.  El sistema te pedirá:\n    *   **Nombre del Proyecto:** (Ej: Soporte Técnico)\n    *   **Código/Key:** Aquí es donde defines el código (Ej: `SOP`). Este código será el prefijo de todos tus tickets (ej. `SOP-1`, `SOP-2`).\n5.  Guarda los cambios.\n\n### 3. ¿Por qué es obligatorio?\nDe acuerdo con nuestra guía de **[Personalizar Workspace]**, el código de proyecto es esencial para:\n*   **Indexación:** Permite que cada ticket tenga un ID único y fácil de recordar.\n*   **Automatización:** Ayuda a dirigir los correos electrónicos entrantes al departamento correcto.\n*   **Reportes:** Facilita la filtración de métricas por equipo.\n\n**Sugerencia:** Si no tienes permisos de Administrador para crear proyectos, contacta a la persona que te invitó a la plataforma para que te proporcione el código del proyecto al que debes reportar tus tickets.\n\n¿Te gustaría que te ayude con los pasos para configurar las categorías una vez que tengas el proyecto creado?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue sin dejarme, me da error.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Siento que estés teniendo problemas con ese paso. El error con el **Código de Proyecto** suele ocurrir por dos razones principales: el formato del código no es válido o el proyecto aún no ha sido creado en el sistema.\n\nPara resolverlo, por favor verifica lo siguiente:\n\n### 1. Formato del Código\nAsegúrate de que el código que estás ingresando cumpla con estas reglas estándar de la plataforma:\n*   **Solo Mayúsculas:** Usa letras mayúsculas (ej: `TEST` en lugar de `test`).\n*   **Longitud:** Debe tener entre **2 y 10 caracteres**.\n*   **Sin espacios ni caracteres especiales:** No uses puntos, guiones o espacios (ej: `PRUEBA1` es válido, `PRUEBA 1` no).\n\n### 2. ¿Existe el proyecto?\nSi intentas poner un código como `TEST` pero nadie ha creado un proyecto con ese nombre, el sistema dará error. \n*   **Si eres Administrador:** Ve a `Panel de Control > Configuración > Proyectos` y asegúrate de que haya al menos un proyecto creado con su respectivo \"Key\" o \"Código\".\n*   **Si no eres Administrador:** Pregunta a tu supervisor cuál es el **Código de Proyecto (Key)** exacto que debes usar.\n\n### 3. Error de Permisos\nSi el código es correcto y el proyecto existe, el error podría ser un **Fallo de Autenticación o Permisos** (según el documento `trouble_autenticacion`). \n*   Verifica que tu rol no sea **Viewer**, ya que este rol no tiene permisos para crear tickets en ningún proyecto.\n*   Asegúrate de estar asignado como miembro del proyecto en el que intentas crear el ticket.\n\n**Para ayudarte mejor, ¿podrías decirme qué dice exactamente el mensaje de error?** (Ejemplo: \"Project code not found\", \"Invalid format\" o \"Access denied\").\n\n*Fuente: Guía de Configuración General y Sistema de Permisos.*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya, era un espacio en blanco. ¿Ya se mandó?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el mensaje de error desapareció tras eliminar el espacio en blanco y la pantalla se actualizó o te mostró un mensaje de confirmación, es muy probable que el ticket se haya generado correctamente.\n\nPara estar 100% seguro de que se envió, puedes verificarlo de las siguientes tres formas:\n\n1.  **Revisa la Lista de Tickets:** Ve al menú principal y haz clic en **\"Tickets\"** o **\"Mis Tickets\"**. Debería aparecer uno nuevo en la parte superior con el código de proyecto que usaste (por ejemplo: `TEST-1`).\n2.  **Busca el ID del Ticket:** Si el sistema te redirigió a una nueva pantalla con un código que empieza por **TKT-** o el prefijo de tu proyecto (ej: `SOP-123`), ¡felicidades! El ticket ya está en el sistema.\n3.  **Notificación por Email:** Revisa tu bandeja de entrada. El sistema suele enviar un correo automático de \"Ticket Creado\" tanto al creador como al asignado.\n\n**¿Tienes el número de ticket a mano?**\nSi ves un código como **TKT-XXXX**, dímelo y puedo usar mi herramienta de consulta para confirmarte su estado exacto, quién lo tiene asignado y si toda la información se guardó correctamente.\n\n*Según nuestra guía de [Primeros Pasos], una vez que confirmes que el ticket existe, el siguiente paso es añadir un comentario de prueba y luego cerrarlo para completar tu onboarding.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ¿y ahora qué tengo que hacer?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Si ya lograste crear el ticket (superando el error del espacio en blanco), has completado la parte principal del **Paso 5** de nuestra guía de **Primeros Pasos**.\n\nPara terminar formalmente tu onboarding y asegurarte de que dominas el flujo de trabajo, esto es lo que debes hacer ahora con ese ticket:\n\n### 1. Finaliza el ciclo del Ticket de Prueba\nDentro del ticket que acabas de crear (ej: `TEST-1`), realiza estas tres acciones rápidas:\n*   **Asignación:** Haz clic en el campo \"Asignado a\" y selecciona a un compañero o asígnatelo a ti mismo. Esto verifica que las notificaciones de asignación funcionen.\n*   **Interacción:** Escribe un comentario en la sección de \"Actividad\" o \"Comentarios\". Puedes poner algo como *\"Prueba de comunicación interna\"*.\n*   **Cierre:** Cambia el estado del ticket de \"Abierto\" o \"Nuevo\" a **\"Cerrado\"** o **\"Resuelto\"**. Esto confirmará que el flujo de resolución está activo.\n\n### 2. Próximos pasos recomendados\nUna vez cerrado el ticket, según nuestro material de onboarding, podrías explorar estas áreas si aún no lo has hecho:\n*   **Configuración de Cuenta:** Verifica tu zona horaria y activa la seguridad 2FA en `Configuración > Seguridad`.\n*   **Equipos y Roles:** Si tienes permisos, invita a otros miembros de tu equipo desde `Configuración > Usuarios`.\n*   **Integraciones:** Conecta tu cuenta con Slack o Teams para recibir alertas automáticas cada vez que alguien cree un ticket real.\n\n**¿Te gustaría que te explique cómo configurar alguna de estas integraciones o cómo invitar a tu equipo?**\n\n*Fuente: Guía de Inicio Rápido (Primeros Pasos)*",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:27:52.818430"
+}

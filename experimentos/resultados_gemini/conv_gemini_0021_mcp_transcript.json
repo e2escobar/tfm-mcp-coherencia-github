@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0021",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Datos no sincronizando entre sistemas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la sincronización.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la sincronización. Según nuestra documentación técnica, estos fallos suelen deberse a causas específicas que podemos revisar paso a paso.\n\nPara ayudarte a resolverlo, por favor verifica lo siguiente:\n\n1.  **Permisos de Usuario:** Asegúrate de que tu rol actual tenga los permisos necesarios para realizar la sincronización.\n2.  **Conectividad:** Verifica que no haya problemas de conexión con la base de datos (revisar el *connection pool*).\n3.  **Caché:** En muchos casos, un caché desactualizado impide la sincronización. Puedes intentar ejecutar el comando `cache-clear`.\n4.  **Conflictos de Concurrencia:** Revisa si existen bloqueos (*locks*) activos que estén deteniendo el proceso.\n\n**Información de diagnóstico adicional:**\nSi tienes acceso a los logs del sistema, podrías revisar el archivo `/var/log/producto/sync.log` para identificar el error exacto.\n\n¿Te aparece algún mensaje de error específico o código numérico al intentar sincronizar? Esto me ayudaría a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Los datos de Salesforce no están llegando al dashboard de PowerBI.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para solucionar el problema de que los datos de Salesforce no se reflejen en tu dashboard de PowerBI, basándome en los protocolos de sincronización y resolución de problemas técnicos, te recomiendo seguir estos pasos de diagnóstico:\n\n### 1. Verificar el Estado de la Conexión (PowerBI Service)\n*   **Credenciales:** Asegúrate de que las credenciales de Salesforce en el conjunto de datos de PowerBI no hayan expirado. Ve a *Configuración del conjunto de datos > Credenciales de origen de datos* y edita las credenciales si es necesario.\n*   **Permisos en Salesforce:** Confirma que el usuario utilizado para la conexión tiene permisos de \"API Enabled\" y acceso a los objetos que intentas visualizar.\n\n### 2. Revisar la Configuración de Sincronización\nSegún nuestra documentación técnica sobre problemas de sincronización, debes validar:\n*   **Actualización Programada:** Verifica en PowerBI Service si la \"Actualización programada\" está activa y si el último intento falló. Si falló, revisa el historial de actualizaciones para ver el código de error específico.\n*   **Caché del Dashboard:** A veces el dashboard muestra datos antiguos por la caché. Intenta forzar una actualización manual desde el conjunto de datos y luego refresca el informe.\n\n### 3. Diagnóstico Técnico (Logs)\nSi tienes acceso a los registros del sistema, puedes buscar errores específicos en:\n*   **Archivo de log:** `/var/log/producto/sync.log` (aquí se registran conflictos de concurrencia o bloqueos de sincronización).\n*   **Comando de limpieza:** En algunos casos, un caché desactualizado impide la llegada de nuevos datos. Puedes intentar ejecutar el comando `cache-clear` si tu rol lo permite.\n\n### 4. Limitaciones de la API de Salesforce\n*   **Límites de API:** Salesforce tiene límites diarios de llamadas a la API. Si se han excedido, la sincronización se detendrá hasta el siguiente ciclo.\n*   **Modo de Conectividad:** Si usas *DirectQuery*, los cambios deberían ser casi instantáneos; si usas *Import*, asegúrate de que el proceso de importación haya finalizado correctamente.\n\n**¿Podrías decirme si PowerBI te muestra algún mensaje de error específico (como un código de error de la API o \"Access Unauthorized\") al intentar actualizar los datos?** Esto me permitirá darte una solución mucho más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé la conexión.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si la conexión ya ha sido verificada y confirmada como exitosa, el problema suele desplazarse hacia la capa de transformación de datos o los límites de la API.\n\nBasado en los procedimientos de resolución de problemas técnicos para integraciones externas, por favor revisa estos tres puntos críticos:\n\n1.  **Filtros en el Power Query (Transformación de datos):**\n    *   Es común que existan filtros de fecha o de \"propietario\" en el editor de Power Query que estén excluyendo los registros nuevos de Salesforce.\n    *   **Acción:** Abre \"Transformar datos\" en Power BI Desktop y verifica si hay pasos de \"Filas filtradas\" que puedan estar limitando los resultados.\n\n2.  **Límites de la API de Salesforce (Bulk API vs REST API):**\n    *   Si el volumen de datos es muy alto, Salesforce puede estar bloqueando las peticiones por exceder el límite diario de llamadas a la API.\n    *   **Acción:** Revisa en Salesforce: *Setup > Company Information > API Requests, Last 24 Hours*. Si estás cerca del límite, la sincronización fallará silenciosamente o de forma intermitente.\n\n3.  **Conflictos de Caché y Publicación:**\n    *   A veces los datos llegan al conjunto de datos (*Dataset*) pero el reporte no los muestra por un conflicto en el servicio de Power BI.\n    *   **Acción:** Intenta realizar una \"Actualización de caché\" manual desde los ajustes del Dashboard en el portal web (Power BI Service).\n\n**¿Te aparece algún código de error específico en el historial de actualizaciones de Power BI Service (por ejemplo, un error 500 o de tiempo de espera)?** Esto me permitiría consultar los logs de error específicos para esa categoría.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es que el webhook parece que ni dispara, no veo los logs actualizados.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el webhook no se está disparando y no ves actividad en los logs, el problema se encuentra en el **emisor (Salesforce)** o en la **capa de red** antes de llegar a nuestro sistema.\n\nBasado en los protocolos de soporte técnico para fallos de webhooks, por favor realiza estas verificaciones en orden:\n\n### 1. Verificar el \"Outbound Message\" o Apex Trigger en Salesforce\n*   **Monitor de Mensajes Salientes:** Ve a *Setup > Outbound Messages*. Revisa si hay mensajes en la cola con estado \"Failed\" o \"Retrying\". Si están ahí, Salesforce está intentando enviarlos pero no recibe el `ACK` (acuse de recibo) de nuestro servidor.\n*   **Logs de Depuración:** Activa un *Debug Log* para el usuario que realiza la acción en Salesforce. Verifica si el Trigger o Flow que dispara el webhook se está ejecutando realmente.\n\n### 2. Validar la URL del Webhook (Endpoint)\n*   **Accesibilidad:** Asegúrate de que la URL del webhook sea accesible desde internet. Salesforce no puede enviar datos a endpoints en redes locales (localhost) o detrás de firewalls restrictivos sin un túnel (como ngrok) o configuración de red específica.\n*   **Certificado SSL:** Salesforce requiere que el endpoint tenga un certificado SSL válido y de una entidad de confianza. Si el certificado expiró o es auto-firmado, Salesforce cancelará el envío silenciosamente.\n\n### 3. Diagnóstico de Red y Servidor\nComo mencionaste que los logs (`/var/log/producto/sync.log`) no se actualizan:\n*   **Filtro de IP:** Verifica si el firewall de tu servidor está bloqueando las IPs de Salesforce. Salesforce publica sus rangos de IP oficiales; asegúrate de que estén en la lista blanca.\n*   **Prueba Manual:** Intenta disparar el webhook manualmente usando una herramienta como **Postman** o `curl` hacia la misma URL. \n    *   Si el log **se actualiza** con Postman pero no con Salesforce, el problema es la configuración de salida en Salesforce.\n    *   Si el log **NO se actualiza** ni con Postman, el servicio que escucha el webhook podría estar caído o el puerto bloqueado.\n\n**¿Has realizado algún cambio reciente en las reglas del Firewall o en los rangos de IP permitidos en tu servidor?** Esto suele ser la causa principal cuando los logs dejan de registrar actividad de repente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el webhook sigue sin disparar y no hay actividad en los logs tras las verificaciones anteriores, debemos realizar una prueba de aislamiento definitiva para identificar en qué punto de la cadena se está perdiendo la comunicación.\n\nBasado en los procedimientos de **Troubleshooting de Sincronización**, te sugiero realizar estas tres acciones técnicas inmediatas:\n\n### 1. Prueba de Recepción Directa (Bypass de Salesforce)\nPara descartar un problema en tu servidor de destino, realiza una petición `POST` manual desde una terminal externa (no desde el mismo servidor):\n```bash\ncurl -X POST https://tu-url-webhook.com/endpoint -d '{\"test\": \"data\"}' -H \"Content-Type: application/json\"\n```\n*   **Si el log `/var/log/producto/sync.log` NO se actualiza:** El problema es tu servidor (puerto 443 bloqueado, servicio de escucha caído o disco lleno). Revisa el espacio con `df -h`.\n*   **Si el log SÍ se actualiza:** El servidor está bien, y el problema es estrictamente la salida desde Salesforce.\n\n### 2. Verificar \"Remote Site Settings\" en Salesforce\nSalesforce bloquea por seguridad cualquier llamada saliente a una URL que no esté explícitamente autorizada.\n*   Ve a **Setup > Remote Site Settings**.\n*   Asegúrate de que la URL de tu webhook esté en la lista y marcada como **Active**. Sin esto, Salesforce aborta el disparo del webhook antes de que salga de su red.\n\n### 3. Revisar el Monitor de Eventos (Event Monitoring)\nSi usas un *Flow* o un *Apex Trigger* para disparar el webhook:\n*   Busca en Salesforce **\"Apex Exceptions\"** para ver si el código que debería enviar el webhook está fallando (por ejemplo, por un error de lectura de campos nulos).\n*   Si usas *Outbound Messages*, revisa la columna **\"Next Retry\"**. Si hay una fecha futura, significa que Salesforce está en modo de reintento porque recibió un error previo (como un timeout).\n\n**¿Podrías confirmar si al hacer la prueba manual con `curl` o Postman logras ver algo en el archivo `sync.log`?** Esto nos dirá si debemos enfocarnos en la configuración de Salesforce o en la infraestructura de tu servidor.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto va a tardar esto? Necesito el reporte para hoy.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo la urgencia de tener el reporte listo para hoy. Basado en la complejidad técnica de los webhooks entre Salesforce y Power BI, el tiempo de resolución depende de dónde se encuentre el bloqueo.\n\nPara acelerar el proceso y cumplir con tu plazo, te sugiero estas dos rutas de acción inmediata:\n\n### 1. Solución Rápida (Workaround para el reporte de hoy)\nSi el webhook no dispara y necesitas los datos **ahora**, no esperes a que la automatización funcione:\n*   **Exportación Manual:** Realiza un \"Export\" de los datos necesarios desde Salesforce a un archivo `.CSV`.\n*   **Carga Directa:** En Power BI Desktop, usa la opción \"Obtener datos > Texto/CSV\" para cargar ese archivo temporalmente. Esto te permitirá actualizar tus visualizaciones de inmediato para el reporte de hoy mientras seguimos investigando el webhook.\n\n### 2. Diagnóstico Técnico Acelerado (Para arreglar el Webhook)\nSi decides seguir con la reparación técnica, por favor realiza esta prueba que toma menos de 2 minutos:\n1.  **¿El log `/var/log/producto/sync.log` registra algo al hacer un `curl` manual?**\n    *   **Si NO registra nada:** El problema es tu servidor (Firewall, puerto 443 cerrado o servicio caído). Tiempo estimado de arreglo: **30-60 min** con tu equipo de IT.\n    *   **Si SÍ registra el `curl` pero no los datos de Salesforce:** El problema está en las **\"Remote Site Settings\"** de Salesforce o en el disparador (Trigger/Flow). Tiempo estimado: **20-40 min** revisando la configuración en Salesforce.\n\n**¿Prefieres que te guíe en la exportación manual para sacar el reporte rápido, o quieres que revisemos la configuración de \"Remote Site Settings\" en Salesforce ahora mismo?**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "El error que sale es un 403, pero las credenciales están bien.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "El error **403 (Forbidden)** indica que la conexión llega al servidor, pero este la rechaza activamente. Si las credenciales son correctas, el problema no es de \"quién eres\" (autenticación), sino de **\"qué tienes permitido hacer\" (autorización)** o de una capa de seguridad intermedia.\n\nPara resolverlo hoy mismo y que el reporte funcione, revisa estos 3 puntos en orden de probabilidad:\n\n### 1. Lista Blanca de IPs (IP Whitelisting)\nEs la causa más común del error 403 con Salesforce. Tu servidor o el endpoint del webhook están rechazando la petición porque la IP de Salesforce no está autorizada.\n*   **Acción:** Debes agregar los rangos de direcciones IP de Salesforce a la lista blanca de tu firewall o de tu servidor web (Nginx/Apache). \n*   *Nota:* Salesforce tiene rangos específicos por región. Si no están permitidos, el servidor devolverá un 403 inmediatamente.\n\n### 2. Permisos del Objeto/Campo en Salesforce\nAunque el usuario de la conexión sea correcto, puede que no tenga permisos de \"Lectura\" o \"Visualización\" sobre los campos específicos que Power BI está intentando consultar.\n*   **Acción:** En Salesforce, revisa el **Perfil** o los **Permission Sets** del usuario de integración. Asegúrate de que tenga acceso a todos los objetos y campos involucrados en el reporte.\n\n### 3. Configuración de CORS o CSRF\nSi el webhook pasa por un servidor intermedio o una API:\n*   **CORS:** Verifica si hay una política de *Cross-Origin Resource Sharing* que esté bloqueando las peticiones externas.\n*   **Token CSRF:** Si el endpoint espera un token de seguridad (CSRF) y Salesforce no lo está enviando (lo cual es normal para webhooks), el servidor rechazará la petición con un 403. \n*   **Acción:** Asegúrate de que la ruta del webhook esté exenta de la verificación CSRF en la configuración de tu servidor.\n\n**Recomendación para cumplir con tu entrega:**\nSi no logras solucionar el 403 en los próximos 15-20 minutos, te sugiero aplicar la **solución de emergencia**: exporta los datos de Salesforce a CSV y cárgalos manualmente en Power BI. Esto te tomará 10 minutos y te asegurará tener el reporte listo para hoy, permitiéndonos arreglar el webhook con más calma después.\n\n¿Quieres que te ayude a revisar cómo exportar los datos rápidamente para no perder el plazo del reporte?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:59:24.901840"
+}

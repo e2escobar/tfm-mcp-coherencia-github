@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0126",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar tema oscuro en interfaz",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Oye, ¿cómo se pone el modo oscuro? Me estoy quedando ciego con tanto blanco.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, el brillo constante puede ser agotador. Para activar el **Modo Oscuro** y descansar la vista, sigue estos pasos basados en nuestra documentación técnica:\n\n1. Dirígete al **Panel de Control** en el menú principal.\n2. Ve a la sección de **Configuración**.\n3. Busca el apartado de **Personalización de Interfaz** (o Configuración General).\n4. En la opción de **Temas**, selecciona **\"Oscuro\"**.\n\nAdemás del tema oscuro, en esa misma sección puedes ajustar el *layout* (compacto o espacioso) y el panel lateral para que la interfaz se adapte mejor a tus necesidades.\n\n*(Fuente: Documentación técnica - Personalización de Interfaz, doc_id: config_general_personalizacion)*\n\n¿Hay algo más en lo que pueda ayudarte?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No me sale nada de \"Apariencia\" en el menú de configuración.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la confusión. Es posible que el nombre del menú varíe dependiendo de tu nivel de acceso o de la versión que estés utilizando.\n\nSegún la documentación técnica (`config_general_personalizacion`), la opción que buscas se encuentra bajo el nombre de **\"Personalización de Interfaz\"** o simplemente **\"Interfaz\"**, en lugar de \"Apariencia\".\n\nPor favor, intenta lo siguiente:\n\n1. Haz clic en tu **foto de perfil o iniciales** (generalmente en la esquina superior derecha o inferior izquierda).\n2. Selecciona **\"Mi Perfil\"** o **\"Configuración de Usuario\"**. Las opciones de tema suelen ser individuales y no estar en la configuración general del sistema.\n3. Busca la sección llamada **\"Interfaz\"** o **\"Personalización\"**.\n4. Allí deberías ver la opción de **\"Temas\"** para seleccionar el **Modo Oscuro**.\n\n**Nota importante:** Si estás en el menú de \"Configuración General\" (el que suele usar el administrador), es posible que no veas estas opciones personales. Asegúrate de estar en tu configuración de usuario.\n\nSi después de revisar tu perfil sigues sin verlo, ¿podrías confirmarme si eres administrador o un usuario estándar? Esto me ayudará a darte la ruta exacta.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando la versión web desde el ordenador, no la aplicación del móvil.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por la aclaración. En la **versión web**, la ubicación de los ajustes visuales es un poco distinta a la de la aplicación móvil para optimizar el espacio de trabajo.\n\nSi no ves \"Apariencia\" en el menú lateral de configuración, es muy probable que se deba a que estás en la configuración general del sistema y no en tus **preferencias personales**. Sigue estos pasos exactos para la versión web:\n\n1. **Haz clic en tu avatar o iniciales**: Se encuentra en la **esquina superior derecha** de la pantalla.\n2. **Selecciona \"Preferencias\" o \"Mi Perfil\"**: No entres al icono de la rueda dentada (Configuración) del menú lateral, ya que ese suele ser para ajustes administrativos.\n3. **Busca la pestaña \"Interfaz\" o \"Personalización\"**: Dentro de tu perfil, verás varias pestañas en la parte superior o un submenú.\n4. **Cambia el \"Tema\"**: Verás un desplegable o iconos para elegir entre **Claro**, **Oscuro** o **Sincronizar con el sistema**.\n\n**Un truco rápido:** En la versión web, a veces puedes alternar el modo usando el atajo de teclado `Ctrl + Shift + L` (o `Cmd + Shift + L` en Mac), aunque esto depende de la configuración de tu navegador.\n\n*(Fuente: Documentación técnica - Personalización de Interfaz, doc_id: config_general_personalizacion)*\n\n¿Lograste encontrarlo con estos pasos? Si sigues sin verlo, dime qué opciones te aparecen al hacer clic en tu foto de perfil.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya entré ahí y sigue igual, no cambia el color de fondo.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el cambio no se esté aplicando. En la versión web, cuando seleccionas una opción y no ves el cambio inmediato, suele deberse a un conflicto con la caché del navegador o con alguna extensión instalada.\n\nBasado en los protocolos de resolución de problemas (`trouble_autenticacion` y `trouble_sincronizacion`), por favor intenta lo siguiente por orden:\n\n1.  **Refresco forzado (Hard Refresh):**\n    A veces el navegador mantiene una versión antigua de los estilos. Presiona `Ctrl + F5` (en Windows) o `Cmd + Shift + R` (en Mac) para obligar al navegador a recargar todo desde el servidor.\n\n2.  **Revisa la opción \"Sincronizar con el sistema\":**\n    Si tienes marcada esta opción, el sistema ignorará tu elección manual y usará la configuración de tu Windows o macOS. Asegúrate de seleccionar **\"Oscuro\"** específicamente y no \"Automático\" o \"Sistema\".\n\n3.  **Desactiva extensiones de terceros:**\n    Si usas extensiones como *Dark Reader*, *AdBlock* o algún forzador de modo oscuro en el navegador, estas pueden entrar en conflicto con el código nativo de nuestra web. Prueba a desactivarlas momentáneamente para ver si el fondo cambia.\n\n4.  **Limpieza de Cookies y Caché:**\n    Si nada de lo anterior funciona, es posible que haya un archivo corrupto en la memoria local:\n    *   Ve a la configuración de tu navegador.\n    *   Busca \"Privacidad y Seguridad\".\n    *   Selecciona **\"Borrar datos de navegación\"** (asegúrate de marcar solo \"Caché\" y \"Cookies\" de la última hora para no perder otras sesiones).\n\n**¿Te aparece algún mensaje de error en una franja roja o amarilla al intentar cambiarlo?** Si el problema persiste, dímelo para escalar tu caso con el equipo técnico.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ah, vale, que hay que darle a un botón de guardar abajo... no se veía bien.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Genial! Me alegra mucho que lo hayas encontrado. \n\nEs cierto, en algunas secciones de la configuración web, el botón de **\"Guardar cambios\"** o **\"Aplicar\"** se encuentra al final de la página y, dependiendo de la resolución de tu pantalla, puede quedar un poco oculto si no haces scroll hacia abajo.\n\nTomo nota de tu comentario sobre la visibilidad del botón para pasarlo al equipo de diseño de producto; este tipo de detalles nos ayudan mucho a mejorar la interfaz para que sea más intuitiva.\n\nAhora que ya tienes el modo oscuro activado, ¿hay algo más en lo que pueda ayudarte hoy? ¿Alguna otra configuración o duda técnica?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Listo, ya se puso oscuro. Gracias por nada.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Me alegra que ya lo tengas configurado en modo oscuro, tus ojos te lo agradecerán. Lamento que el botón de guardado no fuera lo suficientemente visible desde el principio; entiendo que puede ser frustrante cuando la interfaz no es clara.\n\nSi necesitas ayuda con cualquier otra configuración técnica o tienes algún problema con el sistema, aquí estaré para asistirte. ¡Que tengas una excelente tarde!",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:45:34.037686"
+}

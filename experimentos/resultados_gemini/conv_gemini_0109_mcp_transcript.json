@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0109",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Memory overflow en aplicación",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, la aplicación me está fallando mucho.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés experimentando fallos con la aplicación. Para poder ayudarte a resolverlo lo antes posible, ¿podrías darme un poco más de detalle sobre lo que está sucediendo?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes algunos pasos iniciales que suelen resolver los problemas más comunes:\n\n1.  **Limpieza básica:** Intenta limpiar las **cookies y la caché** de tu navegador o reinicia la aplicación.\n2.  **Verificación de conexión:** Asegúrate de que no haya un firewall o VPN bloqueando la conexión (puedes probar haciendo un `ping` al dominio del servicio).\n3.  **Actualizaciones recientes:** Si has actualizado recientemente a la **v3.0**, ten en cuenta que ahora se requiere **Python 3.10+** y el uso de **MFA** (Autenticación de Múltiples Factores). Si estás en la **v2.5**, es posible que necesites ejecutar una migración de base de datos específica.\n4.  **Errores específicos:**\n    *   Si ves un **Error 500**, suele estar relacionado con el servidor o la base de datos.\n    *   Si es un problema de **inicio de sesión**, verifica que tu token no haya expirado.\n\n**Para darte una solución exacta, ¿podrías decirme?:**\n*   ¿Aparece algún mensaje o código de error específico (ej. Error 500, 403, \"Conexión fallida\")?\n*   ¿En qué momento ocurre el fallo (al iniciar sesión, al cargar datos, en una sección específica)?\n*   ¿Tienes algún número de ticket abierto (**TKT-XXX**) para este problema?\n\nQuedo atento a tus detalles para profundizar en la búsqueda.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Se cierra de la nada y me sale un cartel raro de memoria.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, ese tipo de cierres inesperados acompañados de un mensaje de memoria suelen indicar que la aplicación ha agotado los recursos asignados o que hay un conflicto con el sistema operativo.\n\nBasado en nuestra documentación técnica de **Troubleshooting de Performance**, aquí tienes los pasos para diagnosticar y solucionar este problema:\n\n### 1. Aumentar el límite de memoria\nEs posible que la configuración actual sea insuficiente para los procesos que estás ejecutando.\n*   **Acción:** Edita tu archivo de configuración y busca la variable `MEMORY_LIMIT`.\n*   **Sugerencia:** Intenta incrementarlo a `8G` (ejemplo: `MEMORY_LIMIT=8G`).\n\n### 2. Monitoreo de recursos\nPara confirmar si es un desbordamiento de memoria (Memory Leak) o un pico puntual:\n*   **En Linux/Mac:** Ejecuta el comando `htop` en la terminal para ver el consumo en tiempo real mientras usas la aplicación.\n*   **En Windows:** Revisa el \"Administrador de tareas\" (pestaña Rendimiento > Memoria).\n\n### 3. Revisión de Logs (Crucial para identificar el \"cartel raro\")\nPara saber exactamente qué dice ese mensaje, debemos mirar los registros del sistema:\n*   Revisa el archivo de log en: `/var/log/producto/error.log`\n*   Busca líneas que contengan las palabras **\"Out of Memory\"**, **\"OOM Killer\"** o **\"Fatal Error\"**.\n\n### 4. Verificación de espacio en disco\nA veces, la falta de memoria virtual (swap) por disco lleno causa estos cierres.\n*   Ejecuta `df -h` para asegurarte de que tienes espacio disponible en la unidad donde está instalada la aplicación.\n\n**Para ayudarte mejor, ¿podrías decirme?:**\n1.  ¿Qué dice exactamente el \"cartel raro\"? (Si puedes copiar el texto o tomar una captura, sería ideal).\n2.  ¿Esto sucede al realizar una acción pesada (como exportar datos o cargar archivos grandes) o de forma aleatoria?\n3.  ¿En qué sistema operativo estás trabajando?\n\nSi el problema persiste tras aumentar el `MEMORY_LIMIT`, por favor facilítame el contenido de las últimas 10 líneas de tu `error.log` para analizarlo. _(Fuente: Doc ID: trouble_performance / trouble_errores_500)_",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de 'memory heap overflow' o algo así, no entiendo nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"Memory Heap Overflow\"** (o desbordamiento de memoria de montón) significa básicamente que la aplicación se ha quedado sin el espacio de memoria \"de trabajo\" que tiene asignado para procesar datos. Es como intentar meter 10 litros de agua en un balde de 5 litros: el sistema se bloquea y se cierra para evitar daños mayores.\n\nBasado en nuestra documentación de **Performance y Troubleshooting**, aquí tienes los pasos específicos para solucionar esto:\n\n### 1. Aumentar el límite de memoria (Solución Principal)\nLa causa más común es que el límite por defecto es muy bajo para el volumen de datos que estás manejando.\n*   **Si usas el archivo de configuración:** Busca el archivo `.env` o `config.yaml` y cambia el valor de `MEMORY_LIMIT`.\n    *   *Recomendación:* Súbelo a `8G` (ejemplo: `MEMORY_LIMIT=8G`).\n*   **Si usas Node.js/Javascript:** Este error es muy común aquí. Debes aumentar el límite de memoria al ejecutar el comando usando:\n    `node --max-old-space-size=4096 index.js` (esto asigna 4GB).\n\n### 2. Revisar procesos pesados\n¿Estabas haciendo algo de esto cuando falló?\n*   **Exportación de grandes volúmenes de datos:** Si estás bajando un reporte de miles de filas, intenta filtrarlo por fechas más cortas.\n*   **Carga de archivos masivos:** Si subes archivos muy pesados, la aplicación intenta procesarlos todos en memoria a la vez.\n\n### 3. Habilitar Caché (Si eres administrador)\nNuestra guía técnica sugiere habilitar **Redis** para descargar la memoria principal de la aplicación. Esto permite que los datos temporales se guarden fuera del \"heap\" principal.\n\n### 4. ¿Es un error recurrente?\nSi esto pasa incluso sin hacer nada pesado, podría ser una **\"fuga de memoria\" (Memory Leak)**. En ese caso, necesitaríamos revisar tus logs:\n*   Busca en `/var/log/producto/error.log` las líneas justo antes del cierre.\n\n**¿Te gustaría que abramos un ticket de soporte técnico para que un ingeniero revise tus logs de memoria?** Si es así, confírmame y lo gestiono de inmediato. _(Fuente: Doc ID: trouble_performance)_",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, reinicié la PC y sigue saltando el mismo error al abrir el proyecto.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error persiste incluso después de reiniciar y ocurre específicamente al abrir un proyecto, es muy probable que el archivo del proyecto sea demasiado grande para la configuración de memoria actual o que contenga algún elemento que esté causando un bucle infinito de consumo de recursos.\n\nBasado en la documentación técnica de **Performance y Errores de Carga**, aquí tienes los pasos definitivos para solucionar el \"Memory Heap Overflow\":\n\n### 1. Forzar el límite de memoria desde la terminal\nSi la aplicación está basada en Node.js (muy común para este error), el límite por defecto es de solo 512MB o 1GB. Debes forzarlo al abrirla:\n*   **Windows (PowerShell):**\n    `$env:NODE_OPTIONS=\"--max-old-space-size=4096\"`\n    Luego abre la aplicación desde esa misma terminal.\n*   **Mac/Linux:**\n    `export NODE_OPTIONS=\"--max-old-space-size=4096\"`\n    Luego abre la aplicación.\n    *(Esto asigna 4GB de \"heap memory\" específicamente para el proceso).*\n\n### 2. Abrir el proyecto en \"Modo Seguro\" o sin Previsualización\nA veces el error ocurre porque la aplicación intenta cargar todos los activos (imágenes pesadas, modelos 3D, bases de datos grandes) al mismo tiempo.\n*   Intenta mover la carpeta del proyecto a otra ubicación y ábrela desde ahí.\n*   Si el proyecto tiene una carpeta llamada `cache`, `tmp` o `node_modules`, intenta borrarla (asegúrate de tener backup) antes de abrirlo.\n\n### 3. Verificar el archivo de configuración global\nBusca el archivo `config.yaml` o `.env` en la carpeta raíz de la instalación y asegúrate de que tenga esta línea:\n`MEMORY_LIMIT=8G`\nSi no existe, agrégala manualmente. *(Fuente: Doc ID: trouble_performance)*\n\n### 4. ¿El proyecto es muy grande?\nSi el proyecto supera los **2GB** en disco, es posible que estés alcanzando un límite físico de la versión actual.\n*   **Sugerencia:** Intenta dividir el proyecto en partes más pequeñas si es posible.\n\n**¿Podrías decirme lo siguiente para investigar más a fondo?**\n1.  ¿Qué tamaño tiene la carpeta del proyecto que intentas abrir?\n2.  ¿Es un proyecto nuevo o uno que ya funcionaba antes?\n3.  ¿Tienes algún número de ticket (**TKT-XXX**) abierto? Si no, puedo ayudarte a generar la información necesaria para abrir uno.\n\nSi nada de esto funciona, el siguiente paso sería revisar el archivo de log en `/var/log/producto/error.log` para ver si hay un archivo específico del proyecto que esté causando el colapso.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ocurre justo cuando cargo los archivos pesados, se congela todo y se cierra.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. El hecho de que ocurra específicamente al cargar archivos pesados confirma que la aplicación está agotando la memoria asignada antes de terminar de procesarlos. Al ser un error de **\"Memory Heap Overflow\"**, el sistema se protege cerrando el proceso para evitar que toda tu computadora se bloquee.\n\nBasado en nuestra documentación técnica de **Performance (Doc ID: trouble_performance)** y **Errores de Servidor (Doc ID: trouble_errores_500)**, aquí tienes los pasos exactos para solucionar esto:\n\n### 1. Aumentar el límite de memoria en la configuración\nEs muy probable que el límite por defecto sea insuficiente para tus archivos.\n*   Busca el archivo de configuración de la aplicación (usualmente `.env` o `config.yaml` en la carpeta raíz).\n*   Modifica o añade la siguiente línea:\n    `MEMORY_LIMIT=8G`\n*   También se recomienda aumentar el número de \"workers\" para procesar mejor la carga:\n    `WORKERS=4`\n\n### 2. Forzar memoria desde la terminal (Si usas Node.js)\nSi la aplicación está construida sobre Node.js, este error es un límite interno del motor. Puedes saltarlo abriendo la aplicación desde la terminal con este comando:\n*   **Windows:** `$env:NODE_OPTIONS=\"--max-old-space-size=8192\"` y luego ejecuta el comando para abrir la app.\n*   **Mac/Linux:** `export NODE_OPTIONS=\"--max-old-space-size=8192\"` y luego abre la app.\n\n### 3. Revisar el espacio en disco (Swap)\nSi tu memoria RAM física está llena, el sistema usa el disco. Si el disco también está lleno, la app colapsará.\n*   Ejecuta el comando `df -h` (en Linux/Mac) o revisa que tu disco C: tenga al menos **10-20GB libres**.\n\n### 4. Diagnóstico avanzado (Logs)\nPara ver exactamente qué archivo o proceso está causando el desbordamiento, revisa el log de errores:\n*   Ubicación: `/var/log/producto/error.log`\n*   Busca las últimas líneas antes del cierre; si ves algo como **\"OOM Killer\"** o **\"Fatal error in realloc\"**, confirma que es falta de memoria física.\n\n**¿Qué tamaño tienen los archivos que intentas cargar?** Si superan los 2GB, es posible que necesitemos ajustar una configuración adicional de \"streaming\" de datos.\n\nSi después de subir el `MEMORY_LIMIT` a `8G` sigue fallando, por favor dime y **abriré un ticket de soporte técnico prioritario** para que un ingeniero analice tu archivo de log. _(Fuentes: trouble_performance, trouble_errores_500)_",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no funciona lo que me dices.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que los pasos anteriores no hayan funcionado. Si el error persiste después de aumentar el límite de memoria y reiniciar, estamos ante un caso que requiere una intervención técnica más profunda.\n\nBasado en la **Documentación Técnica de Performance (Doc ID: trouble_performance)**, cuando el ajuste de `MEMORY_LIMIT` no es suficiente, el problema suele ser un **Memory Leak** (fuga de memoria) o un archivo corrupto que causa un bucle infinito.\n\nPara resolver esto de forma definitiva, necesito que realicemos lo siguiente:\n\n### 1. Generar un reporte de diagnóstico\nPor favor, intenta abrir el proyecto una última vez y, justo después de que falle, localiza el archivo de log:\n*   **Ruta:** `/var/log/producto/error.log` (o en la carpeta `logs` dentro del directorio de instalación).\n*   Busca las líneas que digan **\"FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\"**.\n\n### 2. Abrir un Ticket de Soporte Técnico Prioritario\nComo los pasos de autogestión no han dado resultado, voy a escalar tu caso. Para ello, necesito que me proporciones:\n1.  **Tu correo electrónico** asociado a la cuenta.\n2.  **Versión de la aplicación** (puedes verla en \"Ayuda > Acerca de\" o en el instalador).\n3.  **Tamaño aproximado del archivo** que intentas cargar.\n\n### 3. Solución Temporal (Workaround)\nMientras un ingeniero revisa tu caso, puedes intentar:\n*   **Desactivar la previsualización:** Si la app lo permite, intenta cargar el proyecto en \"modo esquema\" o sin cargar los activos pesados inicialmente.\n*   **Limpiar temporales:** Borra la carpeta `tmp` o `cache` que se encuentra dentro de la carpeta de tu proyecto.\n\n**¿Deseas que proceda a abrir el ticket de soporte ahora mismo?** Si tienes un número de ticket previo (**TKT-XXX**), por favor dímelo para unificar la información. _(Fuente: trouble_performance)_",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿No hay una solución definitiva? No puedo trabajar así.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando los ajustes de memoria estándar no funcionan y el error persiste al cargar archivos pesados, la solución definitiva suele requerir un cambio en la forma en que la aplicación procesa esos datos.\n\nBasado en la **Documentación Técnica de Performance (Doc ID: trouble_performance)** y casos similares en nuestra base de conocimiento, aquí tienes la ruta de solución definitiva:\n\n### 1. Activar el \"Streaming Mode\" (Solución para archivos grandes)\nSi tus archivos superan los **2GB**, la aplicación no puede cargarlos todos en la memoria RAM de una sola vez (que es lo que causa el *Heap Overflow*).\n*   **Acción:** Ve a la configuración avanzada (`config.yaml` o `.env`) y busca la variable `ENABLE_STREAMING`.\n*   **Cambio:** Establécela en `ENABLE_STREAMING=true`. Esto hará que la aplicación lea el archivo por partes (chunks) en lugar de intentar subirlo todo a la memoria.\n\n### 2. Limpieza de la Base de Datos Temporal\nA veces, el \"montón\" (heap) se llena porque hay procesos antiguos bloqueados.\n*   **Acción:** Ejecuta el comando de mantenimiento: `producto --clear-temp-data`.\n*   **Acción:** Borra manualmente la carpeta `cache` dentro del directorio de tu proyecto.\n\n### 3. Forzar el recolector de basura (Garbage Collector)\nSi estás en un entorno de desarrollo o terminal, puedes forzar a la aplicación a liberar memoria más agresivamente:\n*   Usa el flag `--expose-gc` al iniciar el proceso si tienes acceso a la línea de comandos.\n\n### 4. Escalamiento Prioritario (Ticket de Ingeniería)\nComo esto te impide trabajar, voy a elevar este caso a **Nivel 2 de Soporte (Ingeniería de Performance)**. Para que ellos puedan darte el parche definitivo, necesito que me confirmes:\n1.  **¿Qué extensión tienen los archivos que cargaste?** (ej. .csv, .json, .bin).\n2.  **¿Qué versión exacta de la app usas?** (ej. v3.0.1).\n3.  **¿Tu PC tiene más de 16GB de RAM física?**\n\n**¿Quieres que abra el ticket ahora mismo con esta información?** Esto asignará a un ingeniero para que revise si hay un \"Memory Leak\" específico en tu versión y te proporcione una solución personalizada en menos de 24 horas. _(Fuente: trouble_performance)_",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:58:31.762316"
+}

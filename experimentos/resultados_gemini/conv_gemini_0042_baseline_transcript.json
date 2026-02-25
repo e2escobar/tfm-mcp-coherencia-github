@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0042",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar integración con Slack",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿me pueden ayudar a conectar esto con Slack?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Claro que sí, con gusto te ayudo a configurar la integración con Slack. Según nuestra documentación técnica, estos son los pasos que debes seguir:\n\n1.  **Crear la App en Slack:**\n    *   Ve al sitio [api.slack.com](https://api.slack.com) y crea una nueva **Slack App**.\n    *   Obtén el **OAuth token** que te proporcionará la plataforma de Slack.\n\n2.  **Configurar en el Panel de Control:**\n    *   Inicia sesión como administrador.\n    *   Navega a **Panel > Integraciones > Slack**.\n    *   Introduce el token de OAuth obtenido en el paso anterior.\n\n3.  **Seleccionar Canales:**\n    *   Elige los canales específicos de Slack donde deseas recibir las notificaciones.\n\n**Información adicional sobre la integración:**\n*   **Eventos soportados:** Recibirás alertas por la creación de nuevos tickets, actualizaciones y menciones.\n*   **Comandos disponibles:** Una vez conectado, puedes usar los comandos `/ticket`, `/status` y `/assign` directamente desde Slack.\n*   **Notificaciones personales:** Cada usuario puede ajustar sus preferencias en su perfil para recibir solo menciones o todos los eventos del sistema.\n\n¿Necesitas ayuda con algún otro paso de la configuración?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No encuentro la pestaña de integraciones por ningún lado.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no visualices la pestaña de **Integraciones** debido a tu nivel de permisos actual en el sistema.\n\nDe acuerdo con nuestro **Sistema de Permisos y Roles**, la gestión de integraciones y webhooks es una función exclusiva del rol **ADMIN (Administrador)**.\n\nPara solucionar esto, te sugiero lo siguiente:\n\n1.  **Verifica tu rol:** Asegúrate de haber iniciado sesión con una cuenta que tenga privilegios de Administrador. Los roles de *Manager*, *Agent* o *Viewer* no tienen acceso a la configuración global del sistema.\n2.  **Ruta de acceso:** Una vez que confirmes que eres Admin, la ruta exacta es: **Panel de Control > Configuración > Integraciones**.\n3.  **Solicita acceso:** Si no eres el administrador de la organización, deberás contactar a la persona encargada para que:\n    *   Realice la integración por ti.\n    *   O actualice tu rol a **Admin** desde el apartado de *Gestión de Usuarios*.\n\nSi estás seguro de que eres Administrador y aun así no aparece, por favor confírmame si recibes algún error específico o si el menú de \"Configuración\" está visible para ti.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé ahí y no me aparece el botón de conectar.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya estás en la sección de **Integraciones** pero no visualizas el botón para conectar, es posible que se deba a una de las siguientes razones basadas en nuestra documentación técnica:\n\n1.  **Verificación de Rol de Administrador:** Confirma que tu cuenta tiene asignado el rol de **ADMIN**. Aunque el rol de *Manager* permite gestionar equipos y ver reportes, **no tiene acceso a la configuración global ni a la creación de integraciones o webhooks**. Solo el Administrador tiene acceso completo a esta función.\n\n2.  **Estado de la Sesión:** Intenta cerrar sesión y volver a ingresar para refrescar los permisos de tu perfil.\n\n3.  **Configuración de Red/Firewall:** Si el botón intenta cargar pero no aparece, asegúrate de que tu red permita el tráfico hacia los dominios de la API. Puedes verificarlo diagnosticando la conexión:\n    *   Comprueba que los puertos **80** y **443** estén abiertos.\n    *   Verifica que no haya un proxy o VPN bloqueando la comunicación con `api.slack.com`.\n\n4.  **Requisitos de Versión:** Ten en cuenta que, a partir de la **v2.0**, el sistema requiere **Redis** para el manejo de tareas y comunicaciones en tiempo real. Si tu instalación es local o autogestionada, asegúrate de que todos los servicios estén corriendo correctamente con el comando:\n    *   `docker-compose up -d` (si usas Docker).\n\n**¿Qué puedes intentar ahora?**\nSi eres el administrador y el botón sigue sin aparecer, intenta acceder a la configuración de **Webhooks** (Panel > Integraciones > Webhooks) para ver si esa sección sí te permite crear nuevos elementos. Esto nos ayudará a descartar si es un problema general de permisos en el módulo de integraciones.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Soy el administrador de la cuenta, debería poder verlo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Siendo el **Administrador**, efectivamente deberías tener acceso total a todas las funciones de configuración, incluyendo el botón de conexión.\n\nDado que el botón sigue sin aparecer, vamos a realizar un diagnóstico técnico basado en los posibles fallos de interfaz y sistema documentados:\n\n1.  **Limpieza de Caché y Sesión:**\n    A veces la interfaz no refleja cambios de permisos o actualizaciones de módulos.\n    *   Ve a **Configuración > Sistema > Limpiar Caché**.\n    *   Cierra la sesión actual y vuelve a ingresar para forzar la recarga de tu perfil de administrador.\n\n2.  **Verificación de Variables de Entorno:**\n    Si el sistema está instalado en tus propios servidores (On-premise/Docker), asegúrate de que el dominio esté correctamente configurado. El botón de integración a veces se oculta si no se detectan hosts permitidos:\n    *   Revisa que la variable `ALLOWED_HOSTS` en tu configuración incluya el dominio desde el cual accedes.\n\n3.  **Diagnóstico de Errores (HTTP 500):**\n    Es posible que el módulo de integraciones esté intentando cargar pero encuentre un error interno.\n    *   Si tienes acceso al servidor, revisa los logs en: `/var/log/producto/error.log`.\n    *   Si estás en un entorno de desarrollo, activa temporalmente `DEBUG=True` para ver si aparece un mensaje de error específico en el lugar donde debería estar el botón.\n\n4.  **Requisitos de Conexión:**\n    Para que el botón de Slack sea funcional, el servidor debe poder comunicarse con el exterior. Ejecuta este comando desde tu terminal para verificar la conectividad:\n    *   `curl -v https://api.slack.com`\n\nSi después de limpiar la caché y verificar la sesión el problema persiste, ¿podrías confirmarme si estás usando la versión en la nube o una **instalación con Docker/Local**? Esto me permitirá darte pasos más específicos sobre la base de datos o los servicios de red.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de 'permisos insuficientes' al intentar vincular el workspace, ¿qué onda?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Ese error de **\"permisos insuficientes\"** al intentar vincular el workspace de Slack suele deberse a un conflicto entre los permisos de nuestra plataforma y los de tu cuenta de Slack.\n\nBasado en la documentación técnica, aquí tienes las causas más probables y cómo solucionarlas:\n\n1.  **Permisos en Slack (App Owner):**\n    Para vincular correctamente el workspace, la persona que genera el **OAuth token** en `api.slack.com` debe tener permisos de **Administrador de Workspace** o **Propietario** en Slack. Si no tienes permisos para instalar aplicaciones en tu Slack, la vinculación fallará.\n\n2.  **Configuración de la Slack App:**\n    Asegúrate de que al crear la App en Slack hayas activado los permisos (Scopes) necesarios para que la integración funcione. Si el token no tiene permisos de lectura/escritura en canales, el sistema rechazará la vinculación.\n\n3.  **Restricción por Rol en nuestra plataforma:**\n    Aunque seas el Administrador, verifica si hay alguna restricción granular. En el **Plan Pro+**, los permisos pueden ser personalizados. Ve a **Configuración > Usuarios** y asegúrate de que tu rol de **Admin** tenga habilitada la opción \"Gestión de Sistema e Integraciones\".\n\n4.  **Protocolo HTTPS Obligatorio:**\n    Para integraciones externas como Slack o Webhooks, el sistema requiere **HTTPS obligatorio** en producción. Si estás intentando vincular desde una URL `http://`, la API de Slack rechazará la conexión por seguridad, devolviendo un error de permisos o de confianza.\n\n5.  **Validación del Token:**\n    *   Copia nuevamente el **OAuth token** desde el panel de Slack.\n    *   Pégalo en **Panel > Integraciones > Slack** y asegúrate de que no haya espacios en blanco al inicio o al final.\n\n**Acción recomendada:**\nIntenta crear un **Webhook de prueba** en `Panel > Integraciones > Webhooks`. Si también te da un error de permisos ahí, el problema está en tu rol de usuario dentro de nuestra plataforma. Si el webhook funciona, el problema está específicamente en los permisos de tu cuenta de Slack o en la configuración de la App que creaste en `api.slack.com`.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual de trabado.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas teniendo este inconveniente. Siendo el **Administrador** y habiendo intentado los pasos anteriores sin éxito, el problema podría estar en una capa más profunda del sistema o en la configuración del servidor.\n\nBasado en la **Documentación Técnica y de Solución de Problemas**, te sugiero realizar estas comprobaciones finales para destrabar la situación:\n\n### 1. Verificación de Logs del Servidor (Diagnóstico Crítico)\nSi el sistema está \"trabado\" o arroja errores de permisos a pesar de ser Admin, la causa real suele quedar registrada en los logs. Por favor, revisa el archivo de errores:\n*   **Ruta del log:** `/var/log/producto/error.log`\n*   Busca entradas que coincidan con el momento en que intentas la vinculación. Si ves un **Error HTTP 500**, verifica que la base de datos esté accesible y que no haya problemas de espacio en disco (`df -h`).\n\n### 2. Sincronización de Permisos y Caché de Base de Datos\nA veces los roles no se actualizan correctamente en la sesión activa. Ejecuta lo siguiente si tienes acceso a la terminal:\n*   **Limpiar caché del sistema:** `producto cache-clear` (o desde el Panel > Configuración > Sistema).\n*   **Reiniciar servicios:** Si usas Docker, ejecuta `docker-compose restart app` para refrescar todas las variables de entorno y conexiones.\n\n### 3. Requisitos de la API y SSL\nSlack requiere una cadena de confianza válida para comunicarse.\n*   **Certificado SSL:** Verifica que tu certificado no esté expirado y sea válido. Puedes usar el comando: `openssl s_client -connect tu-dominio.com:443`.\n*   **Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos para permitir la comunicación bidireccional con los servidores de Slack.\n\n### 4. Conflictos de Concurrencia\nSi los datos no se están guardando (se queda \"trabado\" al guardar el token), podría haber un bloqueo en la base de datos.\n*   Revisa el log de sincronización: `/var/log/producto/sync.log`.\n*   Verifica si hay conflictos de concurrencia o locks en las tablas de configuración.\n\n**¿Qué plan tienes contratado?**\nSi estás en el **Plan Enterprise**, recuerda que tienes **soporte 24/7 con línea directa y Slack privado** (según el documento [kb_002]). Si el problema persiste tras estas pruebas técnicas, te recomiendo contactar por esa vía para una revisión de tu base de datos, ya que podrías necesitar una migración manual de permisos si hubo un error en la instalación inicial.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Bueno, ¿me pasas el link de la guía técnica a ver si así puedo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para realizar la configuración técnica avanzada de la integración con Slack y solucionar los problemas de permisos que estás experimentando, puedes consultar los recursos y pasos detallados en nuestra documentación:\n\n### 1. Guía de Configuración de Slack\nLa ruta oficial para configurar la integración paso a paso es:\n*   **URL de configuración de la App:** [api.slack.com](https://api.slack.com)\n*   **Ruta en tu panel:** `https://app.ejemplo.com/admin/settings/integrations/slack` (Sustituye `app.ejemplo.com` por tu dominio).\n\n### 2. Documentación de Webhooks e Integraciones\nSi el panel sigue dándote problemas, puedes verificar la configuración técnica en:\n*   **Panel > Integraciones > Webhooks**\n*   Aquí puedes realizar un **\"Enviar Evento de Prueba\"** para diagnosticar si el sistema tiene salida a internet y si los headers `X-Webhook-Signature` se están generando correctamente.\n\n### 3. Recursos de Onboarding y Tutoriales\nPara una guía visual y paso a paso del flujo completo:\n*   **Videos tutoriales:** [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials)\n*   **Sección de Onboarding:** Revisa el apartado **\"4. INTEGRACIONES (20 min)\"** en tu guía de inicio rápido dentro del panel principal.\n\n### 4. Diagnóstico Técnico (Si el error persiste)\nSi el sistema sigue \"trabado\", te recomiendo revisar la sección de **Solución de Problemas** en tu servidor local:\n*   **Logs de Error:** `/var/log/producto/error.log`\n*   **Logs de Red:** `/var/log/producto/network.log`\n*   **Comando de salud de API:** `curl -v https://api.ejemplo.com/health`\n\n**Nota:** Si eres usuario del **Plan Enterprise**, recuerda que tienes acceso a un **Slack privado de soporte** y una línea telefónica dedicada 24/7 para que un técnico revise tu configuración de permisos directamente [kb_002].",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:58:39.402333"
+}

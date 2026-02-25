@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0075",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Invitar equipo y asignar roles",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si necesitas información sobre la configuración del sistema, instalación, uso de la API o detalles sobre algún ticket de soporte, estoy aquí para asistirte con la documentación disponible.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Oye, ¿cómo le hago para invitar a mi equipo?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para invitar a tu equipo al sistema, debes seguir estos pasos según la documentación de configuración inicial:\n\n1.  Inicia sesión con un rol que tenga permisos de administración (Admin).\n2.  Navega a **Configuración** > **Usuarios**.\n3.  Desde allí, podrás enviar las invitaciones a los miembros de tu equipo.\n\n**Información relevante sobre la gestión de equipos:**\n*   **Roles disponibles:** Puedes asignar roles de **Admin** (acceso total), **Manager** (gestión de equipos y reportes), **Agent** (operación de tickets) o **Viewer** (solo lectura).\n*   **Organización:** Si tienes el Plan Pro o superior, puedes organizar a los usuarios en equipos por departamento (Soporte, Ventas, Técnico) y configurar asignaciones automáticas mediante *round-robin* o carga balanceada.\n*   **Primeros pasos:** Recuerda que una vez invitados, los usuarios deberán verificar su email (el link de invitación expira en 24 horas).\n\n¿Deseas que te ayude con la configuración de algún rol específico para los nuevos integrantes?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que no encuentro la sección de miembros por ningún lado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no visualices la sección porque los nombres exactos en la interfaz pueden variar ligeramente según la documentación. Para invitar a tu equipo, debes buscar la siguiente ruta específica:\n\n1.  Asegúrate de haber iniciado sesión como **Administrador** (solo este rol tiene acceso completo a la gestión de usuarios).\n2.  Dirígete al **Panel de Control**.\n3.  Navega a **Configuración**.\n4.  Busca la opción etiquetada como **Usuarios** (en la guía de Onboarding se especifica esta sección para invitar al equipo).\n\nSi aún no la ves, verifica lo siguiente:\n*   **Permisos:** Si tu rol es *Manager*, *Agent* o *Viewer*, no tendrás acceso a esta configuración global.\n*   **Layout:** Si tienes el panel lateral oculto o colapsable, asegúrate de expandirlo para ver todas las opciones de configuración.\n\nSi estás intentando configurar **Equipos** específicos (por departamento como Soporte o Ventas), recuerda que esta es una función avanzada que se gestiona dentro del mismo apartado de usuarios o en la sección de gestión de equipos.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya lo vi. Pero quiero que algunos tengan permisos de editor y otros solo vean.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "De acuerdo con el sistema de permisos y roles del sistema, puedes configurar a tu equipo utilizando los **Roles Predefinidos** que mejor se ajusten a lo que necesitas.\n\nPara los que quieres que **solo vean**, el rol ideal es:\n*   **VIEWER (Observador):**\n    *   Tienen acceso de **solo lectura** a los tickets.\n    *   Pueden ver reportes básicos.\n    *   No pueden modificar ninguna configuración ni contenido.\n\nPara los que quieres que tengan permisos de **editor** (operación de tickets), tienes dos opciones principales dependiendo del nivel de control que desees:\n*   **AGENT (Agente):**\n    *   Pueden gestionar, comentar y actualizar los tickets que tengan asignados.\n    *   Pueden ver los tickets de su equipo.\n    *   No tienen acceso a la configuración del sistema.\n*   **MANAGER (Gerente):**\n    *   Si además de editar tickets, necesitas que gestionen asignaciones y vean analíticas avanzadas, este es el rol adecuado.\n    *   Pueden configurar workflows, pero no la configuración global del sistema.\n\n**Nota:** Si cuentas con el **Plan Pro+**, puedes usar el sistema **RBAC (Role-Based Access Control)** para crear permisos personalizados y granulares por cada módulo si los roles predefinidos no son suficientes.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No me deja cambiarles el rol, me sale un candado gris.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "El \"candado gris\" que mencionas suele indicar una restricción de permisos o de nivel de acceso. De acuerdo con la documentación técnica, esto puede deberse a tres razones principales:\n\n1.  **Nivel de Permisos de tu Usuario:** Para gestionar usuarios y cambiar sus roles, es indispensable haber iniciado sesión con el rol de **ADMIN (Administrador)**. Si tu rol actual es *Manager*, tendrás acceso a reportes y gestión de equipos, pero **no podrás modificar la configuración global ni los permisos de otros usuarios**.\n\n2.  **Restricción del Plan:** Si intentas crear **Permisos Personalizados** (configuración granular por módulo), recuerda que esta función solo está disponible en el **Plan Pro o superior**. En el plan básico, solo puedes asignar los roles predefinidos (Admin, Manager, Agent, Viewer).\n\n3.  **Sesión o Autenticación:** Verifica que no haya un problema de sesión. La documentación sugiere:\n    *   Limpiar cookies y caché del navegador.\n    *   Verificar que tu usuario no esté deshabilitado o con permisos temporales.\n\n**¿Qué puedes hacer ahora?**\n*   Confirma en tu perfil (**Perfil > Información básica**) si efectivamente tienes el rol de **Admin**.\n*   Si eres Admin y el problema persiste, intenta acceder desde **Panel de Control > Configuración > Seguridad** para revisar si hay alguna restricción de políticas de equipo activa.\n\nSi el sistema te arroja algún código de error específico (como un Error 403 de permisos), por favor dímelo para darte un diagnóstico más preciso.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo intenté y sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si después de verificar que tienes el rol de **Admin** y limpiar la caché el problema persiste, de acuerdo con la documentación técnica de **Solución de Problemas**, el \"candado gris\" o la imposibilidad de realizar cambios puede deberse a las siguientes causas específicas:\n\n1.  **Conflictos de Sincronización o Caché Desactualizado:**\n    El sistema puede estar mostrando información de una sesión anterior. Intenta ejecutar el comando de limpieza desde la consola si tienes acceso técnico: `cache-clear`. Si estás en la interfaz web, ve a **Configuración > Sistema > Limpiar Caché**.\n\n2.  **Estado del Usuario o Bloqueos de Concurrencia:**\n    Si otro administrador está realizando cambios simultáneos, el sistema puede aplicar un **lock** (bloqueo) temporal para evitar conflictos de escritura. \n\n3.  **Límites del Plan Actual:**\n    Verifica en **Panel > Facturación y Plan** (si eres Admin) si has alcanzado el límite de usuarios o roles permitidos para tu suscripción actual. Algunas funciones de edición granular solo se habilitan en el **Plan Pro+**.\n\n4.  **Verificación de Logs de Error:**\n    Para un diagnóstico preciso, te sugiero revisar el archivo de registro de sincronización en la ruta: `/var/log/producto/sync.log`. Allí aparecerá si hay un fallo de permisos a nivel de base de datos.\n\n**Como última prueba rápida:**\nIntenta cerrar todas las **Sesiones Activas** desde **Configuración > Seguridad > Sesiones activas** y vuelve a iniciar sesión. Esto forzará al sistema a recargar tus permisos de administrador desde la base de datos.\n\nSi el problema continúa, ¿podrías confirmarme si te aparece algún mensaje de error numérico (como un **Error 403** o **500**) al intentar hacer clic en el rol?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ah, era por el plan. Ya lo solucioné, gracias.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Qué bueno que lograste identificar que se trataba de una limitación del plan. Recuerda que funciones como la configuración granular de permisos y la creación de roles personalizados están disponibles a partir del **Plan Pro+**.\n\nSi en el futuro decides escalar tu equipo, ten en cuenta que el **Plan Enterprise** te ofrecerá ventajas adicionales como:\n*   Autenticación 2FA obligatoria para admins.\n*   Soporte 24/7 con línea telefónica dedicada.\n*   Traducciones personalizadas y exportación de datos históricos ilimitada.\n\n¿Hay algo más en lo que pueda ayudarte hoy, como la configuración de algún workflow o la integración con herramientas como Slack o Jira?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:14:23.403397"
+}

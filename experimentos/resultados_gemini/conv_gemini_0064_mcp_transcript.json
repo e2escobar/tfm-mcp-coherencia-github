@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0064",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación OAuth2",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API. Para poder ayudarte de manera más precisa, ¿podrías indicarme qué error estás recibiendo o qué endpoint estás intentando utilizar?\n\nMientras tanto, aquí tienes algunos de los problemas más comunes y sus soluciones según nuestra documentación técnica:\n\n### 1. Errores de Autenticación (401 / 403)\n*   **Verifica tu Token:** Asegúrate de que estás enviando el header correcto: `Authorization: Bearer <tu_token>`.\n*   **Expiración:** Si usas JWT u OAuth 2.0, comprueba si el token ha expirado.\n*   **Permisos:** Algunos endpoints (como la gestión de usuarios) requieren permisos de administrador.\n\n### 2. Límite de Peticiones (Error 429)\n*   Si recibes un error **429 Too Many Requests**, has excedido el límite de tu plan:\n    *   **Gratis:** 100 req/hora.\n    *   **Básico:** 1,000 req/hora.\n    *   **Pro:** 10,000 req/hora.\n*   Revisa los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 3. Error Interno (Error 500)\nSi recibes un error 500, te recomiendo:\n1.  Verificar si la base de datos está accesible.\n2.  Comprobar si hay espacio suficiente en disco.\n3.  Revisar los logs del servidor en `/var/log/producto/error.log`.\n\n### 4. Problemas de Conexión\n*   Asegúrate de que el firewall permite tráfico en los puertos **80** y **443**.\n*   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/v1/health`.\n\n**¿Te aparece algún código de error específico o un mensaje en el cuerpo de la respuesta?**",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me deja entrar, me sale un error de acceso raro.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, los errores de acceso pueden ser frustrantes. Para poder identificar qué está pasando exactamente, ¿podrías decirme si te aparece algún código numérico (como 401, 403 o 500) o el mensaje exacto que recibes?\n\nBasado en nuestra documentación técnica de **troubleshooting**, aquí tienes los pasos principales para resolver problemas de acceso:\n\n### 1. Verifica tus Credenciales y Token\n*   **Expiración:** Si usas un token (JWT u OAuth), confirma que no haya expirado.\n*   **API Key:** Si usas una API Key, asegúrate de que esté activa en tu panel de configuración de cuenta (**Paso 2: Seguridad**).\n*   **Formato:** Verifica que el header de autorización sea correcto: `Authorization: Bearer TU_TOKEN`.\n\n### 2. Problemas de Permisos (Error 403)\n*   Es posible que tu usuario no tenga los permisos necesarios para ese endpoint específico.\n*   Revisa si tu cuenta ha sido deshabilitada o si requiere una acción previa (como aceptar nuevos términos de servicio).\n\n### 3. Limpieza de Sesión\n*   Si intentas entrar vía navegador o cliente web, intenta **limpiar las cookies y la caché**.\n*   Prueba a realizar la petición desde una ventana de incógnito o usando una herramienta como `cURL` o Postman para descartar problemas del navegador.\n\n### 4. Error Interno o de Red\n*   **Error 500:** Si el error es un \"Internal Server Error\", el problema podría estar en el servidor. Te recomiendo revisar los logs en `/var/log/producto/error.log` si tienes acceso al servidor.\n*   **Conexión:** Verifica que no tengas un Firewall o VPN bloqueando los puertos **80** o **443**.\n\n**¿Qué herramienta estás usando para conectar (Postman, cURL, código propio) y qué mensaje exacto te sale?** Con esa información podré darte la solución definitiva.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando usar OAuth2 pero me da un error de 'invalid_client'.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **`invalid_client`** en OAuth2 es un fallo estándar que indica que la autenticación del cliente (tu aplicación) ha fallado. Según nuestra documentación técnica sobre **Autenticación API**, esto suele ocurrir por una discrepancia en las credenciales o en la forma en que se envían.\n\nAquí tienes los pasos para solucionar este error:\n\n### 1. Verifica tus Credenciales\nEs la causa más común. Asegúrate de que:\n*   **Client ID:** Sea exactamente el que aparece en tu panel de configuración.\n*   **Client Secret:** No tenga espacios adicionales al copiarlo y pegarlo. Si crees que ha sido comprometido o no estás seguro, genera uno nuevo en **Configuración de Cuenta > Paso 2: Seguridad > API Keys/Credentials**.\n\n### 2. Revisa el Método de Autenticación\nNuestra API espera las credenciales de una de estas dos formas (verifica cuál estás usando):\n*   **Basic Auth (Recomendado):** El header debe ser `Authorization: Basic <base64(client_id:client_secret)>`. Asegúrate de que la codificación Base64 sea correcta.\n*   **Cuerpo del POST:** Si envías `client_id` y `client_secret` en el cuerpo de la petición (`application/x-www-form-urlencoded`), asegúrate de que no los estés enviando también en el header, ya que duplicarlos puede causar este error.\n\n### 3. Tipo de Flow (Grant Type)\nConfirma que el `grant_type` que estás solicitando está permitido para tu cliente. Soportamos:\n*   `authorization_code`\n*   `client_credentials`\n\n### 4. Estado del Cliente\n*   Verifica en tu panel que la aplicación o el cliente no estén en estado **\"Inactivo\"** o **\"Suspendido\"**.\n\n---\n\n**Para ayudarte mejor, ¿podrías confirmarme lo siguiente?**\n1.  ¿Estás enviando las credenciales en el **Header** o en el **Body**?\n2.  ¿Qué herramienta estás usando (Postman, cURL, una librería de Python/JS)?\n3.  ¿Es la primera vez que intentas conectar este cliente o ya funcionaba antes?\n\n*Fuente: Documentación Técnica - Autenticación API (ID: api_autenticacion)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé el client_id y está bien.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si el `client_id` es correcto, el error **`invalid_client`** suele reducirse a tres posibilidades críticas relacionadas con el `client_secret` o la forma en que se envían las credenciales.\n\nBasado en nuestra documentación técnica de **Configuración de API**, por favor verifica lo siguiente:\n\n### 1. El Client Secret (Causa más probable)\n*   **Espacios en blanco:** Asegúrate de que no haya espacios al principio o al final al copiar el `client_secret`.\n*   **Regeneración:** Si el secreto fue generado hace mucho tiempo o sospechas que no es el correcto, ve a **Configuración de Cuenta > Paso 2: Seguridad** y genera uno nuevo. *Nota: El secreto anterior dejará de funcionar inmediatamente.*\n\n### 2. Método de Envío (Header vs Body)\nNuestra API es estricta con el estándar OAuth2. El error `invalid_client` ocurre si:\n*   **Doble envío:** Estás enviando las credenciales en el Header (`Authorization: Basic ...`) **Y** en el cuerpo del POST al mismo tiempo. **Usa solo uno.**\n*   **Basic Auth incorrecto:** Si usas el Header, debe estar codificado en Base64 siguiendo el formato `client_id:client_secret`. Puedes probar este comando para verificar tu cadena:\n    ```bash\n    echo -n \"tu_client_id:tu_client_secret\" | base64\n    ```\n\n### 3. Tipo de Grant (grant_type)\nVerifica que el `grant_type` que estás enviando en el cuerpo de la petición sea uno de los soportados:\n*   `client_credentials` (para comunicación server-to-server)\n*   `authorization_code` (para flujo de usuario)\n*   Si envías un `grant_type` que no está habilitado para ese cliente específico en el panel, el servidor puede retornar `invalid_client`.\n\n---\n\n**¿Podrías decirme qué `grant_type` estás usando y si estás enviando las credenciales en el Header o en el Body?**\n\nSi después de revisar esto el problema persiste, por favor facilítame tu **ID de cliente** (solo el ID, nunca el secreto) o un **número de ticket (TKT-XXX)** si ya tienes uno abierto, para que pueda revisar los logs internos de autenticación.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "El redirect URI también coincide con el que puse en el dashboard.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si el `client_id` y el `redirect_uri` son correctos, el error **`invalid_client`** suele esconderse en detalles técnicos de la petición. Basado en nuestra documentación de **Troubleshooting de Autenticación (ID: trouble_autenticacion)**, por favor revisa estos tres puntos críticos:\n\n### 1. Coincidencia Exacta del Redirect URI\nAunque parezca que coinciden, el sistema es extremadamente sensible. Verifica que:\n*   **Protocolo:** ¿Ambos usan `https://`? (No mezcles `http` con `https`).\n*   **Slash final:** ¿Uno termina en `/` y el otro no? (Ej: `.../callback` vs `.../callback/`).\n*   **Puerto:** Si usas localhost, asegúrate de que el puerto sea el mismo (Ej: `:3000` vs `:8080`).\n\n### 2. El Client Secret y el Método de Envío\nSi estás en el paso de intercambiar el `code` por un `token` (POST a `/oauth/token`):\n*   **¿Estás enviando el `client_secret`?** Es obligatorio para aplicaciones confidenciales.\n*   **Formato de Autenticación:** Nuestra API prefiere el header `Authorization: Basic <base64(client_id:client_secret)>`. Si lo envías en el cuerpo del POST, asegúrate de que el `Content-Type` sea `application/x-www-form-urlencoded`.\n\n### 3. Estado y Tipo de Aplicación\n*   **Aplicación Habilitada:** Confirma en tu dashboard que el estado de la aplicación no sea \"Pendiente\" o \"Suspendida\".\n*   **Grant Type:** Asegúrate de que estás enviando el parámetro `grant_type=authorization_code` en tu petición POST.\n\n---\n\n**Para descartar un problema de configuración de cuenta:**\n¿Podrías decirme si este es un cliente nuevo que acabas de crear o uno que ya estaba funcionando? Si es nuevo, te sugiero revisar el **Paso 2 de Seguridad** en tu panel para confirmar que las API Keys personales están activas.\n\nSi el error persiste, facilítame tu **ID de cliente** (solo el ID) o un **número de ticket (TKT-XXX)** si ya has contactado con soporte anteriormente, para que pueda rastrear el fallo exacto en nuestros logs de acceso.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿pueden revisar si hay algún problema en sus servidores?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "He revisado el estado de nuestros servicios y **no hay reportes de caídas o problemas generales** con el servidor de autenticación OAuth2 en este momento. El sistema está operando con normalidad.\n\nDado que ya verificaste el `client_id` y el `redirect_uri`, el error **`invalid_client`** indica específicamente que el servidor no pudo autenticar tu aplicación durante el intercambio de tokens. Según nuestra **Documentación Técnica de Autenticación (ID: api_autenticacion)** y las guías de **Troubleshooting**, te sugiero realizar estas comprobaciones finales:\n\n### 1. Prueba de Conectividad (Health Check)\nPara descartar cualquier problema de red o bloqueo, ejecuta este comando en tu terminal:\n```bash\ncurl -v https://api.ejemplo.com/health\n```\nSi recibes un `200 OK`, la conexión con nuestros servidores es correcta.\n\n### 2. El Formato del Client Secret\nSi estás intercambiando el `code` por un `access_token` (petición POST), asegúrate de:\n*   **Content-Type:** La petición debe ser `application/x-www-form-urlencoded`.\n*   **Autenticación del Cliente:** Si envías el `client_secret` en el cuerpo del POST, asegúrate de que el parámetro se llame exactamente `client_secret`. \n*   **Header Authorization:** Si usas el header `Basic`, recuerda que el formato es `base64(client_id:client_secret)`. Un error común es no incluir los dos puntos (`:`) antes de codificar.\n\n### 3. Verificación de Seguridad (Paso 2 del Onboarding)\nComo se indica en nuestra guía de **Configuración de Cuenta (Paso 2: Seguridad)**, verifica que:\n*   Tu cuenta no tenga activada una restricción de IP que esté bloqueando las peticiones desde tu servidor actual.\n*   El `client_secret` no haya sido rotado recientemente por otro administrador de tu equipo.\n\n---\n\n**¿Cómo podemos proceder?**\nSi después de esto el error persiste, necesito que me proporciones:\n1.  **Tu Client ID** (solo el ID, nunca el secreto).\n2.  **Un número de ticket (TKT-XXX)** si ya tienes uno abierto.\n\nSi no tienes un ticket, puedo ayudarte a escalar esto con el equipo de ingeniería, pero necesitaré saber qué herramienta estás usando (ej. Postman, SDK de Node.js, etc.) para darte el ejemplo de código exacto que deberías usar.\n\n*Fuente: Documentación Técnica - Troubleshooting de Conexión (ID: trouble_conexion_red) y Autenticación API (ID: api_autenticacion).*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Estoy enviando el client_secret en el body del POST, ¿es así?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, es posible enviar el `client_secret` en el cuerpo (body) de la petición POST, pero es una de las causas más comunes del error **`invalid_client`** si no se cumplen ciertas condiciones estrictas.\n\nSegún nuestra **Documentación Técnica de Autenticación (ID: api_autenticacion)** y los estándares de OAuth2 que seguimos, aquí te explico por qué podría estar fallando y cómo corregirlo:\n\n### 1. El Content-Type es Obligatorio\nSi envías las credenciales en el cuerpo, la petición **DEBE** tener el siguiente header:\n*   `Content-Type: application/x-www-form-urlencoded`\nSi estás enviando un JSON (`application/json`), el servidor no reconocerá los parámetros y devolverá `invalid_client`.\n\n### 2. No Duplicar Credenciales\nUn error muy frecuente es enviar el `client_id` o `client_secret` en el cuerpo **y al mismo tiempo** incluir un header de `Authorization`. El estándar OAuth2 prohíbe enviar las credenciales por dos vías distintas en la misma petición. **Elige solo una.**\n\n### 3. Método Recomendado: Header Authorization (Basic)\nAunque el cuerpo es válido, nuestra API **recomienda y prefiere** el uso del header de autorización para mayor seguridad y compatibilidad. Si el cuerpo te sigue dando problemas, intenta cambiar a este formato:\n\n*   **Header:** `Authorization: Basic <credenciales_en_base64>`\n*   **Cómo generarlo:** Es el resultado de codificar en Base64 la cadena `tu_client_id:tu_client_secret`.\n\n### 4. Verificación de Parámetros en el Body\nSi decides seguir usando el cuerpo, asegúrate de que los nombres de los campos sean exactos (en minúsculas):\n*   `grant_type=authorization_code` (o `client_credentials`)\n*   `client_id=TU_ID`\n*   `client_secret=TU_SECRETO`\n*   `code=EL_CODIGO_RECIBIDO`\n*   `redirect_uri=TU_URI_EXACTA`\n\n---\n\n**¿Qué puedes intentar ahora?**\n1.  Verifica que tu herramienta (Postman, cURL, etc.) esté usando `x-www-form-urlencoded`.\n2.  Si persiste, intenta mover el `client_id` y `client_secret` al header **Basic Auth** y quítalos del cuerpo.\n\nSi después de estos cambios sigues recibiendo el mismo error, por favor facilítame tu **Client ID** (solo el ID) para que pueda revisar los logs de denegación en el servidor, o indícame si prefieres que abramos un ticket de soporte técnico (**TKT-XXX**) para un seguimiento detallado.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:33:39.127757"
+}

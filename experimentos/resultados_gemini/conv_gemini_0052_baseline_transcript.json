@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0052",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Paginación de resultados",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, tengo un problema serio con la API de productos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Lamento que estés teniendo inconvenientes con la API. Para poder asistirte de la mejor manera, ¿podrías indicarme qué tipo de error estás experimentando o qué endpoint estás intentando utilizar?\n\nBasado en la documentación técnica, aquí tienes algunos puntos clave que podrían ayudarte a diagnosticar el problema de inmediato:\n\n*   **Autenticación:** Asegúrate de estar enviando el token correctamente en el header como `Authorization: Bearer <tu_token>`.\n*   **Límites (Rate Limiting):** Si recibes un error **429**, has excedido el límite de peticiones. El tier básico permite 1,000 req/hora, mientras que el Pro permite 10,000 req/hora.\n*   **Conectividad:** Puedes verificar el estado de la conexión con el comando:\n    `curl -v https://api.ejemplo.com/health`\n*   **Logs:** Si tienes acceso al servidor, revisa el archivo de registro en `/var/log/producto/network.log` para ver detalles específicos del error.\n\nSi me proporcionas el código de error (por ejemplo, un error 500, 401 o 403) o el comportamiento exacto, podré darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me está trayendo toda la información, se corta a la mitad.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si la información se corta a la mitad al realizar peticiones a la API, es muy probable que se deba a la **paginación** por defecto o a los **límites de cuota (Rate Limiting)**.\n\nAquí tienes los pasos para solucionar este problema basándonos en la documentación técnica:\n\n1.  **Revisa los parámetros de paginación:**\n    Los endpoints de la API (como `/tickets` o `/users`) utilizan paginación. Si no especificas los parámetros, solo recibirás la primera \"página\" de resultados. Debes usar:\n    *   `?page=N`: Para moverte entre páginas.\n    *   `?per_page=M`: Para definir cuántos registros quieres recibir por petición.\n\n2.  **Verifica los Límites y Quotas (Rate Limiting):**\n    Si la conexión se interrumpe abruptamente, revisa los headers de la respuesta de la API. Si has excedido tu límite, recibirás un **Error 429**. Revisa estos headers:\n    *   `X-RateLimit-Remaining`: Cuántas peticiones te quedan.\n    *   `X-RateLimit-Reset`: Cuándo se reinicia tu contador.\n    *   *Nota:* El \"Burst allowance\" es de solo 20 req/minuto.\n\n3.  **Diagnóstico de Performance y Timeouts:**\n    Si el sistema está lento o la respuesta es muy pesada (especialmente en reportes grandes), la conexión podría cerrarse por timeout.\n    *   **Solución inmediata:** Intenta filtrar los datos para reducir el tamaño de la respuesta (por ejemplo, usando `status`, `priority` o `date_range`).\n    *   **Comando de diagnóstico:** Ejecuta `curl -v https://api.ejemplo.com/v1/tickets` para ver si el servidor cierra la conexión prematuramente.\n\n4.  **Revisión de Logs:**\n    Si tienes acceso al servidor, consulta el log de red en `/var/log/producto/network.log` para identificar si hay errores de red o el log de errores en `/var/log/producto/error.log` en caso de que sea un Error 500 interno.\n\n¿Estás intentando listar un recurso en particular (como tickets o usuarios) o estás realizando una exportación de datos? Esto me ayudará a ser más específico.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Solo me salen 20 resultados y sé que tengo más de doscientos en la base de datos.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente el problema. Lo que estás experimentando es el comportamiento predeterminado del sistema de **paginación** de nuestra API.\n\nPor defecto, la API limita la cantidad de resultados por respuesta para optimizar el rendimiento. Para obtener los más de doscientos registros que mencionas, tienes dos opciones:\n\n### 1. Aumentar el número de resultados por página\nPuedes usar el parámetro `per_page` en tu consulta. El formato sería el siguiente:\n*   `GET /tickets?per_page=100` (esto te traerá 100 resultados en una sola petición).\n\n### 2. Navegar a través de las páginas\nSi prefieres mantener un tamaño de respuesta manejable, debes realizar peticiones sucesivas cambiando el número de página:\n*   **Página 1:** `GET /tickets?page=1&per_page=20` (resultados 1-20)\n*   **Página 2:** `GET /tickets?page=2&per_page=20` (resultados 21-40)\n*   ... y así sucesivamente hasta completar los registros.\n\n**Información técnica relevante:**\n*   **Endpoints afectados:** Esto aplica tanto para `/tickets` como para `/users`.\n*   **Límites de la API:** Ten en cuenta que si realizas muchas peticiones seguidas para traer todos los datos, podrías alcanzar el **Rate Limit** de tu plan (1,000 req/hora para el plan Básico o 10,000 para el Pro).\n*   **Ordenamiento:** Para asegurarte de que no se repitan datos entre páginas, te recomiendo añadir el parámetro de orden: `?sort_by=created_at&order=desc`.\n\nSi lo que necesitas es extraer todos los datos históricos de una sola vez para un análisis, quizás te interese utilizar la función de **Exportación de Datos** desde el Panel de Control (Panel > Reportes > Exportar Datos), la cual permite descargar archivos CSV o JSON con rangos de hasta 5 años (dependiendo de tu plan).\n\n¿Te gustaría que te ayude a formular la URL exacta para el endpoint que estás consultando?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya puse el limit en 100 pero me ignora totalmente, sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la frustración. El motivo por el cual el parámetro `limit` te está fallando es porque la API documentada utiliza términos específicos para la paginación y **no reconoce la palabra \"limit\"**.\n\nPara que el sistema acepte tu solicitud de 100 resultados, debes sustituir `limit` por **`per_page`**.\n\n### La URL correcta que debes usar:\nSi estás consultando los tickets, la estructura debe ser:\n`GET /tickets?per_page=100`\n\nSi además quieres una página específica, combínalo así:\n`GET /tickets?page=1&per_page=100`\n\n### Consideraciones adicionales según la documentación:\n\n1.  **Sintaxis Exacta:** La API es estricta con los nombres de los parámetros. Usa `per_page` para la cantidad y `page` para el número de página.\n2.  **Filtros de Búsqueda:** Si aun usando `per_page=100` sientes que te faltan datos, recuerda que puedes aplicar filtros para asegurar que estás viendo lo que necesitas:\n    *   `?status=open` (para ver solo abiertos)\n    *   `?priority=high` (para ver los de alta prioridad)\n3.  **Ordenamiento:** Te sugiero añadir `?sort_by=created_at&order=desc` para que los resultados más recientes aparezcan primero y no se \"pierdan\" en las siguientes páginas.\n\n**¿Qué plan tienes actualmente?**\nTe lo pregunto porque si estás intentando obtener los 200+ registros de una sola vez y excedes el volumen de datos permitido por tu tier, podrías experimentar lentitud. \n*   **Plan Básico:** 1,000 req/hora.\n*   **Plan Pro:** 10,000 req/hora.\n\nPrueba cambiando `limit` por `per_page` y confírmame si ahora sí te devuelve los 100 resultados.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el endpoint de /v2/items/list.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Según la documentación técnica disponible, hay un detalle importante que explica por qué el parámetro no está funcionando como esperas:\n\nLa **API v1** es la que utiliza los endpoints y parámetros que hemos estado revisando (como `/tickets` o `/users` con `per_page`). Sin embargo, según la sección de **\"Breaking Changes por Versión\"**:\n\n1.  **Versión de la API:** La versión **v1** ha sido deprecada a partir de la versión **v3.0** del software. \n2.  **Nueva Arquitectura:** La documentación indica que para la versión **v2** (la que estás intentando usar con `/v2/items/list`), el sistema cambió a una arquitectura basada en microservicios y requiere configuraciones específicas como **Redis** para el manejo de caché y sesiones.\n3.  **Parámetros de la API:** Los endpoints documentados para la gestión de datos son:\n    *   `GET /tickets`\n    *   `POST /tickets`\n    *   `GET /users`\n    \nEl endpoint específico `/v2/items/list` **no aparece en la documentación técnica estándar** proporcionada. Es muy probable que estés intentando usar una ruta que no coincide con los estándares de la API REST oficial descrita (que usa `/tickets`, `/users`, etc.).\n\n### Recomendación para solucionar el problema:\n\n*   **Cambia al endpoint estándar:** Intenta realizar la consulta usando el formato oficial:\n    `GET https://api.ejemplo.com/v1/tickets?per_page=100`\n    \n*   **Verifica la versión de tu sistema:** Si tu sistema fue actualizado recientemente a la **v3.0**, recuerda que la autenticación ahora requiere **MFA (Multi-Factor Authentication)** y la API v1 está deprecada, por lo que deberías consultar la guía de migración específica para la v2 si esa es la que deseas implementar.\n\n*   **Error de Sintaxis:** Si el endpoint `/v2/items/list` es una implementación personalizada de tu organización, asegúrate de que esté mapeado para aceptar los parámetros de paginación, ya que por defecto el sistema parece ignorar cualquier parámetro que no sea `page` o `per_page`.\n\n**¿Estás intentando listar Tickets o Usuarios?** Si me confirmas qué tipo de \"items\" necesitas, puedo darte la URL exacta del endpoint oficial que sí soporta la carga de 100 resultados por página.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Ahora me dices que tengo que mandar el cursor en el body? Eso no lo vi en ningún lado.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión, pero es importante aclarar lo que indica la **documentación técnica oficial** para evitar errores en tu implementación:\n\nEn ninguna parte de la documentación proporcionada se menciona el uso de un \"cursor\" ni el envío de parámetros de paginación en el **body** para peticiones `GET`.\n\nBasado en el estándar del sistema:\n\n1.  **Paginación por Query Params:** La documentación es explícita en que la paginación se maneja exclusivamente a través de la URL (Query Parameters), no en el cuerpo de la petición. El formato correcto es:\n    `?page=N&per_page=M`\n2.  **Método GET:** Los endpoints de lectura (`GET /tickets`, `GET /users`) no procesan información en el body. Si envías el parámetro allí, el sistema lo ignorará y te devolverá los 20 resultados por defecto (que es lo que te está sucediendo).\n3.  **Webhooks y API v2:** El único lugar donde se menciona el envío de datos en el body (formato JSON) es para peticiones `POST` (crear tickets, configurar webhooks o registro de usuarios).\n\n### ¿Por qué podrías estar pensando en un \"cursor\"?\nEs posible que estés confundiendo el sistema con una implementación de **API v2** que no está detallada en esta guía estática, o con el sistema de **Webhooks**, que sí envía firmas HMAC y eventos en el cuerpo de la petición.\n\n**Para solucionar tu problema ahora mismo:**\nOlvida el body y el cursor. Modifica tu llamada a la API de la siguiente manera:\n\n*   **Endpoint:** `GET /tickets` (o `/users`)\n*   **Parámetros en URL:** `?per_page=100`\n*   **Ejemplo completo:** `https://api.ejemplo.com/v1/tickets?per_page=100`\n\nSi intentas usar `/v2/items/list` con un cursor en el body, el sistema seguirá entregándote resultados incompletos o errores de red, ya que ese endpoint no coincide con los estándares de la **Documentación Técnica Completa** disponible.\n\n¿Deseas que revisemos los headers de autenticación para asegurar que la petición `GET` con `per_page` sea aceptada correctamente?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "A ver, pásame un ejemplo rápido de cómo se estructura eso porque me urge terminar esto hoy.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para que puedas terminar hoy mismo, aquí tienes los ejemplos exactos de cómo estructurar la petición correctamente según la documentación técnica oficial:\n\n### 1. Petición Estándar (Recomendada)\nUsa este formato para obtener 100 resultados de una sola vez. **Importante:** Los parámetros van en la URL, no en el body.\n\n**URL:**\n`https://api.ejemplo.com/v1/tickets?per_page=100&page=1`\n\n**Headers requeridos:**\n*   `Authorization: Bearer <TU_API_KEY>`\n*   `Accept: application/json`\n\n---\n\n### 2. Ejemplo con cURL (Línea de comandos)\nSi quieres probarlo rápidamente desde tu terminal:\n\n```bash\ncurl -X GET \"https://api.ejemplo.com/v1/tickets?per_page=100&page=1\" \\\n     -H \"Authorization: Bearer <TU_API_KEY>\" \\\n     -H \"Content-Type: application/json\"\n```\n\n---\n\n### 3. Puntos clave para que no falle:\n*   **No uses `limit`:** Usa únicamente `per_page`.\n*   **No uses el Body:** Si envías parámetros en el cuerpo de un `GET`, el servidor los ignorará y te seguirá devolviendo solo 20 resultados.\n*   **Filtros adicionales:** Si quieres asegurarte de traer solo los tickets más recientes, añade el ordenamiento:\n    `?per_page=100&sort_by=created_at&order=desc`\n*   **Rate Limits:** Recuerda que si haces muchas peticiones de 100 en 100, tienes un límite de 1,000 req/hora (Plan Básico) o 10,000 (Plan Pro).\n\n**Nota sobre el endpoint:** Como mencionaste `/v2/items/list`, te sugiero probar con el endpoint oficial `/v1/tickets` o `/v1/users`, ya que son los que están plenamente documentados para soportar estos parámetros de paginación.\n\n¿Necesitas que te ayude con el mapeo de algún campo específico para los resultados que vas a recibir?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:38:00.915476"
+}

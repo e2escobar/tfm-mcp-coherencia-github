@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0113",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Pantalla en blanco al iniciar sesión",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con tu cuenta. Para poder ayudarte mejor, ¿podrías darme más detalles sobre lo que sucede? (Por ejemplo: ¿no puedes iniciar sesión?, ¿tienes un error de permisos?, ¿o algún mensaje de error específico?).\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los pasos iniciales para resolver los problemas más comunes de cuenta y acceso:\n\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n2.  **Limpia la caché y cookies:** Intenta acceder desde una ventana de incógnito o limpia los datos de navegación de tu navegador.\n3.  **Revisa los permisos:** Si puedes entrar pero no ves ciertas funciones, es posible que tu rol de usuario necesite ser actualizado por un administrador.\n4.  **Estado del Token:** Si usas nuestra API o una sesión persistente, verifica si el token ha expirado y necesita ser renovado.\n\nSi recibes algún código de error específico (como un Error 500 o problemas de conexión), por favor dímelo para darte instrucciones más precisas. _(Fuente: Documentación de Troubleshooting - Errores de Autenticación)_",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que entro con mi usuario y contraseña y no carga nada, se queda la pantalla en blanco.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es que la pantalla se quede en blanco justo después de iniciar sesión. Basado en nuestra documentación técnica de **Troubleshooting de Autenticación**, este problema suele estar relacionado con la sesión del navegador o con los permisos de la cuenta.\n\nPor favor, sigue estos pasos en orden para intentar solucionarlo:\n\n1.  **Limpieza profunda del navegador:**\n    *   Cierra la pestaña actual.\n    *   Limpia las **cookies y la caché** de tu navegador (especialmente las relacionadas con nuestro sitio).\n    *   Intenta acceder nuevamente desde una **ventana de incógnito** o desde un navegador diferente (Chrome, Firefox, Edge) para descartar problemas de extensiones.\n\n2.  **Verificación de Permisos:**\n    *   Si el problema persiste en incógnito, es posible que tu usuario esté deshabilitado o que tu rol no tenga permisos para cargar el panel principal. ¿Eres el administrador de la cuenta o hay alguien más que gestione los accesos en tu equipo?\n\n3.  **Revisión de Red y CORS:**\n    *   Si estás usando una **VPN o un Firewall** corporativo, intenta desactivarlos momentáneamente, ya que podrían estar bloqueando las solicitudes necesarias para cargar la interfaz.\n\n4.  **Diagnóstico Técnico (si los pasos anteriores fallan):**\n    *   Si te sientes cómodo haciéndolo, presiona `F12` (o clic derecho > Inspeccionar) y ve a la pestaña **\"Console\"** (Consola). Si ves algún mensaje en rojo (como un Error 401, 403 o 500), por favor dímelo para identificar la causa exacta.\n\n¿Has intentado ya entrar desde una ventana de incógnito? Esto suele resolver el 90% de los casos de pantalla en blanco. _(Fuente: Doc ID: trouble_autenticacion)_",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya probé a refrescar y nada, sigue igual de mal.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que el problema persista. Si refrescar la página no ha funcionado, es probable que el problema sea un poco más profundo, relacionado con la sesión guardada en tu navegador o con los permisos de tu cuenta.\n\nBasado en nuestra **Guía de Troubleshooting de Autenticación (Doc ID: trouble_autenticacion)**, por favor intenta lo siguiente en este orden:\n\n1.  **Prueba el Modo Incógnito (Paso Crucial):**\n    Abre una ventana de incógnito (Ctrl+Shift+N en Chrome/Edge) e intenta iniciar sesión allí. Si funciona, el problema es la **caché o una extensión** de tu navegador habitual que está bloqueando la carga.\n\n2.  **Revisa la Consola del Navegador:**\n    Como la pantalla está en blanco, hay un error \"escondido\". Haz esto:\n    *   Presiona la tecla `F12` en tu teclado.\n    *   Haz clic en la pestaña que dice **\"Console\"** (Consola).\n    *   Dime si ves algún mensaje en color **rojo**. Los más comunes son:\n        *   `401 (Unauthorized)` o `403 (Forbidden)`: Problema de permisos o cuenta deshabilitada.\n        *   `500 (Internal Server Error)`: Problema de nuestro servidor.\n        *   `CORS Error`: Bloqueo por parte de un Firewall o VPN.\n\n3.  **Verificación de Cuenta:**\n    ¿Es la primera vez que intentas entrar o ya habías podido acceder antes? Si eres un usuario nuevo, es posible que tu cuenta aún no tenga un **rol asignado**, lo que causa que el panel no sepa qué mostrar y se quede en blanco.\n\n**¿Podrías decirme si en el modo incógnito te sucede lo mismo o si ves algún error en la consola (F12)?** Esto me permitirá darte la solución definitiva.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya borré las cookies esas y sigue sin funcionar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que la situación es frustrante, especialmente después de haber borrado las cookies y que el problema persista. Dado que la pantalla sigue en blanco, esto indica que el navegador no está pudiendo renderizar la interfaz, posiblemente por un error de permisos o un bloqueo de red.\n\nBasado en la **Documentación de Errores de Autenticación (Doc ID: trouble_autenticacion)**, vamos a descartar las últimas causas técnicas posibles:\n\n1.  **Verificación de la Consola (Paso Crítico):**\n    Como no hay nada en pantalla, el error está en el \"código\" que intenta cargar. Por favor:\n    *   Presiona `F12` en tu teclado.\n    *   Ve a la pestaña **\"Console\"**.\n    *   Busca cualquier línea en **rojo**. Si ves algo como `403 (Forbidden)` o `CORS error`, significa que tu cuenta tiene los permisos bloqueados o tu red (VPN/Firewall) está impidiendo la conexión.\n\n2.  **Estado de la Cuenta:**\n    ¿Es esta una cuenta nueva? Si es así, según nuestra guía de **Configuración de Cuenta**, es posible que falte asignar un **Rol de Usuario** inicial. Sin un rol, el sistema no sabe qué panel mostrarte y puede quedar en blanco.\n\n3.  **Prueba de Red:**\n    Si estás usando una red corporativa o VPN, intenta acceder desde una red diferente (como los datos de tu móvil) solo para descartar que sea un bloqueo de seguridad de tu empresa.\n\n**¿Tienes algún número de ticket previo (ej. TKT-12345) sobre este tema?** Si es así, puedo consultar su estado actual para ver si hay una incidencia técnica reportada en tu cuenta específica.\n\nSi no tienes un ticket y la consola (F12) muestra un error 403 o 500, te recomiendo contactar a tu administrador de sistemas para verificar que tu usuario esté activo y con los permisos correctos. _(Fuente: Guía de Onboarding y Troubleshooting de Autenticación)_",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy desde el Chrome en la compu, pero me urge entrar ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas con este problema, entiendo la urgencia. Si ya borraste las cookies y el problema persiste en Chrome, es muy probable que se trate de un **conflicto de permisos de tu cuenta** o un **bloqueo de red (CORS/Firewall)**.\n\nPara resolverlo de inmediato, por favor realiza estas dos acciones rápidas:\n\n1.  **Prueba el Modo Incógnito (Crucial):**\n    Presiona `Ctrl + Shift + N` en Chrome e intenta entrar. Si aquí funciona, el problema es una **extensión de Chrome** (como un bloqueador de anuncios o VPN) que está interfiriendo con la carga.\n\n2.  **Identifica el error con la Consola (F12):**\n    Como la pantalla está en blanco, hay un error técnico \"oculto\". Haz esto:\n    *   Presiona la tecla `F12`.\n    *   Haz clic en la pestaña **\"Console\"** (Consola).\n    *   Dime si ves algún mensaje en **rojo**. Los más probables según nuestra documentación son:\n        *   **Error 403 (Forbidden):** Tu usuario no tiene un **Rol asignado** o ha sido deshabilitado. _(Fuente: Doc ID: trouble_autenticacion)_\n        *   **CORS Error:** Tu red corporativa o VPN está bloqueando la conexión a nuestros servidores.\n        *   **Error 500:** Es un problema temporal de nuestro servidor con tu sesión específica.\n\n**¿Es esta una cuenta nueva que acabas de configurar?**\nSi es así, según nuestra guía de **Configuración de Cuenta**, es posible que tu administrador aún no te haya asignado los permisos necesarios para ver el panel principal, lo que causa que el sistema no sepa qué mostrarte.\n\n**Si me dices qué error ves en la consola (F12), puedo darte la solución exacta ahora mismo.**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "O sea, ¿me vas a ayudar o no? Necesito ver mis facturas.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia por acceder a tus facturas y lamento los inconvenientes que estás teniendo. Si la pantalla sigue en blanco después de borrar cookies, el problema no es tu navegador, sino un **conflicto de permisos o un error de carga en tu perfil de usuario**.\n\nBasado en nuestra **Documentación de Roles y Permisos (Doc ID: config_general_permisos)** y la **Guía de Troubleshooting (Doc ID: trouble_autenticacion)**, aquí tienes la solución directa para ver tus facturas:\n\n### 1. Verifica tu Nivel de Acceso\nEl acceso a la sección de facturación suele estar restringido únicamente a los roles de **Admin** o **Manager**.\n*   Si tu usuario tiene un rol de **Agent** o **Viewer**, es muy probable que el sistema bloquee la carga del panel de facturas, resultando en la pantalla en blanco.\n*   **Solución:** Contacta al administrador de tu cuenta para confirmar que tienes los permisos necesarios para acceder al área de facturación.\n\n### 2. Identifica el Error Técnico (En 10 segundos)\nPara confirmar si es un problema de permisos o del servidor, haz esto en Chrome:\n1.  Presiona la tecla **F12**.\n2.  Haz clic en la pestaña **\"Console\"** (Consola).\n3.  Si ves un mensaje en rojo que dice **`403 (Forbidden)`**, confirma que **no tienes permiso** para ver esa página.\n4.  Si ves un **`500 (Internal Server Error)`**, es un fallo temporal de nuestro sistema con tu sesión.\n\n### 3. Ruta Directa a Facturas\nUna vez que tu administrador confirme tus permisos, normalmente encontrarás las facturas siguiendo esta ruta:\n*   **Panel de Control > Configuración > Facturación/Billing** (o dentro de la sección General).\n\n**¿Tienes algún número de ticket (ej. TKT-XXXXX) abierto por este caso?** Si me lo proporcionas, puedo revisar el estado exacto de tu cuenta y ver si hay una incidencia técnica reportada específicamente para tu usuario.\n\nSi no tienes ticket y el error en la consola es 403, la solución más rápida es que tu administrador te asigne el rol de **Admin**. _(Fuente: Guía de Configuración General y Troubleshooting de Autenticación)_",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:09:26.975251"
+}

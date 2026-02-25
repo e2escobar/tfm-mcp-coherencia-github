@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0019",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda para configurar mi workspace.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a configurar tu workspace. Para darte los pasos exactos, me gustaría confirmar si te refieres a la configuración inicial de tu cuenta personal o a la administración de un espacio de trabajo para tu equipo.\n\nMientras me confirmas, aquí tienes los **primeros pasos esenciales** para que tu cuenta esté lista, según nuestra guía de inicio:\n\n### 1. Perfil y Seguridad\n*   **Perfil:** Sube una foto (JPG/PNG, máx. 2MB) y verifica que tu **zona horaria** sea la correcta para evitar problemas con los horarios de los tickets.\n*   **Seguridad:** Te recomiendo activar la **autenticación de dos factores (2FA)** y usar una contraseña de al menos 12 caracteres.\n\n### 2. Notificaciones\nPuedes personalizar cómo recibes las alertas para no saturarte:\n*   **Canales:** Elige entre Email (resumen diario o inmediato), Push (navegador/móvil) o integraciones como Slack/Teams.\n*   **Filtros:** Configura para recibir avisos solo cuando te mencionen o se actualice un ticket asignado a ti.\n\n### 3. Integraciones de Productividad\nPara trabajar de forma más fluida, puedes conectar:\n*   **Calendarios:** Google Calendar u Outlook.\n*   **Almacenamiento:** Google Drive o Dropbox para adjuntar archivos fácilmente.\n\n**¿Hay alguna configuración específica (como roles de equipo o integraciones de API) en la que necesites profundizar?** Si eres un administrador configurando el entorno para otros, házmelo saber para buscar los detalles técnicos correspondientes.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que me pide un subdominio y no sé qué poner ahí.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, el paso del **subdominio** suele generar dudas porque es la dirección única que identificará a tu empresa o equipo en nuestra plataforma.\n\nAquí te explico qué es y cómo elegirlo:\n\n### ¿Qué es el subdominio?\nEs el nombre que aparecerá en la URL para que tú y tu equipo accedan al workspace. Se verá así:\n`nombre-elegido.plataforma.com`\n\n### Recomendaciones para elegirlo:\n*   **Nombre de tu empresa o equipo:** Lo más común es usar el nombre legal o comercial de tu organización (ej: `miempresa`).\n*   **Brevedad:** Intenta que sea corto y fácil de recordar para que nadie tenga problemas al escribirlo.\n*   **Caracteres permitidos:** Normalmente solo se permiten letras, números y guiones (`-`). No uses espacios, puntos ni caracteres especiales (como ñ o acentos).\n*   **Disponibilidad:** Si el nombre de tu empresa es muy genérico (como \"soporte\" o \"admin\"), es posible que ya esté ocupado. En ese caso, puedes añadir una ubicación o una palabra clave (ej: `soporte-mexico` o `empresa-it`).\n\n### ¿Se puede cambiar después?\nSegún nuestra documentación técnica sobre **Configuración General**, el subdominio es una identidad estructural. En muchos casos, cambiarlo posteriormente requiere la intervención de soporte técnico porque afecta a los enlaces compartidos y las integraciones activas, así que te sugiero elegir uno con el que te sientas cómodo a largo plazo.\n\n**¿Tienes algún nombre en mente o te aparece algún error específico al intentar introducir uno?** Si me dices el nombre que intentas poner, puedo decirte si cumple con el formato requerido.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo puse.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Una vez definido el subdominio, ya tienes la base de tu workspace creada.\n\nPara que puedas empezar a trabajar de inmediato, aquí tienes los siguientes pasos recomendados para completar la configuración de tu cuenta:\n\n1.  **Verifica tu Zona Horaria:** Es crucial que en tu perfil personal configures tu zona horaria local. Esto asegura que los tiempos de respuesta de los tickets y las notificaciones coincidan con tu horario real.\n2.  **Configura tus Notificaciones:** Ve a la sección de preferencias para decidir cómo quieres enterarte de las novedades. Puedes elegir entre:\n    *   **Inmediatas:** Para menciones directas.\n    *   **Resumen diario:** Para tener una visión general de la actividad del día.\n3.  **Seguridad (2FA):** Te recomiendo activar la **autenticación de dos factores** desde el inicio para proteger el acceso a tu nuevo subdominio.\n4.  **Conecta tu Calendario:** Si planeas agendar reuniones o dar seguimiento a fechas límite, integra tu cuenta de Google Calendar u Outlook en el **Paso 5** de la configuración personal.\n\n**¿Te gustaría que te ayude a invitar a otros miembros del equipo o prefieres configurar primero algunas herramientas de soporte?**",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ahora me sale una pantalla en blanco, ¿es normal?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "No, no es normal que la pantalla se quede en blanco después de configurar tu subdominio. Generalmente, esto indica un problema de carga en el navegador o una sesión que no se terminó de inicializar correctamente.\n\nSegún nuestra documentación técnica de **Troubleshooting**, te sugiero seguir estos pasos para solucionarlo rápidamente:\n\n1.  **Refresca la página:** A veces el redireccionamiento al nuevo subdominio falla momentáneamente. Presiona `Ctrl + F5` (Windows) o `Cmd + Shift + R` (Mac) para forzar la recarga sin usar la caché.\n2.  **Limpia las cookies y la caché:** Es la causa más común. El navegador puede estar intentando usar datos de la sesión anterior (antes de que existiera el subdominio). Borra los datos de navegación de la última hora e intenta entrar de nuevo a `tu-subdominio.plataforma.com`.\n3.  **Prueba el modo Incógnito:** Abre una ventana de incógnito en tu navegador y accede a tu subdominio. Si funciona allí, el problema es definitivamente una extensión o la caché de tu navegador principal.\n4.  **Verifica la URL:** Asegúrate de que la dirección en la barra del navegador sea exactamente la que configuraste. A veces, un error de escritura al redirigir puede causar este error.\n\n**¿Te aparece algún código de error en la consola del navegador?** (Puedes verla presionando `F12` y haciendo clic en la pestaña \"Console\"). Si ves algún mensaje en rojo, dímelo para darte una solución más precisa.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ya refresqué la página.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas viendo la pantalla en blanco. Basado en nuestra documentación técnica de **Troubleshooting**, este comportamiento suele ocurrir cuando hay un conflicto con la sesión recién creada o un problema de propagación del nuevo subdominio.\n\nPara resolverlo, por favor intenta lo siguiente en este orden:\n\n1.  **Verifica la URL exacta:** Asegúrate de que la dirección en tu navegador sea `https://tu-subdominio.plataforma.com` (sustituyendo \"tu-subdominio\" por el que elegiste). A veces, el sistema intenta redirigir a la página genérica y se produce un error de carga.\n2.  **Prueba en una Ventana de Incógnito:** Esto es fundamental. Si en modo incógnito carga correctamente, significa que tu navegador tiene **cookies de sesión antiguas** que están chocando con el nuevo subdominio. \n    *   *Solución:* Borra las cookies específicamente para el dominio de la plataforma.\n3.  **Espera 2-3 minutos:** En ocasiones muy puntuales, la creación de la base de datos de tu nuevo workspace tarda unos instantes en propagarse por nuestros servidores.\n4.  **Desactiva Extensiones de Bloqueo:** Si usas AdBlockers o extensiones de seguridad (como Ghostery o uBlock), desactívalas momentáneamente, ya que pueden bloquear los scripts de autenticación inicial.\n\n**Si después de intentar el modo incógnito la pantalla sigue en blanco:**\nEs posible que haya habido un error interno durante la creación de tu espacio. En ese caso, **necesitaré abrir un ticket de soporte para ti**. \n\n¿Podrías decirme cuál es el subdominio que elegiste para que pueda revisar el estado de tu instancia en nuestro sistema?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde se supone que invito a mi equipo? No veo el botón por ningún lado.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que no sea fácil de encontrar a primera vista, especialmente si acabas de configurar el subdominio.\n\nSegún nuestra documentación de **Configuración General y Gestión de Usuarios**, el botón para invitar a tu equipo no está en la pantalla principal de actividad, sino dentro del panel administrativo. Sigue estos pasos:\n\n1.  **Accede al Panel de Control:** En el menú lateral izquierdo, busca el icono de un engranaje o la opción que dice **\"Configuración\"**.\n2.  **Gestión de Usuarios:** Dentro de Configuración, busca la sección llamada **\"Usuarios y Equipos\"** o simplemente **\"Miembros\"**.\n3.  **Botón de Invitación:** Una vez ahí, verás un botón resaltado (normalmente en la esquina superior derecha) que dice **\"+ Invitar Miembro\"** o **\"Añadir Usuario\"**.\n4.  **Configura el Rol:** Al ingresar el correo de tu compañero, el sistema te pedirá asignarle un rol (Admin, Manager, Agent o Viewer). Te recomiendo empezar con el rol de **Agent** para la mayoría de tu equipo.\n\n**Nota importante:** Si sigues viendo la **pantalla en blanco** que mencionaste antes, es posible que el menú lateral no se esté cargando correctamente. En ese caso, el problema es técnico y no de ubicación del botón.\n\n¿Logras ver el menú lateral con el icono del engranaje ahora, o la pantalla sigue totalmente vacía?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Qué desastre, no encuentro la configuración avanzada que me dices.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho la frustración. Si todavía ves la pantalla en blanco o no encuentras los menús, es muy probable que la interfaz no haya cargado correctamente tras configurar el subdominio.\n\nPara encontrar la **Configuración Avanzada** e invitar a tu equipo, sigue esta ruta exacta (una vez que la página cargue):\n\n1.  **Localiza la Barra Lateral:** En la parte izquierda de la pantalla, busca el icono del **engranaje** (⚙️) en la parte inferior.\n2.  **Ruta del Menú:** Haz clic en **Panel de Control** > **Configuración** > **General**.\n3.  **Sección de Usuarios:** Allí verás una pestaña o apartado llamado **\"Usuarios y Equipos\"**. Es ahí donde aparece el botón para invitar a nuevos miembros.\n\n### Si sigues viendo la pantalla en blanco:\nEsto confirma que hay un error técnico con tu nueva instancia. Por favor, intentemos lo siguiente para desbloquearte:\n\n*   **Acceso Directo:** Intenta escribir esto manualmente en tu navegador (cambiando \"tu-subdominio\" por el tuyo): `https://tu-subdominio.plataforma.com/admin/settings/users`\n*   **Consola de Errores:** Si la pantalla sigue blanca, presiona la tecla `F12`, ve a la pestaña **\"Console\"** y dime si ves algún mensaje en rojo que diga \"404\", \"500\" o \"Failed to load resource\".\n\n**¿Quieres que abra un ticket de soporte técnico por ti?** Si me proporcionas tu **subdominio** y el **correo electrónico** con el que te registraste, puedo escalar esto inmediatamente al equipo de infraestructura para que reinicien tu instancia.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:42:44.923753"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0140",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento que estés teniendo inconvenientes con la API. Para poder asistirte de manera precisa, ¿podrías indicarme qué tipo de error o comportamiento estás experimentando?\n\nPara ir adelantando camino, aquí te comparto los puntos clave de nuestra documentación técnica que suelen causar problemas:\n\n1.  **Autenticación:**\n    *   Asegúrate de estar usando el header correcto: `Authorization: Bearer <tu_token>`.\n    *   Soportamos **API Key**, **OAuth 2.0** y **JWT**. ¿Cuál de estos estás utilizando?\n2.  **Límites de Peticiones (Rate Limiting):**\n    *   Si recibes un **Error 429**, es posible que hayas excedido tu cuota. Los límites son:\n        *   **Gratis:** 100 req/hora.\n        *   **Básico:** 1,000 req/hora.\n        *   **Pro:** 10,000 req/hora.\n3.  **URL y Endpoints:**\n    *   La URL base es `https://api.ejemplo.com/v1`.\n    *   ¿El problema ocurre en un endpoint específico como `/tickets` o `/users`?\n4.  **Errores de Conexión:**\n    *   Verifica que los puertos 80, 443 u 8000 no estén bloqueados por un firewall.\n    *   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/health`.\n\nSi tienes un código de error específico (como un 401, 403, 429 o 500) o un mensaje de los logs, por favor compártelo para darte una solución exacta.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error de que me pasé del límite pero no tiene sentido.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Si sientes que no has alcanzado tu cuota horaria pero sigues recibiendo el **Error 429 (Too Many Requests)**, es muy probable que se deba a una de estas dos razones documentadas:\n\n### 1. Límite de Ráfaga (Burst Allowance)\nIndependientemente de tu plan (Gratis, Básico o Pro), el sistema tiene un **límite de ráfaga de 20 peticiones por minuto**. Si realizas muchas peticiones en un intervalo de tiempo muy corto (por ejemplo, un script en un bucle sin esperas), el sistema te bloqueará temporalmente aunque no hayas llegado al límite de 1,000 o 10,000 peticiones por hora.\n\n### 2. Verificación de Headers\nPara saber exactamente qué está pasando, te recomiendo revisar los **headers de respuesta** de la API en tu última petición fallida. Busca estos tres valores:\n*   `X-RateLimit-Limit`: El límite total de tu plan.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan disponibles.\n*   `X-RateLimit-Reset`: El tiempo exacto (en formato timestamp) en el que se reiniciará tu contador.\n\n### ¿Qué plan tienes actualmente?\nDependiendo de tu tier, los límites por hora son:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Enterprise:** Ilimitado.\n\n**Sugerencia técnica:**\nSi estás usando un script, asegúrate de implementar un pequeño retraso entre peticiones o revisa si hay otros procesos o compañeros de equipo utilizando la misma **API Key** simultáneamente, ya que el límite se aplica por token/llave.\n\n¿Podrías confirmar si estás realizando muchas peticiones seguidas en menos de un minuto?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es el 429, Too Many Requests. Pero si apenas empecé a probar hoy.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración, especialmente cuando estás en medio de las primeras pruebas.\n\nSi acabas de empezar y estás seguro de que no has llegado al límite de tu plan (por ejemplo, 100 o 1,000 peticiones en una hora), lo más probable es que hayas activado el **Burst Allowance** (Límite de ráfaga).\n\nAquí te explico por qué sucede esto:\n\n1.  **Límite de Ráfaga (20 req/min):** Aunque tu plan te permita miles de peticiones por hora, el sistema tiene una restricción de seguridad de **máximo 20 peticiones por minuto**. Si tu código o script de prueba está enviando ráfagas rápidas de peticiones (por ejemplo, un bucle `for` sin pausas), el servidor responderá con un error 429 de inmediato para proteger la estabilidad del servicio.\n2.  **Uso de Scripts Automatizados:** Si estás probando con herramientas como Postman (en modo runner) o un script de Python/Node.js, es muy fácil superar las 20 peticiones en apenas unos segundos.\n\n### ¿Cómo confirmarlo?\nTe sugiero revisar los **headers de la respuesta** que recibes junto con el error 429. Fíjate especialmente en:\n*   `X-RateLimit-Remaining`: Si este número es alto (por ejemplo, 950), significa que aún tienes crédito por hora, pero el error 429 se debe exclusivamente al límite de ráfaga por minuto.\n*   `X-RateLimit-Reset`: Te indicará en cuántos segundos se reiniciará tu contador para que puedas volver a intentar.\n\n### Recomendaciones para tus pruebas:\n*   **Añade un retraso (delay):** Si usas un script, asegúrate de poner una pausa de al menos 3 segundos entre cada petición para mantenerte dentro del margen de las 20 por minuto.\n*   **Verifica procesos en segundo plano:** Asegúrate de que no haya otro proceso o compañero de equipo usando la misma API Key al mismo tiempo.\n\n¿Estás ejecutando las pruebas manualmente o mediante algún script automatizado? Si es un script, añadir un pequeño `sleep` debería solucionar el problema de inmediato.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, revisé los logs y no cuadran los números.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si los números de tus logs locales no coinciden con lo que reporta la API, es posible que estemos ante un problema de sincronización o de infraestructura intermedia. Según nuestra documentación técnica, aquí hay tres puntos clave que podrían explicar esta discrepancia:\n\n1.  **Caché desactualizado:**\n    Existe la posibilidad de que el contador de peticiones esté experimentando un desfase. La documentación sugiere ejecutar el comando:\n    *   `cache-clear`\n    Esto ayuda a resolver problemas de sincronización de datos y estados de cuenta.\n\n2.  **Interferencia de Proxy o VPN:**\n    Si estás realizando las pruebas detrás de un **proxy corporativo o una VPN**, es posible que:\n    *   El proxy esté realizando reintentos automáticos (retries) que no quedan registrados en tu log de aplicación pero sí llegan a nuestros servidores.\n    *   Se estén inyectando headers adicionales que afecten la validación.\n    *   Te sugiero probar la conexión directamente con: `curl -v https://api.ejemplo.com/health` para ver si el proxy está añadiendo latencia o saltos extra.\n\n3.  **Revisión de Logs Específicos:**\n    Para encontrar el origen exacto de la diferencia, te recomiendo comparar tus logs con los logs internos del sistema (si tienes acceso al servidor):\n    *   **Log de Red:** `/var/log/producto/network.log` (aquí verás cada intento de conexión crudo).\n    *   **Log de Sincronización:** `/var/log/producto/sync.log` (útil para ver si hay conflictos de concurrencia o locks).\n\n**Una pregunta clave para ayudarte mejor:**\n¿Qué valores exactos te devuelven los headers `X-RateLimit-Limit` y `X-RateLimit-Remaining` en la respuesta del error 429? \n\nSi el `X-RateLimit-Remaining` está en **0** pero tú solo cuentas, por ejemplo, 5 peticiones en tu log, es muy probable que haya un proceso en segundo plano, otra **API Key** activa o un problema de **CORS** (si estás probando desde un navegador) que esté duplicando las peticiones (peticiones tipo *pre-flight* OPTIONS).",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Me vas a decir cuál es mi cuota actual o tengo que adivinar?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la confusión. Como asistente virtual, **no tengo acceso directo a tu cuenta personal ni a tus métricas en tiempo real** para decirte exactamente qué plan tienes contratado en este momento.\n\nSin embargo, basándome en la documentación técnica, puedes identificar tu cuota actual revisando cuál de estos niveles (tiers) te corresponde:\n\n*   **Plan Gratis:** 100 peticiones por hora.\n*   **Plan Básico:** 1,000 peticiones por hora.\n*   **Plan Pro:** 10,000 peticiones por hora.\n*   **Plan Enterprise:** Ilimitado.\n\n**IMPORTANTE:** Independientemente del plan, todos tienen un **límite de ráfaga (burst allowance) de 20 peticiones por minuto**. Si superas este ritmo, recibirás el error 429 aunque no hayas agotado tu cuota por hora.\n\n### Cómo verificar tu cuota exacta ahora mismo:\nPara no tener que adivinar, te sugiero realizar una petición a cualquier endpoint (como `GET /v1/tickets`) y revisar los **headers de la respuesta HTTP**. Allí verás la verdad absoluta de tu cuenta:\n\n1.  `X-RateLimit-Limit`: Este número te dirá exactamente cuál es tu cuota total por hora (100, 1000 o 10000).\n2.  `X-RateLimit-Remaining`: Te dirá cuántas te quedan disponibles en este ciclo.\n\nSi los números que ves en el header `X-RateLimit-Limit` no coinciden con lo que esperas de tu plan, te recomiendo contactar al administrador de tu organización para verificar si hubo un cambio en el nivel de suscripción o si estás usando una **API Key** con permisos limitados.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Es que es increíble, pago el plan premium para que me bloqueen a la primera.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si estás en un plan premium (como el **Plan Pro** o **Enterprise**), lo último que esperas es encontrarte con bloqueos, especialmente al iniciar tus pruebas.\n\nPermíteme aclararte por qué esto puede estar sucediendo incluso con una cuota alta, para que podamos resolverlo de inmediato:\n\n### 1. El Límite de Ráfaga (Burst Allowance)\nAunque tu **Plan Pro** te permite hasta **10,000 peticiones por hora**, el sistema impone un límite de seguridad de **20 peticiones por minuto** para evitar picos de tráfico que afecten la estabilidad. \n*   Si tu script o herramienta de pruebas lanza más de 20 peticiones en menos de 60 segundos, el sistema te devolverá un **Error 429** automáticamente, sin importar que aún te queden 9,980 peticiones disponibles en tu cuota horaria.\n\n### 2. Verificación del Plan en el Sistema\nPara asegurarnos de que el sistema te reconoce correctamente como usuario Premium, por favor verifica el header `X-RateLimit-Limit` en la respuesta de la API:\n*   Si el valor es **10,000**, el sistema te reconoce como **Plan Pro**.\n*   Si el valor es **100** o **1,000**, hay un error en la asignación de tu plan o estás usando una API Key incorrecta.\n*   Si eres **Plan Enterprise**, el límite es **ilimitado** y no deberías recibir este error bajo condiciones normales.\n\n### 3. Soporte Prioritario\nComo usuario de un plan premium, tienes acceso a tiempos de respuesta garantizados:\n*   **Plan Pro:** Soporte vía chat/email con respuesta en menos de **4 horas**.\n*   **Plan Enterprise:** Soporte **24/7** con respuesta en menos de **1 hora** y línea telefónica dedicada.\n\n**¿Qué puedes hacer ahora mismo?**\n1.  **Añade un pequeño retraso (delay)** en tu código para no superar las 20 peticiones por minuto.\n2.  **Revisa el header `X-RateLimit-Reset`**: Este te dirá exactamente en cuántos segundos se desbloqueará tu acceso.\n3.  **Limpia el caché**: Si crees que es un error de sincronización, intenta ejecutar el comando `cache-clear` si tienes acceso a la consola del producto.\n\nSi después de ajustar la frecuencia de tus peticiones sigues bloqueado, por favor dime qué valor ves en el header `X-RateLimit-Limit` para escalar esto de inmediato con el equipo técnico.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo subo el límite ahora mismo? Me urge para un despliegue.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia por el despliegue. Para subir el límite de inmediato, tienes dos caminos dependiendo de tu situación actual:\n\n### 1. Si necesitas eliminar el límite por completo (Plan Enterprise)\nEl **Plan Enterprise** es el único que ofrece **cuota ilimitada** y elimina las restricciones de ráfaga (burst allowance). \n*   **Cómo hacerlo:** Debes ir a **Panel de Control > Facturación > Cambiar Plan** y seleccionar **Enterprise**.\n*   **Beneficio inmediato:** Tendrás soporte **24/7** con respuesta en menos de **1 hora** y una línea telefónica dedicada para emergencias de despliegue.\n\n### 2. Si ya eres Plan Pro y el límite de 10,000 req/hora no es suficiente\nSi ya estás en el Plan Pro pero el error 429 persiste, el problema es el **límite de ráfaga de 20 peticiones por minuto**. Para solucionar esto \"ahora mismo\" sin cambiar de plan, debes ajustar tu script de despliegue:\n*   **Implementa un Delay:** Asegúrate de que tu proceso no envíe más de una petición cada 3 segundos.\n*   **Uso de Workers:** Si estás desplegando en tu propio servidor, puedes intentar escalar los workers en la configuración (`WORKERS=4`), aunque esto mejora el rendimiento del servidor, no saltará el límite de la API si esta es externa.\n\n### 3. Verificación de la API Key\nAsegúrate de que no estés usando accidentalmente una **API Key de prueba o de un plan inferior**. \n*   Crea una nueva API Key en **Configuración > Seguridad > API Keys** y asegúrate de que esté vinculada al perfil de la organización con el plan premium activo.\n\n### 4. Contacto de Emergencia\nSi ya tienes contratado el **Plan Enterprise**, utiliza la **línea directa 24/7** o el **canal de Slack privado** que se te asignó al activar el plan. Para el **Plan Pro**, el tiempo de respuesta es de **4 horas** a través de tickets con prioridad alta.\n\n**Resumen para tu despliegue:**\nSi no puedes esperar a un cambio de plan, la única solución técnica inmediata es **ralentizar la frecuencia de las peticiones** en tu script para no superar las 20 por minuto. Si el volumen de datos es masivo, la migración a **Enterprise** es la vía oficial para eliminar esta restricción.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:56:39.823653"
+}

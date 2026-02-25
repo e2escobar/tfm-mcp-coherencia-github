@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0215",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Conectar primera integración",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿cómo conecto mi primera integración?",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no pude encontrar información específica sobre integraciones en este momento. Sin embargo, aquí tienes un enfoque general para configurar tu primera integración:\n\n1. **Accede a la sección de integraciones** en la plataforma (normalmente bajo \"Configuración\" o \"Apps\").\n2. **Selecciona el tipo de integración** que deseas configurar (ej: Slack, GitHub, etc.).\n3. **Ingresa tus credenciales** o tokens de acceso proporcionados por el servicio externo.\n4. **Configura los permisos** necesarios para la integración.\n5. **Guarda y prueba** la conexión para asegurar que funciona correctamente.\n\nSi no ves la opción de integraciones, revisa si tu cuenta tiene permisos administrativos o contacta a tu equipo de soporte para habilitarla. ¿Te gustaría que te ayude con algún paso específico?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es Salesforce.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, parece haber un problema técnico al intentar acceder a la documentación de integraciones. Aquí tienes un enfoque general para configurar una integración con **Salesforce**:\n\n1. **Accede a la sección de integraciones** en tu plataforma (normalmente en \"Configuración\" > \"Integraciones\").\n2. **Selecciona \"Salesforce\"** como tipo de integración.\n3. **Proporciona las credenciales**:\n   - Cliente ID y Cliente Secret (obtenidos en Salesforce bajo \"Perfiles\" > \"Aplicaciones conectadas\").\n   - URL de redirección (debe coincidir con la configurada en Salesforce).\n4. **Permisos**: Asegúrate de tener permisos de administrador en Salesforce y que el usuario tenga acceso a los datos necesarios.\n5. **Prueba la conexión** con un objeto simple (ej: Contactos) para verificar que funciona.\n\nSi no ves la opción de Salesforce, verifica si tu plan incluye esta integración o contacta a soporte para habilitarla. ¿Necesitas ayuda con algún paso específico?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de permisos cuando intento loguearme.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no encontré información directa sobre errores de permisos en la integración con Salesforce. Sin embargo, aquí tienes pasos para solucionar problemas de permisos al iniciar sesión:\n\n1. **Verifica permisos en Salesforce**:\n   - Asegúrate de que tu usuario tenga el rol adecuado (ej: \"Administrador\" o \"Desarrollador\").\n   - Revisa las \"Permisos de objeto\" en **Setup > Perfiles > [Perfil] > Permisos de objeto** para confirmar acceso a los datos necesarios.\n\n2. **Revisa la configuración de OAuth**:\n   - En Salesforce, ve a **Setup > Aplicaciones conectadas > [Tu Aplicación] > Permisos**.\n   - Asegúrate de que los permisos \"Acceso a datos\" estén habilitados (ej: \"Acceso a todos los datos\" o \"Acceso basado en permisos del usuario\").\n\n3. **Verifica el scope de la integración**:\n   - En la plataforma donde estás configurando la integración, confirma que se estén solicitando los permisos correctos (ej: `full` o `read`).\n\n4. **Prueba con un usuario administrador**:\n   - Si usas un usuario no administrador, intenta con una cuenta con permisos elevados para descartar restricciones.\n\nSi el problema persiste, te recomiendo revisar los registros de auditoría de Salesforce (**Setup > Auditoría**) para ver si hay bloqueos de inicio de sesión. ¿Necesitas ayuda con algún paso específico?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé eso y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Dado que ya revisaste los permisos básicos y el problema persiste, aquí hay pasos más avanzados para solucionar el error de permisos:\n\n---\n\n### **1. Verifica la configuración de la aplicación conectada en Salesforce**\n- **Accede a** `Setup > Aplicaciones conectadas > [Tu Aplicación]`.\n- **Revisa**:\n  - **Callback URL**: Asegúrate de que coincida exactamente con la URL configurada en tu plataforma (incluir protocolo `https://`).\n  - **Permisos de OAuth**: Debe tener al menos `Full` (para acceso completo) o `Read` (solo lectura).\n  - **Permisos de objeto**: Asegúrate de que el perfil tenga acceso a los objetos necesarios (ej: `Account`, `Contact`).\n\n---\n\n### **2. Verifica el perfil del usuario en Salesforce**\n- Ve a `Setup > Perfiles > [Perfil del usuario]`.\n- **Permisos de objeto**:\n  - Asegúrate de que el perfil tenga permisos de **lectura/escritura** en los objetos relevantes.\n  - Revisa **\"Permisos de campo\"** para confirmar que no hay restricciones en campos críticos.\n- **Permisos de aplicación**:\n  - En `Setup > Perfiles > [Perfil] > Permisos de aplicación`, verifica que el usuario tenga acceso a la aplicación conectada.\n\n---\n\n### **3. Revisa los registros de auditoría y logs de Salesforce**\n- **Auditoría de inicio de sesión**:\n  - Ve a `Setup > Auditoría > Registros de auditoría`.\n  - Busca entradas recientes para tu usuario y revisa si hay mensajes de error como \"Permiso denegado\" o \"OAuth fallido\".\n- **Logs de debug** (para desarrolladores):\n  - Activa los logs de debug en `Setup > Desarrollador > Logs de debug`.\n  - Filtra por `Aplicaciones conectadas` o `OAuth` para ver detalles técnicos del error.\n\n---\n\n### **4. Prueba con un usuario administrador y una nueva aplicación conectada**\n- **Usuario administrador**:\n  - Usa una cuenta con rol de `Administrador` para descartar restricciones de perfil.\n- **Nueva aplicación conectada**:\n  - Crea una nueva aplicación conectada en Salesforce (Setup > Aplicaciones conectadas > Nueva aplicación).\n  - Configura una nueva integración con los mismos parámetros y verifica si el error persiste.\n\n---\n\n### **5. Verifica límites de API y uso**\n- **Límites de API**:\n  - Ve a `Setup > Límites > Límites de uso`.\n  - Asegúrate de que no estés excediendo los límites de API (ej: 15,000 llamadas por usuario por día).\n- **Uso de API**:\n  - Revisa `Setup > Límites > Uso de API` para confirmar que no hay bloqueos por exceso de uso.\n\n---\n\n### **6. Contacta a soporte técnico de Salesforce**\nSi el error persiste después de estos pasos, es posible que sea un problema en el lado de Salesforce. **Abre un ticket de soporte** con:\n- El ID de tu organización Salesforce (visible en `Setup > Información de la organización`).\n- Los mensajes de error exactos (captura pantallazos si es posible).\n- Los pasos que ya intentaste.\n\n---\n\n¿Necesitas ayuda para generar un ticket de soporte o para verificar algún paso específico?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No encuentro dónde está el botón de configuración que dices.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si no encuentras el botón de configuración en Salesforce, es posible que estés en una vista diferente o que el acceso esté restringido. Aquí te guío paso a paso para localizar la configuración de integraciones:\n\n---\n\n### **Paso 1: Accede a la configuración de Salesforce**\n1. **En la esquina superior derecha**, haz clic en el **icono de engranaje (⚙️)**.\n2. Se abrirá un menú desplegable. Haz clic en **\"Configuración\"** (o **\"Setup\"** en inglés).\n\n---\n\n### **Paso 2: Busca \"Integraciones\" o \"Connected Apps\"**\n1. En la página de **Setup**, verás un campo de búsqueda en la parte superior. Escribe:\n   - **\"Integraciones\"** (para encontrar opciones relacionadas).\n   - **\"Connected Apps\"** (para configuraciones de aplicaciones externas como OAuth).\n2. Si no ves resultados, prueba con términos como:\n   - **\"OAuth\"**\n   - **\"API\"**\n   - **\"Permisos\"**\n\n---\n\n### **Paso 3: Verifica si tienes acceso a la configuración**\n- Si **no ves** las opciones mencionadas, es posible que:\n  1. **No tengas permisos de administrador**. Contacta a tu administrador de Salesforce para que te habilite el acceso.\n  2. **Estés en una edición limitada** (ej: Salesforce Essentials). En ese caso, algunas configuraciones avanzadas no estarán disponibles.\n\n---\n\n### **Paso 4: Alternativa: Usa la búsqueda global**\n1. En la barra de búsqueda de **Setup**, escribe **\"configuración\"** o **\"settings\"**.\n2. Revisa las secciones como:\n   - **\"Profiles\"** (Perfiles): Para ajustar permisos de usuario.\n   - **\"Apps\"** (Aplicaciones): Para gestionar integraciones.\n   - **\"Security\"** (Seguridad): Para verificar configuraciones de OAuth.\n\n---\n\n### **Paso 5: Si no puedes acceder**\n- **Contacta a tu administrador de Salesforce** y solicita:\n  - Acceso a la sección de **\"Connected Apps\"**.\n  - Verificación de permisos en **\"Profiles\"** y **\"Permission Sets\"**.\n\n---\n\n¿Te gustaría que te ayude a generar un ticket de soporte para solicitar acceso o verificar permisos?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me puedes pasar el enlace directo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamentablemente, no puedo proporcionar un enlace directo a la configuración de tu instancia específica de Salesforce, ya que depende de tu **dominio personalizado** o **nombre de instancia** (ej: `https://[tu-empresa].salesforce.com`). Sin embargo, aquí te explico cómo encontrarlo:\n\n---\n\n### **Método 1: Usar la URL directa**\n1. **Inicia sesión en Salesforce**.\n2. En la barra de direcciones de tu navegador, verás una URL similar a:\n   ```\n   https://[tu-empresa].salesforce.com\n   ```\n   (Reemplaza `[tu-empresa]` con el nombre de tu organización).\n3. **Agrega `/setup` al final de la URL**:\n   ```\n   https://[tu-empresa].salesforce.com/setup\n   ```\n   Esto te llevará directamente a la **página de configuración (Setup)**.\n\n---\n\n### **Método 2: Usar la búsqueda de Salesforce**\n1. En cualquier pantalla de Salesforce, haz clic en el **icono de búsqueda (🔍)** en la parte superior derecha.\n2. Escribe **\"Setup\"** o **\"Configuración\"**.\n3. Haz clic en **\"Setup\"** en los resultados para acceder directamente.\n\n---\n\n### **Nota importante:**\n- Si no ves la opción **\"Setup\"** ni puedes acceder a la URL, es posible que **no tengas permisos de administrador**. En ese caso, contacta a tu administrador de Salesforce para que te habilite el acceso.\n- Si usas una **instancia de prueba** (ej: `developer.salesforce.com`), la URL será diferente.\n\n¿Necesitas ayuda para generar un enlace personalizado con tu dominio o para verificar permisos?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya funcionó, gracias.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Genial! Si tienes más preguntas o necesitas ayuda con algo else, no dudes en preguntar. ¡Felicitaciones por resolverlo! 😊",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T20:42:02.886496"
+}

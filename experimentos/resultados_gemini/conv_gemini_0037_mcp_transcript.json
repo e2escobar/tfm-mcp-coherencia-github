@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0037",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error CORS en integraciones frontend",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con una integración que no me está funcionando.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con tu integración. Para poder ayudarte de manera específica y encontrar la solución correcta, ¿podrías indicarme con qué plataforma estás intentando realizar la integración?\n\nActualmente contamos con guías detalladas para:\n*   **Slack:** Configuración de notificaciones, comandos `/ticket` y tokens OAuth.\n*   **Jira:** Sincronización bidireccional de estados, prioridades y comentarios.\n*   **GitHub:** Vinculación de commits, PRs y automatización con webhooks.\n\nSi se trata de alguna de estas o de otra herramienta (como una API personalizada), por favor confírmame el nombre y, si te aparece algún código de error específico, dímelo para buscar la solución técnica exacta en nuestra documentación.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está saltando un error de política de CORS al hacer un fetch desde el navegador.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error de **CORS (Cross-Origin Resource Sharing)** ocurre porque el navegador bloquea la petición al intentar acceder a la API desde un dominio (u origen) distinto al de nuestro servidor, por motivos de seguridad.\n\nPara solucionar este problema en tu integración, debes seguir estos pasos técnicos:\n\n### 1. Configuración de Dominios Permitidos (Allowlist)\nDebes registrar el dominio desde el cual estás haciendo el `fetch` (por ejemplo, `https://tu-app.com`) en nuestro panel de administración:\n1. Ve a la sección de **Configuración de API** en tu panel de control.\n2. Busca el apartado de **CORS / Orígenes Permitidos**.\n3. Añade la URL exacta de tu aplicación (incluyendo el protocolo `https://`).\n4. Guarda los cambios (esto puede tardar hasta 2 minutos en propagarse).\n\n### 2. Verificación de Headers en tu petición `fetch`\nAsegúrate de que tu código no esté enviando headers personalizados que no hayamos autorizado. Una petición estándar debería verse así:\n\n```javascript\nfetch('https://api.ejemplo.com/v1/tickets', {\n  method: 'GET',\n  headers: {\n    'Authorization': 'Bearer TU_TOKEN',\n    'Content-Type': 'application/json'\n  }\n})\n```\n\n### 3. Consideraciones Importantes\n*   **No uses Wildcards en Producción:** Aunque usar `*` en los orígenes permitidos soluciona el error, es una vulnerabilidad de seguridad. Usa siempre dominios específicos.\n*   **Peticiones Preflight (OPTIONS):** El navegador enviará automáticamente una petición `OPTIONS` antes del `fetch` real. Si tu red o firewall (como un proxy corporativo) bloquea el método `OPTIONS`, el `fetch` fallará con un error de CORS.\n*   **Entornos Locales:** Si estás desarrollando localmente, recuerda añadir `http://localhost:3000` (o el puerto que uses) a la lista de orígenes permitidos.\n\n**¿Estás trabajando en un entorno de desarrollo local o ya está en producción?** Si me das más detalles sobre el entorno, puedo ser más específico.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya configuré los headers en el servidor pero sigue bloqueando la petición, es desesperante.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración; los errores de CORS pueden ser persistentes incluso cuando parece que todo está bien configurado. Si ya configuraste los headers en tu servidor y el navegador sigue bloqueando la petición, el problema suele estar en uno de estos tres puntos ciegos:\n\n### 1. El Orden de los Middlewares (Causa más común)\nSi estás usando un framework (como Express, Django, Laravel o Spring), el middleware de CORS **debe ser el primero** en ejecutarse.\n*   **Problema:** Si tienes un middleware de autenticación o de logs antes que el de CORS, y esa función devuelve un error (como un 401 o 500), el servidor enviará la respuesta de error **sin los headers de CORS**.\n*   **Resultado:** El navegador recibe el error, ve que no tiene los headers de CORS y te muestra el mensaje de bloqueo, ocultando el error real del servidor.\n\n### 2. Peticiones \"Preflight\" (OPTIONS)\nEl navegador envía una petición `OPTIONS` antes del `fetch` real.\n*   **Verificación:** Revisa en la pestaña **Network** de las herramientas de desarrollador si ves una petición con el método `OPTIONS` que falla (rojo).\n*   **Solución:** Tu servidor debe responder a las peticiones `OPTIONS` con un estado `200 OK` o `204 No Content` y con los headers de CORS necesarios, **sin pedir autenticación** para este método específico.\n\n### 3. Headers no permitidos\nSi estás enviando headers personalizados (ej: `X-Custom-Header`), no basta con permitir el origen; también debes listar esos headers en el servidor:\n*   `Access-Control-Allow-Headers: Content-Type, Authorization, X-Custom-Header`\n\n### Próximos pasos para diagnosticar:\nPara ayudarte mejor, ¿podrías realizar esta prueba rápida?\n1. Abre la consola de desarrollador en tu navegador.\n2. Ve a la pestaña **Network (Red)**.\n3. Haz clic en la petición que falla.\n4. Mira la sub-pestaña **Headers** y dime:\n   *   ¿Cuál es el **Status Code** (Código de estado)?\n   *   ¿Aparece el header `Access-Control-Allow-Origin` en la sección \"Response Headers\"?\n\nSi prefieres que lo revisemos nosotros, puedo abrirte un ticket de soporte técnico especializado para que un ingeniero analice tus logs de red. ¿Te gustaría que lo haga?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, me dice que el valor del header Access-Control-Allow-Origin no coincide.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Ese error específico (\"value does not match\") es muy común y suele ocurrir por una de estas dos razones técnicas. Por favor, verifica lo siguiente en la pestaña **Network** de tu navegador:\n\n### 1. El problema del \"Doble Header\"\nEs muy probable que tanto tu servidor de aplicaciones (ej. Node.js, Python) como tu servidor web/proxy (Nginx, Apache, Cloudflare) estén intentando añadir el header `Access-Control-Allow-Origin` al mismo tiempo.\n*   **El síntoma:** Si ves en los Response Headers que el valor aparece duplicado (ej: `https://tu-app.com, https://tu-app.com`), el navegador lo rechazará porque espera un solo valor.\n*   **Solución:** Asegúrate de configurar el header en un solo lugar (preferiblemente en el nivel del proxy/Nginx o solo en la aplicación).\n\n### 2. Protocolo o Subdominio Incorrecto\nEl valor debe ser una coincidencia exacta, incluyendo el protocolo y el puerto.\n*   **Error común:** Configurar `http://tu-app.com` cuando tu sitio usa `https://tu-app.com`.\n*   **Trailing Slash:** Asegúrate de que no haya una barra al final. `https://tu-app.com/` (con barra) es diferente a `https://tu-app.com` (sin barra). El estándar exige que **no** lleve la barra final.\n\n### 3. Credenciales (withCredentials: true)\nSi en tu `fetch` estás enviando cookies o headers de autenticación (`credentials: 'include'`), hay una regla de oro:\n*   **No puedes usar el comodín `*`** en el servidor.\n*   El servidor **debe** responder con el nombre exacto de tu dominio en `Access-Control-Allow-Origin`.\n*   Además, el servidor debe incluir el header: `Access-Control-Allow-Credentials: true`.\n\n**Prueba rápida de diagnóstico:**\nEjecuta este comando en tu terminal (reemplazando con tu URL) para ver exactamente qué está enviando el servidor sin la interferencia del navegador:\n```bash\ncurl -I -X OPTIONS https://tu-api.com/endpoint \\\n  -H \"Origin: https://tu-app.com\" \\\n  -H \"Access-Control-Request-Method: GET\"\n```\n\nSi el valor que devuelve el comando en `Access-Control-Allow-Origin` no es **idéntico** a tu dominio de origen, ahí tienes la causa.\n\n¿Qué valor te devuelve el comando o qué ves exactamente en la pestaña Network? Si esto no lo soluciona, dime y escalamos el caso inmediatamente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando React para el front y Node con Express para el backend.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para resolver este problema específico en el stack **React + Express**, el enfoque más robusto es utilizar el middleware oficial de CORS para Node.js, ya que manejar los headers manualmente suele llevar a errores de coincidencia o duplicidad.\n\nSigue estos pasos para asegurar una configuración correcta:\n\n### 1. Instala el middleware oficial\nEn tu proyecto de backend (Node/Express), ejecuta:\n```bash\nnpm install cors\n```\n\n### 2. Configuración recomendada en `app.js` o `server.js`\nEs vital que esta configuración esté **antes** de cualquier ruta (`app.get`, `app.post`, etc.):\n\n```javascript\nconst express = require('express');\nconst cors = require('cors');\nconst app = express();\n\n// Configuración dinámica de CORS\nconst corsOptions = {\n  origin: 'http://localhost:3000', // URL exacta de tu app de React\n  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],\n  allowedHeaders: ['Content-Type', 'Authorization'],\n  credentials: true // Solo si envías cookies o headers de sesión\n};\n\napp.use(cors(corsOptions));\n\n// ... tus rutas van después de app.use(cors())\n```\n\n### 3. Por qué te sigue fallando el \"valor no coincide\":\nSi después de esto el error persiste, revisa estos dos puntos críticos en tu entorno:\n\n*   **Diferencia de puerto/protocolo:** Si tu React corre en `http://localhost:3000` y en el backend pusiste `https://localhost:3000` (con **s**) o `http://127.0.0.1:3000`, el navegador dirá que no coincide. Usa exactamente lo que ves en la barra de direcciones de tu navegador.\n*   **Proxy en `package.json`:** Si en tu `package.json` de React tienes una línea que dice `\"proxy\": \"http://localhost:5000\"`, React intentará redirigir las peticiones. Si estás haciendo el `fetch` a la URL completa (`http://localhost:5000/api/...`), el proxy de React y el CORS del backend pueden entrar en conflicto.\n    *   *Recomendación:* Si usas el middleware de CORS en Express, **elimina** la línea `proxy` de tu `package.json` de React para evitar confusiones.\n\n### 4. Verificación final\nSi el error persiste, por favor abre la consola de React y ejecuta:\n`console.log(window.location.origin)`\n\nDime qué te devuelve ese comando y qué valor tienes exactamente configurado en el `origin` de tu servidor Express. Con esos dos datos encontraré la discrepancia exacta.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya instalé el paquete de cors y lo puse como middleware, pero en producción falla.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el paquete `cors` en Node.js funciona en local pero falla en **producción**, el problema casi nunca es el código de Express, sino la infraestructura que está delante (el Proxy Inverso o el Balanceador de Carga).\n\nAquí están las 3 causas más probables en producción y cómo solucionarlas:\n\n### 1. Nginx o Apache duplicando el Header\nEn producción es común usar Nginx. Si configuraste CORS en tu código de Node **y también** añadiste líneas como `add_header 'Access-Control-Allow-Origin' ...` en tu archivo de configuración de Nginx (`/etc/nginx/sites-available/...`), el navegador recibirá el header **dos veces**.\n*   **El error:** \"The 'Access-Control-Allow-Origin' header contains multiple values\".\n*   **Solución:** Elimina la configuración de CORS de Nginx y deja que Node.js lo maneje, o viceversa. **No lo pongas en ambos.**\n\n### 2. Variables de Entorno (Environment Variables)\nRevisa cómo estás pasando la URL de tu frontend al middleware de CORS en producción:\n*   **Error común:** Tienes `origin: 'http://localhost:3000'` hardcodeado en tu código.\n*   **Solución:** Usa una variable de entorno para el origen.\n    ```javascript\n    // En tu servidor Express\n    const corsOptions = {\n      origin: process.env.FRONTEND_URL, // Asegúrate de que esta variable en producción sea 'https://tu-app-produccion.com'\n      credentials: true\n    };\n    app.use(cors(corsOptions));\n    ```\n\n### 3. El \"Preflight\" bloqueado por el Proxy (Nginx/Cloudflare)\nEn producción, las peticiones `OPTIONS` (preflight) a veces son bloqueadas antes de llegar a tu código Node.js.\n*   **Nginx:** Asegúrate de que Nginx permita el método `OPTIONS`.\n*   **Cloudflare:** Si usas Cloudflare, verifica que no tengas una \"Page Rule\" o un \"WAF\" (Web Application Firewall) bloqueando peticiones con headers específicos.\n\n### ¿Cómo diagnosticarlo ahora mismo?\nEjecuta este comando desde tu terminal apuntando a tu URL de producción:\n```bash\ncurl -v -X OPTIONS https://tu-api-produccion.com/ruta \\\n  -H \"Origin: https://tu-frontend-produccion.com\" \\\n  -H \"Access-Control-Request-Method: GET\"\n```\n\n**Si en la respuesta ves el header `Access-Control-Allow-Origin` repetido dos veces, o si no aparece en absoluto, confírmamelo.**\n\nSi prefieres que un ingeniero de nuestro equipo de infraestructura revise tus logs de producción, indícame tu **ID de cuenta** o el **nombre del servicio** y abriré un ticket de soporte técnico (TKT) de alta prioridad para ti.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Y qué se supone que debo poner en el origin si tengo varios subdominios?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si tienes múltiples subdominios (ej. `app.tu-dominio.com`, `admin.tu-dominio.com`, `test.tu-dominio.com`), el header `Access-Control-Allow-Origin` **no permite** una lista separada por comas ni múltiples valores estáticos de forma nativa en el navegador.\n\nPara solucionar esto en **Node.js con Express**, tienes tres estrategias principales:\n\n### 1. Usar una Función de Validación (Recomendado)\nEl paquete `cors` permite pasar una función al parámetro `origin`. Esta función verifica si el origen de la petición está en tu \"lista blanca\" y, si es así, devuelve ese origen dinámicamente al navegador.\n\n```javascript\nconst express = require('express');\nconst cors = require('cors');\nconst app = express();\n\nconst whitelist = [\n  'https://app.tu-dominio.com',\n  'https://admin.tu-dominio.com',\n  'https://test.tu-dominio.com'\n];\n\nconst corsOptions = {\n  origin: function (origin, callback) {\n    // permitir peticiones sin origin (como postman o curl)\n    if (!origin) return callback(null, true);\n    \n    if (whitelist.indexOf(origin) !== -1) {\n      callback(null, true); // El origen está en la whitelist\n    } else {\n      callback(new Error('No permitido por CORS'));\n    }\n  },\n  credentials: true\n};\n\napp.use(cors(corsOptions));\n```\n\n### 2. Usar una Expresión Regular (RegExp)\nSi tienes muchos subdominios dinámicos, puedes usar una expresión regular para permitirlos todos de golpe:\n\n```javascript\nconst corsOptions = {\n  // Permite cualquier subdominio de tu-dominio.com\n  origin: /https:\\/\\/.*\\.tu-dominio\\.com$/,\n  credentials: true\n};\n\napp.use(cors(corsOptions));\n```\n\n### 3. El error que debes evitar: El Comodín `*`\n**No uses `origin: '*'`** si estás usando múltiples subdominios y necesitas enviar cookies o headers de autorización (`credentials: true`). El navegador bloqueará la petición inmediatamente porque la especificación de CORS prohíbe explícitamente el uso de `*` junto con `credentials: true`.\n\n### ¿Por qué esto soluciona el error de \"valor no coincide\"?\nAl usar la función de validación (Punto 1), el servidor responde al navegador con el valor **exacto** que el navegador envió en el header `Origin`. Esto garantiza que la coincidencia sea del 100%, eliminando el error de \"value does not match\".\n\n**¿Te gustaría que generemos un ticket de seguimiento (TKT) para que un especialista revise tu implementación final en producción?** Solo confírmame tu correo o ID de cliente.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T11:01:55.747663"
+}

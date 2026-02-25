@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0127",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Entender estructura de permisos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, no entiendo nada de cómo va esto de los accesos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente que el sistema de accesos pueda parecer confuso al principio. Para ayudarte a aclararlo, aquí tienes un resumen de cómo funciona nuestro sistema de **Roles y Permisos (RBAC)** y los primeros pasos que debes dar:\n\n### 1. ¿Cómo funcionan los accesos?\nEl sistema se basa en **Roles**, lo que significa que tu acceso depende de la función que desempeñes en el equipo. Los roles predefinidos son:\n\n*   **Admin (Administrador):** Tiene acceso total a todo el sistema, incluyendo configuraciones globales y gestión de facturación.\n*   **Manager (Gestor):** Puede gestionar equipos, ver reportes y supervisar la operación, pero no cambiar configuraciones críticas del sistema.\n*   **Agent (Agente):** Su acceso es operativo; puede crear, editar y gestionar tickets y tareas diarias.\n*   **Viewer (Lector):** Solo tiene permiso de lectura. Puede ver la información pero no realizar cambios.\n\n### 2. Permisos Personalizables\nAdemás de los roles básicos, los administradores pueden ajustar permisos específicos para:\n*   Crear, editar o eliminar tickets.\n*   Acceder a reportes detallados.\n*   Gestionar otros usuarios.\n*   Configurar integraciones.\n\n### 3. Primeros pasos para configurar tu acceso\nSi acabas de empezar, te recomiendo seguir estos pasos básicos de configuración de cuenta:\n\n1.  **Perfil Personal:** Sube tu foto y verifica que tu zona horaria sea la correcta.\n2.  **Seguridad:** Configura una contraseña segura y activa la **Autenticación de dos factores (2FA)** para proteger tu acceso.\n3.  **Notificaciones:** Elige si prefieres recibir alertas por email, notificaciones push o a través de integraciones como Slack o Teams.\n4.  **Privacidad:** Revisa quién puede ver tu perfil dentro de la organización.\n\n**¿Te gustaría que te ayude a verificar qué rol tienes asignado actualmente o necesitas instrucciones para cambiar los permisos de alguien más?**\n\n*Fuente: Documentación técnica de Sistema de Permisos y Roles (config_general_permisos) y Guía de Configuración de Cuenta.*",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que mi compañero me pasó un link a un proyecto y me dice que no tengo permiso, pero se supone que soy del equipo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy común que esto suceda, especialmente cuando se trabaja con proyectos que tienen niveles de privacidad específicos. Aunque seas parte del \"equipo\" general, el acceso a un proyecto concreto puede estar restringido.\n\nAquí tienes los pasos para solucionar esto:\n\n### 1. Verifica si el Proyecto es \"Privado\"\nEn nuestro sistema, los proyectos pueden tener dos tipos de visibilidad:\n*   **Público para el equipo:** Cualquier miembro de la organización puede verlo.\n*   **Privado:** Solo las personas invitadas explícitamente al proyecto pueden acceder, **independientemente de su rol en el equipo** (a menos que sean Administradores).\n\n### 2. Pide a tu compañero que revise los \"Miembros del Proyecto\"\nDile a la persona que te pasó el link que haga lo siguiente:\n1.  Entrar al proyecto en cuestión.\n2.  Ir a la pestaña de **Configuración del Proyecto** o **Miembros**.\n3.  Verificar si tu nombre aparece en la lista. Si no estás, debe añadirte manualmente con un rol específico para ese proyecto (ej. Editor o Lector).\n\n### 3. Revisa tu Rol Global\nSi el proyecto es público y aun así no puedes entrar, es posible que tu **Rol Global** tenga restricciones. Según nuestra documentación de *Sistema de Permisos y Roles (config_general_permisos)*:\n*   Si tienes un rol de **Viewer (Lector)**, podrías tener restringido el acceso a ciertos módulos técnicos o reportes dentro del proyecto.\n*   Si eres un **Agent (Agente)**, asegúrate de que el proyecto no esté marcado como \"Solo para Managers\".\n\n### 4. Sincronización de Cuenta\nA veces, si te acaban de dar el permiso, la sesión necesita actualizarse. Intenta lo siguiente:\n*   Cierra sesión y vuelve a entrar.\n*   Limpia la caché de tu navegador (esto soluciona problemas de permisos desactualizados según nuestra guía de *Troubleshooting de Sincronización*).\n\n**¿Sabes si el proyecto al que intentas entrar es de un departamento distinto al tuyo?** Si me das más detalles o si tienes un número de ticket relacionado (**TKT-XXX**), puedo investigar si hay algún bloqueo técnico en tu cuenta.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué por todos lados en la configuración y no veo dónde se cambia eso, es un lío.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando no encuentras la opción, suele ser por una de estas dos razones: o la configuración está \"escondida\" dentro del propio proyecto, o tu perfil actual no tiene los permisos necesarios para ver ese menú.\n\nPara resolverlo rápido, sigue estos pasos exactos:\n\n### 1. ¿Dónde está la opción? (Si eres Admin o Manager)\nSi tienes permisos para gestionar el equipo, no busques en la configuración general de tu cuenta, sino en el **Panel de Control**:\n1.  Ve al menú lateral y selecciona **Panel de Control**.\n2.  Entra en **Configuración** > **Usuarios y Equipos**.\n3.  Busca tu nombre y verifica qué **Rol** tienes asignado (Admin, Manager, Agent o Viewer).\n4.  Si el problema es con un proyecto específico, ve a la pestaña de **Proyectos**, selecciona el proyecto del link y haz clic en **Miembros/Accesos** para añadirte.\n\n### 2. ¿Por qué no ves la configuración?\nSi al entrar en \"Configuración\" solo ves opciones básicas (como idioma o notificaciones) y no ves \"Usuarios\" o \"Equipos\", es porque **tu rol actual es \"Agent\" o \"Viewer\"**.\n*   **Los Agentes y Viewers no pueden cambiarse sus propios permisos** ni gestionar los de otros por seguridad.\n*   En este caso, **tu compañero (o quien sea Admin)** es quien debe entrar en ese menú y añadirte al proyecto.\n\n### 3. El \"Truco\" del Proyecto Privado\nSi tu compañero te pasó el link y te da error, lo más probable es que el proyecto esté marcado como **\"Privado\"**. \n*   Incluso si eres del equipo, si el proyecto es privado, **deben invitarte nominalmente** dentro de la configuración de ese proyecto específico.\n*   Dile a tu compañero que busque el botón de **\"Compartir\"** o **\"Miembros\"** dentro de la pantalla principal de ese proyecto.\n\n**¿Qué opciones ves tú cuando haces clic en \"Configuración\"?** Si me dices qué apartados te aparecen, podré confirmarte qué rol tienes y si realmente puedes hacer el cambio tú mismo o dependes de un administrador.\n\n*Fuente: Guía de Onboarding (equipos_y_roles) y Configuración General Básica (config_general_basico).*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿qué diferencia hay entre ser editor y administrador aquí? Porque creo que me pusieron mal el rol.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que la confusión venga de los nombres, ya que en nuestro sistema los roles estándar son **Admin, Manager, Agent y Viewer**. Lo que tú llamas \"Editor\" seguramente corresponde al rol de **Agent** (Agente), que es quien tiene permisos para editar contenido pero no para gestionar el sistema.\n\nAquí tienes la comparativa clara entre un **Administrador** y un **Agente (Editor)**:\n\n### 1. Administrador (Admin)\nEs el nivel más alto de acceso. Sus capacidades exclusivas son:\n*   **Gestión de Usuarios:** Puede crear, eliminar y cambiar los roles de cualquier otra persona (incluyendo el tuyo).\n*   **Configuración Global:** Puede cambiar ajustes de toda la plataforma (idioma, seguridad, integraciones).\n*   **Facturación:** Acceso a facturas y planes de pago.\n*   **Acceso Total:** Puede entrar en **cualquier proyecto**, aunque sea privado, sin necesidad de invitación.\n\n### 2. Agente / \"Editor\" (Agent)\nEs un rol operativo. Sus capacidades son:\n*   **Edición de Contenido:** Puede crear, editar y eliminar tickets, tareas o documentos dentro de los proyectos a los que tiene acceso.\n*   **Sin Gestión de Usuarios:** No puede ver la lista completa de usuarios ni cambiar permisos de otros.\n*   **Acceso Restringido:** Solo puede entrar en proyectos **Públicos** o en aquellos **Privados** donde haya sido invitado específicamente.\n*   **Sin Configuración:** No tiene acceso al panel de \"Configuración del Sistema\" o \"Panel de Control\".\n\n### ¿Cómo saber cuál tienes tú?\nSi cuando entras en el menú no ves opciones como **\"Gestión de Usuarios\"**, **\"Equipos\"** o **\"Facturación\"**, es que **no eres Administrador**. Estás en un rol de Agente/Editor.\n\n**¿Por qué crees que te pusieron mal el rol?**\n*   Si tu trabajo requiere que tú mismo des de alta a otros compañeros o cambies configuraciones de la cuenta, **necesitas ser Admin**.\n*   Si solo necesitas trabajar en los proyectos, el rol de **Agent** es el correcto, pero un Admin debe **invitarte manualmente** a cada proyecto privado que necesites ver.\n\n*Fuente: Documentación técnica de Sistema de Permisos y Roles (config_general_permisos).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya lo hice.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Perfecto! Si ya has realizado el cambio o te han asignado el rol correcto, deberías poder acceder al proyecto sin problemas.\n\nSin embargo, **si todavía te aparece el mensaje de \"acceso denegado\"**, te recomiendo seguir estos tres pasos rápidos para forzar la actualización de tus permisos:\n\n1.  **Cierra sesión y vuelve a entrar:** El sistema a veces mantiene el \"token\" de tu rol anterior en la sesión activa. Al reingresar, se cargará tu nuevo perfil de permisos.\n2.  **Limpia la caché del navegador:** Según nuestra guía de *Troubleshooting de Sincronización (trouble_sincronizacion)*, los datos de permisos antiguos pueden quedar guardados localmente. Pulsa `Ctrl + F5` (o `Cmd + Shift + R` en Mac) para refrescar la página por completo.\n3.  **Verifica el enlace:** Asegúrate de que el link que te pasaron sea el correcto y no una versión antigua o un borrador del proyecto que haya sido eliminado.\n\n**¿Ya lograste entrar al proyecto o sigues viendo el error?** Si el problema persiste, dime exactamente qué mensaje te sale en pantalla para que pueda investigar si hay algún fallo técnico en la base de datos de usuarios.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Oye y si quiero que alguien solo vea pero no borre nada, ¿cómo le hago? No quiero que me borren el trabajo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para asegurarte de que nadie borre tu trabajo, la mejor opción es asignarles el rol de **Viewer (Lector)**. Este rol está diseñado específicamente para que los usuarios puedan consultar toda la información sin tener permisos para modificar o eliminar nada.\n\nAquí tienes los pasos para configurarlo (necesitas tener permisos de **Admin** o **Manager**):\n\n### 1. Cómo asignar el rol de \"Viewer\"\n1.  Entra en el **Panel de Control** desde el menú lateral.\n2.  Ve a la sección de **Configuración** > **Usuarios y Equipos**.\n3.  Busca a la persona a la que quieres limitar el acceso.\n4.  Haz clic en su perfil y, en el desplegable de **Rol**, selecciona **Viewer**.\n5.  Guarda los cambios.\n\n### 2. ¿Qué podrá (y qué no podrá) hacer esa persona?\nSegún nuestra documentación de *Sistema de Permisos y Roles (config_general_permisos)*, un usuario con rol de **Viewer**:\n*   **SÍ puede:** Ver tickets, leer documentos, consultar el estado de los proyectos y ver reportes básicos.\n*   **NO puede:** Crear nuevos elementos, editar los existentes, **borrar nada** ni cambiar configuraciones.\n\n### 3. Protección a nivel de Proyecto (Si no eres Admin)\nSi no eres el administrador del sistema pero eres el dueño de un proyecto específico, puedes hacer lo siguiente:\n*   Entra en la **Configuración del Proyecto**.\n*   En la lista de **Miembros**, busca a tu compañero.\n*   Cambia su permiso específico dentro de ese proyecto a **\"Solo lectura\"** o **\"Lector\"**. Esto prevalecerá sobre su rol general si el proyecto es privado.\n\n**Un consejo de seguridad:** Si te preocupa mucho que se borre información crítica, recuerda que el sistema guarda un **Historial de Cambios**. Si alguien borrara algo por error (y tuviera permisos), un Administrador siempre puede revisar el log de actividad para ver quién fue y, en muchos casos, recuperar la información.\n\n¿Necesitas ayuda para encontrar a algún usuario en específico o quieres que revisemos si ya tienes a alguien configurado como Viewer?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me sale algo de permisos heredados... ¿eso qué significa? Me estoy liando más.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "No te preocupes, el término \"permisos heredados\" suena más complicado de lo que realmente es. En nuestro sistema de **RBAC (Role-Based Access Control)**, la herencia es simplemente una forma de organizar los accesos para que no tengas que configurar cada permiso uno por uno.\n\nAquí te explico qué significa y por qué te está saliendo:\n\n### 1. ¿Qué es la Herencia de Permisos?\nSignifica que un usuario recibe automáticamente ciertos permisos porque **pertenece a un grupo o tiene un rol superior**. \n\n*   **Ejemplo de Grupo:** Si perteneces al grupo \"Equipo de Marketing\" y ese grupo tiene permiso para ver el \"Proyecto A\", tú **heredas** ese permiso automáticamente por ser parte del grupo.\n*   **Ejemplo de Rol:** Si tu rol es **Admin**, heredas todos los permisos de los roles inferiores (Manager, Agent, Viewer). No hace falta que te den permiso para \"Ver\" porque ya lo tienes por ser Admin.\n\n### 2. ¿Por qué te está \"liando\"?\nProbablemente te sale este mensaje porque estás intentando cambiar un permiso individual y el sistema te dice que **no puedes porque viene de más arriba**. \n\n*   **Si el permiso es heredado de un Rol:** No puedes quitarle el permiso de \"Ver\" a un Admin, porque ser Admin implica poder ver todo.\n*   **Si el permiso es heredado de un Equipo:** Si quieres que alguien NO vea algo, pero ese alguien está en un equipo que SÍ tiene permiso, tendrás que sacarlo del equipo o cambiar el permiso del equipo entero.\n\n### 3. ¿Cómo se soluciona?\nSi quieres que alguien sea **Viewer** (Lector) pero te dice que tiene \"permisos heredados\" de **Agent** (Editor):\n1.  **Revisa sus Equipos:** Mira si esa persona está en un grupo (ej. \"Desarrolladores\") que tiene permisos de edición. Tendrías que quitarlo de ese grupo.\n2.  **Cambia el Rol Global:** Asegúrate de que en su perfil de usuario (Panel de Control > Usuarios) su rol principal sea **Viewer**. El rol global es el que manda sobre la herencia en la mayoría de los casos.\n\n**En resumen:** Los permisos heredados son como el ADN; los tienes porque \"vienes de una familia\" (un equipo o un rol) que ya los tenía. Para cambiarlos, hay que cambiar la \"familia\" o el rol de la persona.\n\n¿Estás intentando quitarle permisos a alguien que está en un equipo específico? Si me dices el nombre del equipo, puedo decirte cómo gestionarlo.\n\n*Fuente: Documentación técnica de Sistema de Permisos y Roles (config_general_permisos) y Guía de Onboarding (equipos_y_roles).*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:46:54.664177"
+}

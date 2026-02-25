@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0129",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien? Mi sitio está caído.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés experimentando problemas con tu sitio. Para ayudarte a resolverlo lo antes posible, por favor sigue estos pasos de diagnóstico inicial basados en nuestra documentación técnica:\n\n1.  **Identifica el error:** ¿Ves algún código de error específico en el navegador (ej. Error 500, 502, 404)?\n2.  **Revisa los Logs del Servidor:** Si tienes acceso, consulta el archivo de registro en `/var/log/producto/error.log` para identificar fallos internos.\n3.  **Verifica la Base de Datos:** Asegúrate de que el servicio de base de datos esté activo y sea accesible.\n4.  **Espacio en Disco:** Comprueba que el servidor no se haya quedado sin espacio usando el comando `df -h`.\n5.  **Conectividad y SSL:** \n    *   Verifica que los puertos **80** y **443** estén abiertos en tu firewall.\n    *   Comprueba la validez de tu certificado SSL.\n    *   Puedes usar el comando `curl -v https://tu-dominio.com/health` para probar la respuesta del servidor.\n\n**¿Podrías decirme si aparece algún mensaje de error específico o si has realizado algún cambio reciente en la configuración?** Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me aparece un error 500 en toda la pantalla.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El **Error 500 (Internal Server Error)** es un error genérico que indica que algo salió mal en el servidor, pero este no puede especificar qué. Según nuestra documentación técnica de resolución de problemas, aquí tienes los pasos específicos para diagnosticarlo y solucionarlo:\n\n1.  **Revisa los Logs del Servidor:** Esta es la fuente más confiable. Busca errores específicos en el archivo:\n    *   Ruta: `/var/log/producto/error.log`\n2.  **Verifica la Base de Datos:** Asegúrate de que el servicio de base de datos esté activo y que las credenciales de conexión sean correctas.\n3.  **Comprueba las Variables de Entorno:** Revisa que el archivo `.env` o la configuración de entorno tenga todos los valores necesarios y que no haya errores de sintaxis.\n4.  **Revisa Permisos de Archivos:** Asegúrate de que las carpetas de logs y de subida de archivos (uploads) tengan los permisos de escritura correctos.\n5.  **Verifica el Espacio en Disco:** Ejecuta el comando `df -h` para confirmar que el servidor no se haya quedado sin espacio.\n6.  **Modo Debug (Solo para entornos de desarrollo):** Si estás en un entorno de pruebas, puedes activar temporalmente `DEBUG=True` para ver el detalle exacto del error en pantalla. *No olvides desactivarlo después.*\n\n**¿Has realizado alguna actualización de código o cambio en la configuración justo antes de que apareciera el error?** Si ya tienes un ticket abierto sobre esto, por favor facilítame el número (ej. TKT-123) para revisar su estado.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo que qué hice? Nada, simplemente dejó de funcionar de la nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración; es muy desconcertante cuando algo deja de funcionar sin que hayas tocado nada. Sin embargo, un **Error 500** repentino suele deberse a factores externos o procesos automáticos del servidor.\n\nBasado en nuestra documentación técnica de resolución de problemas, estas son las causas más comunes cuando el error aparece \"de la nada\":\n\n1.  **Agotamiento de recursos:** Es posible que el servidor se haya quedado sin espacio en disco o memoria RAM.\n    *   *Acción:* Ejecuta el comando `df -h` para verificar el espacio en disco.\n2.  **Fallo en la Base de Datos:** El servicio de la base de datos podría haberse detenido o haber alcanzado el límite de conexiones.\n    *   *Acción:* Verifica si el servicio de base de datos está activo y si puedes conectar manualmente.\n3.  **Logs del Servidor (La clave):** Para saber exactamente qué pasó, necesitamos ver el registro de errores.\n    *   *Acción:* Revisa el archivo en la ruta `/var/log/producto/error.log`. Las últimas líneas te dirán la causa exacta del fallo.\n4.  **Certificados o Servicios Externos:** Si tu sitio depende de una API externa o un certificado SSL que caducó hoy, esto podría provocar el error.\n5.  **Permisos de archivos:** A veces, procesos automáticos de limpieza pueden alterar los permisos de carpetas críticas (como las de logs o caché).\n\n**¿Tienes acceso a la consola del servidor para revisar el archivo de log?** Si me pegas aquí las últimas 5 o 10 líneas de `/var/log/producto/error.log`, podré decirte exactamente qué está fallando.\n\nSi prefieres que un agente lo revise directamente, ¿tienes algún número de ticket abierto (ej. TKT-123) para que pueda consultar su estado actual?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya probé desde el móvil y pasa lo mismo, no es mi internet.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, al confirmarme que sucede tanto en tu ordenador como en el móvil, queda descartado que sea un problema de tu conexión local o del navegador. Se trata definitivamente de un **error interno en el servidor**.\n\nBasado en nuestra **documentación técnica de resolución de problemas**, para solucionar un Error 500 que aparece de forma repentina, debemos revisar los siguientes puntos en el servidor:\n\n1.  **Revisar los Logs del Servidor (Paso Crítico):**\n    Es la forma más rápida de saber qué falló. Debes consultar el archivo de registro en esta ruta:\n    *   `/var/log/producto/error.log`\n    *   *Si puedes compartirme las últimas líneas, podré decirte exactamente qué está pasando.*\n\n2.  **Verificar el Espacio en Disco:**\n    Si el servidor se llena, no puede escribir archivos temporales o logs, lo que provoca este error.\n    *   Ejecuta el comando: `df -h` y verifica que ninguna partición esté al 100%.\n\n3.  **Estado de la Base de Datos:**\n    Asegúrate de que el servicio de la base de datos esté corriendo y aceptando conexiones. Un fallo en la conexión con la BD es una causa muy común del Error 500.\n\n4.  **Permisos de Archivos:**\n    Verifica que las carpetas de la aplicación (especialmente las de `logs` y `uploads`) tengan los permisos de escritura correctos.\n\n5.  **Variables de Entorno:**\n    Revisa si hubo algún cambio automático o expiración en tu archivo de configuración (como el `.env`).\n\n**¿Tienes acceso a la terminal o al panel de control de tu servidor para ejecutar estos comandos?** Si prefieres que lo revise nuestro equipo técnico directamente, por favor facilítame tu **número de ticket (TKT-XXX)** si ya has abierto uno, o dime si deseas que te ayude a generar la información necesaria para abrirlo.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no carga. Necesito esto funcionando ya.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. Cuando un sitio muestra un **Error 500** de forma persistente y no se han realizado cambios manuales, lo más probable es que se trate de un fallo crítico en el servidor o en la base de datos que requiere intervención inmediata.\n\nPara resolver esto lo antes posible, te sugiero estas dos vías de acción:\n\n### 1. Si tienes acceso técnico (La forma más rápida de diagnosticar):\nSegún nuestra **documentación técnica (doc_id: trouble_errores_500)**, el error exacto está registrado en tu servidor. Si puedes acceder, ejecuta este comando para ver qué está bloqueando el sitio:\n*   `tail -n 20 /var/log/producto/error.log`\n*   *Si me pegas aquí el resultado, puedo decirte exactamente qué línea de código o configuración está fallando.*\n\n### 2. Si necesitas que nuestro equipo de soporte intervenga:\nSi no puedes acceder al servidor o prefieres que lo revisemos nosotros:\n*   **¿Tienes ya un número de ticket?** Si es así, por favor facilítame el ID (ej. **TKT-123**) para que pueda consultar su estado y prioridad inmediatamente.\n*   **Si no tienes un ticket:** Te recomiendo abrir uno de **Prioridad Alta** desde tu panel de control o enviando un email a soporte (según tu configuración en la sección de *Integraciones* de la guía de inicio).\n\n**Información útil para el ticket:**\nPara que el equipo técnico lo solucione más rápido, incluye:\n1.  La hora exacta en que detectaste la caída.\n2.  Confirmación de que el error es un \"500 Internal Server Error\".\n3.  Cualquier cambio reciente, aunque parezca menor (ej. renovación de SSL, actualización de plugins).\n\n**¿Deseas que revise el estado de algún ticket existente o prefieres intentar obtener el log del servidor para que lo analicemos aquí mismo?**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "No entiendo eso de los logs de PHP, ¿no pueden verlo ustedes desde allá?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. No te preocupes por los tecnicismos; los \"logs\" son simplemente un registro (como una caja negra) donde el servidor anota exactamente qué falló cuando ocurre un error.\n\nPara responder a tu pregunta: **Sí, nuestro equipo técnico puede revisar esos registros por ti**, pero para que puedan acceder a tu servidor y diagnosticar el problema de forma segura, necesitamos seguir el protocolo oficial:\n\n1.  **¿Tienes un ticket de soporte abierto?** Si ya lo abriste, por favor dime el número (ejemplo: **TKT-123**). Con ese número puedo ver en qué estado está la investigación y pedirle al técnico asignado una actualización inmediata.\n2.  **Si no tienes un ticket:** Necesitamos que abras uno desde tu panel de control. Esto es por tu seguridad, ya que nos da la autorización formal para entrar a revisar tu configuración privada.\n    *   **Plan Enterprise:** Tienes soporte 24/7 y respuesta en menos de 1 hora.\n    *   **Plan Pro:** Respuesta en menos de 4 horas (L-V).\n    *   **Plan Básico:** Respuesta en 24h (L-V).\n\n**¿Quieres que te ayude a redactar la información necesaria para el ticket o ya tienes un número de seguimiento que pueda consultar?** Si me das el número de ticket, puedo usar mis herramientas para darte detalles específicos sobre quién lo tiene y qué prioridad tiene asignada.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:49:30.848164"
+}

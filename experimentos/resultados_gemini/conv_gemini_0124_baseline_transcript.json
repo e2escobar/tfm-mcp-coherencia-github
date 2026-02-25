@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0124",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Manejo de errores en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento que estés teniendo inconvenientes con la API. Para poder asistirte de manera precisa, ¿podrías indicarme qué tipo de error o comportamiento estás experimentando?\n\nPara ir adelantando camino, aquí te comparto los puntos clave de nuestra documentación técnica que suelen causar problemas:\n\n1.  **Autenticación:**\n    *   Asegúrate de estar usando el header correcto: `Authorization: Bearer <tu_token>`.\n    *   Soportamos **API Key**, **OAuth 2.0** y **JWT**. ¿Cuál de estos estás utilizando?\n2.  **Límites de Peticiones (Rate Limiting):**\n    *   Si recibes un **Error 429**, es posible que hayas excedido tu cuota. Los límites son:\n        *   **Gratis:** 100 req/hora.\n        *   **Básico:** 1,000 req/hora.\n        *   **Pro:** 10,000 req/hora.\n3.  **URL y Endpoints:**\n    *   La URL base es `https://api.ejemplo.com/v1`.\n    *   ¿El problema ocurre en un endpoint específico como `/tickets` o `/users`?\n4.  **Errores de Conexión:**\n    *   Verifica que los puertos 80, 443 u 8000 no estén bloqueados por un firewall.\n    *   Puedes probar la conexión con el comando: `curl -v https://api.ejemplo.com/health`.\n\nSi tienes un código de error específico (como un 401, 403, 429 o 500) o un mensaje de los logs, por favor compártelo para darte una solución exacta.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está tirando un error 500 cada vez que intento hacer un POST al endpoint de usuarios.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés recibiendo un **Error 500 (Internal Server Error)** al intentar crear un usuario. Este error indica un fallo inesperado en el servidor.\n\nPara solucionar este problema con el endpoint `POST /users`, te sugiero seguir estos pasos de diagnóstico basados en nuestra documentación técnica:\n\n1.  **Revisar los Logs del Servidor:**\n    Es el paso más importante para identificar la causa exacta. Revisa el archivo de registro en:\n    *   `/var/log/producto/error.log`\n\n2.  **Verificar Permisos de Administrador:**\n    Ten en cuenta que la mayoría de las operaciones en el endpoint `/users` (especialmente la creación) **requieren permisos de administrador**. Asegúrate de que el token o API Key que estás usando pertenezca a un usuario con el rol **Admin**.\n\n3.  **Comprobar la Base de Datos:**\n    Un error 500 suele ocurrir si el servidor no puede escribir en la base de datos.\n    *   Verifica que la base de datos esté accesible.\n    *   Comprueba que la variable de entorno `DATABASE_URL` esté correctamente configurada.\n    *   Revisa si hay espacio en disco suficiente con el comando `df -h`.\n\n4.  **Validar Variables de Entorno:**\n    Asegúrate de que las variables requeridas (`SECRET_KEY`, `ALLOWED_HOSTS`) estén configuradas, ya que su ausencia puede causar fallos internos en el procesamiento de la solicitud.\n\n5.  **Activar Modo Debug (Solo en Desarrollo):**\n    Si estás en un entorno de desarrollo, puedes cambiar temporalmente a `DEBUG=True` en tu configuración para obtener un detalle completo del error en la respuesta de la API.\n\n**¿Estás trabajando en un entorno de producción o de desarrollo?** Si tienes acceso a los logs, cualquier mensaje de error específico que encuentres allí me ayudará a darte una solución más directa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ayer funcionaba perfecto, no he cambiado nada en mi código.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si tu código no ha cambiado desde ayer, es muy probable que el problema sea de **infraestructura o del entorno del servidor**. Un error 500 que aparece de repente suele estar relacionado con recursos agotados o fallos en servicios dependientes.\n\nTe sugiero revisar estos 4 puntos específicos que, según nuestra documentación, causan este comportamiento:\n\n1.  **Espacio en Disco Agotado:**\n    Esta es la causa más común cuando algo deja de funcionar sin cambios en el código. Si el disco está lleno, el servidor no puede escribir nuevos registros de usuarios ni logs.\n    *   **Comando para verificar:** `df -h`\n    *   **Qué buscar:** Revisa si alguna partición (especialmente donde están los logs o la base de datos) está al 100%.\n\n2.  **Conectividad con la Base de Datos:**\n    Aunque el servidor responda, la conexión interna con la base de datos podría estar fallando o haber alcanzado el límite de conexiones (connection pool).\n    *   Verifica que el servicio de la base de datos (PostgreSQL o MySQL) esté corriendo.\n    *   Revisa si hay errores de \"Too many connections\" en los logs.\n\n3.  **Expiración de Certificados SSL:**\n    Si tu API utiliza HTTPS, un certificado que expiró durante la noche puede causar fallos en la cadena de confianza, lo que a veces se traduce en errores internos si hay proxies de por medio.\n    *   **Comando para verificar:** `openssl s_client -connect api.ejemplo.com:443`\n\n4.  **Consumo de Memoria (RAM):**\n    Si el sistema está lento o bajo mucha carga, el proceso de creación de usuario podría estar fallando por falta de memoria.\n    *   **Solución recomendada:** Incrementar la memoria asignada (mínimo 8GB recomendado) o reiniciar los workers del servidor (Gunicorn/uWSGI).\n\n**¿Tienes acceso a la terminal del servidor para ejecutar el comando `df -h` o para revisar el log en `/var/log/producto/error.log`?** El log de errores de hoy nos dirá exactamente qué falló a diferencia de ayer.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé el token de autenticación y está vigente.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, descartamos entonces un problema de expiración de credenciales.\n\nDado que el token es válido pero sigues recibiendo un **Error 500**, el fallo ocurre internamente en el servidor al intentar procesar la creación del usuario. Si ayer funcionaba y hoy no, y no has tocado tu código, te sugiero verificar estos tres puntos críticos en el servidor:\n\n1.  **Revisar el Log de Errores (Crucial):**\n    Como es un error interno, la causa exacta está registrada en el servidor. Por favor, ejecuta este comando para ver las últimas líneas del log:\n    `tail -n 50 /var/log/producto/error.log`\n    Busca mensajes relacionados con `PostgreSQL`, `MySQL` o `ConnectionError`.\n\n2.  **Verificar el Estado de la Base de Datos:**\n    El endpoint `POST /users` requiere escribir en la base de datos. Si el servicio de base de datos se detuvo o alcanzó su límite de conexiones, la API lanzará un error 500.\n    *   Asegúrate de que **PostgreSQL 12+** o **MySQL 8+** esté corriendo.\n    *   Si usas Docker, verifica con: `docker-compose ps`.\n\n3.  **Conflictos de Datos (Integridad):**\n    Aunque tu código sea el mismo, los datos en la base de datos han cambiado desde ayer.\n    *   ¿Estás intentando crear un usuario con un **email o ID que ya existe**? A veces, si el sistema no maneja correctamente una excepción de \"duplicado\", puede devolver un 500 en lugar de un 400.\n    *   Verifica si hay algún **lock** en las tablas de la base de datos que esté impidiendo nuevas inserciones.\n\n4.  **Variables de Entorno:**\n    Confirma que las variables `DATABASE_URL` y `SECRET_KEY` sigan estando disponibles en el entorno donde corre la API. Si alguna se borró o cambió accidentalmente, el servidor fallará al intentar realizar operaciones seguras o de base de datos.\n\n**¿Tienes acceso para ver el contenido del archivo `/var/log/producto/error.log`?** Si me pegas las últimas líneas del error que aparece allí, podré decirte exactamente qué línea de la configuración o del sistema está fallando.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿pueden revisar si hay una caída del servicio?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para verificar si el servicio está experimentando una caída general o un problema de salud sistémico, puedes realizar las siguientes comprobaciones basadas en nuestra documentación técnica:\n\n1.  **Ejecutar un Health Check:**\n    Utiliza este comando para verificar el estado de salud de la API:\n    `curl -v https://api.ejemplo.com/health`\n    Si este comando no devuelve un estado \"OK\" o un código 200, confirma que hay un problema del lado del servidor.\n\n2.  **Incidencias Conocidas:**\n    En nuestro sistema de tickets actual, tenemos reportada una incidencia que coincide con tus síntomas:\n    *   **TICKET TKT-001:** \"Error de conexión a base de datos en producción\" (Prioridad: Alta).\n    *   **Estado:** Abierto.\n    *   **Descripción:** Se reportan errores intermitentes y timeouts de conexión a PostgreSQL. Esto explicaría por qué tu `POST /users` falla, ya que el servidor no puede completar la escritura en la base de datos.\n\n3.  **Actividad de Migración:**\n    También está en curso el **TICKET TKT-015** (\"Migración de datos desde sistema legacy\"), que involucra el movimiento de 50,000 tickets y 500 usuarios. Este proceso podría estar causando bloqueos (locks) temporales en las tablas de usuarios, provocando el Error 500 que experimentas.\n\n4.  **Monitoreo en Tiempo Real:**\n    Si tienes acceso al Panel de Control, puedes verificar el estado actual en:\n    *   **Panel > Métricas:** Aquí podrás ver el uso de CPU, memoria y posibles picos de error en tiempo real.\n\n**Resumen de la situación:**\nEs muy probable que el error no sea de tu código, sino una consecuencia del **TKT-001** (problemas de conexión a la DB) o de la carga generada por la migración del **TKT-015**. \n\nTe sugiero intentar la petición nuevamente en unos minutos o verificar el endpoint `/health`. Si el problema persiste y el health check falla, el equipo de infraestructura (liderado por Ana García según el ticket TKT-001) ya se encuentra trabajando en la resolución de la conectividad con PostgreSQL.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Necesito esto resuelto ya, es para producción.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia al tratarse de un entorno de **producción**. Basado en la documentación técnica y el estado actual del sistema, aquí tienes las acciones inmediatas que puedes tomar y la situación de fondo:\n\n### 1. Causa Probable: Incidencia Crítica en Curso\nExiste un problema global identificado en nuestro sistema de tickets que coincide exactamente con tu error:\n*   **Ticket TKT-001:** \"Error de conexión a base de datos en producción\".\n*   **Estado:** Abierto (Prioridad: **Alta**).\n*   **Asignado a:** Ana García.\n*   **Detalle:** Se están experimentando **timeouts de conexión a PostgreSQL**, lo que impide que el endpoint `POST /users` guarde la información, resultando en el Error 500 que ves.\n\n### 2. Acciones de Mitigación Inmediatas (Lado del Servidor)\nSi tienes acceso a la infraestructura, intenta lo siguiente para intentar restablecer el servicio:\n1.  **Limpiar Caché:** Ejecuta el comando `cache-clear` para descartar conflictos de sincronización.\n2.  **Escalar Workers:** Si el servidor está saturado, intenta incrementar el número de workers en tu configuración (ej. `WORKERS=4`).\n3.  **Verificar Conexiones:** Revisa el *slow query log* de tu base de datos para ver si hay procesos bloqueando la tabla de usuarios debido a la migración en curso (**TKT-015**).\n4.  **Reiniciar Servicios:** Un reinicio del servidor WSGI (Gunicorn/uWSGI) puede liberar conexiones persistentes colgadas.\n\n### 3. Soporte de Emergencia según tu Plan\nDependiendo de tu plan de suscripción, tienes acceso a canales de respuesta rápida:\n*   **Plan Enterprise:** Tienes soporte **24/7** con un tiempo de respuesta de **1 hora**. Por favor, utiliza tu **línea telefónica dedicada** o el **canal de Slack privado** para hablar directamente con el equipo de guardia.\n*   **Plan Pro:** El soporte está disponible de 8:00 a 20:00 GMT. Si estás dentro de este horario, el tiempo de respuesta es de 4 horas vía chat/email.\n*   **Plan Básico:** El soporte es vía email con respuesta en 24h.\n\n### 4. Verificación de Configuración de Producción\nAsegúrate de que tu entorno cumple con los requisitos obligatorios de producción para evitar fallos adicionales:\n*   `DEBUG=False` (obligatorio).\n*   `HTTPS` habilitado y certificados vigentes.\n*   Base de datos externa (PostgreSQL/MySQL), no SQLite.\n*   Uso de un proxy inverso como **Nginx** o **Apache**.\n\n**Recomendación:** Si eres cliente **Enterprise**, contacta ahora mismo por el teléfono dedicado mencionando el **TKT-001**, ya que Ana García está trabajando activamente en la resolución de los timeouts de la base de datos que afectan a la creación de usuarios.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:36:09.350719"
+}

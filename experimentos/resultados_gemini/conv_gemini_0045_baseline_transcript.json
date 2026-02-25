@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0045",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Problema de performance lento",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, oye, esto va lentísimo hoy.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés experimentando lentitud en el sistema. Para ayudarte a resolverlo lo antes posible, te sugiero seguir estos pasos basados en nuestra documentación técnica:\n\n### Soluciones Inmediatas\n1. **Limpiar el caché:** Ve a `Configuración > Sistema > Limpiar Caché`.\n2. **Cerrar sesiones:** Finaliza las sesiones inactivas para liberar recursos.\n3. **Reducir widgets:** Desactiva los widgets que no sean estrictamente necesarios en tu panel principal.\n\n### Diagnóstico y Optimización (Para Administradores)\nSi el problema persiste, puedes revisar los siguientes puntos técnicos:\n*   **Verificar recursos:** Accede a `Panel > Métricas` para ver el uso de CPU y memoria en tiempo real.\n*   **Incrementar Memoria:** Se recomienda un mínimo de **8GB de RAM** para un rendimiento óptimo (puedes editar la configuración en `MEMORY_LIMIT=8G`).\n*   **Escalar Workers:** Si tienes mucho tráfico, considera aumentar el número de workers (ej. `WORKERS=4`).\n*   **Caché Redis:** Asegúrate de tener habilitado Redis para mejorar los tiempos de respuesta (el performance ideal debe ser < 200ms por request).\n\nSi necesitas que revise algún aspecto específico de tu configuración o si eres un usuario del Plan Enterprise (que incluye monitoreo avanzado), por favor dímelo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No sé qué pasa pero la app tarda una eternidad en abrir cualquier menú.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración. Si la lentitud es generalizada al abrir cualquier menú, es probable que se trate de un problema de recursos del servidor o de conectividad.\n\nBasado en nuestra documentación de **Solución de Problemas (Performance Lento)**, te recomiendo realizar estas comprobaciones en orden:\n\n### 1. Diagnóstico de Red y Conexión\nA veces el retraso en los menús se debe a la latencia de red. Puedes verificarlo así:\n*   **Comando de salud:** Ejecuta `curl -v https://api.ejemplo.com/health` para ver el tiempo de respuesta del servidor.\n*   **Logs de red:** Revisa el archivo `/var/log/producto/network.log` para descartar bloqueos de firewall o problemas de DNS.\n*   **Certificado SSL:** Verifica que no haya errores de validación SSL que estén retrasando las peticiones.\n\n### 2. Optimización Técnica (Nivel Administrador)\nSi tienes acceso al servidor, realiza lo siguiente:\n*   **Uso de Recursos:** Ejecuta el comando `htop` para ver si la CPU o la memoria están al límite. El sistema requiere un mínimo de **4GB de RAM**, pero recomendamos **8GB** para un funcionamiento fluido.\n*   **Base de Datos:** Revisa el \"slow query log\" para ver si hay consultas a la base de datos que estén tardando demasiado.\n*   **Workers:** Si usas Gunicorn/uWSGI, asegúrate de tener suficientes workers configurados (ejemplo: `WORKERS=4`).\n\n### 3. Acciones Rápidas desde la Interfaz\nSi puedes acceder a la configuración, intenta:\n*   **Limpiar Caché:** Ve a `Configuración > Sistema > Limpiar Caché`.\n*   **Layout:** Cambia el layout a modo \"compacto\" en las opciones de personalización de interfaz para reducir la carga de elementos visuales.\n\n**¿Sabes qué plan de soporte tienes contratado?** \nSi estás en el **Plan Pro** o **Enterprise**, podemos escalar esto con mayor prioridad. El Plan Enterprise, por ejemplo, tiene un tiempo de respuesta de 1 hora para emergencias críticas.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es desesperante, ayer funcionaba de lujo y hoy es imposible trabajar así.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Comprendo perfectamente tu frustración, especialmente cuando el sistema funcionaba correctamente ayer y hoy impide tu flujo de trabajo. Esta diferencia repentina de rendimiento suele indicar un cambio en el entorno o una saturación de recursos.\n\nBasado en nuestra **Documentación Técnica**, te sugiero realizar estas comprobaciones específicas para identificar qué cambió desde ayer:\n\n### 1. Verificación de Recursos (Causa más probable)\nSi ayer funcionaba bien y hoy no, es posible que el servidor esté al límite:\n*   **Espacio en disco:** Ejecuta `df -h` para verificar que el disco no se haya llenado (común en servidores de producción).\n*   **Uso de Memoria:** Si el sistema ha acumulado procesos, revisa con `htop`. Recuerda que recomendamos **8GB de RAM** y **SSD** para un mejor performance.\n*   **Logs de Error:** Revisa `/var/log/producto/error.log` para ver si hay fallos internos (Errores 500) que estén ocurriendo en segundo plano.\n\n### 2. Problemas de Red o Conectividad\n*   **Latencia:** Si los menús tardan en cargar, podría ser un problema de red. Prueba con `ping api.ejemplo.com` para ver si hay pérdida de paquetes.\n*   **Firewall/Proxy:** Verifica si hubo cambios en las reglas de tu firewall o VPN entre ayer y hoy (puertos 80, 443, 8000).\n\n### 3. Acciones de Mitigación Inmediata\n*   **Reiniciar Servicios:** A veces, un simple reinicio del servidor WSGI (Gunicorn/uWSGI) o del contenedor Docker (`docker-compose restart`) libera memoria bloqueada.\n*   **Limpieza de Caché:** Ejecuta el comando `cache-clear` o ve a `Configuración > Sistema > Limpiar Caché` desde la interfaz si logras acceder.\n\n### ¿Qué plan de soporte tienes?\nSi esto es una interrupción crítica para tu operación:\n*   **Plan Pro:** El tiempo de respuesta es de **4 horas**.\n*   **Plan Enterprise:** Tienes soporte **24/7** y una línea directa para emergencias con respuesta en **1 hora**.\n\nSi tienes acceso a los logs o a las métricas del panel (`Panel > Métricas`), dime si ves algún pico inusual de CPU o memoria para darte una solución más precisa.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya reinicié el router y el PC, no me digas lo de siempre porque ya lo hice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Si ya reiniciaste el router y el PC, el problema no es tu conexión local, sino que probablemente reside en la **infraestructura del servidor o en la configuración de la aplicación**.\n\nAl descartar tu red local, basándome en la **Documentación Técnica**, el problema suele estar en uno de estos tres puntos:\n\n### 1. Saturación de Memoria o CPU (Servidor)\nSi el servidor se quedó sin recursos, los menús tardarán una eternidad en responder.\n*   **Acción:** Si eres administrador, entra al servidor y ejecuta `htop`. Si la RAM está al límite (especialmente si tienes los **4GB mínimos** y no los **8GB recomendados**), el sistema entrará en \"swap\" y se volverá extremadamente lento.\n*   **Solución:** Edita la configuración para subir el límite a `MEMORY_LIMIT=8G` y reinicia el servicio de la app (no el PC).\n\n### 2. Base de Datos Bloqueada o Lenta\nSi ayer funcionaba bien y hoy no, puede haber un \"lock\" en la base de datos o el pool de conexiones está lleno.\n*   **Diagnóstico:** Revisa el archivo de log en `/var/log/producto/sync.log` para ver si hay errores de sincronización o conflictos de concurrencia.\n*   **Acción:** Si usas Redis para caché, asegúrate de que el servicio esté corriendo. Si no lo usas, habilitarlo es la solución recomendada para mejorar el performance a **< 200ms por request**.\n\n### 3. Errores de Red en el Servidor (Firewall/SSL)\n*   **Verificación:** Ejecuta el comando `curl -v https://api.ejemplo.com/health`. Si el \"handshake\" SSL o la conexión inicial tarda varios segundos, el problema está en el certificado o en el proxy inverso (Nginx/Apache).\n*   **Logs:** Revisa específicamente `/var/log/producto/network.log`.\n\n**¿Tienes acceso a los logs del servidor o al Panel de Control?**\nSi puedes entrar al **Panel > Métricas**, dime qué porcentajes de uso ves en tiempo real. Si no tienes acceso técnico y estás en el **Plan Pro o Enterprise**, lo mejor es que escalemos esto de inmediato para que un técnico revise el estado del servidor directamente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Solo me pasa con vuestra plataforma, el resto de webs me cargan bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Gracias por la aclaración. Si el resto de internet te funciona bien, confirmamos que el problema no es tu conexión, sino un cuello de botella específico en **nuestra plataforma o en la comunicación con el servidor**.\n\nBasado en la **Documentación Técnica**, cuando el problema es exclusivo de la aplicación, las causas y soluciones son las siguientes:\n\n### 1. Saturación del Servidor (Performance Lento)\nEs probable que el servidor donde está alojada la instancia esté operando al límite de sus capacidades:\n*   **Recursos insuficientes:** El sistema requiere un mínimo de **4GB de RAM**, pero para un funcionamiento fluido recomendamos **8GB**. Si el uso de CPU/Memoria es alto, la respuesta de los menús se degrada.\n*   **Acción recomendada:** Si eres administrador, incrementa la memoria en la configuración (`MEMORY_LIMIT=8G`) y escala los workers (configura `WORKERS=4`).\n\n### 2. Problemas de Caché o Sesión\nA veces, una sesión corrupta o un caché desactualizado en el servidor ralentiza las peticiones de un usuario específico:\n*   **Limpieza de Caché:** Ve a `Configuración > Sistema > Limpiar Caché`.\n*   **Sesiones:** Intenta cerrar tu sesión actual y volver a entrar, o limpia las cookies del navegador específicas de la plataforma.\n\n### 3. Diagnóstico de API y Red del Servidor\nSi los menús tardan en abrir, es porque las llamadas a la API están excediendo los tiempos de respuesta ideales (< 200ms):\n*   **Verificación:** Ejecuta el comando `curl -v https://api.ejemplo.com/health`. Si este comando tarda varios segundos en responder, el problema está en el **proxy inverso (Nginx/Apache)** o en el **certificado SSL** del servidor.\n*   **Logs:** Revisa el archivo `/var/log/producto/network.log` para identificar timeouts.\n\n### 4. Límites de API (Rate Limiting)\nSi estás realizando muchas peticiones integradas, podrías estar alcanzando los límites de tu plan:\n*   **Plan Básico:** 1,000 req/hora.\n*   **Plan Pro:** 10,000 req/hora.\n*   Si excedes el límite, recibirás un **Error 429** y la app se sentirá \"bloqueada\" o muy lenta.\n\n**¿Tienes acceso al Panel de Control como Administrador?**\nSi es así, por favor ve a **Panel > Métricas** y dime si el uso de recursos está en rojo. Si no eres administrador y el problema persiste, indícame tu **Plan de Soporte** para darte los tiempos de respuesta garantizados (ej. 1 hora para **Enterprise**, 4 horas para **Pro**).",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no ha cambiado nada con lo que me has dicho.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que las soluciones rápidas no hayan funcionado. Si el problema persiste después de reiniciar y limpiar caché, estamos ante un problema crítico de infraestructura o configuración del servidor que requiere una intervención técnica profunda.\n\nBasado en la **Documentación Técnica Completa**, estas son las únicas causas restantes que explican por qué el sistema sigue lento:\n\n### 1. Cuello de Botella en la Base de Datos (Diagnóstico Técnico)\nSi la base de datos está saturada, la aplicación responderá con extrema lentitud independientemente de tu conexión.\n*   **Acción:** Revisa el **slow query log** en el servidor de base de datos (PostgreSQL 12+ o MySQL 8+).\n*   **Causa:** Falta de índices o un pool de conexiones agotado. \n*   **Solución:** Ejecuta `producto-nombre db migrate` para asegurar que el esquema es correcto y verifica que **Redis** esté activo (esencial para el performance).\n\n### 2. Límites de Hardware (Requisitos del Sistema)\nSi tu servidor tiene los **requisitos mínimos (4GB RAM)**, cualquier proceso en segundo plano (como una exportación de datos o una tarea de Celery) puede degradar la interfaz.\n*   **Recomendación:** Escala a los **requisitos recomendados (8GB RAM + SSD)**. \n*   **Comando de verificación:** Ejecuta `htop` en el servidor. Si el uso de CPU/Memoria es constante > 90%, el hardware no es suficiente para la carga actual.\n\n### 3. Errores Internos del Servidor (Logs)\nEs probable que haya errores silenciosos afectando el rendimiento.\n*   **Logs críticos:** Revisa `/var/log/producto/error.log`. Busca errores **HTTP 500** o timeouts de comunicación con el proxy inverso (Nginx/Apache).\n*   **Network:** Ejecuta `curl -v https://api.ejemplo.com/health`. Si el tiempo de respuesta es superior a **200ms**, el problema es el servidor WSGI o el proxy.\n\n### 4. Escalado de Soporte\nDado que las soluciones de primer nivel no han funcionado, debemos acogernos a los tiempos de respuesta de tu plan:\n*   **Plan Enterprise:** Tienes soporte **24/7** y respuesta en **1 hora**. Si este es tu plan, por favor confírmalo para escalar este caso como \"Emergencia Crítica\".\n*   **Plan Pro:** Respuesta en **4 horas**.\n*   **Plan Básico:** Respuesta en **24 horas**.\n\n**¿Tienes acceso a los logs del servidor o eres el administrador del sistema?** Si puedes proporcionarme el contenido de `/var/log/producto/error.log`, podré decirte exactamente qué está fallando.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Me vais a dar una solución real o voy a estar toda la mañana perdiendo el tiempo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu molestia; el tiempo es crítico y necesitas que la plataforma funcione ya. Para darte una **solución real y definitiva**, necesito que apliques (o pidas a tu administrador que aplique) la configuración de producción que nuestra documentación técnica exige para evitar estos bloqueos:\n\n### 1. Solución de Infraestructura (Lo que detiene la lentitud)\nSi el sistema \"va lentísimo\" y ya descartamos tu conexión, el servidor está sufriendo un cuello de botella. La solución técnica es:\n*   **Subir la RAM a 8GB:** El mínimo de 4GB suele causar estos bloqueos en cuanto hay varios usuarios.\n*   **Habilitar Redis:** Si no tienes `REDIS_URL` configurado en tus variables de entorno, el sistema no tiene caché y cada clic en el menú obliga a una consulta lenta a la base de datos.\n*   **Escalar Workers:** Cambia la configuración a `WORKERS=4` para que el servidor pueda procesar varias peticiones de menús simultáneamente.\n\n### 2. Comprobación Crítica de Errores\nSi los pasos anteriores no son posibles ahora mismo, revisa esto para encontrar el fallo exacto:\n*   **Log de Errores:** Abre el archivo `/var/log/producto/error.log`. Si ves errores **HTTP 500**, el problema es la base de datos o falta de espacio en disco (`df -h`).\n*   **Log de Red:** Si el archivo `/var/log/producto/network.log` muestra timeouts, el proxy inverso (Nginx) está mal configurado o el certificado SSL está dando problemas.\n\n### 3. Escalado Inmediato (Soporte Directo)\nSi no eres el administrador técnico y no puedes realizar estos cambios, la solución real es activar el protocolo de soporte según tu plan:\n*   **Si eres Plan Enterprise:** Tienes una **línea directa 24/7 y respuesta en menos de 1 hora**. Por favor, indícame si este es tu plan para elevar este caso inmediatamente como una interrupción de servicio crítica.\n*   **Si eres Plan Pro:** El tiempo de respuesta es de **4 horas**.\n\n**¿Tienes acceso a la terminal del servidor o al Panel de Control > Configuración > General?** Si me confirmas tu acceso o tu tipo de plan, puedo darte el paso exacto para desbloquear el sistema ahora mismo.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:00:45.651396"
+}

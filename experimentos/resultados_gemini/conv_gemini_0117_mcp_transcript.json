@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0117",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error CORS en integraciones frontend",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con una API que estoy integrando.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo dificultades con la integración de la API. Para poder ayudarte mejor, ¿podrías darme más detalles sobre el problema?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí hay algunos puntos clave que suelen causar problemas comunes:\n\n1.  **Autenticación:** Asegúrate de estar usando uno de los métodos soportados:\n    *   **API Key:** Enviada en el header como `Authorization: Bearer <tu_token>`.\n    *   **OAuth 2.0:** Flujos de `authorization_code` o `client_credentials`.\n    *   **JWT:** Verifica que el token no haya expirado.\n2.  **Límites de Tasa (Rate Limiting):** Si recibes un error **429**, es posible que hayas excedido el límite de tu plan (ej. 1000 req/hora para el tier básico). Revisa los headers `X-RateLimit-Remaining` en la respuesta.\n3.  **Endpoints:** Verifica que la URL base sea `https://api.ejemplo.com/v1` y que el método HTTP (GET, POST, PATCH, DELETE) sea el correcto para el recurso que intentas usar.\n\n**¿Recibes algún código de error específico (como 401, 403, 404 o 500) o algún mensaje de error en el cuerpo de la respuesta?** Esto me ayudará a darte una solución exacta.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de esos de CORS en la consola del navegador.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Los errores de **CORS (Cross-Origin Resource Sharing)** son comunes cuando intentas realizar peticiones a la API directamente desde el navegador (frontend) y el dominio de tu aplicación no ha sido autorizado en nuestro sistema.\n\nDe acuerdo con nuestra documentación de **Errores de Autenticación (doc_id: trouble_autenticacion)**, aquí te explico cómo solucionarlo:\n\n### 1. Configura los Dominios Permitidos (Whitelist)\nPara que el navegador permita la conexión, debes registrar el dominio desde el cual haces la petición (ej: `http://localhost:3000` o `https://tuapp.com`):\n1. Ve al **Panel de Control / Dashboard**.\n2. Dirígete a la sección de **Configuración de Seguridad** o **API Keys**.\n3. Busca el apartado de **\"Allowed Origins\"** o **\"Dominios Permitidos\"**.\n4. Agrega la URL exacta de tu aplicación frontend.\n5. Guarda los cambios (pueden tardar un par de minutos en propagarse).\n\n### 2. Verifica los Headers de tu Petición\nAsegúrate de que no estás enviando headers personalizados que no estén permitidos. Los básicos soportados son:\n*   `Content-Type`\n*   `Authorization` (donde envías tu `Bearer <token>`)\n\n### 3. Consideración Técnica: Frontend vs Backend\n*   **Desde el Navegador:** Si haces la petición con `fetch` o `axios` desde JS en el navegador, **CORS es obligatorio**.\n*   **Desde el Servidor:** Si realizas la llamada desde Node.js, Python, PHP, etc., el error de CORS no debería aparecer, ya que es una restricción exclusiva de los navegadores. Una solución común es usar un **Proxy** en tu backend para consultar nuestra API y luego entregar los datos a tu frontend.\n\n**¿Estás trabajando en un entorno local (localhost) o ya estás en producción?** Si me das más detalles sobre tu entorno o si tienes un número de ticket (**TKT-XXX**) relacionado, puedo investigar más a fondo.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé, pero me sigue bloqueando las peticiones desde mi localhost.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. El error de CORS con `localhost` es un problema clásico de configuración, ya que el navegador es muy estricto con los dominios locales.\n\nBasado en nuestra documentación técnica sobre **Variables de Entorno (doc_id: install_variables_entorno)** y **Errores de Autenticación (doc_id: trouble_autenticacion)**, aquí tienes los pasos específicos para resolverlo:\n\n### 1. Especifica el Puerto Exacto\nEl navegador trata a `http://localhost:3000` y `http://localhost:8080` como orígenes distintos. Asegúrate de que en la configuración de **ALLOWED_HOSTS** o **Dominios Permitidos** de tu dashboard hayas incluido la URL completa con el puerto que estás usando:\n*   Ejemplo: `http://localhost:3000` (No pongas solo `localhost`).\n\n### 2. Agrega la IP Local\nA veces el navegador resuelve `localhost` como la dirección IP loopback. Intenta agregar también:\n*   `http://127.0.0.1:3000` (o el puerto que corresponda).\n\n### 3. Verifica el Protocolo (HTTP vs HTTPS)\nSi tu aplicación local corre en `http`, asegúrate de que no estás intentando llamar a un endpoint que requiera estrictamente `https` desde un origen no seguro, aunque para `localhost` esto suele estar exceptuado.\n\n### 4. Solución Temporal para Desarrollo (Proxy)\nSi necesitas avanzar rápido, una técnica común es configurar un proxy en tu entorno de desarrollo (por ejemplo, en el archivo `package.json` si usas React/Vue):\n```json\n\"proxy\": \"https://api.ejemplo.com\"\n```\nEsto hará que las peticiones parezcan venir del mismo dominio y evitará el bloqueo de CORS en tu máquina local.\n\n**¿Podrías confirmarme qué puerto estás usando en tu localhost?** \n\nSi ya realizaste estos cambios y el problema persiste, por favor facilítame tu **ID de ticket (TKT-XXX)** si ya tienes uno abierto, o puedo ayudarte a generar la información necesaria para que nuestro equipo de ingeniería lo revise.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no cambió nada, sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que es frustrante que el error persista después de haber configurado la whitelist. Basado en nuestra documentación técnica sobre **Errores de Autenticación (doc_id: trouble_autenticacion)** y las mejores prácticas de integración, hay tres razones técnicas específicas por las que `localhost` suele fallar incluso estando \"permitido\":\n\n### 1. Discrepancia Exacta de la URL\nEl sistema de seguridad es extremadamente sensible. Verifica que en tu panel de configuración la URL coincida **exactamente** con lo que envía el navegador:\n*   **Puerto:** Si tu app corre en `http://localhost:3000`, asegúrate de que incluiste el `:3000`.\n*   **IP vs Nombre:** A veces el navegador envía `http://127.0.0.1:3000` en lugar de `localhost`. Te sugiero agregar **ambas** a la whitelist para descartar esto.\n*   **Slashes:** Asegúrate de no haber puesto una barra diagonal al final (ej: usa `http://localhost:3000` en lugar de `http://localhost:3000/`).\n\n### 2. El Problema del \"Preflight\" (Request OPTIONS)\nAntes de enviar tu petición (POST/GET), el navegador envía una petición automática de tipo `OPTIONS`. \n*   Si estás usando **headers personalizados** (como `X-Custom-Header`), nuestra API debe estar configurada para aceptarlos.\n*   **Prueba esto:** Intenta realizar la petición sin headers personalizados primero para ver si el error cambia.\n\n### 3. Credenciales y Comodines\nSi en tu código estás usando `withCredentials: true` (en Axios) o `credentials: 'include'` (en Fetch):\n*   La whitelist **no puede tener un asterisco (`*`)**. Debe tener la URL explícita.\n*   Nuestra API debe responder con el header `Access-Control-Allow-Credentials: true`.\n\n---\n\n**Para darte una solución definitiva, ¿podrías decirme lo siguiente?**\n1.  **¿Cuál es el error exacto que ves en la consola?** (Ej: *\"No 'Access-Control-Allow-Origin' header is present\"* o *\"The 'Access-Control-Allow-Origin' header has a value 'X' that is not equal to the supplied origin 'Y'\"*).\n2.  **¿Qué tecnología estás usando?** (React, Vue, Angular, Vanilla JS, etc.)\n3.  **¿Tienes un número de ticket abierto (TKT-XXX)?** Si no, puedo ayudarte a recopilar los logs necesarios para que nuestro equipo de ingeniería lo revise manualmente.\n\nSi prefieres que lo revisemos internamente, por favor facilítame el **ID de tu cuenta** o el **ID del ticket** si ya lo tienes.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es frustrante porque en Postman sí funciona perfecto, pero en mi app de React no.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Es muy común que una API funcione en **Postman** pero falle en **React**, y hay una razón técnica muy específica para esto:\n\n**Postman es un cliente de escritorio (backend-to-backend)** que no aplica las políticas de seguridad de los navegadores. En cambio, **React corre en el navegador**, el cual aplica estrictamente la política de **CORS** para proteger a los usuarios.\n\nBasado en nuestra guía de **Errores de Autenticación (doc_id: trouble_autenticacion)** y las mejores prácticas de integración, aquí tienes la solución definitiva para React:\n\n### 1. La Solución del Proxy (Recomendada para Desarrollo)\nPara evitar que el navegador bloquee la petición en tu entorno local, puedes configurar un proxy en tu proyecto de React. Esto hace que el navegador crea que la petición va al mismo dominio donde corre tu app.\n\n*   **Opción A (Rápida):** En tu archivo `package.json`, agrega esta línea al final:\n    ```json\n    \"proxy\": \"https://api.ejemplo.com\"\n    ```\n    Luego, en tu código de React, haz la petición a una ruta relativa:\n    ```javascript\n    // En lugar de fetch('https://api.ejemplo.com/v1/data')\n    fetch('/v1/data') \n    ```\n    *Nota: Debes reiniciar tu servidor de desarrollo (`npm start`) para que esto tome efecto.*\n\n*   **Opción B (Avanzada):** Si necesitas más control, usa la librería `http-proxy-middleware` creando un archivo `src/setupProxy.js`.\n\n### 2. Verifica los Headers de \"Preflight\"\nSi estás enviando un token de autenticación (`Authorization: Bearer ...`), el navegador envía primero una petición `OPTIONS`. Si tu código de React está agregando headers personalizados que no están en nuestra lista permitida, la petición fallará **aunque la URL esté en la whitelist**.\n\n**¿Podrías confirmarme lo siguiente para darte el paso final?**\n1.  **¿Qué error exacto ves en la consola de Chrome/Firefox?** (Ej: *\"Response to preflight request doesn't pass access control check\"*).\n2.  **¿Estás usando Axios o Fetch?**\n3.  **¿Tienes algún ticket abierto (TKT-XXX)?** Si me das el número, puedo revisar si hay alguna restricción específica en tu cuenta que esté bloqueando el acceso desde React.\n\nSi no tienes un ticket, puedo ayudarte a escalar esto con los logs de tu consola para que nuestro equipo técnico lo revise.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me puedes pasar con alguien que sepa? Ya configuré los headers y nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. El hecho de que funcione en Postman pero no en React confirma al 100% que el problema es la política de seguridad del navegador (CORS) y no tu lógica de programación o la API en sí.\n\nComo asistente virtual, no puedo transferirte directamente a una llamada telefónica o chat en vivo, pero puedo **escalar tu caso de inmediato** al equipo de ingeniería de soporte siguiendo estos pasos:\n\n### 1. Cómo contactar con un agente humano\nPara que un ingeniero revise tu configuración específica de CORS y los logs de tu cuenta, tienes dos opciones:\n*   **Portal de Soporte:** Ve a [https://app.ejemplo.com/support](https://app.ejemplo.com/support) y abre un nuevo ticket.\n*   **Email:** Envía un correo a **soporte@ejemplo.com** detallando tu ID de cuenta y el error de consola.\n\n### 2. Información necesaria para el escalamiento\nSi decides abrir un ticket o quieres que yo busque si ya tienes uno asignado, por favor facilítame:\n1.  **Tu ID de Organización o Email de cuenta.**\n2.  **El error exacto de la consola** (Cópialo y pégalo aquí).\n3.  **Número de Ticket (TKT-XXX)** si ya habías intentado contactar antes.\n\n---\n\n### Una última prueba técnica (La solución \"maestra\" para React)\nSi quieres intentar resolverlo ahora mismo mientras esperas al equipo humano, el 90% de los desarrolladores de React solucionan esto usando un **Proxy de Desarrollo**. Esto engaña al navegador para que piense que la API está en tu mismo `localhost`:\n\n1.  Instala este paquete: `npm install http-proxy-middleware`\n2.  Crea un archivo llamado `src/setupProxy.js` con este contenido:\n    ```javascript\n    const { createProxyMiddleware } = require('http-proxy-middleware');\n    module.exports = function(app) {\n      app.use(\n        '/api',\n        createProxyMiddleware({\n          target: 'https://api.ejemplo.com',\n          changeOrigin: true,\n        })\n      );\n    };\n    ```\n3.  En tu código de React, cambia la URL de la petición a: `fetch('/api/v1/recurso')`.\n\n**¿Deseas que revise el estado de algún ticket existente (TKT-XXX) o prefieres que te ayude a redactar la información técnica para el equipo de soporte?**",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:18:07.796121"
+}

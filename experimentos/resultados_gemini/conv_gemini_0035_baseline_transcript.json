@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0035",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Nuevo usuario configurando cuenta",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy intentando crear mi cuenta y no puedo.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Siento que estés teniendo dificultades para crear tu cuenta. Según nuestra guía de inicio rápido, estos son los pasos que debes seguir y los puntos que debes verificar:\n\n1.  **Registro inicial:** Asegúrate de estar ingresando en la URL correcta: `https://app.ejemplo.com/signup`.\n2.  **Verificación de Email:** Una vez que completes el formulario, el sistema enviará un correo de verificación. Ten en cuenta que:\n    *   El link de verificación **expira en 24 horas**.\n    *   Si no ves el correo en tu bandeja de entrada, revisa la carpeta de **spam**.\n3.  **Información de la organización:** Tras verificar el email, deberás completar la información básica de tu organización para finalizar el proceso.\n\n**¿En qué parte del proceso te has detenido?** \n*   ¿No carga la página de registro? \n*   ¿No recibes el email de confirmación? \n*   ¿Te aparece algún mensaje de error específico?\n\nSi el problema es técnico (como un error de conexión), te sugiero verificar que tu firewall no esté bloqueando los puertos 80 o 443.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me dice que el correo ya existe pero nunca me registré antes.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema indica que el correo ya existe pero no recuerdas haberte registrado, es posible que ya se haya creado una cuenta anteriormente o que tu dirección esté vinculada a una invitación de equipo.\n\nTe sugiero seguir estos pasos para recuperar el acceso:\n\n1.  **Restablecer Contraseña:**\n    *   Ve a la página de inicio de sesión: `https://app.ejemplo.com/login`.\n    *   Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n    *   Ingresa tu correo electrónico. Si la cuenta existe, recibirás un enlace de reseteo (válido por 24 horas).\n    *   Crea una nueva contraseña de al menos 8 caracteres (incluyendo mayúsculas, números y símbolos).\n\n2.  **Verificar Invitaciones:**\n    *   Revisa tu bandeja de entrada (y la carpeta de spam) buscando correos de la plataforma. Es posible que un administrador de tu organización ya te haya invitado como usuario, lo que explicaría por qué el correo ya está registrado en el sistema.\n\n3.  **Limpiar Caché y Cookies:**\n    *   A veces el navegador guarda sesiones previas fallidas. Intenta realizar el proceso nuevamente tras limpiar las cookies o desde una ventana de incógnito.\n\nSi después de intentar restablecer la contraseña no recibes ningún correo, por favor confírmame si eres parte de una organización que ya utiliza el servicio, ya que podrías estar bajo un rol de **Agent** o **Viewer** preconfigurado por un administrador.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé en spam y no tengo nada de ustedes.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si no has recibido el correo de restablecimiento ni invitaciones previas en tu bandeja de entrada o spam, es posible que estemos ante un problema de configuración de red o de entrega de correos.\n\nTe sugiero verificar los siguientes puntos basados en nuestra documentación técnica:\n\n1. **Diagnóstico de Conexión:**\n   * Asegúrate de que tu red no esté bloqueando el dominio. Puedes intentar el comando `ping api.ejemplo.com` en tu terminal para verificar la conectividad.\n   * Si usas una **VPN o Proxy**, intenta desactivarlos temporalmente, ya que pueden interferir con el envío de solicitudes de autenticación.\n\n2. **Verificación de Registro por Invitación:**\n   * Si trabajas en una empresa que ya usa el sistema, es posible que un **Admin** o **Manager** haya registrado tu correo manualmente pero no haya disparado la invitación. Consulta con el responsable de IT de tu organización para confirmar si tu usuario ya aparece en **Panel de Control > Configuración > Usuarios**.\n\n3. **Posible Error de Configuración del Servidor (Si eres el administrador del sistema):**\n   * Si estás realizando una instalación propia (On-premise), verifica las variables de entorno `EMAIL_HOST` y `EMAIL_PORT` en tu configuración.\n   * Revisa los logs de errores en `/var/log/producto/error.log` para ver si hay fallos en el servicio de correos (SMTP).\n\n**¿Eres el primer usuario que intenta registrar la organización o te estás uniendo a un equipo que ya existe?** Esto me ayudará a determinar si el problema es de tu cuenta individual o de la configuración general del sistema.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "A ver, acabo de probar con otro mail y ahora me dice error de servidor.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si al intentar con una cuenta de correo nueva el sistema te devuelve un **Error de Servidor (HTTP 500)**, el problema no es de tu cuenta, sino de la infraestructura o configuración del sistema.\n\nDe acuerdo con nuestra documentación técnica, te sugiero realizar las siguientes verificaciones para diagnosticar y solucionar este error:\n\n1.  **Verificación de Servicios (Si eres el administrador de la instalación):**\n    *   **Base de Datos:** Comprueba que PostgreSQL o MySQL esté accesible. Un error 500 suele ocurrir si la base de datos no puede guardar el nuevo registro.\n    *   **Logs del Servidor:** Revisa el archivo `/var/log/producto/error.log` para identificar la causa exacta del fallo.\n    *   **Espacio en Disco:** Ejecuta el comando `df -h` para verificar que el servidor no se haya quedado sin espacio para escribir logs o datos.\n\n2.  **Configuración de Red y Seguridad:**\n    *   **Certificado SSL:** Verifica que el certificado no esté expirado y que la cadena de confianza sea válida. Puedes usar `openssl s_client -connect dominio.com:443`.\n    *   **Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos y permitiendo tráfico.\n\n3.  **Variables de Entorno:**\n    *   Confirma que las variables obligatorias `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS` estén correctamente configuradas en tu archivo de entorno.\n\n4.  **Acciones inmediatas para el usuario:**\n    *   **Limpiar Caché:** Ve a `Configuración > Sistema > Limpiar Caché` (si tienes acceso al panel) o limpia las cookies de tu navegador.\n    *   **Modo Incógnito:** Intenta el registro desde una ventana de incógnito para descartar conflictos de sesión.\n\n**¿Estás intentando registrarte en nuestra plataforma en la nube (SaaS) o es una instalación propia en tus servidores?** Si es una instalación propia, activar temporalmente `DEBUG=True` te daría detalles específicos sobre el error en pantalla.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto tarda esto? Es desesperante.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. El tiempo estimado para completar el **Onboarding y Configuración Inicial** es de aproximadamente **55 minutos**, pero esto asume que el sistema base está funcionando correctamente.\n\nSi estás experimentando errores de servidor (HTTP 500) o problemas de registro, los tiempos de resolución dependen de tu **Plan de Soporte**:\n\n*   **Plan Enterprise:** Tiempo de primera respuesta en **1 hora** (disponible 24/7 con línea directa).\n*   **Plan Pro:** Tiempo de respuesta en **4 horas** (Lunes-Viernes 8:00-20:00 GMT).\n*   **Plan Básico:** Tiempo de respuesta en **24 horas** (Lunes-Viernes 9:00-18:00 GMT).\n\nPara intentar agilizarlo ahora mismo, si eres el administrador de la instalación, el **proceso de diagnóstico rápido** toma unos 10-15 minutos:\n1.  **Revisar Logs:** Mira `/var/log/producto/error.log`.\n2.  **Verificar Base de Datos:** Asegúrate de que PostgreSQL/MySQL esté corriendo.\n3.  **Reiniciar Servicios:** Si usas Docker, ejecuta `docker-compose restart`.\n\nSi te estás registrando en nuestra plataforma en la nube (SaaS), por favor indícame si el error persiste tras limpiar las cookies de tu navegador, para que pueda escalar este caso según tu nivel de prioridad.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "O sea, ¿tengo que volver a llenar todo el formulario de nuevo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamentablemente, si has recibido un **Error de Servidor (HTTP 500)** al momento de enviar el formulario, es muy probable que los datos no se hayan procesado ni guardado en la base de datos, por lo que **sí tendrías que volver a llenarlo**.\n\nPara evitar que pierdas la información nuevamente o que el error se repita, te recomiendo seguir estos pasos antes de reintentarlo:\n\n1.  **Usa una ventana de incógnito:** Esto asegura que no haya conflictos con cookies o sesiones previas que puedan estar causando el error de servidor.\n2.  **Verifica la conexión:** Si estás en una red corporativa, asegúrate de que no haya un firewall bloqueando el envío de datos (puertos 80/443).\n3.  **Copia los textos largos:** Si estás personalizando campos o descripciones de tu organización, cópialos en un bloc de notas antes de dar clic en \"Enviar\". Así, si el error persiste, no tendrás que redactar todo de nuevo.\n\n**Nota importante:** Si al reintentar te vuelve a decir que el \"correo ya existe\", significa que el primer intento sí llegó a la base de datos a pesar del error visual. En ese caso, no llenes el formulario; simplemente ve a `https://app.ejemplo.com/login` e intenta recuperar la contraseña como te mencioné antes.\n\nEl proceso de registro inicial (Paso 1 del Onboarding) no debería tomarte más de **5 minutos**. Si el error 500 continúa, es un problema técnico de nuestro lado o de tu instalación que requiere revisar los logs de error.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, ¿me pueden ayudar de verdad?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que sigas experimentando este inconveniente después de los intentos realizados. Dado que el error persiste incluso con un correo nuevo y en modo incógnito, esto indica un fallo crítico que no depende de los datos que estás ingresando.\n\nPara ayudarte de manera efectiva y basándome en nuestra **documentación técnica de solución de problemas**, necesito que realices estas comprobaciones finales para determinar la ruta de escalación:\n\n1. **Si eres el Administrador de una instalación propia (On-premise):**\n   El error 500 es un fallo interno del servidor. Debes revisar inmediatamente:\n   * **Logs de error:** Ejecuta `tail -f /var/log/producto/error.log` mientras intentas el registro para ver el mensaje exacto del fallo.\n   * **Base de Datos:** Verifica si la base de datos está llena o si hay un problema de permisos de escritura. Ejecuta `df -h` para descartar falta de espacio en disco.\n   * **Conectividad:** Si usas Docker, reinicia los contenedores con `docker-compose restart`.\n\n2. **Si te estás registrando en nuestra plataforma Cloud (SaaS):**\n   En este caso, el problema es de nuestra infraestructura. Para poder escalar tu caso al equipo técnico, por favor confírmame:\n   * **Tu Plan de Soporte:** Si eres **Plan Enterprise**, tenemos una línea telefónica dedicada 24/7 y tiempo de respuesta de **1 hora**. Si eres **Plan Pro**, el tiempo es de **4 horas**.\n   * **Ubicación del error:** ¿El error aparece justo al hacer clic en \"Registrar\" o al intentar verificar el email?\n\n**Información importante sobre tiempos de respuesta:**\nNuestro horario de soporte estándar (Planes Básico y Pro) es de **Lunes a Viernes**. Si estás realizando este proceso fuera de ese horario (9:00-18:00 GMT para Básico o 8:00-20:00 GMT para Pro), la respuesta podría demorar hasta el siguiente día hábil.\n\nSi tienes acceso a los logs del servidor (en caso de ser instalación propia), por favor compárteme el mensaje de error que aparece en `/var/log/producto/error.log` para darte la solución técnica exacta.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:51:05.871996"
+}

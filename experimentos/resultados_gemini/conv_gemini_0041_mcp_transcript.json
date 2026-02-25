@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0041",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error de conexión a base de datos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la base de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la base de datos. Para poder ayudarte de manera más precisa, ¿podrías indicarme qué tipo de error estás experimentando?\n\nMientras tanto, de acuerdo con nuestra documentación técnica, los problemas más comunes suelen resolverse siguiendo estos pasos de diagnóstico:\n\n1.  **Problemas de Sincronización:**\n    *   Verifica los roles y permisos de tu usuario.\n    *   Comprueba el *connection pool* para asegurar la conectividad.\n    *   Intenta limpiar el caché ejecutando el comando `cache-clear`.\n    *   Revisa los logs en `/var/log/producto/sync.log` para buscar conflictos de concurrencia (locks).\n\n2.  **Errores de Conexión o Acceso:**\n    *   Si recibes un **Error 500**, verifica que la base de datos esté accesible y que el servidor tenga espacio en disco (`df -h`).\n    *   Revisa si hay bloqueos de firewall en los puertos de comunicación.\n    *   Asegúrate de que las credenciales (usuario/contraseña) sean correctas y no hayan expirado.\n\n**¿Te aparece algún código de error específico o un mensaje en los logs?** Si ya tienes un ticket abierto sobre esto, puedes proporcionarme el número (ej. TKT-123) para revisar su estado actual.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No me deja conectar, me sale un error raro al intentar entrar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que estás teniendo dificultades para conectar y te aparece un error poco común. Basado en nuestra documentación técnica de resolución de problemas, te sugiero realizar las siguientes comprobaciones para identificar la causa:\n\n### 1. Verificación de Red y Conectividad\nEs posible que el \"error raro\" se deba a un bloqueo en la comunicación. Por favor, verifica lo siguiente:\n*   **Puertos:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n*   **Prueba de conexión:** Ejecuta el comando `curl -v https://api.tuservicio.com/health` en tu terminal para ver si el servidor responde.\n*   **Logs de red:** Revisa el archivo `/var/log/producto/network.log` para ver si hay registros de intentos fallidos.\n\n### 2. Estado del Servidor y Base de Datos\nSi la red está bien, el problema podría ser interno:\n*   **Espacio en disco:** Ejecuta `df -h` para confirmar que el servidor no se ha quedado sin espacio, lo cual suele causar errores de conexión inesperados.\n*   **Logs de error:** Consulta el archivo `/var/log/producto/error.log` para obtener el mensaje exacto del error.\n*   **Caché:** Intenta ejecutar el comando `cache-clear` por si hay datos corruptos impidiendo el acceso.\n\n### 3. Autenticación\n*   Asegúrate de que tus credenciales no hayan expirado y de que tu usuario tenga los permisos necesarios.\n*   Limpia las cookies y la caché de tu navegador si estás intentando entrar vía web.\n\n**¿Podrías copiar y pegarme el mensaje de error exacto que te aparece?** Esto me permitiría darte una solución mucho más específica. Si prefieres que un técnico lo revise directamente, puedo ayudarte a abrir un ticket de soporte.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no es mi internet.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que, tras descartar problemas de red e internet, el problema persiste. Dado que las verificaciones básicas no han funcionado, según nuestra documentación técnica de diagnóstico avanzado, el fallo podría estar relacionado con la configuración interna o el estado de los servicios.\n\nPor favor, intenta realizar estas tres acciones específicas que suelen resolver errores de conexión \"no relacionados con la red\":\n\n1.  **Limpieza de Estado Interno:**\n    Ejecuta el comando `cache-clear` en tu terminal. A veces, datos corruptos en la caché local impiden que la sesión se establezca correctamente aunque la red funcione.\n\n2.  **Verificación de Certificados SSL:**\n    Si el error es \"raro\" o críptico, podría ser un fallo de confianza SSL. Ejecuta este comando para verificar la validez de la conexión segura:\n    `openssl s_client -connect [TU_DOMINIO]:443`\n    *(Si ves mensajes como \"certificate expired\" o \"self-signed\", ahí está el problema).*\n\n3.  **Revisión de Logs de Error Crítico:**\n    Busca mensajes de error específicos en este archivo: `/var/log/producto/error.log`. \n    Si el servidor está devolviendo un **Error 500**, verifica también el espacio en disco con `df -h`, ya que si el disco está al 100%, la base de datos rechazará cualquier nueva conexión.\n\n**¿Podrías decirme si ves algún mensaje de \"Permission denied\", \"SSL Error\" o \"Disk full\" en esos logs?**\n\nSi nada de esto funciona, lo ideal es que **abramos un ticket de soporte técnico** para que un especialista revise los logs de tu instancia directamente. Si decides abrirlo, confírmame y te indicaré los datos necesarios.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me pone 'Connection refused' en la consola, ayer funcionaba bien.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"Connection refused\"** indica que el servidor o el servicio de la base de datos está rechazando activamente el intento de conexión. Dado que ayer funcionaba correctamente, lo más probable es que el servicio se haya detenido o haya un cambio en la configuración local.\n\nBasado en los procedimientos de soporte técnico, por favor realiza estas comprobaciones en orden:\n\n### 1. Verifica si el servicio está corriendo\nEs posible que el proceso de la base de datos se haya detenido inesperadamente. Ejecuta:\n*   `sudo systemctl status [nombre_del_servicio]` (reemplaza por el nombre de tu BD, ej: postgresql, mysql, etc.)\n*   Si aparece como `inactive` o `failed`, intenta reiniciarlo con: `sudo systemctl restart [nombre_del_servicio]`\n\n### 2. Comprueba el puerto de escucha\nEl error ocurre cuando no hay nada \"escuchando\" en el puerto configurado (comúnmente 5432, 3306 o el que uses). Verifica si el puerto está activo:\n*   `netstat -tuln | grep [PUERTO]`\n*   Si no aparece ningún resultado, el servicio no está levantado correctamente.\n\n### 3. Revisa el espacio en disco (Causa común de cierres repentinos)\nAyer funcionaba, pero si el disco se llenó durante la noche, el servicio se detiene por seguridad:\n*   Ejecuta `df -h`. Si alguna partición crítica (especialmente `/var`) está al **100%**, el servicio no podrá iniciar.\n\n### 4. Revisa los Logs de Error\nPara ver exactamente por qué se rechaza la conexión, consulta el log principal:\n*   `tail -n 50 /var/log/producto/error.log`\n\n**¿Lograste ver si el servicio está activo con el comando del punto 1?** Si el servicio no arranca o el disco está lleno, indícamelo para darte los pasos de limpieza.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando PostgreSQL en el servidor de producción.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Al tratarse de **PostgreSQL en producción**, el error `Connection refused` suele reducirse a tres causas críticas que debemos verificar de inmediato. Basado en los procedimientos de troubleshooting para bases de datos:\n\n### 1. Verifica si el servicio de PostgreSQL está activo\nEs la causa más común. Si el servicio se detuvo, no aceptará conexiones. Ejecuta:\n```bash\nsudo systemctl status postgresql\n```\n*   **Si está detenido:** Intenta iniciarlo con `sudo systemctl start postgresql`.\n*   **Si falla al iniciar:** Revisa las últimas líneas del log con `sudo journalctl -u postgresql -n 50` para ver el motivo exacto (ej. falta de memoria o disco).\n\n### 2. Comprueba el archivo `postgresql.conf` (Dirección de escucha)\nSi ayer funcionaba y hoy no, verifica que PostgreSQL siga escuchando en la interfaz correcta.\n*   Busca la línea `listen_addresses` en el archivo `/etc/postgresql/[VERSION]/main/postgresql.conf`.\n*   Debe estar configurada como `listen_addresses = '*'` o incluir la IP de tu servidor. Si dice `localhost`, no aceptará conexiones externas.\n\n### 3. Revisa el espacio en disco y Memoria (Crítico en Producción)\nPostgreSQL se apaga automáticamente si se queda sin espacio para escribir el WAL (Write Ahead Log).\n*   **Espacio:** Ejecuta `df -h`. Si `/var/lib/postgresql` o la partición raíz están al **100%**, el servicio se caerá constantemente.\n*   **Memoria:** Si el servidor se quedó sin RAM, el \"OOM Killer\" de Linux pudo haber matado el proceso de Postgres. Revisa con `dmesg | grep -i oom`.\n\n### 4. Firewall (UFW / IPTables)\nVerifica que el puerto **5432** (por defecto de Postgres) siga abierto:\n```bash\nsudo ufw status\n```\n\n**¿Qué resultado te dio el comando `systemctl status postgresql`?** Si el servicio está \"failed\", el log de `journalctl` nos dirá exactamente qué archivo o recurso está bloqueando el arranque.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sí, el servicio parece estar corriendo pero no acepta la conexión.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el servicio de **PostgreSQL está activo** (status: `running`) pero sigues recibiendo `Connection refused`, el problema no es que el motor esté apagado, sino que está **rechazando activamente** tu conexión por configuración de red o de seguridad.\n\nBasado en los procedimientos de troubleshooting para bases de datos en producción, por favor verifica estos dos archivos críticos:\n\n### 1. Revisa el archivo `pg_hba.conf` (Control de Acceso)\nEste archivo es la \"aduana\" de PostgreSQL. Si tu IP cambió o se modificó una regla, Postgres rechazará la conexión aunque el servicio esté corriendo.\n*   **Ubicación típica:** `/etc/postgresql/[VERSION]/main/pg_hba.conf`\n*   Busca una línea que permita tu conexión (ej: `host all all [TU_IP]/32 md5`).\n*   Si no ves una regla que coincida con tu origen de conexión, Postgres enviará un rechazo.\n\n### 2. Verifica `listen_addresses` en `postgresql.conf`\nAsegúrate de que Postgres esté escuchando en la interfaz de red correcta y no solo en `localhost`.\n*   **Ubicación:** `/etc/postgresql/[VERSION]/main/postgresql.conf`\n*   Busca la línea: `listen_addresses = '*'`\n*   **Importante:** Si realizas cambios en cualquiera de estos dos archivos, debes reiniciar el servicio: `sudo systemctl restart postgresql`.\n\n### 3. Confirma el puerto real con `netstat`\nA veces el servicio corre en un puerto distinto al 5432 por una configuración previa. Ejecuta:\n```bash\nsudo netstat -plnt | grep postgres\n```\nEsto te confirmará en qué IP y en qué **puerto exacto** está escuchando el proceso.\n\n### 4. Revisa los logs de Postgres en tiempo real\nPara ver el motivo exacto del rechazo (si es por contraseña, por IP no permitida o por falta de recursos), ejecuta este comando e intenta conectar de nuevo:\n```bash\nsudo tail -f /var/log/postgresql/postgresql-[VERSION]-main.log\n```\n*(Sustituye [VERSION] por tu versión de Postgres, ej: 12, 13, 14).*\n\n**¿Qué te muestra el comando `netstat`?** Si no aparece nada escuchando en el puerto 5432, el servicio podría estar en un estado \"zombie\" o escuchando solo en una interfaz local (127.0.0.1).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto más va a tardar? Necesito sacar un reporte urgente.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia de tu reporte y lamento los inconvenientes que esto te causa. Para acelerar la solución y que puedas obtener tus datos lo antes posible, te sugiero lo siguiente:\n\n### 1. Acción Inmediata: Reinicio Forzado de Sesiones\nSi el servicio de PostgreSQL aparece como \"running\" pero rechaza conexiones, es posible que haya alcanzado el límite de conexiones simultáneas (`max_connections`) o que haya procesos \"zombie\" bloqueando el acceso. \n*   **Intenta reiniciar el servicio por completo:** \n    `sudo systemctl restart postgresql`\n    *(Esto liberará cualquier conexión bloqueada y forzará a Postgres a volver a leer sus archivos de configuración).*\n\n### 2. Comprobación Crítica de Espacio (Causa #1 de fallos en reportes)\nSi el disco se llenó al generar el reporte, Postgres entrará en modo de solo lectura o rechazará conexiones.\n*   Ejecuta: `df -h`\n*   **Si el uso está al 95% o más**, Postgres no podrá crear archivos temporales para tu reporte y la conexión fallará.\n\n### 3. Revisión del Log de Errores (La respuesta más rápida)\nPara no perder más tiempo adivinando, mira las últimas 20 líneas del log oficial mientras intentas conectar:\n`sudo tail -n 20 /var/log/postgresql/postgresql-*-main.log`\n**¿Ves algún mensaje que diga \"FATAL: password authentication failed\" o \"FATAL: remaining connection slots are reserved\"?**\n\n---\n\n**¿Quieres que abra un ticket de soporte de ALTA PRIORIDAD ahora mismo?**\nSi me confirmas, escalaré este caso inmediatamente con el equipo de infraestructura para que revisen tu servidor de producción de forma directa. Solo necesito:\n1.  Tu nombre de usuario o ID de cuenta.\n2.  El nombre del servidor afectado (si tienes más de uno).\n\n**Dime si prefieres que lo escalemos ya o si lograste ver algo en el log de errores.**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T11:41:49.448802"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0101",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Datos no sincronizando entre sistemas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la sincronización de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la sincronización de datos. Según nuestra documentación técnica, existen varias causas comunes para este inconveniente.\n\nPara resolverlo, te sugiero seguir estos pasos de diagnóstico:\n\n1.  **Verificar Permisos:** Asegúrate de que tu usuario tenga los roles y permisos necesarios para realizar la sincronización.\n2.  **Comprobar Conectividad:** Verifica la conexión con la base de datos (revisa el *connection pool*).\n3.  **Limpiar Caché:** En ocasiones, la caché desactualizada puede causar conflictos. Intenta ejecutar el comando `cache-clear`.\n4.  **Revisar Conflictos de Concurrencia:** Comprueba si existen bloqueos (*locks*) en los registros que intentas sincronizar.\n5.  **Consultar Logs:** Para obtener un detalle técnico del error, puedes revisar el archivo de registro en la siguiente ruta: `/var/log/producto/sync.log`.\n\n¿Podrías decirme si aparece algún mensaje de error específico o si esto sucede con algún conjunto de datos en particular? Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es entre el CRM y el sistema de inventario, no se están actualizando los campos.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, la sincronización entre el CRM y el sistema de inventario es crítica para mantener los datos actualizados. Basado en nuestra documentación técnica sobre **Problemas de Sincronización de Datos (doc_id: trouble_sincronizacion)**, te recomiendo realizar las siguientes verificaciones específicas para este caso:\n\n1.  **Mapeo de Campos:** Verifica en la configuración de la integración que los campos del CRM estén correctamente vinculados con los campos correspondientes en el sistema de inventario. Un cambio en el nombre de un campo en cualquiera de los dos sistemas puede romper la actualización.\n2.  **Permisos de API/Usuario:** Asegúrate de que el usuario o la API Key utilizada para la conexión tenga permisos de **escritura** tanto en el CRM como en el sistema de inventario.\n3.  **Revisión de Logs:** Para identificar el error exacto, revisa el archivo de registro de sincronización. Generalmente se encuentra en: `/var/log/producto/sync.log`. Busca entradas que mencionen \"CRM\" o \"Inventory\".\n4.  **Limpieza de Caché:** En algunos casos, los datos antiguos quedan atrapados en la memoria temporal. Intenta ejecutar el comando `cache-clear` desde la consola de administración para forzar una actualización limpia.\n5.  **Conflictos de Concurrencia:** Si ambos sistemas intentan actualizar el mismo registro al mismo tiempo, se pueden generar bloqueos (*locks*). Verifica si hay registros marcados como \"pendientes\" o \"en conflicto\" en el monitor de integración.\n\n**¿Has recibido algún código de error específico (como un Error 500 o 403) al intentar forzar la sincronización?** \n\nSi ya tienes un reporte abierto sobre esto, por favor compárteme el número de ticket (ej. **TKT-12345**) para revisar su estado actual.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé la configuración básica y parece estar bien, pero sigue sin funcionar.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que, tras revisar la configuración básica, el problema persiste. Cuando la sincronización de campos específicos falla entre el CRM y el Inventario, el problema suele ser más técnico.\n\nBasado en la documentación de **Problemas de Sincronización (doc_id: trouble_sincronizacion)** y mejores prácticas de integración, te sugiero realizar estas comprobaciones avanzadas:\n\n1.  **Discrepancia de Tipos de Datos:** Verifica que el formato de los campos coincida en ambos sistemas. Por ejemplo, si el CRM envía un texto (\"100\") a un campo que el Inventario espera como número entero, la actualización fallará silenciosamente o dará error de validación.\n2.  **Reglas de Validación:** Comprueba si el sistema de Inventario tiene reglas obligatorias (ej. \"El stock no puede ser negativo\" o \"El SKU debe tener 8 caracteres\") que los datos del CRM no estén cumpliendo.\n3.  **Revisión Crítica de Logs:** Es fundamental revisar el archivo `/var/log/producto/sync.log`. Busca líneas con el estado `FAILED` o `VALIDATION_ERROR`. Si tienes acceso a la consola, puedes filtrar los errores con:\n    `grep \"ERROR\" /var/log/producto/sync.log`\n4.  **Límites de API (Rate Limiting):** Si estás intentando actualizar muchos registros a la vez, es posible que uno de los sistemas esté bloqueando las peticiones por exceso de tráfico.\n5.  **Comando de Limpieza:** Si no lo has hecho, intenta forzar la actualización de la estructura de datos ejecutando:\n    `cache-clear`\n\n**¿Has notado si esto sucede con todos los productos o solo con algunos campos específicos (como el precio o el stock)?**\n\nSi ya has abierto un ticket de soporte para este caso, por favor facilítame el número (ej. **TKT-12345**) para que pueda consultar el estado actual y las notas de los técnicos.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me aparece el stock real en la web.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el stock siga sin reflejarse correctamente en la web. Dado que ya revisaste la configuración básica, el problema podría estar en la capa de comunicación en tiempo real o en la caché del servidor web.\n\nBasado en nuestra documentación técnica sobre **Webhooks y Eventos (doc_id: api_webhooks)** y procedimientos de **Troubleshooting**, te sugiero realizar estas comprobaciones avanzadas:\n\n1.  **Verificar Webhooks:** La actualización del stock en la web suele depender de un sistema de webhooks. \n    *   Asegúrate de que el evento de actualización de inventario esté configurado para enviar un `POST` a la URL de tu sitio web.\n    *   Revisa si hay errores de entrega en el panel de webhooks (busca reintentos fallidos o errores `4xx`/`5xx`).\n2.  **Caché del Servidor Web:** Es posible que el sistema de inventario esté actualizado, pero tu sitio web esté mostrando una versión cacheada. \n    *   Ejecuta el comando `cache-clear` desde tu consola de administración para forzar la regeneración de los datos en el frontend.\n3.  **Sincronización de SKU:** Confirma que el identificador del producto (SKU) sea exactamente el mismo en el CRM, el Inventario y la Web. Un espacio en blanco o un carácter especial invisible puede impedir que el sistema encuentre el producto para actualizarlo.\n4.  **Logs de la API:** Si tienes acceso, revisa los logs de la API buscando el endpoint de actualización de productos. Verifica si las peticiones están llegando con el valor de stock correcto.\n\n**¿Tienes algún número de ticket abierto para este caso (ej. TKT-12345)?** Si me lo proporcionas, puedo consultar el estado exacto de la investigación técnica y ver si hay alguna nota específica de los ingenieros sobre tu cuenta.\n\nSi no tienes un ticket, ¿podrías confirmarme si el error ocurre con **todos los productos** o solo con algunos específicos?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Cuánto va a tardar esto? Me urge que los pedidos se procesen correctamente.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia; que el stock no se refleje correctamente afecta directamente tus ventas y la experiencia del cliente.\n\nPara darte una respuesta precisa sobre los tiempos, necesito el número de tu ticket de soporte (ejemplo: **TKT-12345**). Con ese ID puedo consultar:\n1.  **La prioridad asignada:** Los problemas que afectan el procesamiento de pedidos suelen marcarse como \"Críticos\".\n2.  **El estado actual:** Si ya hay un técnico trabajando en ello o si se requiere información adicional de tu parte.\n\n### ¿Qué puedes hacer ahora mismo para intentar acelerar la solución?\n\nSi aún no lo has intentado, nuestra documentación técnica sugiere un paso manual que podría forzar la actualización:\n\n1.  **Ejecutar Limpieza de Caché:** Desde tu consola de administración, ejecuta el comando:\n    `cache-clear`\n    Esto obliga al sistema a descartar los datos antiguos y solicitar el stock real al inventario.\n2.  **Revisar el Log de Errores:** Si el comando anterior no funciona, revisa el archivo `/var/log/producto/sync.log`. Si ves un error que dice `CONNECTION_TIMEOUT` o `AUTH_FAILED`, el problema es de conectividad y requiere intervención técnica inmediata.\n\n**Si no tienes un número de ticket todavía:**\nTe recomiendo abrir uno de inmediato marcándolo como **\"Urgencia: Alta - Impacto en Ventas\"**. Los tiempos de respuesta para incidentes críticos suelen ser significativamente menores que para consultas generales.\n\n**¿Tienes el número de ticket a mano para que pueda revisar los detalles por ti?**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de 'API connection failed' en el panel de control.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"API connection failed\"** en el panel de control confirma que hay un problema de comunicación entre tu servidor y el servicio de inventario/CRM. Según nuestra documentación técnica sobre **Problemas de Conexión a Red (doc_id: trouble_conexion_red)**, esto suele deberse a bloqueos de red o certificados desactualizados.\n\nPara resolverlo de inmediato, sigue estos pasos técnicos:\n\n1.  **Verificar el Firewall:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos para tráfico saliente y entrante.\n2.  **Prueba de Conectividad (Comando curl):** Si tienes acceso a la terminal, ejecuta el siguiente comando para verificar si el servidor puede alcanzar la API:\n    `curl -v https://api.tu-servicio.com/health`\n    *(Sustituye la URL por la de tu API de inventario)*. Si recibes un error de \"Connection refused\" o \"Timeout\", el problema es de red.\n3.  **Revisar Certificado SSL:** Verifica que el certificado SSL de tu sitio o de la API no haya expirado, ya que esto bloquea las conexiones de seguridad automáticamente.\n4.  **Consultar Logs de Red:** Revisa el archivo de registro específico para errores de red en:\n    `/var/log/producto/network.log`\n    Busca líneas que mencionen `CONNECTION_TIMEOUT` o `SSL_ERROR`.\n5.  **Limpieza de Caché de Conexión:** Ejecuta el comando `cache-clear` para eliminar cualquier ruta de red fallida que haya quedado almacenada en memoria.\n\n**¿Tienes un número de ticket (ej. TKT-12345) para este problema?** \nSi me lo proporcionas, puedo escalar esta información técnica directamente al equipo de infraestructura para que revisen si hay un bloqueo en el firewall de nuestro lado. Si no tienes uno, te sugiero crearlo ahora mismo adjuntando el resultado del comando `curl` mencionado arriba.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y no cambió nada, necesito una solución técnica de verdad.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si ya verificaste la conectividad de red (firewall, puertos y `curl`) y el error **\"API connection failed\"** persiste en el panel, el problema no es de \"camino\" (red), sino de \"llave\" (autenticación) o de \"capacidad\" (límites).\n\nBasado en la documentación técnica de **Autenticación API (doc_id: api_autenticacion)** y **Límites de API (doc_id: api_rate_limits)**, aquí tienes la solución técnica de segundo nivel:\n\n### 1. Verificación de Token/API Key (Causa más probable)\nEl error de conexión suele dispararse cuando el **Token JWT** ha expirado o la **API Key** ha sido revocada.\n*   **Acción:** Ve a la configuración de la integración en tu panel y genera un nuevo **Bearer Token**.\n*   **Prueba:** Asegúrate de que el header `Authorization: Bearer <tu_token>` esté siendo enviado correctamente. Si el token expiró, la conexión fallará aunque la red esté perfecta.\n\n### 2. Revisión de Rate Limiting (Error 429)\nSi tu sistema está intentando sincronizar miles de productos a la vez, podrías haber alcanzado el límite de peticiones.\n*   **Detalle:** El tier básico permite **1000 req/hora**. Si lo superas, la API rechazará la conexión.\n*   **Acción:** Revisa los headers de respuesta en tus logs buscando `X-RateLimit-Remaining`. Si es 0, el sistema bloqueará la conexión temporalmente.\n\n### 3. Error de Validación de Payload\nA veces el panel muestra \"Connection failed\" cuando en realidad la API rechazó los datos por un formato incorrecto (ej. un SKU con caracteres no permitidos).\n*   **Acción:** Revisa el log `/var/log/producto/sync.log` específicamente buscando el código de error HTTP. Si ves un **400 (Bad Request)** o **401 (Unauthorized)**, no es un problema de conexión física, sino de credenciales o datos.\n\n### 4. Sincronización Forzada de Estructura\nSi hubo un cambio en la versión de la API, ejecuta:\n`cache-clear --force`\nEsto regenerará los esquemas de conexión locales.\n\n---\n\n**Para poder ayudarte de forma definitiva, necesito que me proporciones el número de ticket (TKT-XXX).**\n\nSi no tienes uno, por favor dime:\n1.  ¿Qué código de error exacto aparece en `/var/log/producto/network.log`? (ej. 401, 403, 429, 500).\n2.  ¿Cuándo fue la última vez que se actualizaron las credenciales de la API?\n\n**Si me das el número de ticket, puedo entrar ahora mismo al sistema de soporte, ver las notas técnicas de los ingenieros y decirte exactamente qué está bloqueando tu stock.**",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:55:37.205360"
+}

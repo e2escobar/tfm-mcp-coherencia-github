@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0083",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Configuración inicial de workspace",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda para configurar mi cuenta.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a configurar tu cuenta. Para comenzar de la mejor manera, te recomiendo seguir esta guía de inicio rápido dividida en pasos esenciales:\n\n### 1. Configuración Inicial (Primeros pasos)\n*   **Verificación:** Asegúrate de haber verificado tu email tras el registro en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup) (el link expira en 24h).\n*   **Ajustes Generales:** Ve a **Configuración > General** para establecer el idioma (soportamos 15 idiomas), la zona horaria y el formato de fecha/hora.\n*   **Seguridad:** Te sugiero activar la **Autenticación de dos factores (2FA)** en **Configuración > Seguridad**. Puedes usar apps como Google Authenticator o SMS.\n\n### 2. Configuración de tu Perfil Personal\nDesde tu perfil puedes personalizar tu experiencia:\n1.  Sube una foto de perfil (JPG/PNG, máx. 2MB).\n2.  Configura tus **Preferencias de Notificaciones**: elige si prefieres recibir avisos por Email (inmediato o resumen), Push, o integraciones como Slack/Teams.\n3.  Establece tu zona horaria personal si es distinta a la de tu organización.\n\n### 3. Personalización del Workspace\nSi tienes un rol de Administrador, puedes adaptar la herramienta a tu equipo:\n*   Crea categorías de tickets y define los estados de trabajo.\n*   Configura prioridades y acuerdos de nivel de servicio (SLAs).\n*   Invita a tu equipo desde **Configuración > Usuarios**.\n\n### 4. Integraciones\nPuedes conectar tus herramientas habituales para centralizar el trabajo:\n*   **Email:** Para soporte automático.\n*   **Slack/Teams:** Para recibir alertas de nuevos tickets o menciones.\n*   **Otras:** También disponemos de integraciones con Jira, GitHub y Salesforce.\n\n¿Te gustaría profundizar en alguno de estos pasos o necesitas ayuda con una configuración técnica específica (como la API o el sistema de permisos)?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me deja crear el espacio de trabajo, me sale un error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés experimentando problemas para crear tu espacio de trabajo. Para poder ayudarte a identificar la causa, ¿podrías confirmarme qué código de error específico te aparece o en qué paso exacto de la creación te encuentras?\n\nBasado en la documentación técnica, aquí tienes los puntos de diagnóstico que podrías revisar:\n\n### 1. Problemas de Conexión o Red\nSi el error parece ser de comunicación, verifica lo siguiente:\n*   **Firewall:** Asegúrate de que los puertos **80, 443 y 8000** no estén bloqueados.\n*   **DNS:** Prueba haciendo un `ping api.ejemplo.com` para descartar problemas de resolución de nombres.\n*   **Comando de diagnóstico:** Si tienes acceso a una terminal, puedes ejecutar:\n    `curl -v https://api.ejemplo.com/health`\n\n### 2. Errores Comunes de Servidor (HTTP 500)\nSi el sistema te muestra un error interno (500), las causas suelen ser:\n*   **Variables de entorno faltantes:** Asegúrate de que `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS` estén configuradas correctamente si estás realizando una instalación propia.\n*   **Base de Datos:** Verifica que la base de datos (PostgreSQL 12+ o MySQL 8+) esté accesible y con las migraciones ejecutadas (`producto-nombre db migrate`).\n*   **Espacio en disco:** Revisa que tengas al menos **2GB de espacio libre** (4GB recomendados).\n\n### 3. Requisitos de Registro\nSi estás en la plataforma en la nube ([https://app.ejemplo.com/signup](https://app.ejemplo.com/signup)):\n*   **Verificación de Email:** Recuerda que debes verificar tu correo electrónico antes de completar la información de la organización; el enlace de verificación **expira a las 24 horas**.\n\n**¿El error te muestra algún mensaje de \"Rate Limit\" o \"Authentication Failure\"?** Si es así, dímelo para darte los pasos específicos de solución.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya intenté refrescar la página y nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si refrescar la página no ha funcionado, es probable que el problema sea más profundo que un error temporal de carga. Basado en nuestra documentación técnica, te sugiero realizar las siguientes comprobaciones de diagnóstico:\n\n### 1. Limpieza de Sesión y Caché\nA veces, datos antiguos en el navegador causan conflictos en la creación del espacio:\n*   **Limpiar cookies y caché:** Ve a la configuración de tu navegador y elimina los datos de navegación para `ejemplo.com`.\n*   **Modo Incógnito:** Intenta realizar el proceso desde una ventana de incógnito/privada para descartar interferencias de extensiones.\n\n### 2. Verificación de Requisitos Técnicos\nSi estás realizando una **instalación propia (On-premise)**, el error al crear el espacio (base de datos) suele deberse a:\n*   **Migraciones pendientes:** Ejecuta el comando `producto-nombre db migrate` para asegurar que las tablas de la base de datos estén creadas.\n*   **Permisos de Base de Datos:** Verifica que el usuario configurado en `DATABASE_URL` tenga permisos de escritura.\n*   **Espacio en disco:** Ejecuta `df -h` en tu servidor; el sistema requiere un mínimo de **2GB de espacio libre** para operar.\n\n### 3. Diagnóstico de Conexión (Error 500 o Timeout)\nSi el sistema se queda \"pensando\" o lanza un error interno:\n*   **Revisa los logs:** Consulta el archivo `/var/log/producto/error.log` para ver el mensaje exacto del servidor.\n*   **Firewall:** Confirma que el puerto **8000** (o el puerto que hayas configurado) esté abierto y escuchando.\n*   **DNS:** Prueba el comando `curl -v https://api.ejemplo.com/health` para verificar si el servicio responde correctamente.\n\n### 4. Estado de la Cuenta\n*   **Confirmación de Email:** ¿Recibiste el correo de verificación tras el registro? Recuerda que el enlace **expira en 24 horas**. Si no has verificado la cuenta, el sistema podría bloquear la creación del espacio de trabajo.\n\n**¿Te aparece algún mensaje de error específico (como \"Internal Server Error\", \"Connection Refused\" o un código HTTP)?** Esto me ayudaría a darte la solución exacta.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya lo hice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si ya has verificado tu email, limpiado la caché e intentado el acceso y aun así el sistema no te permite crear el espacio de trabajo, es probable que estemos ante un problema de configuración técnica o de recursos del sistema.\n\nBasado en la **Documentación Técnica**, te sugiero realizar estas comprobaciones finales para desbloquear la situación:\n\n### 1. Verificación de Recursos (Si es instalación propia)\nSi estás instalando el producto en tu propio servidor, el error al crear el espacio suele ser por falta de recursos:\n*   **Memoria RAM:** Asegúrate de tener al menos **4GB de RAM** (8GB recomendados).\n*   **Base de Datos:** Confirma que estás usando una versión soportada (**PostgreSQL 12+** o **MySQL 8+**). SQLite solo se permite para desarrollo (dev only).\n*   **Variables de Entorno:** Revisa que la variable `ALLOWED_HOSTS` incluya el dominio o IP desde el que estás intentando crear el espacio.\n\n### 2. Diagnóstico de Errores Críticos\nSi el sistema sigue fallando, necesitamos ver qué ocurre \"detrás de escena\":\n*   **Revisar Logs:** Abre el archivo de registro en `/var/log/producto/error.log`. Allí aparecerá la causa exacta del fallo (por ejemplo, un error de permisos de escritura o una conexión fallida a la base de datos).\n*   **Modo Debug:** Si estás en un entorno de desarrollo, activa temporalmente `DEBUG=True` en tus variables de entorno para ver el detalle del error en el navegador.\n\n### 3. Problemas de Permisos o Roles\nSi ya formas parte de una organización y estás intentando crear un *nuevo* espacio:\n*   **Rol de Usuario:** Solo los usuarios con rol de **Admin** tienen permisos para gestionar la configuración global y crear estructuras organizativas.\n*   **Sesiones Activas:** Ve a **Configuración > Seguridad > Sesiones activas** y cierra cualquier sesión antigua que pueda estar causando un conflicto de autenticación.\n\n**¿El error que te aparece menciona algo sobre \"DATABASE_URL\" o \"Connection Timeout\"?** Si es así, el problema está en la comunicación con tu base de datos y deberás revisar la cadena de conexión.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de permisos de administrador pero yo soy el dueño.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la frustración. Si eres el dueño y el sistema te indica un error de **permisos de administrador** al intentar crear el espacio de trabajo, es probable que se deba a que tu usuario aún no tiene asignado el rol correcto en la base de datos o que la sesión no se ha actualizado tras el registro inicial.\n\nBasado en la **Documentación de Roles y Permisos**, aquí tienes los pasos para solucionarlo:\n\n### 1. Verificar el Rol Asignado\nAunque seas el dueño, el sistema implementa **RBAC (Role-Based Access Control)**. Asegúrate de que tu usuario tenga el rol de **Admin** (acceso completo), ya que los roles de *Manager*, *Agent* o *Viewer* tienen restricciones para crear o modificar configuraciones globales.\n\n### 2. Forzar la Actualización de la Sesión\nA veces el token de acceso no refleja los permisos recién creados:\n1.  **Cierra la sesión** completamente de la plataforma.\n2.  Limpia las **cookies** de tu navegador para el dominio `ejemplo.com`.\n3.  Vuelve a iniciar sesión. Esto forzará al sistema a recargar tus permisos desde la base de datos.\n\n### 3. Verificación Técnica (Si es Instalación Propia)\nSi has instalado el sistema tú mismo (On-premise), es posible que el primer usuario no se haya creado con privilegios de superusuario:\n*   **Logs de Autenticación:** Revisa `/var/log/producto/sync.log` para ver si hay conflictos de permisos al intentar escribir en la base de datos.\n*   **Variables de Entorno:** Asegúrate de que la variable `SECRET_KEY` sea única y esté correctamente configurada, ya que de ella depende la validación de los tokens de sesión y sus permisos.\n\n### 4. Revisar Sesiones Activas\nVe a **Configuración > Seguridad > Sesiones activas** y cierra cualquier otra sesión abierta. Si el sistema detecta múltiples sesiones con diferentes estados de permisos, podría causar este conflicto.\n\n**Nota importante:** Si estás intentando realizar esta acción vía API, recuerda que la mayoría de las operaciones de gestión de usuarios y configuración requieren **permisos de admin** y el uso de un **Bearer token** o **API Key** válido.\n\n¿Estás intentando crear el espacio desde el panel visual o mediante un comando/API?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me urge terminar esto hoy, ¿puedes arreglarlo ya?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia de tener el sistema operativo hoy mismo. Como asistente virtual de soporte, **no tengo acceso directo a tu cuenta, base de datos o servidor** para realizar cambios manuales por ti, ya que mi función es guiarte con la documentación técnica disponible.\n\nPara intentar resolverlo de inmediato y que puedas terminar hoy, te sugiero realizar estas **3 acciones críticas** que suelen solucionar este error de permisos:\n\n1.  **Forzar la actualización del Rol (Solución más rápida):**\n    Cierra sesión completamente, limpia las cookies de tu navegador y vuelve a entrar. A veces, tras el registro inicial, el sistema no asigna el rol de **Admin** al token de sesión actual hasta que se realiza un nuevo login.\n\n2.  **Verificación de la Base de Datos (Si es instalación propia):**\n    Si tienes acceso a la terminal, ejecuta:\n    `producto-nombre db migrate`\n    Si las tablas de permisos no se crearon correctamente durante la instalación, el sistema no reconocerá tu usuario como Administrador aunque seas el dueño.\n\n3.  **Revisar el archivo de configuración:**\n    Asegúrate de que en tus variables de entorno la opción `DEBUG` esté en `False` si estás en producción, y que la `SECRET_KEY` sea una cadena única. Un error en la llave de seguridad puede corromper la validación de tus permisos de administrador.\n\n**Si el problema persiste:**\nComo no tengo acceso a herramientas dinámicas para modificar tu perfil, te recomiendo contactar al equipo de soporte humano según tu plan:\n*   **Plan Pro:** Chat en vivo (8:00-20:00 GMT).\n*   **Plan Enterprise:** Tienes una **línea directa 24/7** y soporte por teléfono dedicado para emergencias críticas como esta.\n\n¿Estás instalando el sistema en tus propios servidores (Docker/Linux) o estás usando la versión en la nube (app.ejemplo.com)? Esto me permitirá darte el comando exacto para revisar tus logs de error.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:19:08.948678"
+}

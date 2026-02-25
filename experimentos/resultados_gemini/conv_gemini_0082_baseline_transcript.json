@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0082",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar variables de entorno",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas, necesito ayuda con las variables de entorno.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a configurar las variables de entorno para el sistema.\n\nPara que el producto funcione correctamente, existen variables que son obligatorias y otras opcionales según las funciones que necesites activar:\n\n### **Variables Requeridas (Obligatorias)**\nEstas son indispensables para la conexión y seguridad básica:\n*   `DATABASE_URL`: Define la cadena de conexión a tu base de datos (PostgreSQL, MySQL, etc.).\n*   `SECRET_KEY`: Una clave única para garantizar la seguridad de la aplicación.\n*   `ALLOWED_HOSTS`: Lista de los dominios o direcciones IP permitidos para acceder al sistema.\n\n### **Variables Opcionales**\nPuedes configurarlas para habilitar funciones adicionales:\n*   **Correo electrónico:** `EMAIL_HOST` y `EMAIL_PORT`.\n*   **Caché y Tareas:** `REDIS_URL` (para caché) y `CELERY_BROKER_URL` (para tareas asíncronas).\n*   **Desarrollo:** `DEBUG` (debe estar en `False` en entornos de producción).\n\n### **Configuración en Producción**\nSi estás desplegando el sistema en un entorno real, asegúrate de cumplir con lo siguiente:\n1.  **DEBUG=False**: Nunca debe estar en True en producción.\n2.  **HTTPS obligatorio**: Para proteger la transmisión de datos.\n3.  **Base de Datos Externa**: No utilices SQLite en producción; prefiere PostgreSQL o MySQL.\n\n¿Necesitas ayuda con algún valor específico o con la configuración de la base de datos?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me están cargando en mi proyecto.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si las variables de entorno no están cargando correctamente en tu proyecto, te sugiero realizar las siguientes comprobaciones basadas en nuestra documentación técnica:\n\n### 1. Diagnóstico de Configuración\nVerifica que el archivo de configuración o el entorno cumpla con estos puntos:\n*   **Sintaxis:** Asegúrate de que no haya espacios innecesarios alrededor del signo `=` (ejemplo: `DATABASE_URL=valor` y no `DATABASE_URL = valor`).\n*   **Variables Requeridas:** Confirma que tienes al menos las tres obligatorias configuradas: `DATABASE_URL`, `SECRET_KEY` y `ALLOWED_HOSTS`.\n*   **Entorno de Desarrollo:** Si estás en desarrollo, asegúrate de que la variable `DEBUG` esté definida.\n\n### 2. Pasos de Inicialización\nSi acabas de instalar el producto, recuerda que debes seguir este orden para que el sistema reconozca la configuración:\n1.  Ejecuta `producto-nombre init` para crear la estructura de configuración inicial.\n2.  Asegúrate de que el servidor esté apuntando al archivo o entorno correcto antes de correr `producto-nombre runserver`.\n\n### 3. Verificación en Docker (Si aplica)\nSi estás utilizando la instalación containerizada:\n*   Revisa el archivo `docker-compose.yml`. Las variables deben estar declaradas bajo la sección `environment:`.\n*   Recuerda que los volúmenes deben estar correctamente configurados para la persistencia de datos.\n\n### 4. Permisos y Logs\nSi el problema persiste, el sistema registra fallos de configuración en los logs:\n*   Revisa el archivo de log de errores en: `/var/log/producto/error.log`.\n*   Si el sistema arroja un **Error HTTP 500**, podrías activar temporalmente `DEBUG=True` (solo si estás en un entorno de desarrollo) para ver el detalle específico del error de carga en la consola.\n\n¿Podrías confirmarme si estás intentando cargarlas manualmente en el sistema operativo o a través de un archivo específico?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Estoy con Node.js y tengo el archivo .env pero no lee nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la situación, sin embargo, debo aclararte un punto importante basado en nuestra **documentación técnica**:\n\nNuestra plataforma está desarrollada para entornos **Python 3.10+** (utilizando `pip` para la instalación y servidores WSGI como Gunicorn). El sistema no cuenta con soporte oficial para ejecución directa bajo **Node.js**.\n\nSi estás intentando integrar o configurar nuestro producto y el archivo `.env` no está siendo reconocido, el problema técnico suele deberse a uno de estos factores presentes en nuestra guía de solución de problemas:\n\n1.  **Nombre del archivo:** Asegúrate de que el archivo se llame exactamente `.env` (sin extensiones adicionales como `.env.txt`).\n2.  **Variables Requeridas:** El sistema fallará al iniciar si no detecta las tres variables críticas:\n    *   `DATABASE_URL`\n    *   `SECRET_KEY`\n    *   `ALLOWED_HOSTS`\n3.  **Procedimiento de Inicialización:** Según el manual de instalación, para que el sistema reconozca la configuración inicial debes ejecutar:\n    *   `producto-nombre init` (Esto genera la estructura de configuración necesaria).\n    *   `producto-nombre db migrate` (Para vincular la base de datos definida en tus variables).\n\n**Sugerencia:**\nSi estás desarrollando una integración personalizada desde Node.js hacia nuestra plataforma, te recomiendo utilizar nuestra **API REST** (disponible en `https://api.ejemplo.com/v1`). Para ello, no necesitas configurar el entorno del servidor Python, sino autenticarte mediante:\n*   **API Key** en el header: `Authorization: Bearer <tu_token>`.\n*   O mediante **OAuth 2.0 / JWT**.\n\n¿Deseas que te proporcione los detalles de los endpoints de la API para conectar tu aplicación Node.js con nuestro sistema?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya instalé la librería dotenv.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que estás utilizando `dotenv` para cargar el archivo en tu entorno de Node.js. Sin embargo, basándome en la **Documentación Técnica** de nuestro producto, debo aclararte que nuestro sistema está diseñado para ejecutarse nativamente en **Python 3.10+**.\n\nSi tu objetivo es conectar tu aplicación de Node.js con nuestro sistema (en lugar de intentar ejecutar el servidor principal con Node), lo más recomendable es utilizar nuestra **API REST**.\n\nAquí tienes los detalles técnicos para que puedas configurar las llamadas desde tu código Node.js:\n\n### 1. Autenticación de la API\nPara que tu aplicación Node.js pueda comunicarse, debes incluir en tus headers:\n*   **Método:** API Key.\n*   **Header:** `Authorization: Bearer <tu_token_aquí>`.\n*   **Alternativas:** También soportamos OAuth 2.0 y JWT tokens.\n\n### 2. Endpoints Disponibles\nSi ya tienes tus variables de entorno cargadas en Node y quieres empezar a operar, estos son los endpoints principales:\n\n*   **Tickets:**\n    *   `GET /tickets`: Listar tickets (puedes filtrar por `status` o `priority`).\n    *   `POST /tickets`: Crear un nuevo ticket.\n    *   `PATCH /tickets/{id}`: Actualizar un ticket existente.\n*   **Usuarios:**\n    *   `GET /users/me`: Para verificar el usuario actual.\n    *   `GET /users/{id}`: Para ver perfiles específicos.\n\n### 3. Límites a tener en cuenta (Rate Limiting)\nDependiendo de tu plan, la API tiene los siguientes límites:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Burst allowance:** Máximo 20 req/minuto.\n\n### 4. Webhooks (Para recibir datos en Node.js)\nSi necesitas que nuestro sistema le avise a tu app de Node.js cuando algo ocurra (por ejemplo, `ticket.created`), puedes configurar un Webhook:\n1.  Ve al **Panel > Integraciones > Webhooks > Nuevo**.\n2.  Ingresa la URL de tu servidor Node.js (debe ser **HTTPS**).\n3.  Tu servidor recibirá un header `X-Webhook-Signature` (HMAC-SHA256) para validar la seguridad.\n\n**Nota:** Si el problema es que el archivo `.env` sigue sin leerse en tu script de Node, asegúrate de llamar a `require('dotenv').config()` al inicio de tu archivo principal, pero recuerda que esto solo servirá para que tu app de Node consuma nuestra API, no para levantar el servidor del producto.\n\n¿Te gustaría que te detalle la estructura de algún endpoint específico (como el de Tickets o Usuarios)?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me sigue saliendo undefined en la consola, no entiendo qué pasa.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si al hacer un `console.log` de tus variables en Node.js sigues recibiendo `undefined` a pesar de tener instalada la librería `dotenv`, el problema es de configuración inicial en tu script.\n\nBasado en la sección de **Configuración de Variables de Entorno** y las prácticas estándar compatibles con nuestra API, revisa estos 3 puntos críticos:\n\n### 1. Ubicación del archivo `.env`\nEl archivo `.env` debe estar en la **raíz de tu proyecto**, al mismo nivel que tu archivo `package.json`. Si está dentro de una carpeta (como `/src`), Node.js no lo encontrará por defecto.\n\n### 2. Carga de la librería\nAsegúrate de que la primera línea de tu archivo principal (ej. `index.js` o `app.js`) sea la siguiente:\n```javascript\nrequire('dotenv').config();\n```\nSi no llamas al método `.config()`, las variables no se inyectan en `process.env`.\n\n### 3. Formato de las Variables\nVerifica que los nombres en el archivo `.env` coincidan exactamente con los que requiere nuestro sistema (sin espacios y en mayúsculas):\n*   `DATABASE_URL=tu_url_aqui`\n*   `SECRET_KEY=tu_clave_aqui`\n*   `ALLOWED_HOSTS=localhost,dominio.com`\n\n**Nota importante de nuestra documentación:**\nSi estás configurando esto para conectar tu aplicación Node.js con nuestra **API REST** (ubicada en `https://api.ejemplo.com/v1`), recuerda que también necesitarás una variable para el token de autenticación:\n*   `API_TOKEN=tu_token_bearer`\n\n### Diagnóstico rápido:\nPrueba añadiendo esta línea justo después del `require('dotenv').config();`:\n```javascript\nconsole.log(\"¿Archivo cargado?:\", process.env.DATABASE_URL ? \"Sí\" : \"No\");\n```\n\nSi el problema persiste y estás intentando ejecutar nuestro servidor (que es **Python 3.10+**), recuerda que el comando correcto para inicializar el entorno no es con Node, sino:\n1. `producto-nombre init`\n2. `producto-nombre runserver`\n\n¿Estás intentando conectar tu código Node a nuestra API o estás intentando instalar el servidor completo?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo puse en la raíz del proyecto y sigue igual.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el archivo `.env` está en la raíz y sigues recibiendo `undefined`, es probable que el problema no sea la ubicación, sino un detalle técnico en el archivo o en cómo Node.js lo interpreta.\n\nBasado en nuestra **Documentación Técnica** y las causas comunes de fallos en configuración, te sugiero revisar estos 4 puntos específicos:\n\n### 1. Formato del Archivo `.env`\nAsegúrate de que el contenido no tenga comillas innecesarias ni espacios. El formato debe ser estrictamente:\n*   `DATABASE_URL=postgres://usuario:password@host:5432/db`\n*   `SECRET_KEY=tu_clave_secreta_sin_espacios`\n*   `ALLOWED_HOSTS=localhost,127.0.0.1`\n\n### 2. Orden de Ejecución en Node.js\nEs fundamental que `require('dotenv').config();` sea **la primera línea** de tu archivo principal (`index.js` o `app.js`). Si intentas acceder a `process.env` antes de que esa línea se ejecute, el valor siempre será `undefined`.\n\n### 3. Codificación del Archivo\nVerifica que el archivo `.env` esté guardado con codificación **UTF-8**. A veces, si se crea con ciertos editores, puede incluir un \"BOM\" (Byte Order Mark) que hace que la primera variable no se lea correctamente.\n\n### 4. Conflicto con el Servidor Python\nRecuerda que si tu intención es levantar nuestro sistema (que requiere **Python 3.10+**), Node.js no podrá ejecutarlo aunque lea las variables. El flujo correcto según el manual de **Instalación Básica** es:\n1.  Tener instalada la herramienta: `pip install producto-nombre`.\n2.  Ejecutar la inicialización: `producto-nombre init`.\n3.  Correr el servidor: `producto-nombre runserver`.\n\n**Prueba de diagnóstico final en Node.js:**\nCrea un archivo llamado `test.js` en la raíz con solo este contenido y ejecútalo con `node test.js`:\n```javascript\nrequire('dotenv').config();\nconsole.log(\"Variables cargadas:\", Object.keys(process.env).filter(k => k === 'DATABASE_URL' || k === 'SECRET_KEY'));\n```\n\nSi este test te devuelve un array vacío, el problema es que el archivo `.env` no tiene el nombre exacto (asegúrate de que no sea `.env.txt` o `.env.env`).\n\n¿Estás intentando configurar estas variables para la **Instalación con Docker** o para una **Instalación Básica** en local?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Tengo que poner el require al principio de todo?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, es **fundamental**. Según las buenas prácticas para interactuar con nuestro sistema y el funcionamiento de Node.js, el `require('dotenv').config();` debe ser **la primerísima línea** de tu código.\n\n### ¿Por qué es necesario?\nSi importas otros módulos o archivos antes de cargar `dotenv`, y esos archivos intentan acceder a las variables de entorno (como `DATABASE_URL` o `SECRET_KEY`), leerán `undefined` porque el archivo `.env` aún no ha sido procesado.\n\n### Ejemplo de orden correcto:\n```javascript\nrequire('dotenv').config(); // 1. Primero cargamos las variables\n\nconst express = require('express'); // 2. Luego cargamos librerías\nconst db = process.env.DATABASE_URL; // 3. Ahora ya tiene valor\n```\n\n### Recordatorio de Configuración:\nSi estás configurando estas variables para comunicarte con nuestro sistema, asegúrate de que los nombres coincidan con los requisitos de nuestra **Documentación Técnica**:\n*   **DATABASE_URL**: Necesaria para la conexión a BD (PostgreSQL 12+ o MySQL 8+).\n*   **SECRET_KEY**: Necesaria para la seguridad y tokens JWT.\n*   **ALLOWED_HOSTS**: Dominios permitidos para evitar errores de seguridad.\n\n**Si después de ponerlo al principio sigue fallando:**\n1.  Verifica que el archivo se llame exactamente `.env` (punto al principio, sin extensión).\n2.  Si estás en un entorno de **Producción**, recuerda que según nuestra documentación es preferible configurar las variables directamente en el sistema operativo o en el panel de control de tu hosting, y asegurar que `DEBUG=False`.\n\n¿Estás configurando esto para una conexión local o para el **Despliegue en Producción**?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Vale, ahora sí parece que funciona.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Me alegra que ya se estén cargando correctamente.\n\nAhora que tienes tus variables de entorno operativas, te recomiendo verificar que el sistema esté bien configurado para los siguientes pasos, según nuestra **Documentación Técnica**:\n\n1.  **Conexión a la Base de Datos**: Asegúrate de que la `DATABASE_URL` apunte a una versión soportada (PostgreSQL 12+ o MySQL 8+).\n2.  **Seguridad**: Verifica que tu `SECRET_KEY` sea única y compleja, especialmente si planeas pasar a un entorno de producción.\n3.  **Primeros Pasos**: Si estás configurando el sistema por primera vez, recuerda que el flujo de inicio rápido incluye:\n    *   Ejecutar las migraciones: `producto-nombre db migrate`.\n    *   Iniciar el servidor: `producto-nombre runserver`.\n\nSi vas a empezar a trabajar con los **Tickets** o la **Gestión de Usuarios** a través de la API, recuerda que el **Rate Limit** para el tier básico es de 1,000 solicitudes por hora.\n\n¿Hay algo más en lo que pueda ayudarte, como la configuración de notificaciones o la integración con Slack/Jira?",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:18:32.970573"
+}

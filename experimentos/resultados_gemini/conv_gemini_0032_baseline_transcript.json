@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0032",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Autenticación OAuth2",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy intentando conectar mi app pero no me deja entrar.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Siento que estés teniendo dificultades para acceder a la aplicación. Para poder ayudarte a resolverlo, revisemos las causas más comunes de errores de autenticación según nuestra documentación:\n\n### Pasos iniciales de solución:\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n2.  **Limpia el caché y cookies:** A veces el navegador guarda datos antiguos que interfieren con el inicio de sesión.\n3.  **Estado del token:** Si estás usando la API, comprueba si tu token ha expirado y renuévalo si es necesario.\n4.  **Permisos de usuario:** Confirma con un administrador que tu cuenta no haya sido deshabilitada.\n\n### Si olvidaste tu contraseña:\nPuedes restablecerla siguiendo estos pasos:\n1. Ve a la página de login: `https://app.ejemplo.com/login`\n2. Haz clic en **\"¿Olvidaste tu contraseña?\"**.\n3. Ingresa tu email registrado para recibir un enlace de reseteo (válido por 24 horas).\n4. Crea una nueva contraseña de al menos 8 caracteres (debe incluir mayúsculas, números y símbolos).\n\n### Si el problema es de conexión de red:\nSi ni siquiera carga la página o recibes un error de conexión, intenta lo siguiente:\n*   Verifica que los puertos **80, 443 o 8000** no estén bloqueados por un firewall.\n*   Si usas una VPN o proxy, intenta desactivarlos temporalmente.\n*   Puedes ejecutar el comando `curl -v https://api.ejemplo.com/health` en tu terminal para verificar la conectividad.\n\n¿Te aparece algún código de error específico (como un error 429 o 500) o algún mensaje de \"credenciales inválidas\"? Esto me ayudará a darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error que dice 'invalid_client' cada vez que pido el token.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error `invalid_client` al solicitar un token generalmente está relacionado con la configuración de **OAuth 2.0** o las credenciales de la API. Basado en la documentación técnica, te recomiendo verificar lo siguiente:\n\n### 1. Verifica las Credenciales de Autenticación\nAsegúrate de que estás enviando correctamente los datos de identificación de tu aplicación:\n*   **Client ID y Client Secret:** Confirma que coincidan exactamente con los generados en tu panel de configuración.\n*   **Header de Autorización:** Si utilizas el flujo de API Key, el formato debe ser: `Authorization: Bearer <token>`.\n*   **OAuth Flows:** Verifica que el flujo que estás intentando utilizar (`authorization_code` o `client_credentials`) esté habilitado para tu cliente.\n\n### 2. Configuración de Dominios (ALLOWED_HOSTS)\nSi estás realizando la petición desde un servidor específico, asegúrate de que el dominio esté incluido en la variable de entorno `ALLOWED_HOSTS` en la configuración del sistema, de lo contrario la solicitud será rechazada.\n\n### 3. Configuración de CORS\nSi la petición se hace desde un navegador (cross-origin), este error puede ocurrir si no se han configurado correctamente los permisos de CORS para permitir peticiones desde tu dominio actual.\n\n### 4. Límites de Tasa (Rate Limiting)\nSi has intentado muchas veces en poco tiempo, podrías estar excediendo el **Burst allowance** (20 req/minuto). Revisa si en los headers de respuesta recibes un error **429** junto con el mensaje de `invalid_client`.\n\n**Sugerencia de diagnóstico rápido:**\nIntenta realizar la petición usando el comando detallado en la sección de red para descartar problemas de conectividad básicos:\n`curl -v https://api.ejemplo.com/v1/token` (asegurándote de incluir tus parámetros de autenticación).\n\nSi el problema persiste, ¿podrías confirmarme si estás usando el **Plan Básico, Pro o Enterprise**? Esto me permitiría decirte si tienes acceso a soporte técnico por chat o teléfono para revisar tus credenciales específicas.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que los pasos básicos no han funcionado. Dado que el error `invalid_client` persiste al solicitar el token, es probable que se trate de un problema de configuración interna o de permisos que requiere una revisión más profunda.\n\nPara avanzar, te sugiero realizar estas comprobaciones técnicas avanzadas basadas en nuestra documentación de **Solución de Problemas**:\n\n1.  **Revisión de Logs del Servidor:**\n    Si tienes acceso al servidor, revisa el archivo `/var/log/producto/error.log`. Allí aparecerá el motivo exacto por el cual el servidor rechaza tu `client_id` (por ejemplo, si hay un error en la cadena de conexión a la base de datos o un problema de sincronización).\n\n2.  **Verificación de Variables de Entorno:**\n    Asegúrate de que las variables críticas en tu entorno estén correctamente configuradas, especialmente:\n    *   `SECRET_KEY`: Debe ser única y coincidir con la de la instalación.\n    *   `DATABASE_URL`: Si la base de datos no es accesible, el sistema no puede validar tu cliente.\n\n3.  **Sincronización de Caché:**\n    En ocasiones, los datos de los clientes API quedan en caché antigua. Intenta ejecutar el comando:\n    *   `cache-clear` (o desde el Panel > Configuración > Sistema > Limpiar Caché).\n\n4.  **Estado del Cliente en la DB:**\n    Si eres administrador, verifica que el cliente API no esté deshabilitado o que su rol (Admin, Manager, Agent) tenga los permisos necesarios para generar tokens.\n\n**¿Qué plan de soporte tienes actualmente?**\nDependiendo de tu plan, puedo indicarte cómo contactar con un agente humano para que revise tu configuración específica:\n*   **Plan Pro:** Puedes contactarnos por **chat** (Lunes-Viernes 8:00-20:00 GMT).\n*   **Plan Enterprise:** Tienes soporte **24/7** a través de una línea telefónica dedicada o un canal de **Slack privado**.\n*   **Plan Básico:** El soporte es vía **email/tickets** con un tiempo de respuesta de 24h.\n\nSi deseas que revisemos si hay algún ticket abierto relacionado con problemas de autenticación similares, por favor confírmame tu organización. Por ejemplo, actualmente tenemos el ticket **TKT-001** abierto por errores de conexión, aunque está asignado a problemas de base de datos en producción.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el flujo de Authorization Code, pero no sé si me falta algo en el header.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para el flujo de **Authorization Code**, el manejo de los headers y parámetros es estricto. Según nuestra documentación de **Autenticación API**, asegúrate de cumplir con los siguientes requisitos en tu petición para obtener el token:\n\n### 1. Header de Autorización\nSi estás enviando las credenciales del cliente en el header, el formato estándar es:\n*   `Authorization: Basic <base64(client_id:client_secret)>`\n*   Si estás usando el token ya obtenido para otras peticiones, el formato cambia a: `Authorization: Bearer <token>`.\n\n### 2. Cuerpo de la Petición (POST)\nPara el flujo `authorization_code`, el cuerpo de tu solicitud (usualmente `application/x-www-form-urlencoded`) debe incluir obligatoriamente:\n*   `grant_type`: debe ser exactamente `authorization_code`.\n*   `code`: el código que recibiste en el paso anterior de la redirección.\n*   `redirect_uri`: debe ser **idéntica** a la que configuraste en el Panel de Control > Integraciones. Si hay una mínima diferencia (ej. `http` vs `https`), el servidor devolverá `invalid_client` o `invalid_grant`.\n\n### 3. Verificaciones de Seguridad\n*   **SSL Obligatorio:** En producción, todas las peticiones deben ser vía **HTTPS**. Si intentas conectar por HTTP, la autenticación fallará.\n*   **CORS:** Verifica en la configuración de tu organización que el dominio desde donde lanzas la petición esté autorizado.\n*   **Secret Key:** Asegúrate de que la variable de entorno `SECRET_KEY` en tu servidor sea la correcta, ya que se usa para firmar y validar estos intercambios.\n\n### 4. Diagnóstico con cURL\nPuedes probar tu petición manualmente para descartar errores en tu código:\n```bash\ncurl -X POST https://api.ejemplo.com/v1/token \\\n     -H \"Content-Type: application/x-www-form-urlencoded\" \\\n     -d \"grant_type=authorization_code\" \\\n     -d \"code=TU_CODIGO_AQUI\" \\\n     -d \"client_id=TU_CLIENT_ID\" \\\n     -d \"client_secret=TU_CLIENT_SECRET\" \\\n     -d \"redirect_uri=TU_REDIRECT_URI\"\n```\n\n**Nota sobre Límites:**\nRecuerda que el **Tier Básico** tiene un límite de **1000 req/hora**, mientras que el **Premium** permite hasta **10000 req/hora**. Si excedes el \"Burst allowance\" de 20 req/minuto durante tus pruebas, podrías recibir errores temporales.\n\n¿Has verificado que la `redirect_uri` coincida exactamente con la registrada en el Panel? Este es el error más común que genera el mensaje `invalid_client`.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "No, el redirect_uri lo puse tal cual está en el dashboard de desarrolladores.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si la `redirect_uri` coincide exactamente con la del dashboard, el error `invalid_client` suele reducirse a un problema de **identificación del cliente** o de **configuración del entorno**.\n\nAquí tienes los puntos críticos finales a revisar según la documentación técnica:\n\n### 1. Formato de las Credenciales\nVerifica cómo estás enviando el `client_id` y el `client_secret`. El sistema soporta dos métodos, pero no deben mezclarse:\n*   **En el cuerpo del POST:** Como parámetros `application/x-www-form-urlencoded`.\n*   **En el Header:** Usando `Authorization: Basic <base64(client_id:client_secret)>`. \n    *   *Nota:* Si usas el header, asegúrate de que la codificación Base64 sea correcta y no incluya espacios o saltos de línea.\n\n### 2. Variables de Entorno del Servidor\nSi eres quien administra la instancia, revisa que las variables requeridas en el archivo de configuración sean correctas:\n*   `ALLOWED_HOSTS`: Debe incluir el dominio desde el cual realizas la petición.\n*   `SECRET_KEY`: Si esta clave cambió recientemente o no es consistente entre servicios, la validación del cliente fallará.\n\n### 3. Estado de la Aplicación/Cliente\nIngresa al **Panel de Control > Configuración > Usuarios/API** y confirma:\n*   Que el cliente no esté en estado **\"Inactivo\"** o **\"Suspendido\"**.\n*   Que el cliente tenga asignado un rol con permisos suficientes (mínimo **Agent** para operaciones básicas o **Admin** para gestión completa).\n\n### 4. Diagnóstico de Red y Logs\nEjecuta el siguiente comando para ver si el servidor rechaza la conexión antes de procesar las credenciales:\n`curl -v https://api.ejemplo.com/v1/token`\n\nSi tienes acceso a los logs, busca en:\n*   `/var/log/producto/network.log`: Para errores de SSL o Firewall.\n*   `/var/log/producto/error.log`: Para errores 500 internos que el sistema podría estar enmascarando como `invalid_client`.\n\n**¿Estás trabajando en un entorno de desarrollo o producción?**\nSi es desarrollo, recuerda que solo soportamos **SQLite** para pruebas locales; para producción es obligatorio usar **PostgreSQL 12+** o **MySQL 8+**. Un fallo en la conexión a la base de datos (como el reportado en el ticket **TKT-001**) podría impedir la validación de tus credenciales de cliente.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Es obligatorio mandar el client_secret en el body o puede ir como Basic Auth?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Según la **Documentación Técnica** de nuestra API, tienes ambas opciones disponibles, pero **no deben mezclarse** en la misma petición. El sistema soporta los siguientes métodos para enviar el `client_secret`:\n\n### 1. Como Basic Auth (Recomendado)\nPuedes enviarlo en el header de la petición siguiendo este formato:\n*   **Header:** `Authorization: Basic <credenciales_en_base64>`\n*   **Formato de la cadena:** Debes codificar en Base64 la combinación `client_id:client_secret`.\n*   *Nota:* Asegúrate de que no haya espacios adicionales antes o después de los dos puntos al codificar.\n\n### 2. En el Body (Cuerpo de la petición)\nTambién es válido enviarlo como un parámetro dentro del cuerpo del mensaje si usas el tipo de contenido `application/x-www-form-urlencoded`:\n*   `client_id=TU_ID`\n*   `client_secret=TU_SECRET`\n\n### Reglas importantes a considerar:\n*   **No duplicar:** Si envías las credenciales en el header de **Basic Auth**, no las incluyas nuevamente en el body, ya que esto puede causar conflictos de validación y devolver el error `invalid_client` que estás experimentando.\n*   **HTTPS Obligatorio:** Independientemente del método que elijas, el uso de **HTTPS es obligatorio** para proteger el `client_secret`. Si intentas usar HTTP, la petición será rechazada por seguridad.\n*   **OAuth 2.0 Flows:** Este parámetro es requerido para los flujos `authorization_code` y `client_credentials`.\n\n**Sugerencia de prueba:**\nSi actualmente lo estás enviando en el body y te falla, intenta cambiar al método **Basic Auth** (o viceversa), asegurándote de limpiar los parámetros del otro lugar. Esto suele resolver problemas de interpretación del parser de la API.\n\nSi después de este cambio sigues recibiendo `invalid_client`, te recomiendo verificar en el **Panel de Control > Configuración > Seguridad** si hay alguna restricción de IP o si el `client_secret` ha sido rotado recientemente.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue fallando, esto es frustrante porque necesito terminar la integración hoy mismo.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración, especialmente cuando tienes una fecha límite de entrega hoy mismo. Vamos a intentar una solución definitiva revisando los puntos críticos que, según nuestra documentación de **Solución de Problemas**, suelen causar este bloqueo persistente:\n\n### 1. Verifica el \"Secreto\" y el \"ID\"\nAsegúrate de que no estés confundiendo la **API Key personal** con el **Client Secret de la aplicación**. \n*   El `client_id` y `client_secret` para OAuth se gestionan en **Panel > Integraciones**.\n*   Si el secreto fue creado hace tiempo, intenta **generar uno nuevo** desde el panel para descartar que el actual haya expirado o sea inválido.\n\n### 2. Posible Bloqueo por Rate Limiting\nSi has realizado muchas pruebas fallidas, podrías haber activado el **Rate Limiting**. \n*   Revisa los headers de la respuesta. Si ves un error **429**, el sistema te ha bloqueado temporalmente por seguridad (límite de 20 req/minuto). \n*   Espera 1 minuto completo antes de intentar la siguiente petición.\n\n### 3. Error 500 Enmascarado (Base de Datos)\nExiste la posibilidad de que el error `invalid_client` sea una respuesta genérica porque el sistema no puede consultar la base de datos para validar tu cliente. \n*   Actualmente tenemos abierto el ticket **TKT-001** (Prioridad Alta) por errores de conexión a la base de datos PostgreSQL. \n*   Si tu instancia está afectada por esto, ninguna credencial será validada hasta que se restablezca la conexión.\n\n### 4. ¿Qué plan tienes? (Para soporte inmediato)\nSi necesitas terminar esto hoy, la vía de soporte más rápida depende de tu plan:\n*   **Plan Enterprise:** Tienes una **línea directa 24/7** y un **Slack privado**. Te recomiendo escribir por ahí ahora mismo para que un ingeniero revise tus logs en tiempo real (Tiempo de respuesta: 1h).\n*   **Plan Pro:** Abre el **Chat en vivo** desde el panel (disponible hasta las 20:00 GMT).\n*   **Plan Básico:** La respuesta por ticket tarda hasta 24h.\n\n**Acción inmediata sugerida:**\nSi tienes acceso al servidor, revisa el log en `/var/log/producto/error.log`. Si ves un mensaje de **\"Connection timeout\"** o **\"Database unreachable\"**, el problema no es tu código, sino la infraestructura (similar al TKT-001), y deberás esperar a que el servicio se estabilice.\n\n¿Tienes acceso a los logs del servidor para confirmar si hay algún error interno (HTTP 500) ocurriendo al mismo tiempo?",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Pásame con un humano mejor, el bot no me está ayudando.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Para poder transferirte con el equipo de soporte humano adecuado, necesito saber qué plan tienes contratado, ya que los canales de atención varían:\n\n*   **Si tienes el Plan Enterprise:** Tienes acceso a una **línea telefónica dedicada 24/7** y al canal de **Slack privado** de tu organización. También puedes solicitar atención inmediata y el tiempo de respuesta es de máximo 1 hora.\n*   **Si tienes el Plan Pro:** Puedes acceder al **Chat en vivo** dentro del panel (disponible de Lunes a Viernes, 8:00-20:00 GMT). El tiempo de respuesta es de máximo 4 horas.\n*   **Si tienes el Plan Básico:** La atención es exclusivamente a través de **tickets de soporte** (enviando un correo a soporte o desde el Panel > Soporte), con un tiempo de respuesta de hasta 24 horas.\n\n**¿Cuál es tu plan o el nombre de tu organización?**\n\nSi tienes un plan **Pro o Enterprise**, por favor indícamelo para darte los datos de contacto directo (teléfono o enlace al chat) y que un agente pueda revisar tu configuración de API y los logs del servidor de inmediato.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:49:18.113890"
+}

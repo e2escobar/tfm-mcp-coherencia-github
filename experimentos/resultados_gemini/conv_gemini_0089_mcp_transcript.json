@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0089",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error 500 en servidor",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, ¿hay alguien ahí? Mi página no carga.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que estés teniendo problemas para cargar tu página. Para poder ayudarte mejor, ¿podrías decirme si te aparece algún mensaje de error específico (como \"Error 500\", \"Conexión rechazada\" o una pantalla en blanco)?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los pasos iniciales para diagnosticar y solucionar este problema:\n\n### 1. Verificaciones de Conexión y Navegador\n*   **Limpiar Caché y Cookies:** A veces, datos antiguos en el navegador causan conflictos. Intenta abrir la página en una **ventana de incógnito**.\n*   **Revisar Conexión:** Asegúrate de que no haya un Firewall, Proxy o VPN bloqueando el acceso a los puertos estándar (80, 443).\n*   **Estado del Certificado SSL:** Si ves un aviso de \"Conexión no segura\", verifica que la fecha de tu certificado no haya expirado.\n\n### 2. Diagnóstico Técnico (Si eres administrador)\nSi tienes acceso al servidor o a la configuración técnica, la documentación sugiere revisar lo siguiente:\n*   **Logs del Servidor:** Revisa el archivo de errores en `/var/log/producto/error.log` para identificar fallos internos (Errores 500).\n*   **Base de Datos:** Confirma que el servicio de base de datos esté activo y que el \"connection pool\" no esté saturado.\n*   **Espacio en Disco:** Verifica que el servidor tenga espacio disponible con el comando `df -h`.\n\n### 3. Primeros Pasos (Si eres un usuario nuevo)\nSi estás intentando acceder por primera vez:\n*   Asegúrate de haber verificado tu correo electrónico tras el registro (el enlace expira en 24h).\n*   Confirma que estás ingresando a la URL correcta: `https://app.ejemplo.com`.\n\n**¿Podrías confirmarme si el problema persiste después de probar con el modo incógnito?** Si tienes un número de ticket previo (**TKT-XXX**), por favor compártelo para revisar el historial.\n\n*Fuente: Documentación técnica de Troubleshooting (Conexión, Errores 500 y Autenticación).*",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error 500 todo el rato, qué desastre.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración; un **Error 500 (Internal Server Error)** es un error genérico que indica que algo salió mal en el servidor, pero no especifica exactamente qué.\n\nPara resolverlo lo antes posible, basándome en nuestra **documentación técnica de troubleshooting**, te recomiendo seguir estos pasos en orden:\n\n### 1. Identificar la causa raíz (Paso Crítico)\nLa forma más rápida de saber qué está pasando es revisar los logs del servidor.\n*   **Accede a los logs:** Busca el archivo de errores en la ruta: `/var/log/producto/error.log`.\n*   **Qué buscar:** Busca líneas que digan `CRITICAL`, `FATAL` o `Exception`. Ahí aparecerá el mensaje exacto del error (por ejemplo: \"conexión rechazada a la base de datos\" o \"permisos denegados\").\n\n### 2. Verificaciones Rápidas\nSi no puedes acceder a los logs de inmediato, revisa estos puntos comunes:\n*   **Base de Datos:** Confirma que el servicio de tu base de datos esté corriendo y aceptando conexiones.\n*   **Espacio en Disco:** Ejecuta el comando `df -h` en tu servidor. Si el disco está al 100%, el sistema no podrá escribir archivos temporales y lanzará un Error 500.\n*   **Variables de Entorno:** Asegúrate de que el archivo de configuración (ej. `.env`) no haya sido modificado recientemente y que todas las credenciales sean correctas.\n*   **Permisos de Archivos:** Verifica que las carpetas de `logs` y `uploads` tengan permisos de escritura para el usuario que ejecuta la aplicación.\n\n### 3. Modo Depuración (Solo para entornos de desarrollo)\nSi estás en un entorno de pruebas, puedes activar temporalmente `DEBUG=True` en tu configuración para ver el detalle del error directamente en el navegador. *No olvides desactivarlo al terminar.*\n\n**¿Tienes acceso a los logs del servidor para ver el mensaje exacto que aparece?** Si me proporcionas el mensaje de error que encuentres en el log, podré darte una solución mucho más específica.\n\n*Fuente: Guía técnica de Errores HTTP 500 (Internal Server Error).*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es que necesito entrar ya, esto es una m... siempre igual cuando más prisa tengo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia y lamento mucho los inconvenientes que esto te está causando, especialmente en un momento crítico. Un **Error 500** es frustrante porque bloquea el acceso sin dar detalles inmediatos.\n\nPara intentar resolverlo **ahora mismo**, basándome en nuestra documentación técnica de soporte, te sugiero realizar estas tres acciones rápidas:\n\n### 1. Verificación de Salud del Servicio (Quick Check)\nSi tienes acceso a una terminal, ejecuta este comando para ver si el servicio responde o si hay un bloqueo de red/SSL:\n`curl -v https://tu-dominio.com/health`\n*   Si responde **200 OK**, el problema podría estar en tu navegador (prueba limpiar caché o usar modo incógnito).\n*   Si responde **500**, el problema es definitivamente del servidor.\n\n### 2. Las 3 Causas más Comunes (Solución en 2 minutos)\nSi eres el administrador del sistema, revisa estos tres puntos que resuelven el 90% de los Errores 500:\n*   **Espacio en Disco:** Ejecuta `df -h`. Si alguna partición está al **100%**, el sistema falla. Borra logs antiguos o archivos temporales.\n*   **Servicio de Base de Datos:** Reinicia el servicio de tu base de datos (ej. `sudo systemctl restart postgresql` o `mysql`). A veces las conexiones se saturan.\n*   **Permisos de Logs:** Asegúrate de que la carpeta de logs (`/var/log/producto/`) tenga permisos de escritura. Si el sistema no puede escribir el error, lanza un 500.\n\n### 3. ¿Tienes un Ticket Abierto?\nSi ya has reportado esto antes, por favor **dame el número de ticket (TKT-XXX)**. Puedo consultar su estado actual, ver quién lo tiene asignado y qué prioridad tiene para darte una actualización en tiempo real.\n\n**Si no tienes un ticket aún:**\nDime tu nombre de usuario o el dominio afectado y puedo indicarte cómo escalarlo como **Prioridad Alta** para que el equipo de guardia lo revise de inmediato.\n\n*Fuente: Guía de Troubleshooting de Conexión y Errores de Servidor.*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho que los pasos iniciales no hayan funcionado. Si el **Error 500** persiste después de revisar el espacio en disco y reiniciar la base de datos, estamos ante un problema más profundo de configuración o de recursos del sistema.\n\nBasándome en la **documentación técnica avanzada**, aquí tienes los siguientes pasos críticos para desbloquear la situación:\n\n### 1. Limpieza de Caché del Sistema\nA veces, archivos de caché corruptos mantienen el error activo aunque el problema original se haya corregido. Ejecuta el siguiente comando en tu servidor:\n*   `producto-cli cache-clear` (o el comando equivalente de tu framework/aplicación).\n\n### 2. Saturación del \"Connection Pool\"\nEs posible que la base de datos esté activa, pero que no acepte más conexiones. \n*   **Verificación:** Revisa si hay procesos \"colgados\" o demasiadas conexiones abiertas.\n*   **Solución:** Intenta reiniciar el servicio de aplicaciones (ej. Nginx, Apache, Gunicorn o PM2) para liberar las conexiones retenidas.\n\n### 3. Conflictos de Bloqueo (Locks)\nSi hubo una actualización fallida o un proceso pesado, puede haber un \"lock\" en las tablas de la base de datos.\n*   Revisa el log específico de sincronización en: `/var/log/producto/sync.log`.\n\n### 4. ¿Tienes un número de ticket (TKT-XXX)?\nSi ya has contactado con soporte anteriormente, **por favor facilítame el número de ticket**. Con él puedo:\n1.  Ver el historial exacto de lo que se ha intentado.\n2.  Ver quién es el técnico asignado.\n3.  Escalarlo internamente si no ha habido respuesta.\n\n**Si no tienes un ticket aún:**\nDime el **nombre de tu cuenta o el dominio** que está fallando. Esto me permitirá buscar si hay una incidencia general reportada en tu zona o servidor que esté afectando a otros usuarios.\n\n*Fuente: Documentación de Problemas de Sincronización y Errores de Servidor Avanzados.*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Oye, y de paso, ¿por qué me cobraron de más el mes pasado? Es que nada funciona bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés pasando por esta situación doblemente frustrante. Entiendo que tener un error técnico crítico y, además, notar un cargo inesperado en tu factura es una combinación muy molesta.\n\nRespecto a tus dos problemas, esto es lo que podemos hacer:\n\n### 1. Sobre el cobro de más (Facturación)\nHe consultado nuestra base de conocimiento y documentación, pero **no tengo acceso directo a los detalles de tu facturación personal ni a las políticas de precios específicas** en este momento. Sin embargo, las causas más comunes de cargos adicionales suelen ser:\n*   **Exceso de uso:** Superar los límites de almacenamiento, usuarios o llamadas a la API de tu plan actual.\n*   **Actualización de plan:** Cambios realizados a mitad de ciclo de facturación.\n*   **Impuestos locales:** Ajustes por normativas fiscales de tu región.\n\n**Lo que te recomiendo:**\n*   Si ya tienes un ticket abierto por este tema, por favor **dame el número (TKT-XXX)** y revisaré su estado de inmediato.\n*   Si no lo tienes, te sugiero abrir uno bajo la categoría **\"Billing/Facturación\"**. El equipo administrativo es el único con acceso a las pasarelas de pago para realizar reembolsos o ajustes.\n\n---\n\n### 2. Sobre el Error 500 (Técnico)\nSi ya revisaste el espacio en disco y reiniciaste la base de datos sin éxito, el problema podría estar en la **capa de aplicación o en una actualización reciente**.\n\n**Último recurso técnico antes de escalar:**\n1.  **Revisa el archivo de configuración:** Asegúrate de que no haya un error de sintaxis en tu archivo `.env` o `settings.py`. Un simple espacio o carácter extra puede causar un Error 500.\n2.  **Logs de Aplicación:** Si el log general no te da pistas, busca el log específico de la aplicación (ej. `tail -f /var/log/producto/app.log`).\n3.  **Desactiva integraciones:** Si usas Slack, Jira o GitHub, intenta desactivarlas temporalmente para descartar que un fallo en un servicio externo esté bloqueando tu carga.\n\n**¿Podrías proporcionarme tu nombre de usuario o el ID de tu instancia?** Con eso puedo intentar localizar si hay una alerta activa en nuestros sistemas de monitoreo para tu servidor específico.\n\n*Fuente: Guía de Troubleshooting Avanzado y Configuración de Cuenta.*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Bueno, ¿me vas a arreglar lo del servidor o qué? No tengo todo el día.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu urgencia y lamento que los pasos anteriores no hayan sido suficientes. Como asistente virtual, no puedo entrar físicamente en tu servidor para repararlo, pero puedo darte los pasos exactos para que tú o tu equipo técnico lo solucionen de inmediato, o ayudarte a escalarlo con prioridad máxima.\n\nSi el espacio en disco y la base de datos están bien, el **Error 500** suele deberse a un fallo en la configuración de la aplicación o permisos. Aquí tienes los pasos de \"Nivel 2\" según nuestra documentación técnica:\n\n### 1. Verificación de Permisos (Causa muy común)\nA veces, tras una actualización o cambio, el servidor pierde permiso para escribir en sus propias carpetas. Ejecuta estos comandos:\n*   `sudo chown -R www-data:www-data /var/www/tu-proyecto` (Asegúrate de usar el usuario correcto de tu servidor, ej: `nginx` o `apache`).\n*   `sudo chmod -R 755 /var/www/tu-proyecto/storage` (O la carpeta donde se guarden los logs/temporales).\n\n### 2. Error en Variables de Entorno\nSi el archivo `.env` tiene un error de sintaxis (como una comilla sin cerrar o un espacio extra), la aplicación lanzará un Error 500 antes de siquiera cargar.\n*   **Prueba:** Renombra temporalmente tu archivo de configuración y usa uno de ejemplo para ver si la página de inicio carga (aunque sea con error de conexión).\n\n### 3. Reinicio Completo de Servicios\nNo basta con la base de datos; reinicia el servidor de aplicaciones y el servidor web:\n*   `sudo systemctl restart nginx` (o apache2)\n*   `sudo systemctl restart [nombre-de-tu-servicio-app]`\n\n---\n\n### ¿Cómo lo arreglamos YA?\nPara que un técnico humano intervenga de inmediato, necesito que me proporciones:\n1.  **Tu número de ticket (TKT-XXX):** Si ya lo tienes, dímelo ahora mismo. Usaré la herramienta `check_ticket_status` para ver quién lo tiene y pedir una actualización urgente.\n2.  **Si no tienes ticket:** Dime tu **ID de cuenta o el dominio afectado**. Con eso puedo abrir un reporte interno de **Prioridad Crítica** para que el equipo de guardia lo revise.\n\n**¿Tienes algún número de ticket a mano o prefieres que busquemos tu cuenta por el dominio?**\n\n*Fuente: Guía de Troubleshooting Avanzado (Errores de Permisos y Configuración).*",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T16:24:11.212304"
+}

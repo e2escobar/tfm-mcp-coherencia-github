@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0072",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Uso de endpoints de tickets",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API de tickets.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con la API de tickets. Para poder ayudarte mejor, ¿podrías darme más detalles sobre el error que estás experimentando?\n\nBasado en nuestra documentación técnica, aquí hay algunos puntos clave que podrías revisar:\n\n1.  **Código de Error:** ¿Recibes algún código HTTP específico (ej. 401, 403, 429, 500)?\n2.  **Autenticación:** Asegúrate de que tu **API Key** o **Token JWT** sea válido y esté incluido en el header: `Authorization: Bearer <tu_token>`.\n3.  **Endpoint:** ¿En qué operación ocurre el fallo?\n    *   `GET /tickets` (Listar)\n    *   `POST /tickets` (Crear)\n    *   `PATCH /tickets/{id}` (Actualizar)\n4.  **Límites de Tasa (Rate Limiting):** Si recibes un error **429**, es posible que hayas excedido el límite de peticiones (el plan básico permite 1000 req/hora).\n\nSi tienes un mensaje de error específico o el cuerpo de la respuesta de la API, por favor compártelo para darte una solución exacta. Cita: *API Endpoints - Tickets (api_endpoints_tickets)* y *Autenticación API (api_autenticacion)*.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando usar el endpoint de POST /tickets pero me da error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte a resolver el error con el endpoint `POST /tickets`, necesito identificar qué tipo de fallo estás recibiendo. \n\nBasado en la documentación técnica de la API (*API Endpoints - Tickets*), aquí tienes los puntos más comunes que debes verificar:\n\n### 1. Estructura del Payload (Cuerpo de la petición)\nAsegúrate de que estás enviando los campos obligatorios. Aunque la documentación varía según la configuración, los campos requeridos estándar suelen ser:\n*   `title`: (String) El título del ticket.\n*   `description`: (String) Detalle del problema.\n*   `priority`: (String) Valores permitidos: `low`, `medium`, `high`, `urgent`.\n\n### 2. Headers Obligatorios\nVerifica que tu petición incluya:\n*   `Content-Type: application/json`\n*   `Authorization: Bearer <tu_token_jwt>` o `X-API-Key: <tu_clave>`\n\n### 3. Códigos de Error Comunes\n¿Cuál de estos recibes?\n*   **400 Bad Request:** Generalmente indica que falta un campo obligatorio o el formato JSON es inválido.\n*   **401 Unauthorized:** Tu token ha expirado o es incorrecto (*Ref: Errores de Autenticación*).\n*   **403 Forbidden:** Tu usuario no tiene permisos para crear tickets.\n*   **422 Unprocessable Entity:** Algún valor no cumple con las reglas de validación (ej. prioridad no válida).\n*   **500 Internal Server Error:** Un error inesperado en el servidor (*Ref: Errores HTTP 500*).\n\n**¿Podrías compartirme el código de error exacto o el mensaje que devuelve el cuerpo de la respuesta?** Esto me permitirá darte la solución inmediata.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, el JSON está bien formado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que el JSON tiene el formato correcto. Si la sintaxis es válida pero la petición sigue fallando, el problema suele estar en la **validación de los datos** o en los **permisos**.\n\nPara resolverlo rápido, ¿podrías decirme qué **código de error HTTP** recibes (ej. 400, 403, 422) o qué dice el **cuerpo de la respuesta**?\n\nMientras tanto, verifica estos 3 puntos críticos basados en la documentación de la API (*API Endpoints - Tickets*):\n\n1.  **Campos Obligatorios:** Aunque el JSON esté bien formado, la API rechazará la petición si faltan campos requeridos. Asegúrate de incluir:\n    *   `title`: (String)\n    *   `description`: (String)\n    *   `priority`: Debe ser uno de estos valores exactos: `low`, `medium`, `high`, `urgent`.\n2.  **Tipos de Datos:**\n    *   `assignee_id`: Si lo incluyes, debe ser un **Integer** (ID del usuario), no un nombre.\n    *   `tags`: Debe ser un **Array** de strings, ej: `[\"soporte\", \"api\"]`.\n3.  **Permisos (Error 403):**\n    *   Verifica si tu API Key tiene permisos de **escritura**. Algunos tokens son de \"solo lectura\". Puedes comprobar tu rol actual en el endpoint `GET /users/me` (*Ref: API Endpoints - Usuarios*).\n\n**¿Qué mensaje de error te devuelve el servidor exactamente?** Con eso podré decirte qué campo está fallando.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me devuelve un 400 Bad Request pero no dice qué campo falta.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si recibes un error **400 Bad Request** sin un mensaje detallado, suele deberse a una omisión en los encabezados o a la falta de un campo que ha sido marcado como obligatorio en la configuración de tu instancia.\n\nBasado en la guía de *Primeros Pasos* y la documentación de la *API de Tickets*, verifica estos puntos en orden:\n\n### 1. Encabezado Content-Type\nEs la causa más común de un error 400 genérico. Asegúrate de incluir explícitamente:\n`Content-Type: application/json`\n\n### 2. Campos Obligatorios del Sistema\nAunque el JSON sea válido, la API requiere estos campos mínimos:\n*   `title`: (String)\n*   `description`: (String)\n*   `category_id`: (Integer) **Importante:** Según la guía de inicio, si has creado categorías personalizadas, este campo suele ser obligatorio para clasificar el ticket.\n*   `requester_id`: (Integer) El ID del usuario que reporta el problema.\n\n### 3. Campos Personalizados (Custom Fields)\nEn el apartado de *Personalizar Workspace* de la configuración, es posible que se hayan definido campos obligatorios adicionales. Si existen, debes enviarlos dentro de un objeto `custom_fields`:\n```json\n{\n  \"title\": \"Error en login\",\n  \"description\": \"No puedo entrar\",\n  \"category_id\": 5,\n  \"custom_fields\": {\n    \"id_de_producto\": \"PROD-123\"\n  }\n}\n```\n\n### 4. Validación de IDs\nAsegúrate de que los IDs que estás enviando (`category_id`, `requester_id`, `priority_id`) existen realmente. Si envías un ID que no existe, el sistema puede devolver un 400. Puedes verificar los IDs disponibles con:\n*   `GET /categories`\n*   `GET /users/me`\n\n**Sugerencia:** Prueba a enviar la petición más simple posible (solo `title` y `description`) y ve agregando campos. Si el error persiste, revisa en **Configuración > Workspace > Campos de Ticket** para ver si hay algún campo marcado como \"Requerido para creación\".\n\n*Fuentes: API Endpoints - Tickets (api_endpoints_tickets), Primeros Pasos (onboarding_primeros_pasos).*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Tienen algún ejemplo real de cómo enviar el campo 'priority'?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para enviar el campo `priority` correctamente en tu petición `POST /tickets`, debes tener en cuenta que el sistema acepta generalmente dos formatos dependiendo de cómo esté configurada tu instancia.\n\nAquí tienes los ejemplos reales basados en la documentación técnica (*API Endpoints - Tickets*):\n\n### Opción A: Usando etiquetas de texto (Standard)\nSi tu configuración utiliza los valores por defecto, el campo se envía como un **String**. Los valores permitidos suelen ser: `\"low\"`, `\"medium\"`, `\"high\"`, `\"urgent\"`.\n\n```json\n{\n  \"title\": \"Error en la pasarela de pagos\",\n  \"description\": \"El endpoint de pagos devuelve un timeout\",\n  \"priority\": \"high\",\n  \"category_id\": 1\n}\n```\n\n### Opción B: Usando IDs numéricos (Custom)\nSi has personalizado las prioridades en tu Workspace (como se menciona en la guía de *Primeros Pasos*), es posible que la API espere el ID numérico de la prioridad.\n\n```json\n{\n  \"title\": \"Error en la pasarela de pagos\",\n  \"description\": \"El endpoint de pagos devuelve un timeout\",\n  \"priority_id\": 3,\n  \"category_id\": 1\n}\n```\n\n### ¿Cómo saber cuál usar y qué valores tienes?\nSi recibes un error 400, es muy probable que estés enviando un valor que no existe o en el formato incorrecto. Puedes verificar tus prioridades de dos formas:\n\n1.  **Vía Interfaz:** Ve a **Panel de Control > Configuración > Workspace > Prioridades**. Allí verás el nombre y, en algunos casos, el ID asociado.\n2.  **Vía API:** Intenta listar tickets existentes con `GET /tickets` y observa cómo viene formateado el campo `priority` en la respuesta del servidor.\n\n**Nota importante sobre el Error 400:**\nSi el JSON es correcto y el valor de prioridad también, asegúrate de que no te falte el campo `category_id`. Según la guía de *Personalización de Workspace*, si tienes categorías obligatorias, la API rechazará cualquier ticket que no incluya una.\n\n*Fuentes: API Endpoints - Tickets (api_endpoints_tickets), Guía de Primeros Pasos (onboarding_primeros_pasos).*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo probé así.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error **400 Bad Request** persiste a pesar de tener un JSON bien formado y haber probado con el campo `priority`, es muy probable que el problema resida en uno de estos tres factores críticos que la API exige pero no siempre detalla en errores genéricos:\n\n### 1. ¿`title` o `subject`?\nAlgunas versiones de nuestra API utilizan el campo **`subject`** en lugar de `title`. Intenta cambiar la clave:\n```json\n{\n  \"subject\": \"Mi problema técnico\",\n  \"description\": \"Detalle del error...\",\n  \"priority\": \"high\"\n}\n```\n\n### 2. El campo `category_id` (Altamente probable)\nSegún la guía de *Primeros Pasos (onboarding_primeros_pasos)*, si tu organización ya definió categorías en el panel de control, la API **requiere obligatoriamente** un `category_id` válido. \n*   **Cómo obtenerlo:** Haz un `GET /categories` para ver los IDs disponibles.\n*   **Ejemplo:** `\"category_id\": 12`\n\n### 3. Identificación del Solicitante (`requester_id`)\nSi estás creando el ticket mediante una API Key de administrador, el sistema necesita saber a quién asignarle la autoría del ticket. Debes incluir el ID del usuario:\n*   `\"requester_id\": 456`\n\n---\n\n### Prueba este Payload \"Mínimo Viable\"\nTe sugiero intentar esta estructura exacta, que incluye los campos que suelen causar el error 400 cuando faltan:\n\n```json\n{\n  \"subject\": \"Prueba de Ticket API\",\n  \"description\": \"Descripción de prueba\",\n  \"priority\": \"low\",\n  \"category_id\": 1,\n  \"requester_id\": [TU_USER_ID]\n}\n```\n\n**¿Sigues recibiendo el 400?** \nSi es así, por favor verifica en **Panel de Control > Configuración > Workspace > Campos de Ticket**. Si ves algún campo con un asterisco rojo (*) o marcado como \"Requerido\", deberás incluirlo en el JSON dentro de un objeto llamado `custom_fields`.\n\n*Fuentes: API Endpoints - Tickets (api_endpoints_tickets), Guía de Primeros Pasos (onboarding_primeros_pasos).*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, necesito hablar con alguien de soporte técnico de verdad.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando un error 400 no devuelve detalles, suele ser un problema de configuración interna que requiere que un agente revise los logs del servidor.\n\nPara que un especialista de soporte técnico pueda ayudarte directamente, te recomiendo seguir estos pasos según tu plan de suscripción (*Ref: Horarios de Soporte - kb_002*):\n\n### 1. Canales de Contacto Directo\n*   **Chat en Vivo:** Si tienes un **Plan Pro** o **Enterprise**, puedes abrir el chat directamente desde el panel de control en la esquina inferior derecha. (Disponible L-V 8:00-20:00 GMT).\n*   **Email de Soporte:** Envía un correo a **soporte@ejemplo.com** detallando el problema.\n*   **Teléfono/Slack:** Si eres cliente **Enterprise**, tienes acceso a tu canal de Slack privado o a la línea telefónica dedicada 24/7.\n\n### 2. Cómo reportar este error para una solución rápida\nPara que el equipo técnico no te pida las mismas pruebas que ya hicimos, te sugiero abrir un ticket manualmente a través de la **interfaz web** (en lugar de la API) incluyendo lo siguiente:\n1.  **Endpoint:** `POST /tickets`\n2.  **Payload:** El JSON exacto que estás enviando (asegúrate de ocultar tu API Key).\n3.  **Timestamp:** La hora exacta del último intento fallido.\n4.  **ID de Organización:** Lo encuentras en *Configuración > General*.\n\n### 3. Horarios de Atención\n*   **Plan Básico:** Lunes a Viernes, 9:00 - 18:00 GMT.\n*   **Plan Pro:** Lunes a Viernes, 8:00 - 20:00 GMT.\n*   **Plan Enterprise:** 24/7.\n\nSi ya tienes un número de ticket (ej. **TKT-12345**) generado por correo, por favor dímelo y puedo consultar su estado actual y prioridad por ti.\n\n*Fuentes: Horarios de Soporte (kb_002), Guía de Primeros Pasos (onboarding_primeros_pasos).*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:34:05.404228"
+}

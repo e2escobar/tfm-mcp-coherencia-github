@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0078",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar webhooks",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con los webhooks.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo con la configuración y gestión de los webhooks. Según nuestra documentación técnica, aquí tienes los detalles principales para comenzar:\n\n### **Cómo configurar un nuevo Webhook**\nPara integrar eventos en tiempo real con tus aplicaciones, sigue estos pasos:\n1. Navega a **Panel > Integraciones > Webhooks > Nuevo**.\n2. Introduce la **URL de destino** (es obligatorio que sea una dirección **HTTPS**).\n3. Selecciona los **eventos** que deseas monitorear (por ejemplo: `ticket.created`, `ticket.updated`, `ticket.closed`, `user.created` o `comment.added`).\n4. (Opcional) Configura un **Secret** para validar la autenticidad de las peticiones mediante una firma HMAC.\n5. Haz clic en el botón **\"Enviar Evento de Prueba\"** para verificar la conexión.\n\n### **Especificaciones Técnicas**\n*   **Seguridad:** Las cabeceras de las peticiones incluyen `X-Webhook-Signature` (HMAC-SHA256), `X-Event-Type` y `X-Delivery-ID`.\n*   **Reintentos:** Si el envío falla, el sistema realizará **3 reintentos automáticos** con un retraso exponencial (1 min, 5 min y 15 min).\n*   **Logs:** Tienes acceso a los registros de entregas (deliveries) durante **30 días**.\n*   **API:** También puedes gestionarlos mediante la API enviando un `POST /webhooks` con la URL y los eventos deseados.\n\n### **Límites de la API (Rate Limiting)**\nSi planeas usar webhooks de forma intensiva a través de la API, ten en cuenta los límites según tu plan:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Enterprise:** Ilimitado.\n\n¿Necesitas ayuda con algún evento específico o con la validación de la firma de seguridad?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero conectar mi tienda con Slack.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para conectar tu tienda (u organización) con **Slack**, puedes seguir estos pasos detallados según nuestra documentación de integraciones:\n\n### **Pasos para la Configuración de Slack**\n1.  **Crear la App:** Ve a [api.slack.com](https://api.slack.com) y crea una nueva **Slack App**.\n2.  **Obtener Token:** Genera y obtén el **OAuth token** de tu aplicación de Slack.\n3.  **Vincular en el Panel:** Dirígete a **Panel > Integraciones > Slack** dentro de nuestra plataforma e ingresa el token.\n4.  **Seleccionar Canales:** Elige los canales específicos donde deseas recibir las notificaciones.\n\n### **Eventos que puedes monitorear**\nUna vez conectada, la integración admite notificaciones para:\n*   Creación de **nuevos tickets**.\n*   **Actualizaciones** de estado o prioridad.\n*   **Menciones** directas a miembros del equipo.\n\n### **Comandos de Slack Disponibles**\nPuedes interactuar con el sistema directamente desde Slack usando estos comandos:\n*   `/ticket`: Para gestionar o crear tickets.\n*   `/status`: Para consultar el estado de un ticket.\n*   `/assign`: Para asignar un ticket a un miembro del equipo.\n\n### **Opciones de Notificación (Configuración Granular)**\nSi deseas personalizar qué alertas recibe cada usuario, pueden ir a su **Perfil > Preferencias de Notificaciones** y elegir entre:\n*   Recibir **todas las notificaciones** en Slack.\n*   Recibir **solo menciones**.\n\n**Nota adicional:** Si tienes un **Plan Enterprise**, también cuentas con la opción de un **Slack privado** con soporte dedicado 24/7.\n\n¿Te gustaría que te ayude a configurar algún evento específico para que se notifique en un canal de Slack determinado?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No me está funcionando, me sale un error al guardar la URL.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error ocurre al intentar guardar la **URL de destino** para un webhook, lo más probable es que se deba a uno de los siguientes requisitos de seguridad y conectividad detallados en nuestra documentación técnica:\n\n### **Causas comunes del error al guardar la URL**\n\n1.  **Protocolo HTTPS obligatorio:**\n    El sistema **no permite URLs que comiencen con `http://`**. Asegúrate de que tu endpoint utilice un certificado SSL válido y que la URL comience con **`https://`**.\n\n2.  **Validación del Certificado SSL:**\n    Si tu servidor tiene un certificado expirado o una cadena de confianza incompleta, el sistema rechazará la URL. Puedes verificarlo con el comando:\n    `openssl s_client -connect tu-dominio.com:443`\n\n3.  **Bloqueo por Firewall o Proxy:**\n    Es posible que nuestro servidor no pueda alcanzar tu URL para la validación inicial. Verifica que los puertos **80** y **443** estén abiertos en tu servidor.\n\n4.  **Error de DNS:**\n    Asegúrate de que el dominio de la URL sea resoluble públicamente. Puedes probar haciendo un `ping` o un `curl -v` a tu endpoint para confirmar que es accesible desde fuera de tu red local.\n\n### **Cómo diagnosticar el problema exacto**\nPara obtener más detalles sobre por qué falla la conexión, te recomiendo revisar los logs de red del sistema:\n*   **Ruta del log:** `/var/log/producto/network.log`\n*   **Comando de prueba manual:** Intenta realizar una petición desde tu servidor para ver si hay bloqueos:\n    `curl -v https://tu-endpoint-de-webhook.com`\n\n**¿Podrías confirmarme si tu URL es HTTPS o si estás recibiendo algún código de error específico (como un 403 o 404) al intentar guardarla?**",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es una de Slack, termina en /hooks/services.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, estás intentando configurar un **Incoming Webhook de Slack** directamente en nuestra sección de **Webhooks**.\n\nEl error al guardar la URL `.../services` suele deberse a que nuestro sistema de Webhooks requiere una validación de seguridad específica o espera un formato de respuesta que los hooks genéricos de Slack no siempre proporcionan durante la prueba inicial.\n\nPara solucionar esto y conectar tu tienda con Slack correctamente, te recomiendo seguir la **ruta de integración nativa** en lugar de la de webhooks genéricos:\n\n### **Opción Recomendada: Integración Nativa de Slack**\nEn lugar de configurar un Webhook manual, usa el módulo dedicado que ya incluye los permisos necesarios:\n1. Ve a **Panel > Integraciones > Slack** (en lugar de la sección de Webhooks).\n2. Utiliza el **OAuth token** de tu Slack App creada en [api.slack.com](https://api.slack.com).\n3. Configura los canales directamente desde esa interfaz. Esto evitará los errores de validación de URL.\n\n### **Si prefieres seguir usando la URL del Webhook de Slack:**\nSi decides continuar por la sección de **Webhooks**, verifica lo siguiente:\n1. **Protocolo:** Asegúrate de que la URL empiece con `https://`.\n2. **Evento de Prueba:** Al hacer clic en \"Enviar Evento de Prueba\", Slack podría rechazar el cuerpo del mensaje (payload) si no está en el formato que espera (`{\"text\": \"mensaje\"}`). Nuestro sistema envía un JSON con campos como `X-Event-Type`, lo cual puede causar que Slack devuelva un error y nuestro panel no te deje guardar la URL.\n3. **Validación HMAC:** Deja el campo **\"Secret\"** vacío, ya que las URLs de `services/hooks` de Slack no utilizan nuestra firma HMAC estándar para la validación de entrada.\n\n**Sugerencia:** Para una mejor experiencia y para poder usar los comandos `/ticket` o `/status` que mencionamos antes, la **Integración Nativa** (Paso 1) es la opción más estable y completa.\n\n¿Deseas que te guíe en los pasos para obtener el **OAuth token** en el portal de Slack?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé los permisos y todo parece bien, pero sigue fallando.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si los permisos están correctos y la URL de Slack sigue fallando, el problema probablemente reside en la **validación del protocolo** o en un **conflicto de red** que impide que nuestro sistema registre la URL de Slack.\n\nBasado en la documentación de **Solución de Problemas**, te sugiero realizar estas comprobaciones técnicas específicas:\n\n### 1. Diagnóstico de Conexión (Causas de Error 500 o Fallo al Guardar)\nSi el panel te lanza un error al intentar guardar, realiza estas pruebas desde tu servidor para descartar bloqueos:\n*   **Verificar salida de red:** Ejecuta `curl -v https://hooks.slack.com/services/...` desde la consola de tu servidor para confirmar que no hay un **firewall** bloqueando la salida hacia Slack (puerto 443).\n*   **Revisar Logs de Error:** Consulta el archivo `/var/log/producto/error.log` en tu servidor. Si hay un fallo de comunicación con la API de Slack durante la validación inicial, el detalle aparecerá allí.\n\n### 2. Conflicto de Formato (Payload de Prueba)\nCuando haces clic en \"Guardar\", el sistema intenta enviar un **evento de prueba**. Slack es muy estricto con el formato JSON que recibe en sus Webhooks:\n*   Nuestros webhooks envían cabeceras como `X-Webhook-Signature` y un cuerpo JSON complejo (con IDs de tickets, etc.).\n*   **Slack espera un formato simple** (ej. `{\"text\": \"mensaje\"}`). Si Slack responde con un error `400 Bad Request` al evento de prueba, nuestro panel interpretará que la URL es inválida y **no te permitirá guardarla**.\n\n### 3. Solución Alternativa (Integración Nativa)\nDado que las URLs de Slack (`/services/...`) a veces rechazan los eventos de prueba genéricos de nuestro sistema de webhooks, la solución definitiva es usar el **módulo de integración nativa**:\n\n1.  Ve a **Panel > Integraciones > Slack**.\n2.  **No uses la URL del Webhook** aquí. En su lugar, usa el **OAuth token** que generaste en `api.slack.com`.\n3.  Esto utiliza una comunicación directa vía API que no depende de la validación de la URL del webhook y permite funcionalidades extra como los comandos `/status` o `/assign`.\n\n### 4. Verificación de SSL\nAsegúrate de que tu servidor no tenga problemas con la **cadena de certificados**. Aunque Slack usa HTTPS, si tu servidor local tiene los certificados raíz desactualizados, la conexión fallará. Puedes intentar actualizar los certificados en tu servidor (ej. `update-ca-certificates` en Linux).\n\n**¿Qué mensaje de error exacto te aparece en pantalla al intentar guardar?** (Ej: \"Error 500\", \"Invalid URL\", o simplemente no sucede nada). Esto me ayudaría a decirte exactamente qué revisar en los logs.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Hay algún paso extra que no esté viendo en el panel?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, es muy probable que te falte un paso clave relacionado con la **activación de la integración** o el **mapeo de eventos**, ya que el panel requiere completar el flujo completo para que la conexión sea funcional.\n\nRevisando la **Guía de Inicio Rápido** y la sección de **Integraciones**, aquí tienes los pasos que a veces se omiten:\n\n### 1. Mapeo de Canales (Paso Crítico)\nIncluso si guardas la URL o el Token, la integración no funcionará si no has definido qué eventos van a qué lugar:\n*   Ve a **Panel > Integraciones > Slack**.\n*   Busca la opción **\"Seleccionar canales para notificaciones\"**.\n*   Debes asignar manualmente qué tipo de alertas (ej: `nuevo ticket`, `menciones`) se enviarán a qué canal específico de tu Slack. Sin este mapeo, el sistema no sabe dónde enviar la información.\n\n### 2. Configuración de Eventos Específicos\nEn el panel de Webhooks/Integraciones, asegúrate de haber marcado las casillas de los eventos que quieres recibir:\n*   `ticket.created`\n*   `ticket.updated`\n*   `comment.added`\n*   **Importante:** Si no seleccionas al menos uno, la conexión se guarda pero no enviará nada.\n\n### 3. Verificación del \"Secret\" para Webhooks\nSi estás usando la sección de **Webhooks** (y no la integración nativa):\n*   Asegúrate de **NO** haber activado la firma HMAC si Slack no la requiere. Si pusiste un \"Secret\" aleatorio, Slack rechazará la petición porque no sabrá cómo validar la firma `X-Webhook-Signature` que nuestro sistema enviará en el header.\n\n### 4. Permisos de la Organización (Admin)\nPara que los cambios en el Panel de Control se apliquen correctamente:\n*   Debes estar logueado con el rol de **ADMIN**. Los roles de *Manager* o *Agent* tienen restricciones y, aunque vean las opciones, a veces el sistema bloquea el guardado de configuraciones globales por seguridad (RBAC).\n\n### 5. Prueba de Fuego (Health Check)\nSi crees que todo está bien configurado pero no llega nada a Slack:\n1.  Crea un **Ticket de Prueba** (como sugiere nuestra guía de onboarding).\n2.  Asígnatelo a ti mismo.\n3.  Escribe un comentario.\n4.  Revisa los logs en `/var/log/producto/sync.log` para ver si el sistema intentó enviar la notificación y falló.\n\n**¿Lograste ver la lista de canales de Slack dentro de nuestro panel o esa sección te aparece vacía?** Si aparece vacía, es señal de que el Token de Slack no tiene los permisos `channels:read` o `groups:read` necesarios.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:15:46.771110"
+}

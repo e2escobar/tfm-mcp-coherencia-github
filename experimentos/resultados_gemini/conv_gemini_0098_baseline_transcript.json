@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0098",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar notificaciones por email",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con los correos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola. Para poder ayudarte mejor con los correos, ¿podrías indicarme qué necesitas hacer exactamente?\n\nBasado en la documentación, puedo asistirte en los siguientes temas relacionados con correos electrónicos:\n\n1.  **Configuración de Notificaciones por Email:** Puedes elegir entre recibir notificaciones inmediatas, un resumen diario o semanal. Se configura en *Configuración > Notificaciones*.\n2.  **Resetear Contraseña:** Si no puedes acceder a tu cuenta, puedes solicitar un link de reseteo en la página de login, el cual recibirás por email (válido por 24 horas).\n3.  **Integración de Soporte:** Puedes conectar tu email para que el sistema genere tickets automáticamente a partir de los correos recibidos (disponible en el paso 4 del Onboarding).\n4.  **Exportación de Datos:** Puedes solicitar que los reportes de datos históricos sean enviados a tu dirección de correo electrónico una vez que estén listos.\n\nSi tienes algún problema técnico específico, como no recibir los correos de verificación o de reseteo, te recomiendo revisar la carpeta de spam o verificar que la dirección sea la correcta.\n\n¿Cuál de estos puntos necesitas revisar?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me llegan las notificaciones de las ventas nuevas y me estoy perdiendo de todo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, es importante que recibas esas alertas a tiempo para no perder ninguna oportunidad.\n\nPara solucionar el problema de las notificaciones de ventas (que el sistema clasifica como eventos de tickets o actualizaciones), te recomiendo seguir estos pasos de configuración:\n\n1.  **Verifica la Configuración de Canales:**\n    *   Inicia sesión y navega a **Panel de Control > Configuración > Notificaciones**.\n    *   Asegúrate de que el canal de **Email** esté configurado como **\"Inmediato\"** para los eventos que te interesan, en lugar de \"Resumen diario\" o \"Semanal\".\n\n2.  **Revisa la Configuración Granular por Evento:**\n    *   En la misma sección de Notificaciones, comprueba que estén marcadas las casillas para **\"Tickets\"** y **\"Actualizaciones\"**, ya que las nuevas ventas suelen ingresar al sistema como nuevos tickets o alertas de sistema.\n\n3.  **Configuración de tu Perfil Personal:**\n    *   Ve a tu **Perfil > Preferencias de Notificaciones**.\n    *   Asegúrate de que tu dirección de correo electrónico sea la correcta y esté verificada (recuerda que el link de verificación expira en 24 horas).\n    *   Verifica que no tengas desactivadas las notificaciones para \"Tickets asignados\" o \"Menciones\".\n\n4.  **Comprobaciones Técnicas Externas:**\n    *   **Carpeta de Spam:** Revisa si los correos están llegando a la carpeta de correo no deseado.\n    *   **Whitelist:** Si utilizas un servidor de correo corporativo, asegúrate de que el dominio `ejemplo.com` no esté bloqueado por el firewall o filtro de seguridad.\n\nSi después de ajustar la configuración a \"Inmediato\" sigues sin recibirlas, ¿podrías decirme si recibes otros correos del sistema (como los de reseteo de contraseña)? Esto nos ayudará a descartar un problema general de conexión del servidor de correo.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Obvio que ya miré en spam, no soy tonto. Sigue sin aparecer nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento la confusión, entiendo que ya has realizado las comprobaciones básicas y que el problema persiste. Siendo así, es probable que se trate de un problema de configuración interna o de un error de conexión del servidor.\n\nPara profundizar en la solución, te sugiero revisar estos puntos técnicos específicos según la documentación:\n\n1.  **Verificación de Variables de Entorno (Si eres administrador):**\n    Si el sistema es una instalación propia, asegúrate de que las variables `EMAIL_HOST` y `EMAIL_PORT` estén correctamente configuradas en el archivo de entorno. Sin estas, el sistema no puede realizar el envío de correos.\n\n2.  **Revisión de Logs de Red:**\n    Puedes verificar si el sistema está intentando enviar los correos y fallando en la conexión. El comando útil para esto es:\n    `curl -v https://api.ejemplo.com/health`\n    Y revisa el log específico en: `/var/log/producto/network.log`.\n\n3.  **Configuración de Notificaciones por Canal:**\n    Confirma en **Panel de Control > Configuración > Notificaciones** que el canal de **Email** no esté deshabilitado globalmente para el tipo de evento \"tickets\" o \"alertas de sistema\", ya que esto anularía tu configuración personal.\n\n4.  **Estado del Servicio de Tareas (Celery):**\n    El envío de correos suele ser una tarea asíncrona. Si la variable `CELERY_BROKER_URL` (Redis) no está funcionando correctamente, los correos se quedarán en cola y nunca saldrán.\n\n**¿Tienes acceso al Panel de Control como Administrador o a los logs del servidor para verificar si hay errores HTTP 500 o fallos de conexión?** Si no es así, puedo indicarte cómo contactar al soporte técnico según tu plan (Básico, Pro o Enterprise) para que revisen el estado del servidor de correo.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Dime paso a paso dónde se cambia eso en el panel porque no lo veo por ningún lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para cambiar la configuración de las notificaciones paso a paso desde el panel, sigue estas instrucciones (asegúrate de haber iniciado sesión con un rol que tenga permisos suficientes, como **Admin** o **Manager**):\n\n### 1. Acceso a la Configuración General de Notificaciones\nSi quieres revisar la configuración para toda la organización:\n1. Inicia sesión en tu cuenta.\n2. Navega al **Panel de Control** en el menú principal.\n3. Haz clic en la sección de **Configuración**.\n4. Selecciona la pestaña de **Notificaciones**.\n5. Aquí verás el **Sistema de notificaciones configurable por canal**:\n   * Busca la columna de **Email**.\n   * Asegúrate de que para el evento de \"Tickets\" (donde entran las ventas) esté seleccionada la opción **Inmediato**.\n   * Revisa que el canal de Email no esté desactivado globalmente.\n\n### 2. Acceso a tus Preferencias Personales (Si lo anterior está bien)\nSi la configuración global es correcta pero tú no las recibes, revisa tu perfil:\n1. Haz clic en tu nombre o avatar para ir a **Perfil**.\n2. Entra en **Preferencias de Notificaciones**.\n3. En el apartado de **Canales**, verifica que el **Email** esté activo.\n4. En **Tipos de eventos**, marca las casillas de:\n   * **Tickets asignados** (si las ventas se te asignan a ti).\n   * **Updates** (actualizaciones).\n   * **Comentarios**.\n\n### 3. Verificación de Integración de Email (Si eres Admin)\nSi eres el administrador y nadie en el equipo recibe correos:\n1. Ve a **Panel > Integraciones**.\n2. Selecciona **Email**.\n3. Verifica que la conexión del servidor de correo esté activa (esto se configura en el **Paso 4 del Onboarding**: \"Conecta email\").\n\n**Nota importante:** Si al entrar en \"Configuración\" no ves estas opciones, es posible que tu usuario tenga un rol de **Agent** o **Viewer**, los cuales, según el sistema de permisos (RBAC), tienen **\"sin acceso a configuración\"**. En ese caso, deberás pedirle a un **Admin** que revise estos ajustes por ti.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya estoy ahí.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto. Ahora que estás en la sección de **Configuración > Notificaciones**, vamos a realizar el ajuste final para asegurar que las alertas de ventas te lleguen de inmediato.\n\nSigue estos pasos dentro de esa pantalla:\n\n1.  **Localiza la fila de \"Tickets\" o \"Eventos de Sistema\":**\n    *   Busca en la lista de eventos el que corresponde a la creación de nuevos tickets (que es como entran las ventas).\n\n2.  **Configura el canal de Email:**\n    *   Verás varias columnas (Email, SMS, Push, Slack/Teams).\n    *   En la columna de **Email**, asegúrate de que esté seleccionada la opción **\"Inmediato\"**. \n    *   *Nota:* Si está en \"Resumen diario\" o \"Semanal\", por eso no las ves al momento.\n\n3.  **Revisa los \"Eventos de Actualización\":**\n    *   Asegúrate de que **\"Ticket.updated\"** también tenga activado el correo inmediato, por si la venta entra y luego se le asignan datos adicionales.\n\n4.  **Guarda los cambios:**\n    *   Busca el botón de **\"Guardar\"** o **\"Aplicar cambios\"** al final de la página para que la configuración se actualice.\n\n**Una comprobación rápida:**\nSi después de ponerlo en \"Inmediato\" sigues sin recibir nada, fíjate si en la parte superior del panel aparece alguna alerta de **\"Error de conexión\"** o si tienes acceso a la pestaña de **Métricas**. Si el sistema está lento o tiene problemas de performance (como indica el código de error [kb_004]), podrías intentar **\"Limpiar Caché\"** en *Configuración > Sistema > Limpiar Caché*.\n\n¿Lograste cambiar el ajuste a \"Inmediato\"?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Vale, ya marqué la casilla de alertas diarias. ¿Con eso ya queda o tengo que guardar en algún botón?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Un momento! Si marcaste la casilla de **\"alertas diarias\"**, el sistema solo te enviará un único correo al final del día con el resumen de todas las ventas. Para no perdértelas y recibirlas en cuanto ocurren, debes seleccionar la opción **\"Inmediato\"**.\n\nEn cuanto a tu pregunta sobre guardar:\n\n1.  **Cambia la selección:** Asegúrate de que en la columna de Email esté marcado **Inmediato** para los eventos de tickets/ventas.\n2.  **Botón de Guardar:** Sí, generalmente debes confirmar los cambios. Busca al final de la página (o en la parte superior derecha) un botón que diga **\"Guardar\"**, **\"Guardar cambios\"** o **\"Aplicar configuración\"**.\n\n**Importante:** Si no haces clic en ese botón, los cambios no se aplicarán y seguirás sin recibir las notificaciones.\n\nUna vez que guardes, te recomiendo hacer una prueba:\n*   Crea un ticket de prueba (Paso 5 del Onboarding).\n*   Verifica si el correo te llega en los próximos minutos. \n\nSi después de guardar e intentar la prueba sigues sin recibir nada, es posible que el problema esté en la **Configuración de Variables de Entorno** (como el `EMAIL_HOST`) que debe revisar un administrador del sistema.",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:44:30.975766"
+}

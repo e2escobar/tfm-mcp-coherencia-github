@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0105",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Timeout en API requests",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, las APIs no me están funcionando bien.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas con las APIs. Para poder ayudarte a resolverlo lo antes posible, ¿podrías darme más detalles sobre el error que estás experimentando?\n\nBasado en nuestra documentación técnica, los problemas más comunes suelen estar relacionados con los siguientes puntos:\n\n### 1. Autenticación y Permisos\n*   **Token/API Key:** Verifica que el header `Authorization: Bearer <tu_token>` sea correcto y no haya expirado.\n*   **Métodos:** Soportamos API Key, OAuth 2.0 y JWT. Asegúrate de estar usando el flujo adecuado para tu integración.\n*   **Roles:** Algunos endpoints (como la gestión de usuarios) requieren permisos de administrador.\n\n### 2. Límites de Tasa (Rate Limiting)\n*   Si recibes un **error 429**, has excedido el límite de peticiones de tu plan.\n*   **Límites por hora:** Gratis (100), Básico (1,000), Pro (10,000).\n*   Puedes revisar los headers `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n### 3. Errores de Conexión o Red\n*   **SSL:** Verifica que tu certificado no esté vencido. Puedes probar con `curl -v https://api.ejemplo.com/v1/health`.\n*   **Firewall/DNS:** Asegúrate de que los puertos 80 y 443 estén abiertos y que el dominio `api.ejemplo.com` resuelva correctamente.\n\n### 4. Errores del Servidor (HTTP 500)\n*   Si obtienes un error 500, suele ser un problema interno. Te recomiendo revisar si la base de datos está accesible o si hay variables de entorno mal configuradas.\n\n**Para darte una solución exacta, ¿podrías decirme?:**\n1. ¿Qué **código de error** recibes (ej. 401, 403, 429, 500)?\n2. ¿A qué **endpoint** estás intentando acceder (ej. `/tickets`, `/users`)?\n3. ¿Estás usando alguna integración específica (como Webhooks o SDKs)?\n\nSi tienes un número de ticket relacionado con este problema (ej. **TKT-12345**), por favor compártelo para revisar su estado actual.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error de tiempo de espera todo el rato.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que estás experimentando errores de tiempo de espera (timeout) de forma persistente. Este tipo de error generalmente indica que la solicitud tarda más de lo permitido en completarse o que hay una interrupción en la comunicación.\n\nBasado en nuestra documentación técnica de **Troubleshooting** y **Performance**, aquí tienes los pasos para diagnosticar y solucionar este problema:\n\n### 1. Identifica el tipo de Timeout\n*   **Error 504 (Gateway Timeout):** El servidor que actúa como puerta de enlace no recibió una respuesta a tiempo del servidor upstream. Esto suele ser un problema de carga en el servidor o procesos pesados.\n*   **Error 408 (Request Timeout):** El servidor cerró la conexión porque la solicitud tardó demasiado.\n*   **Timeout de Cliente:** Tu aplicación o herramienta (como Postman o cURL) corta la conexión antes de recibir respuesta.\n\n### 2. Verificaciones de Red y Conexión\nSegún la guía de **Problemas de Conexión a Red (doc_id: trouble_conexion_red)**:\n*   **Firewall/Proxy:** Asegúrate de que los puertos **80, 443 y 8000** estén abiertos y que no haya una VPN o Proxy bloqueando o ralentizando el tráfico.\n*   **Prueba de Latencia:** Ejecuta un `ping api.ejemplo.com` o un `curl -v https://api.ejemplo.com/health` para ver el tiempo de respuesta base.\n*   **DNS:** Verifica que el dominio resuelva correctamente a la IP del servidor.\n\n### 3. Optimización del Rendimiento (Si administras el servidor)\nSi el sistema está respondiendo lento, la guía de **Performance Lento (doc_id: trouble_performance)** recomienda:\n*   **Incrementar Memoria:** Revisa si el límite de memoria es suficiente (ej. `MEMORY_LIMIT=8G`).\n*   **Escalar Workers:** Si hay muchas peticiones simultáneas, aumenta el número de workers en tu configuración (ej. `WORKERS=4`).\n*   **Logs de Consultas:** Revisa el *slow query log* de tu base de datos para identificar procesos que bloqueen la API.\n\n### 4. Revisión de Logs\nTe sugiero revisar los siguientes archivos en el servidor para encontrar la causa raíz:\n*   `/var/log/producto/network.log` (Errores de red)\n*   `/var/log/producto/error.log` (Errores internos del servidor)\n\n**¿Podrías confirmarme lo siguiente para ayudarte mejor?**\n1. ¿Qué código de error exacto recibes (504, 408 o simplemente \"timeout\")?\n2. ¿Te sucede con todos los endpoints o con uno en específico (ej. al subir archivos o generar reportes)?\n3. ¿Tienes algún número de ticket abierto para este caso (ej. **TKT-XXXXX**)? Si no, puedo ayudarte a escalar esto con soporte técnico.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es el error 504 Gateway Timeout cuando intento hacer un POST a /v1/orders.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **504 Gateway Timeout** al realizar un `POST` a `/v1/orders` indica que el servidor de entrada (gateway) no recibió una respuesta a tiempo del servidor que procesa las órdenes. Esto suele ocurrir cuando el proceso de creación de la orden es demasiado pesado o depende de servicios externos lentos.\n\nBasado en los procedimientos estándar de **Troubleshooting**, te sugiero revisar los siguientes puntos:\n\n### 1. Causas Comunes del 504 en `/v1/orders`\n*   **Payload Excesivo:** Si el cuerpo del `POST` contiene cientos de líneas de productos o metadatos muy pesados, el procesamiento puede exceder el tiempo límite (usualmente 30-60 segundos).\n*   **Validaciones Externas:** Si el endpoint valida stock o pagos con proveedores externos (ej. Stripe, Shopify, ERPs), una demora en esos servicios causará el timeout.\n*   **Bloqueos en Base de Datos:** Un alto volumen de órdenes simultáneas puede generar bloqueos (locks) en las tablas de inventario o transacciones.\n\n### 2. Pasos de Diagnóstico Recomendados\n1.  **Simplifica la Petición:** Intenta realizar el `POST` con una orden mínima (un solo producto) para descartar que sea un problema de tamaño del payload.\n2.  **Verifica el Estado del Backend:** Si tienes acceso a los logs del servidor, busca errores de \"Execution Timeout\" o \"Memory Limit Exceeded\" en el servicio de órdenes.\n3.  **Revisa la Conectividad:** Asegúrate de que no haya reglas de firewall o proxies intermedios que estén cortando la conexión antes de que el backend termine de procesar.\n\n### 3. ¿Tienes un Ticket de Soporte?\nSi ya has reportado esto anteriormente, por favor facilítame el número de ticket (ej. **TKT-12345**) para consultar su estado actual y ver si el equipo de infraestructura ha identificado una degradación en el servicio de órdenes.\n\n**¿Deseas que verifique el estado de algún ticket o prefieres que te ayude a generar la información necesaria para abrir uno nuevo?**",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya revisé mi conexión y está todo bien, el problema es de vuestro lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Un error **504 Gateway Timeout** confirma que el problema está en el lado del servidor (el gateway no recibió una respuesta a tiempo del servicio que procesa las órdenes), por lo que no es un problema de tu conexión local.\n\nAl revisar nuestra documentación técnica y las actualizaciones recientes, he identificado un punto crítico que podría ser la causa:\n\n### 1. Depreciación de la API v1\nSegún nuestra guía de **Breaking Changes (doc_id: update_breaking_changes)**, la **API v1 está oficialmente deprecada**. Se recomienda encarecidamente migrar al endpoint de la **v2** (`/v2/orders`), ya que la infraestructura de la v1 puede presentar inestabilidad o tiempos de respuesta más lentos debido a la transición a una arquitectura de microservicios.\n\n### 2. Posibles Causas en el Servidor\nBasado en el manual de **Errores HTTP 500/504 (doc_id: trouble_errores_500)**, nuestro equipo técnico suele investigar lo siguiente en estos casos:\n*   **Latencia en la Base de Datos:** El proceso de creación de la orden podría estar bloqueado por una consulta lenta o falta de recursos en el clúster de BD.\n*   **Servicios de Terceros:** Si la orden requiere validación externa (pagos, inventario), el timeout ocurre cuando esos servicios no responden en menos de 30 segundos.\n*   **Carga de Workers:** Es posible que los workers encargados de procesar `/v1/orders` estén saturados.\n\n### ¿Cómo podemos proceder?\nPara que pueda escalar esto de inmediato con el equipo de infraestructura o revisar si ya hay un reporte abierto:\n\n1.  **¿Tienes un número de ticket?** Si ya abriste uno (ej. **TKT-12345**), dímelo y consultaré el estado actual y los comentarios de los ingenieros.\n2.  **Información para el reporte:** Si no tienes ticket, por favor facilítame:\n    *   **Request ID:** (Si lo tienes en los headers de respuesta).\n    *   **Timestamp:** Hora exacta del último intento.\n    *   **Tamaño del Payload:** ¿Es una orden con muchos ítems?\n\n**Mi recomendación inmediata:** Si te es posible, intenta realizar la misma petición al endpoint `/v2/orders` para verificar si el problema persiste en la versión actualizada de la API.\n\n¿Deseas que verifique algún ticket o que te ayude a preparar la información para soporte técnico?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Lleva así como media hora, ¿podéis mirar si vuestros servidores están caídos?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. He revisado nuestra documentación de actualizaciones y la base de conocimiento para verificar si hay un reporte de caída generalizada en este momento.\n\nEsto es lo que he encontrado:\n\n### 1. Estado de la API v1\nSegún nuestra documentación de **Breaking Changes (doc_id: update_breaking_changes)**, la **API v1 está oficialmente deprecada**. Esto significa que la infraestructura que soporta los endpoints de la v1 (como `/v1/orders`) ya no recibe el mismo nivel de mantenimiento y recursos que la versión actual. Es muy probable que el error **504 Gateway Timeout** que estás viendo se deba a una saturación o inestabilidad en esos servidores antiguos.\n\n### 2. Verificación de Incidencias\nNo hay un reporte de \"caída total\" en el sistema general, pero el hecho de que lleves 30 minutos con este error en un endpoint específico sugiere una **degradación del servicio en la v1**.\n\n### ¿Qué puedes hacer ahora mismo?\nPara resolver esto de inmediato, te recomiendo encarecidamente:\n\n1.  **Migrar a la v2:** Intenta realizar la misma petición `POST` al endpoint **`/v2/orders`**. La v2 utiliza una arquitectura de microservicios mucho más robusta y estable.\n2.  **Revisar un Ticket:** Si ya tienes un ticket abierto (ej. **TKT-XXXXX**), por favor dímelo para consultar si el equipo de infraestructura ha dejado alguna nota interna sobre este fallo en la v1.\n3.  **Escalar el problema:** Si no tienes un ticket, puedo ayudarte a recopilar los datos necesarios (Request ID, Timestamp, Payload) para que el equipo de soporte técnico intervenga de inmediato.\n\n**¿Deseas que verifique el estado de algún ticket o prefieres que te ayude con la documentación para migrar a la v2?**",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando el SDK de Python, pero en Postman también me falla.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Que el error persista tanto en el **SDK de Python** como en **Postman** confirma definitivamente que el problema es del lado del servidor (infraestructura de la API v1) y no de tu implementación local.\n\nBasado en la documentación técnica y el estado actual de nuestros servicios, esto es lo que está sucediendo:\n\n### 1. Estado de la API v1 (Deprecada)\nComo mencionamos anteriormente, la **API v1** (`/v1/orders`) está en proceso de retiro. El error **504 Gateway Timeout** indica que el balanceador de carga no está recibiendo respuesta del microservicio de órdenes v1. Esto puede deberse a:\n*   **Saturación de recursos:** Los servidores asignados a la v1 tienen prioridad baja y pueden experimentar cuellos de botella durante picos de tráfico.\n*   **Inestabilidad del servicio:** Al ser una versión antigua, no cuenta con el auto-escalado de la infraestructura actual.\n\n### 2. Recomendación para el SDK de Python\nSi estás usando nuestro SDK oficial, es muy probable que estés en una versión antigua que apunta por defecto a la v1. Te sugiero:\n1.  **Actualizar el SDK:** Ejecuta `pip install --upgrade nombre-del-sdk` para asegurarte de tener la versión que apunta a la **v2**.\n2.  **Cambiar el Base URL:** Si el SDK lo permite, configura el endpoint base a la v2 manualmente:\n    ```python\n    client = SDKClient(api_version='v2') # Ejemplo de configuración\n    ```\n\n### 3. ¿Cómo podemos solucionarlo ahora?\nPara que el equipo de infraestructura pueda reiniciar los workers de la v1 o investigar el bloqueo específico:\n\n*   **¿Tienes un ticket abierto?** Si ya tienes un ID (ej. **TKT-12345**), por favor dímelo. Consultaré inmediatamente las notas internas de los ingenieros de guardia.\n*   **Si no tienes ticket:** Necesito que me proporciones el **Request ID** que aparece en la respuesta de Postman (suele estar en los headers como `X-Request-ID`). Con esto puedo rastrear exactamente qué falló en nuestros logs internos.\n\n**¿Deseas que abra un reporte de incidencia urgente con estos detalles o prefieres que te ayude a configurar el SDK para usar la v2?**",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que el problema persista. Tras revisar nuestra documentación técnica de actualizaciones (**doc_id: update_breaking_changes**), he confirmado que la **API v1 está oficialmente deprecada** y su infraestructura está siendo retirada gradualmente.\n\nEl error **504 Gateway Timeout** que estás recibiendo en `POST /v1/orders` es una señal clara de que el servicio legado (v1) no está respondiendo a tiempo al balanceador de carga, posiblemente por falta de recursos o inestabilidad en esa versión antigua.\n\n### Solución Definitiva: Migración a la v2\nPara resolver esto de inmediato y evitar futuros cortes, debes cambiar tus peticiones al endpoint de la **v2**. La arquitectura de la v2 es mucho más robusta y es la que recibe soporte prioritario.\n\n*   **Endpoint:** Cambia `https://api.ejemplo.com/v1/orders` por `https://api.ejemplo.com/v2/orders`.\n*   **SDK de Python:** Asegúrate de estar usando la última versión. Puedes actualizarlo con:\n    ```bash\n    pip install --upgrade nombre-del-sdk\n    ```\n    Y en tu código, inicializa el cliente especificando la versión 2:\n    ```python\n    client = SDKClient(api_version='v2')\n    ```\n\n### ¿Cómo puedo ayudarte a escalar esto ahora mismo?\nSi por alguna razón técnica **no puedes migrar a la v2 hoy mismo**, necesito que me proporciones uno de los siguientes datos para que el equipo de infraestructura reinicie manualmente los servicios de la v1:\n\n1.  **Request ID:** Búscalo en los headers de la respuesta en Postman como `X-Request-ID`.\n2.  **Número de Ticket:** Si ya tienes un ticket abierto (ej. **TKT-12345**), dímelo para consultar su estado y añadir esta información como urgente.\n\n**¿Tienes algún número de ticket o el Request ID a mano para que pueda reportar la caída de la v1 de inmediato?**",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Necesito una solución ya, esto nos está bloqueando la producción.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la gravedad de la situación. Un bloqueo en producción es una prioridad máxima.\n\nDado que el error **504 Gateway Timeout** en la **API v1** persiste tanto en el SDK como en Postman, y considerando que la v1 está oficialmente deprecada (según el documento `update_breaking_changes`), la solución más rápida y efectiva para desbloquearte ahora mismo es **migrar la petición a la v2**.\n\n### Solución Inmediata (Workaround de Producción)\n\n1.  **Cambio de Endpoint en Postman:**\n    Cambia la URL de:\n    `POST https://api.ejemplo.com/v1/orders`\n    a:\n    `POST https://api.ejemplo.com/v2/orders`\n    *Nota: La v2 es compatible con el esquema de la v1 en la mayoría de los casos, pero procesa las solicitudes en una infraestructura de microservicios mucho más rápida.*\n\n2.  **Actualización en el SDK de Python:**\n    Si no puedes actualizar el paquete completo ahora mismo, intenta forzar la versión de la API en la inicialización del cliente:\n    ```python\n    # Ejemplo de cómo forzar la v2 en el SDK\n    from mi_sdk import Client\n    client = Client(api_key='TU_KEY', api_version='v2')\n    ```\n\n### Escalación Urgente\nSi el cambio a la v2 no es posible o también falla, necesito realizar una escalación inmediata al equipo de infraestructura:\n\n*   **¿Tienes un número de ticket abierto?** (ej. **TKT-12345**). Si me lo proporcionas, puedo usar la herramienta `check_ticket_status` para ver si ya hay ingenieros asignados y añadir una nota de \"Bloqueo de Producción\".\n*   **Si no tienes ticket:** Por favor, facilítame el **Request ID** (de los headers de Postman) y el **Timestamp** (hora exacta del error). Con esto, puedo reportar el fallo de la v1 como una incidencia crítica de infraestructura.\n\n**¿Deseas que revise el estado de algún ticket existente o que te ayude con los pasos específicos para adaptar tu payload a la v2?**",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T18:26:08.864932"
+}

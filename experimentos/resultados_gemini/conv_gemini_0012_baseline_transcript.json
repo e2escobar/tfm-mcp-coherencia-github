@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0012",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi app está fallando de la nada.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés experimentando fallas con la aplicación. Para poder ayudarte a identificar la causa, ¿podrías darme más detalles sobre el error?\n\nMientras tanto, basándome en nuestra documentación técnica, te sugiero realizar estas comprobaciones iniciales de diagnóstico:\n\n1.  **Verificar el tipo de error:**\n    *   Si recibes un **Error HTTP 500 (Internal Server Error)**: Revisa los logs del servidor en `/var/log/producto/error.log` y asegúrate de que la base de datos esté accesible.\n    *   Si es un **Problema de conexión**: Verifica el firewall (puertos 80, 443, 8000) y comprueba el certificado SSL con el comando: `curl -v https://api.ejemplo.com/health`.\n    *   Si el sistema está **Lento**: Intenta limpiar la caché desde `Configuración > Sistema > Limpiar Caché` o revisa el uso de memoria (se recomiendan al menos 8GB para performance óptimo).\n\n2.  **Comandos de diagnóstico útiles:**\n    *   Para ver logs de red: `/var/log/producto/network.log`\n    *   Para problemas de sincronización: `/var/log/producto/sync.log`\n    *   Si usas Docker: `docker-compose ps` para ver si todos los servicios (postgres, redis, nginx) están corriendo.\n\n¿Te aparece algún código de error específico o un mensaje en pantalla? Quedo atento para asistirte mejor.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error raro al llamar a la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte mejor, ¿podrías confirmarme qué código de error recibes? Dependiendo del tipo de fallo al llamar a la API (**https://api.ejemplo.com/v1**), las causas comunes según nuestra documentación son:\n\n### 1. Error 429 (Too Many Requests)\nEste error aparece cuando excedes los límites de tu plan (**Rate Limiting**).\n*   **Tier Básico:** 1,000 req/hora.\n*   **Tier Pro:** 10,000 req/hora.\n*   **Burst allowance:** Máximo 20 req/minuto.\n*   **Solución:** Revisa los headers `X-RateLimit-Remaining` y `X-RateLimit-Reset` para saber cuándo puedes reintentar.\n\n### 2. Errores de Autenticación (401 o 403)\n*   **API Key:** Asegúrate de que el header sea: `Authorization: Bearer <tu_token>`.\n*   **Expiración:** Si usas JWT, verifica si el token ha expirado.\n*   **Permisos:** Confirma que tu usuario tiene el rol adecuado (Admin, Manager, Agent) para el endpoint que intentas usar.\n\n### 3. Error de Conexión o SSL\nSi la llamada ni siquiera llega al servidor:\n*   **Diagnóstico:** Ejecuta `curl -v https://api.ejemplo.com/health`.\n*   **SSL:** Verifica que el certificado no esté expirado con `openssl s_client -connect dominio.com:443`.\n*   **Firewall:** Asegúrate de que los puertos 80, 443 o 8000 no estén bloqueados.\n\n### 4. Error 500 (Internal Server Error)\nSi el error es del lado del servidor:\n*   Revisa los logs en `/var/log/producto/error.log`.\n*   Verifica que las variables de entorno obligatorias (`DATABASE_URL`, `SECRET_KEY`, `ALLOWED_HOSTS`) estén correctamente configuradas.\n\nSi tienes el mensaje de error exacto o el endpoint (ej. `GET /tickets` o `POST /users`), dímelo para darte una solución más precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es un error 429, Too Many Requests.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **429 (Too Many Requests)** confirma que has excedido el límite de peticiones permitido para tu plan actual. De acuerdo con nuestra documentación técnica, esto es lo que debes tener en cuenta:\n\n### 1. Límites y Quotas por Tier\nDependiendo de tu suscripción, estos son los límites de la API:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Enterprise:** Ilimitado.\n*   **Burst allowance:** Independientemente del plan, hay un límite de ráfaga de **20 req/minuto**.\n\n### 2. Cómo diagnosticarlo\nRevisa los **Headers de respuesta** que devuelve la API en tu última petición; allí encontrarás información exacta sobre tu estado:\n*   `X-RateLimit-Limit`: El límite total de tu plan.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan disponibles en el periodo actual.\n*   `X-RateLimit-Reset`: El tiempo exacto en que se reiniciará el contador.\n\n### 3. Soluciones recomendadas\n*   **Implementar Reintentos:** Si tu aplicación realiza peticiones automáticas, asegúrate de usar un **exponential backoff** (esperar tiempos cada vez mayores entre reintentos).\n*   **Optimizar Paginación:** Si estás listando recursos (como tickets o usuarios), usa los parámetros `?page=N&per_page=M` para obtener más datos en una sola petición en lugar de hacer muchas llamadas pequeñas.\n*   **Caché:** Utiliza **Redis** o **Memcached** para almacenar respuestas de la API que no cambian frecuentemente y evitar llamadas innecesarias.\n*   **Escalar el Plan:** Si tu volumen de operación es alto de forma constante, podrías necesitar subir de Tier (ej. de Básico a Pro).\n\n¿Deseas que verifiquemos si hay algún proceso en particular (como un webhook fallido) que esté consumiendo tus peticiones?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Pero si casi no lo hemos usado hoy, ¿qué onda?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si no han realizado un uso intensivo manual hoy, el error **429 (Too Many Requests)** suele deberse a procesos automáticos o configuraciones de red que están consumiendo tu cuota silenciosamente.\n\nBasado en nuestra documentación técnica, estas son las causas más probables en tu caso:\n\n### 1. Sistema de Webhooks (Retry Automático)\nSi tienes configurados webhooks (en `Panel > Integraciones > Webhooks`) y tu servidor de destino está fallando, nuestro sistema tiene un **retry automático**:\n*   Realiza **3 reintentos** con un *exponential backoff* (1 min, 5 min, 15 min).\n*   Si tienes muchos eventos generándose (como `ticket.updated`), estos reintentos pueden acumularse y consumir tu tasa de peticiones (Rate Limit).\n\n### 2. Burst Allowance (Límite de Ráfaga)\nIncluso si no has llegado al límite de 1,000 o 10,000 peticiones por hora, el sistema impone un límite de **20 peticiones por minuto**. Si una aplicación o script realizó una ráfaga rápida de llamadas en un solo minuto, recibirás el error 429 temporalmente hasta que el contador se reinicie.\n\n### 3. Integraciones Activas\nRevisa si tienes integraciones que sincronicen datos en segundo plano:\n*   **Jira/GitHub:** ¿Hay alguna sincronización masiva de tickets o commits ocurriendo ahora mismo? (Ej. el ticket **TKT-015** menciona una migración de 50,000 tickets que podría estar activa).\n*   **Slack/Teams:** Notificaciones constantes por cada evento del sistema.\n\n### 4. Diagnóstico Inmediato\nPara confirmar qué está pasando, te recomiendo:\n1.  **Revisar los Headers:** Mira la última respuesta de la API y busca `X-RateLimit-Reset`. Te dirá exactamente en cuántos segundos se liberará tu acceso.\n2.  **Verificar Logs de Webhooks:** Ve a `Panel > Integraciones > Webhooks` y revisa los logs de \"deliveries\" de los últimos 30 días para ver si hay fallos recurrentes.\n3.  **Caché:** Si el sistema está intentando sincronizar datos repetitivos, asegúrate de que **Redis** esté habilitado para evitar llamadas redundantes a la base de datos y la API.\n\n¿Están realizando alguna migración de datos o tienen algún script de sincronización corriendo en este momento?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "El de búsquedas.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si te refieres a que el error **429** está ocurriendo específicamente al realizar **búsquedas** (listado de tickets o usuarios), es muy probable que el sistema esté interpretando las consultas frecuentes como un exceso de peticiones.\n\nPara solucionar esto y optimizar el uso de tu cuota de API, te sugiero aplicar estas configuraciones basadas en nuestra documentación técnica:\n\n### 1. Optimiza tus consultas (Filtros y Paginación)\nEn lugar de hacer múltiples peticiones para encontrar datos, utiliza los parámetros de búsqueda en una sola llamada:\n*   **Paginación:** Usa `?page=N&per_page=M` para traer más resultados por petición (máximo permitido por tu plan).\n*   **Filtros:** Aplica filtros específicos en el endpoint `GET /tickets` para reducir la carga:\n    *   `status` (ej. `open`)\n    *   `priority` (ej. `high`)\n    *   `assignee` (ej. `Ana García`)\n    *   `date_range`\n*   **Ordenamiento:** Usa `?sort_by=created_at&order=desc` para obtener lo más reciente primero sin tener que navegar por todas las páginas.\n\n### 2. Implementa Caché (Recomendado)\nSi las búsquedas son repetitivas (por ejemplo, un dashboard que se refresca constantemente):\n*   **Habilita Redis:** Configura `REDIS_URL` en tus variables de entorno para activar el sistema de caché.\n*   **Limpieza manual:** Si los datos parecen desactualizados, puedes ejecutar el comando `cache-clear` o ir a `Configuración > Sistema > Limpiar Caché`.\n\n### 3. Revisa el Burst Allowance\nRecuerda que aunque tengas margen en tu cuota por hora (1,000 o 10,000 req/hora), el sistema bloquea ráfagas de más de **20 peticiones por minuto**. Si tu buscador realiza una petición por cada letra que el usuario escribe, alcanzarás este límite en pocos segundos.\n*   **Consejo técnico:** Implementa un \"debounce\" en tu interfaz de búsqueda para que solo dispare la petición a la API después de que el usuario deje de escribir por 300-500ms.\n\n### 4. Monitoreo de Recursos\nPuedes ver el uso de recursos en tiempo real en **Panel > Métricas**. Si ves picos constantes, podrías considerar:\n*   Incrementar los **Workers** (configuración `WORKERS=4`).\n*   Asegurarte de tener los **8GB de RAM** recomendados para que el motor de búsqueda y la base de datos funcionen de manera fluida (< 200ms por request).\n\n¿Estás usando algún script automatizado para estas búsquedas o es desde la interfaz de usuario?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Necesito que me suban la cuota ya, tenemos un lanzamiento.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia, especialmente durante un lanzamiento. Para procesar el aumento de cuota de la API de forma inmediata, el procedimiento estándar según nuestra documentación es el siguiente:\n\n### 1. Cambio de Plan (Upgrade)\nEl límite de la API está vinculado directamente a tu **Tier de suscripción**. Para subir la cuota ahora mismo:\n*   **Plan Básico a Pro:** Aumenta de 1,000 a **10,000 req/hora**.\n*   **Plan Pro a Enterprise:** Ofrece **cuota ilimitada** y elimina las restricciones estándar.\n*   **Procedimiento:** Ve a **Panel de Control > Configuración > Facturación y Plan** para realizar el upgrade. El cambio se aplica de forma instantánea en la infraestructura.\n\n### 2. Soporte Prioritario para Lanzamientos\nSi ya cuentas con el **Plan Enterprise**, tienes acceso a:\n*   **Línea directa 24/7:** Teléfono dedicado para emergencias críticas.\n*   **Slack Privado:** Puedes contactar directamente a tu account manager para ajustes de infraestructura en tiempo real.\n*   **Soporte Técnico:** Tiempo de respuesta de **1 hora** para casos críticos.\n\n### 3. Ajustes Técnicos de Emergencia (Sin costo)\nSi no puedes cambiar de plan en este momento, te sugiero realizar estos ajustes rápidos para mitigar el error 429 durante el lanzamiento:\n*   **Habilitar Redis:** Configura la variable `REDIS_URL` para que las búsquedas repetitivas no consuman tu cuota de API (las respuestas cacheadas no cuentan contra el límite en muchos endpoints).\n*   **Aumentar Workers:** Si el servidor está procesando lento, configura `WORKERS=4` o más en tu archivo de configuración para manejar mayor concurrencia.\n*   **Optimizar el Frontend:** Asegúrate de que tu aplicación no esté haciendo peticiones innecesarias (implementa *debounce* en las búsquedas).\n\n**¿En qué plan te encuentras actualmente?** Si estás en el Plan Pro o Enterprise y el error persiste tras el upgrade, puedo indicarte cómo contactar con el equipo de infraestructura para una excepción temporal en tu `Burst Allowance` (el límite de 20 req/minuto).",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue bloqueado.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error **429** persiste incluso después de haber intentado moderar el uso, es probable que te encuentres bloqueado por el **Burst Allowance** (el límite de ráfaga de 20 peticiones por minuto) o que el contador de reset aún no haya expirado.\n\nPara desbloquear la situación de inmediato durante tu lanzamiento, sigue estos pasos técnicos:\n\n### 1. Identifica el tiempo de desbloqueo\nEjecuta el siguiente comando en tu terminal para ver exactamente cuánto tiempo falta para que el sistema te permita hacer peticiones de nuevo:\n```bash\ncurl -i https://api.ejemplo.com/v1/tickets\n```\nBusca en la respuesta el header:\n*   **`X-RateLimit-Reset`**: Este valor te indica los segundos exactos que debes esperar para que tu cuota se reinicie.\n\n### 2. Acciones de mitigación inmediata\nSi el sistema sigue bloqueado, es porque algo sigue enviando peticiones en segundo plano. Haz lo siguiente:\n*   **Limpia la Caché:** Ve a `Panel > Configuración > Sistema > Limpiar Caché` (esto puede liberar procesos encolados).\n*   **Revisa Webhooks:** Si tienes webhooks activos, ve a `Panel > Integraciones > Webhooks` y **desactívalos temporalmente**. Si tu servidor de destino está devolviendo errores, el sistema está reintentando 3 veces con *exponential backoff*, lo que mantiene tu cuota saturada.\n*   **Cierra sesiones inactivas:** En `Configuración > Seguridad > Sesiones activas`, cierra todas las sesiones que no sean la tuya para asegurar que ningún otro usuario o script esté consumiendo la cuota.\n\n### 3. Verificación de infraestructura\nSi tienes acceso al servidor, verifica que no haya un cuello de botella interno:\n*   Revisa el log de errores: `/var/log/producto/error.log`\n*   Asegúrate de que la variable `DEBUG` esté en `False` (el modo debug consume más recursos y puede ralentizar las respuestas, provocando que las peticiones se acumulen).\n\n### 4. Contacto de Emergencia\nSi estás en el **Plan Enterprise**, recuerda que tienes:\n*   **Línea directa 24/7** para lanzamientos.\n*   **Slack privado** con soporte técnico para solicitar un incremento manual de emergencia de tus límites.\n\nSi estás en el **Plan Pro**, el tiempo de respuesta es de **4 horas**. Si el bloqueo es total y ya revisaste los puntos anteriores, indícame si has visto algún mensaje de \"X-RateLimit-Remaining: 0\" en los headers para confirmar que es un bloqueo de cuota y no un problema de firewall.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:38:01.945378"
+}

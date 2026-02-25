@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0111",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente de soporte técnico y atención al cliente. \n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración de un producto, necesitas revisar el estado de un ticket (TKT-XXX), o eres un usuario nuevo buscando dar sus primeros pasos, dímelo y con gusto te asistiré.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Acabo de entrar a la plataforma y estoy un poco perdido, ¿qué sigue?",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido a la plataforma! No te preocupes, es normal sentirse un poco perdido al principio. Para que puedas empezar con el pie derecho, aquí tienes una **Guía de Inicio Rápido** con los pasos esenciales:\n\n1.  **Crear y verificar tu cuenta:** Asegúrate de haber registrado tu organización y verificado tu correo electrónico (el enlace de verificación expira en 24 horas).\n2.  **Configuración inicial:** Ve a la sección de *Configuración > General* para ajustar el idioma, la zona horaria y el formato de fecha. También te recomiendo activar la autenticación de dos factores (2FA) en el apartado de *Seguridad*.\n3.  **Invitar a tu equipo:** En *Configuración > Usuarios*, puedes empezar a añadir a tus colaboradores.\n4.  **Personalizar tu Workspace:** Define tus categorías de tickets, flujos de trabajo (workflows), estados y prioridades para que se adapten a tus necesidades.\n5.  **Configurar Integraciones:** Puedes conectar tu correo electrónico para automatizar tickets o integrar herramientas como Slack, Teams, Jira o GitHub.\n6.  **Hacer una prueba:** Te sugiero crear un ticket de prueba, asignarlo a alguien y cerrarlo para familiarizarte con el proceso.\n\n**Tiempo estimado:** Completar estos pasos te tomará aproximadamente **55 minutos**.\n\nSi necesitas ayuda específica con alguno de estos puntos, como por ejemplo la configuración de integraciones o usuarios, dímelo y buscaré la documentación técnica detallada para ti. ¿Por dónde te gustaría empezar?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya vi el panel, pero no sé cómo empezar a configurar mi perfil.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar tu perfil y dejar tu cuenta lista, te recomiendo seguir estos pasos iniciales. Generalmente, puedes acceder a estas opciones haciendo clic en tu **avatar o nombre** en la esquina superior derecha del panel.\n\nAquí tienes los puntos clave para empezar (basado en nuestra guía de *Configuración de Cuenta Detallada*):\n\n### 1. Información de Perfil Personal\nEs lo primero que verán tus compañeros:\n*   **Foto de perfil:** Sube una imagen (JPG/PNG, máx. 2MB).\n*   **Datos básicos:** Verifica que tu nombre, correo y teléfono sean correctos.\n*   **Zona horaria:** Asegúrate de que coincida con tu ubicación actual para que las horas de los tickets y mensajes sean precisas.\n\n### 2. Preferencias de Notificaciones\nConfigura cómo y cuándo quieres recibir alertas para no saturarte:\n*   **Canales:** Elige entre Email, notificaciones Push (navegador/móvil) o integraciones como Slack/Teams.\n*   **Frecuencia:** Puedes elegir recibir avisos inmediatos, un resumen diario o semanal.\n*   **Eventos:** Decide si quieres avisos de todo o solo cuando te mencionen o te asignen un ticket.\n\n### 3. Seguridad\nProtege tu acceso desde el primer día:\n*   **Contraseña:** Te sugerimos una de al menos 12 caracteres.\n*   **2FA (Autenticación de dos factores):** Es muy recomendable activarla para añadir una capa extra de seguridad.\n\n### 4. Personalización de la Interfaz\nPuedes ajustar el panel a tu gusto:\n*   **Temas:** Elige entre modo claro, oscuro o de alto contraste.\n*   **Layout:** Ajusta la vista de los paneles (compacto o espacioso) según tu preferencia de trabajo.\n\n**¿Te gustaría que te ayude a configurar algo específico, como las notificaciones o la seguridad?** Solo dime y te daré los pasos detallados.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Dónde está esa opción? No la veo por ningún lado.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, a veces las opciones pueden estar un poco escondidas al principio. Para acceder a la configuración de tu perfil y cuenta, tienes dos rutas principales dependiendo de lo que busques:\n\n### 1. Para tu Perfil Personal (Foto, Notificaciones, Seguridad)\nBusca en la **esquina superior derecha** de la pantalla. Deberías ver tu nombre o un icono de avatar circular.\n1.  Haz clic en tu **Avatar/Nombre**.\n2.  Selecciona **\"Mi Perfil\"** o **\"Configuración de Cuenta\"** en el menú desplegable.\n3.  Desde ahí podrás gestionar tu foto, zona horaria y las preferencias de notificaciones que mencionamos antes.\n\n### 2. Para la Configuración General (Si eres Administrador)\nSi lo que buscas es configurar aspectos de toda la organización (idioma global, roles, integraciones):\n1.  Ve al menú lateral izquierdo y busca el **\"Panel de Control\"**.\n2.  Navega a **Configuración > General**.\n3.  Aquí encontrarás las opciones de idioma del sistema, zona horaria de la empresa y formatos de fecha.\n\n**Un par de consejos rápidos de nuestra guía de inicio:**\n*   **Foto de perfil:** Asegúrate de que sea JPG o PNG y no pese más de 2MB.\n*   **Notificaciones:** Te recomiendo configurar el \"Resumen diario\" por email si no quieres recibir avisos por cada pequeño cambio.\n\n¿Lograste visualizar alguna de estas opciones ahora? Si sigues sin verlas, confírmame si tienes permisos de administrador o si eres un usuario estándar para orientarte mejor.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ah, ya. ¿Y ahora para subir los documentos?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte a subir tus documentos, necesito saber en qué sección te encuentras o para qué fin los necesitas, ya que el proceso varía según el lugar:\n\n### 1. Si quieres subir documentos a un Ticket (Adjuntos)\nSi estás trabajando en un caso o incidencia:\n*   **En la caja de comentarios:** Busca el icono de un **clip (📎)** o el botón que dice **\"Adjuntar archivos\"**.\n*   **Arrastrar y soltar:** También puedes simplemente arrastrar el archivo desde tu computadora y soltarlo directamente sobre el área de escritura del ticket.\n*   **Límites:** El sistema permite la mayoría de formatos comunes (PDF, DOCX, JPG, PNG).\n\n### 2. Si quieres subir documentos de identidad o legales (Configuración)\nSi te refieres a documentos para verificar tu cuenta u organización:\n*   Ve a **Configuración > Organización > Documentación**.\n*   Allí encontrarás botones específicos para cargar archivos como el RUT, identificación oficial o contratos.\n\n### 3. Si quieres conectar servicios de almacenamiento (Google Drive, Dropbox)\nSi lo que buscas es que tus documentos estén disponibles siempre en la plataforma:\n*   Ve a tu **Perfil > Integraciones Personales**.\n*   Busca la sección de **Almacenamiento** y conecta tu cuenta de Google Drive, Dropbox o OneDrive. Esto te permitirá seleccionar archivos directamente desde la nube sin tener que subirlos manualmente cada vez.\n\n### 4. Si es para tu Perfil (Foto)\n*   Como mencionamos antes, esto se hace desde **Mi Perfil > Editar Perfil**, haciendo clic sobre el círculo de la imagen. Recuerda que debe ser JPG o PNG y no superar los **2MB**.\n\n**¿Cuál de estas opciones es la que estás buscando?** Si me das más detalles (por ejemplo, si ves algún mensaje de error o si no encuentras el botón de \"Adjuntar\"), podré darte los pasos exactos.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error al intentar cargar el archivo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para subir tus documentos. Para poder ayudarte a resolverlo rápidamente, ¿podrías decirme qué mensaje de error te aparece exactamente o si ves algún código (como Error 500)?\n\nMientras tanto, aquí tienes las causas más comunes y cómo solucionarlas según nuestra documentación técnica y guías de configuración:\n\n### 1. Revisa el Tamaño y Formato del Archivo\nSi estás intentando subir una **foto de perfil** o documentos básicos:\n*   **Tamaño máximo:** El límite es de **2MB**. Si tu archivo es más pesado, intenta comprimirlo.\n*   **Formatos permitidos:** Asegúrate de que sea **JPG o PNG** para imágenes. Para otros documentos, lo ideal es usar **PDF**.\n\n### 2. Problemas de Permisos o Servidor (Error 500)\nSi el error es un \"Error 500\" o similar, podría deberse a:\n*   **Permisos de carpeta:** A veces el sistema tiene problemas de escritura en la carpeta de *uploads*.\n*   **Espacio en disco:** Si la organización ha alcanzado su límite de almacenamiento.\n*   **Sesión expirada:** Intenta cerrar sesión y volver a entrar, o limpiar las cookies y la caché de tu navegador.\n\n### 3. Conexión y Red\n*   Verifica que tu conexión a internet sea estable.\n*   Si usas una **VPN o Firewall**, intenta desactivarlos momentáneamente, ya que a veces bloquean la subida de archivos a través de ciertos puertos (80, 443).\n\n### Pasos recomendados para descartar fallos técnicos:\n1.  **Prueba con otro navegador** (Chrome, Firefox o Edge).\n2.  **Intenta con un archivo más pequeño** (por ejemplo, una imagen de pocos KB) para ver si el problema es el tamaño.\n3.  **Verifica tu rol:** Asegúrate de tener permisos suficientes para subir archivos en esa sección (puedes consultarlo en *Configuración > Usuarios* si eres administrador).\n\n**¿Qué documento estás intentando subir y en qué sección exactamente?** Con ese detalle podré darte una solución mucho más precisa.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Es un PDF, pesa poco. ¿Qué hago?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si el archivo es un PDF y pesa poco, pero aun así recibes un error, lo más probable es que se deba a una de estas tres razones según nuestra documentación técnica:\n\n### 1. ¿Dónde estás intentando subirlo?\n*   **Si es en tu Foto de Perfil:** El sistema **solo acepta formatos de imagen (JPG o PNG)**. No puedes subir un PDF como foto de perfil. Si este es el caso, intenta convertir el PDF a imagen o usa una foto directamente.\n*   **Si es en Documentos de la Organización o un Ticket:** Aquí sí se permiten PDFs. Si falla, pasa al siguiente punto.\n\n### 2. Error de Sesión o Caché (Causa común)\nA veces la sesión del navegador se \"congela\" para la subida de archivos. Intenta lo siguiente:\n1.  **Limpia la caché y cookies** de tu navegador.\n2.  **Cierra sesión y vuelve a entrar.**\n3.  Intenta la subida desde una **ventana de incógnito** (esto descarta problemas con extensiones del navegador).\n\n### 3. Error 500 o Permisos (Problema técnico)\nSi el error persiste y ves un mensaje como \"Error 500\" o \"Error interno\":\n*   **Permisos:** Es posible que tu usuario no tenga permisos de \"Escritura\" en esa carpeta específica. Verifica con tu administrador en *Configuración > Usuarios > Roles*.\n*   **Nombre del archivo:** Asegúrate de que el nombre del PDF **no tenga caracteres especiales** (como tildes, ñ, @, #, $) ni espacios muy largos. Intenta renombrarlo a algo simple como `documento.pdf`.\n\n**¿Qué mensaje de error te sale exactamente?** (Ejemplo: \"Formato no válido\", \"Error 500\", \"Carga fallida\"). Si me das el mensaje exacto, podré decirte la solución definitiva.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Ya funcionó, gracias.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "¡Qué buena noticia! Me alegra mucho que hayas podido subir tu archivo PDF sin problemas. A veces, un simple cambio de nombre o refrescar la sesión hace la diferencia.\n\nYa que has logrado configurar tu perfil y subir tus documentos, **¿hay algo más en lo que pueda ayudarte hoy?** \n\nSi estás listo para seguir explorando la plataforma, te sugiero echarle un vistazo a:\n*   **Configuración de Notificaciones:** Para que no te pierdas ninguna actualización importante.\n*   **Invitar a tu equipo:** Si eres administrador, puedes empezar a añadir colaboradores desde *Configuración > Usuarios*.\n*   **Explorar el Panel de Control:** Para familiarizarte con las métricas y el estado de tus tareas.\n\n¡Quedo a tu disposición para cualquier otra duda!",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:01:29.179300"
+}

@@ -1,0 +1,92 @@
+{
+  "conversation_id": "conv_gemini_0143",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Tutorial de primeros pasos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Buenas tardes. Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si tienes alguna duda sobre la configuración del sistema, problemas técnicos, integración de herramientas o necesitas información sobre algún ticket, estoy aquí para asistirte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Acabo de registrarme pero estoy un poco perdido con la plataforma.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! No te preocupes, es normal al principio. Para que puedas empezar a utilizar la plataforma de manera eficiente, te recomiendo seguir nuestra **Guía de Inicio Rápido**, que toma aproximadamente 55 minutos en total:\n\n1.  **Verifica tu cuenta (5 min):** Asegúrate de haber confirmado tu email a través del enlace que recibiste (recuerda que expira en 24 horas).\n2.  **Configuración Inicial (10 min):** \n    *   Ve a **Configuración > General** para ajustar el idioma, zona horaria y formato de fecha.\n    *   En **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Te sugerimos activar la autenticación de dos factores (2FA) en **Configuración > Seguridad**.\n3.  **Personaliza tu Workspace (15 min):** Define tus categorías de tickets, flujos de trabajo (workflows), estados y prioridades.\n4.  **Configura Integraciones (20 min):** Conecta tu correo electrónico para recibir tickets automáticos e integra herramientas como Slack o Teams para las notificaciones.\n5.  **Crea tu primer Ticket (5 min):** Haz una prueba creando un ticket, asígnalo a alguien y prueba a cerrarlo para familiarizarte con el proceso.\n\nSi prefieres guías visuales, puedes encontrar videos tutoriales en: [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials).\n\n¿Te gustaría que te ayude con algún paso específico de esta lista?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "¿Cómo puedo empezar a configurar mi primer proyecto?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Para configurar tu primer proyecto o entorno de trabajo (**Workspace**), te recomiendo seguir estos pasos clave basados en nuestra documentación de configuración inicial:\n\n1.  **Configuración General:**\n    *   Inicia sesión como administrador.\n    *   Navega a **Panel de Control > Configuración > General**.\n    *   Aquí debes establecer el **idioma** (soportamos 15 idiomas), la **zona horaria** y el **formato de fecha/hora** que utilizará tu equipo.\n\n2.  **Personalización del Workspace (15 min):**\n    Esta es la parte central para estructurar tu trabajo:\n    *   **Categorías:** Crea categorías personalizadas para tus tickets.\n    *   **Workflows:** Define los estados por los que pasará una tarea (ej. Abierto, En Progreso, Resuelto).\n    *   **Prioridades y SLAs:** Configura los niveles de urgencia y los tiempos de respuesta esperados.\n    *   **Campos Customizados:** Si necesitas capturar información específica, crea campos adicionales.\n\n3.  **Gestión de Equipos y Roles:**\n    *   Ve a **Configuración > Usuarios** e invita a tu equipo.\n    *   Asigna **Roles** según la responsabilidad: *Admin* (acceso total), *Manager* (gestión de equipos), *Agent* (operación) o *Viewer* (lectura).\n    *   Organiza a los usuarios en **Equipos** (ej. Soporte, Ventas, Técnico) para facilitar la asignación automática de tickets.\n\n4.  **Conexión de Canales (Integraciones):**\n    *   **Email:** Conecta tu correo para que las solicitudes se conviertan en tickets automáticamente.\n    *   **Notificaciones:** Configura Slack o Teams en **Panel > Integraciones** para que tu equipo reciba alertas en tiempo real.\n\nSi necesitas ayuda con algún punto técnico específico, como la configuración de **variables de entorno** (si estás haciendo una instalación propia) o la **autenticación API**, dímelo y te daré los detalles. ¿Por cuál de estos pasos te gustaría empezar?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me pide un nombre de equipo pero no veo dónde se cambia eso.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para gestionar los nombres en la plataforma, existen dos niveles dependiendo de si te refieres al nombre global de tu cuenta o a los grupos de trabajo internos:\n\n1.  **Nombre de la Organización (Global):**\n    Si deseas cambiar el nombre principal que configuraste al registrarte, debes ir a:\n    *   **Panel de Control > Configuración > General**.\n    *   En esta sección, además del idioma y la zona horaria, puedes editar la información básica de la organización.\n\n2.  **Nombres de Equipos Específicos (Departamentos):**\n    Si lo que necesitas es crear o renombrar equipos de trabajo (como \"Soporte\", \"Ventas\" o \"Técnico\"), el proceso es el siguiente:\n    *   Navega a **Configuración > Usuarios**.\n    *   Desde allí podrás gestionar los **Equipos**. Puedes crear nuevos equipos para organizar a tus miembros o editar los nombres de los ya existentes.\n\n**Nota importante:** Para realizar estos cambios, debes haber iniciado sesión con un rol de **Admin** (Administrador), ya que los roles de Manager o Agent no tienen permisos para modificar la configuración global o la estructura de equipos.\n\n¿Es alguna de estas opciones la que estabas buscando?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, pero no me deja avanzar al siguiente paso.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si no puedes avanzar después de configurar el nombre del equipo o la organización, es probable que se deba a uno de los siguientes motivos comunes:\n\n1.  **Verificación de Email pendiente:**\n    ¿Confirmaste tu cuenta a través del correo electrónico que recibiste al registrarte? El enlace de verificación es obligatorio para habilitar todas las funciones de configuración y **expira en 24 horas**. Si no lo has hecho, revisa tu bandeja de entrada (o spam).\n\n2.  **Campos obligatorios incompletos:**\n    En la sección de **Configuración > General**, el sistema requiere que todos los campos básicos estén llenos para guardar los cambios. Asegúrate de haber seleccionado:\n    *   Idioma (soportamos 15).\n    *   Zona horaria (UTC, local o personalizada).\n    *   Formato de fecha y hora.\n\n3.  **Problemas de Caché o Sesión:**\n    A veces la interfaz no se actualiza correctamente. Te sugiero:\n    *   **Limpiar las cookies y la caché** de tu navegador.\n    *   Cerrar sesión y volver a entrar.\n    *   Intentar realizar el paso en una ventana de **incógnito**.\n\n4.  **Permisos de Administrador:**\n    Asegúrate de que tu usuario tenga asignado el rol de **Admin**. Si por alguna razón tu rol es *Manager* o *Agent*, no podrás guardar cambios en la configuración global de la organización.\n\n5.  **Error de Conexión o Sincronización:**\n    Si ves algún mensaje de error, intenta verificar tu conexión:\n    *   Comprueba si tienes algún firewall o VPN bloqueando la conexión.\n    *   Si estás realizando una instalación propia (on-premise), verifica que la base de datos esté accesible y que no haya errores en el log de sincronización (`/var/log/producto/sync.log`).\n\n**¿Te aparece algún mensaje de error específico en la pantalla (como un número de error 500 o 403) o simplemente el botón de \"Guardar\" o \"Siguiente\" no reacciona?** Esto me ayudaría a darte una solución más precisa.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error rojo que dice que el formato no es válido.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Ese error de \"formato no es válido\" suele aparecer cuando uno de los campos obligatorios no cumple con los requisitos técnicos del sistema. Dado que estás en la etapa de configuración inicial, revisa los siguientes puntos que son los más comunes:\n\n1.  **Formato de Fecha y Hora:**\n    En **Panel de Control > Configuración > General**, asegúrate de haber seleccionado uno de los formatos predefinidos de la lista desplegable. Si intentaste escribir un formato personalizado manualmente, verifica que sea compatible con los estándares del sistema.\n\n2.  **Contraseña (si estás configurando tu perfil o el de un usuario):**\n    Nuestras políticas de seguridad requieren un formato específico:\n    *   Mínimo **8 caracteres** (se recomiendan 12 para mayor seguridad).\n    *   Debe incluir **mayúsculas, números y símbolos**.\n\n3.  **Foto de Perfil:**\n    Si intentaste subir un logo o foto de perfil en este paso, recuerda que el formato debe ser **JPG o PNG** y el tamaño máximo es de **2MB**.\n\n4.  **Variables de Entorno (si estás en una instalación técnica):**\n    Si estás configurando el archivo de entorno, asegúrate de que:\n    *   `DATABASE_URL` tenga el formato correcto (ej: `postgresql://usuario:password@localhost:5432/dbname`).\n    *   No haya espacios adicionales en las claves de configuración.\n\n5.  **Invitación de Usuarios (Email):**\n    Si estás agregando miembros al equipo, verifica que el correo electrónico no tenga espacios al principio o al final y que tenga un formato válido (ejemplo@dominio.com).\n\n**¿En qué campo específico te aparece el mensaje rojo?** Si me dices el nombre del campo (por ejemplo: \"Zona horaria\", \"Email\" o \"Password\"), podré darte el formato exacto que el sistema espera.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Qué formato tengo que usar entonces?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte con precisión, ¿podrías decirme en qué campo exacto te aparece el error? Dependiendo de la sección donde estés, estos son los formatos que el sistema requiere:\n\n1.  **Contraseña (si estás en Configuración de Seguridad):**\n    *   Mínimo **8 caracteres** (recomendado 12).\n    *   Debe incluir al menos una **mayúscula**, un **número** y un **símbolo** (ej: `Admin2024!`).\n\n2.  **Zona Horaria y Fecha (en Configuración General):**\n    *   No intentes escribirlo manualmente; selecciona una de las opciones del menú desplegable: **UTC**, **Local** o **Personalizada**.\n\n3.  **Correo Electrónico (si estás invitando a tu equipo):**\n    *   Debe ser un formato estándar: `nombre@empresa.com`. Asegúrate de que no haya espacios en blanco antes o después del texto.\n\n4.  **Foto de Perfil o Logo (en Perfil Personal):**\n    *   Formato: **JPG** o **PNG**.\n    *   Tamaño máximo: **2MB**.\n\n5.  **Variables de Entorno (si eres el administrador técnico):**\n    *   `DATABASE_URL`: Debe seguir el esquema `protocolo://usuario:password@host:puerto/nombre_bd`.\n    *   `ALLOWED_HOSTS`: Deben ser dominios válidos separados por comas.\n\n**¿En cuál de estos campos te sale el error rojo?** Si me lo indicas, te daré un ejemplo exacto de cómo escribirlo.",
+      "turn_number": 7
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no entiendo qué estoy haciendo mal.",
+      "turn_number": 8
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando el sistema indica que el **\"formato no es válido\"** y no te deja avanzar, suele ser por un detalle pequeño en la escritura.\n\nVamos a intentar resolverlo paso a paso. Por favor, revisa estos 3 puntos que son los que más fallos de formato generan:\n\n1.  **Nombre de la Organización o Equipo:**\n    *   **El error:** A veces el sistema no acepta caracteres especiales.\n    *   **La solución:** Intenta escribir el nombre **solo con letras y números**. Evita usar símbolos como `@, #, $, %, &, *` o puntos al final. Asegúrate también de que no haya un espacio en blanco al principio o al final del nombre.\n\n2.  **Configuración de Fecha y Zona Horaria (Panel de Control > Configuración > General):**\n    *   **El error:** Intentar escribir la zona horaria manualmente.\n    *   **La solución:** No escribas nada en esos campos. Haz clic en la flecha del menú desplegable y **selecciona** una de las opciones de la lista (ej. `UTC` o tu ciudad). Si el campo queda con texto que tú escribiste, te dará error de formato.\n\n3.  **Correo Electrónico (si estás invitando a alguien):**\n    *   **El error:** Un espacio invisible.\n    *   **La solución:** Revisa que el email no tenga un espacio al final (esto pasa mucho al copiar y pegar). El formato debe ser estrictamente `usuario@dominio.com`.\n\n**Si nada de esto funciona, hagamos una prueba rápida:**\n*   Refresca la página (F5) para limpiar cualquier error temporal.\n*   En el campo que te da error, borra todo lo que hay y escribe algo muy simple (por ejemplo, si es el nombre del equipo, pon solo \"Soporte\").\n\n**¿En qué campo específico ves el mensaje rojo?** (Ejemplo: \"Nombre de la empresa\", \"Zona horaria\", \"Email\"). Si me dices el nombre exacto del campo, podré decirte exactamente qué caracteres están permitidos.",
+      "turn_number": 8
+    }
+  ],
+  "total_turns": 8,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:59:41.001969"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0127",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Entender estructura de permisos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, no entiendo nada de cómo va esto de los accesos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Entiendo perfectamente que el sistema de permisos y accesos pueda parecer complejo al principio. Para ayudarte a entenderlo mejor, nuestro sistema utiliza un modelo llamado **RBAC (Role-Based Access Control)**, lo que significa que el acceso de cada persona depende del \"rol\" que tenga asignado.\n\nAquí te detallo los 4 roles principales que puedes asignar a los miembros de tu equipo:\n\n1.  **Admin (Administrador):** Tiene control total. Puede gestionar la facturación, configurar integraciones, crear webhooks y administrar a todos los demás usuarios y sus permisos.\n2.  **Manager (Gerente):** Se encarga de la gestión operativa. Puede gestionar equipos, ver reportes y analíticas, y configurar flujos de trabajo (workflows), pero no puede cambiar la configuración global del sistema.\n3.  **Agent (Agente):** Es el rol para el trabajo diario. Puede ver, comentar y actualizar los tickets que tiene asignados o los de su equipo, pero no tiene acceso a la configuración del sistema.\n4.  **Viewer (Observador):** Es un acceso de solo lectura. Ideal para personas que solo necesitan ver el progreso o reportes básicos sin modificar nada.\n\n**¿Cómo se gestionan estos accesos?**\nSi eres administrador, puedes configurar esto siguiendo estos pasos:\n*   Navega a **Panel de Control > Configuración > Usuarios**.\n*   Desde allí puedes invitar a nuevos miembros y asignarles uno de estos roles.\n*   En los planes Pro en adelante, puedes incluso crear **permisos personalizados** si necesitas que alguien tenga acceso a funciones muy específicas (como solo editar tickets o solo ver reportes).\n\nAdemás, para mantener la seguridad de los accesos, recomendamos activar la **Autenticación de Dos Factores (2FA)** desde *Configuración > Seguridad*, lo cual añade una capa extra de protección mediante una app de autenticación o SMS.\n\n¿Te gustaría que te explique cómo configurar un rol específico o cómo invitar a alguien a tu equipo?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que mi compañero me pasó un link a un proyecto y me dice que no tengo permiso, pero se supone que soy del equipo.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la frustración que genera no poder acceder a un recurso cuando necesitas trabajar en él. Si te aparece un error de \"falta de permisos\" a pesar de ser parte del equipo, lo más probable es que se deba a una de estas tres razones según nuestra configuración de **RBAC (Control de Acceso Basado en Roles)**:\n\n### 1. Tu Rol actual en el sistema\nDependiendo de qué rol te haya asignado tu administrador, tus capacidades cambian:\n*   **Si eres \"Agent\" (Agente):** Solo puedes ver los tickets que tienes asignados directamente o los que pertenecen a tu **equipo específico**. Si el link que te pasaron es de un ticket de otro departamento (por ejemplo, de Ventas y tú estás en Soporte), no tendrás acceso.\n*   **Si eres \"Viewer\" (Observador):** Tienes acceso de solo lectura, pero si el ticket tiene restricciones de seguridad adicionales, podrías tener problemas.\n\n### 2. Pertenencia a Equipos\nEn nuestro sistema, los tickets se pueden asignar a equipos (Soporte, Técnico, Ventas, etc.). \n*   **Solución:** Pide a tu administrador o a un Manager que verifique en **Panel de Control > Configuración > Usuarios** si estás incluido en el equipo correcto al que pertenece ese ticket o proyecto.\n\n### 3. Problemas de Sesión o Autenticación\nA veces el navegador mantiene una sesión antigua que causa conflictos de permisos.\n*   **Prueba esto primero:**\n    1.  Cierra sesión y vuelve a entrar.\n    2.  Limpia las cookies y la caché de tu navegador.\n    3.  Verifica que estás usando el email correcto con el que te invitaron a la organización.\n\n### ¿Qué puede hacer tu Administrador para arreglarlo?\nSi nada de lo anterior funciona, tu administrador puede realizar estas comprobaciones técnicas:\n1.  **Verificar Roles:** En el panel de gestión de usuarios, confirmar que no tienes un rol restrictivo.\n2.  **Revisar Logs de Sincronización:** Si el problema persiste, el administrador puede revisar el archivo `/var/log/producto/sync.log` para ver si hay conflictos de concurrencia o permisos.\n3.  **Permisos Granulares (Plan Pro+):** Si tu empresa usa el Plan Pro, es posible que hayan creado un permiso personalizado que te excluye de ver ciertos tipos de tickets.\n\n**¿Sabes qué número de ticket es el que intentas ver (por ejemplo, TKT-001)?** Si me lo dices, puedo explicarte qué tipo de etiquetas o prioridades tiene, lo cual podría dar una pista de por qué está restringido.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya busqué por todos lados en la configuración y no veo dónde se cambia eso, es un lío.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. El menú de configuración puede ser extenso, pero la clave aquí es que **el acceso a estas opciones depende totalmente del rol que tengas asignado**.\n\nSi no encuentras dónde cambiar los permisos, lo más probable es que esté ocurriendo una de estas dos cosas:\n\n### 1. No tienes el Rol de \"Admin\"\nSolo los usuarios con el rol de **Admin (Administrador)** pueden ver y modificar los permisos de otros usuarios. \n*   **Si eres \"Agent\" o \"Viewer\":** No verás las opciones de gestión de usuarios en tu panel. En este caso, tendrás que pedirle a la persona que creó la cuenta de la organización que te suba de nivel.\n\n### 2. La ruta exacta para encontrarlo\nSi **sí eres Administrador**, esta es la ruta paso a paso que debes seguir:\n\n1.  Inicia sesión en el sistema.\n2.  Dirígete al **Panel de Control**.\n3.  Busca la sección de **Configuración** en el menú lateral.\n4.  Haz clic específicamente en **Usuarios**.\n\n**¿Qué verás una vez que estés en \"Usuarios\"?**\n*   Aparecerá la lista de todos los miembros de tu equipo.\n*   Al lado de cada nombre, verás su **Rol actual** (Admin, Manager, Agent, Viewer).\n*   Desde ahí puedes hacer clic en un usuario para editarlo y cambiar su rol o asignarlo a un **Equipo** específico (como Soporte, Técnico o Ventas).\n\n### Un detalle importante sobre los Equipos:\nSi el link que te pasaron es de un ticket específico (por ejemplo, el **TKT-001** que trata sobre la base de datos), asegúrate de que además de tener el rol correcto, estés asignado al **Equipo** que tiene ese ticket. Los agentes a veces no pueden ver tickets de otros equipos por seguridad.\n\n**¿Ves la opción \"Usuarios\" dentro de Configuración o te aparece el menú bloqueado/oculto?** Si no la ves, definitivamente necesitas que un Administrador te otorgue permisos primero.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "A ver, ¿qué diferencia hay entre ser editor y administrador aquí? Porque creo que me pusieron mal el rol.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy probable que ahí esté la confusión, ya que en nuestro sistema **no existe un rol llamado \"Editor\"**. Es posible que te hayan asignado el rol de **Agent (Agente)** pensando que funcionaba como un editor, pero tienen capacidades muy distintas.\n\nAquí te explico la diferencia real entre lo que probablemente tienes (**Agent**) y lo que necesitas (**Admin**):\n\n### 1. Administrador (Admin) - El rol de \"Control Total\"\n*   **Qué puede hacer:** Tiene acceso a **todo** el sistema. Puede cambiar la configuración global, gestionar la facturación, conectar integraciones (como Slack o Jira) y, lo más importante, **gestionar a otros usuarios y sus permisos**.\n*   **Cuándo lo necesitas:** Si necesitas cambiar configuraciones de seguridad, invitar a gente al equipo o modificar quién puede ver qué.\n\n### 2. Agente (Agent) - Lo más parecido a un \"Editor\"\n*   **Qué puede hacer:** Puede **editar, comentar y actualizar tickets** que tenga asignados o que pertenezcan a su equipo. Es el rol operativo para trabajar en el día a día.\n*   **Qué NO puede hacer:** No tiene acceso al panel de **Configuración**. No puede ver ni cambiar los permisos de otros compañeros, ni modificar las variables del sistema.\n*   **Por qué te da error:** Si tu compañero te pasó un link a una configuración o a un ticket de un equipo al que no perteneces, como Agente el sistema te bloqueará el acceso por seguridad.\n\n### 3. Gerente (Manager) - El punto intermedio\n*   **Qué puede hacer:** Puede gestionar equipos y ver reportes de rendimiento. Puede configurar flujos de trabajo (workflows), pero **tampoco puede tocar la configuración global** del sistema ni la parte técnica.\n\n---\n\n### ¿Cómo saber cuál tienes y cómo cambiarlo?\nSi no ves la opción de **\"Usuarios\"** dentro del menú de **Configuración**, definitivamente **no eres Administrador**.\n\n**Para solucionarlo:**\n1.  Debes contactar a la persona que creó la cuenta de la organización (el Admin principal).\n2.  Esa persona debe ir a **Panel de Control > Configuración > Usuarios**.\n3.  Seleccionar tu nombre y cambiar tu rol de **Agent** a **Admin**.\n\nUna vez que seas Admin, verás todas las opciones que ahora te aparecen ocultas y podrás acceder a cualquier link del proyecto sin restricciones. ¿Te gustaría que te explique algún otro permiso específico de estos roles?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sí, ya lo hice.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que ya tienes el rol de **Admin**, deberías tener acceso total a todas las funciones del sistema y el error de permisos debería haber desaparecido.\n\nPara confirmar que todo está en orden, te sugiero realizar estas tres comprobaciones rápidas:\n\n1.  **Prueba el link de nuevo:** Intenta acceder al enlace que te pasó tu compañero. Ahora que eres Administrador, el sistema no debería bloquearte el acceso a ningún ticket o proyecto, sin importar a qué equipo esté asignado.\n2.  **Verifica tu Panel de Control:** Ahora deberías ver opciones que antes estaban ocultas. Ve a **Panel de Control > Configuración > Usuarios** para confirmar que puedes ver la lista completa de tu equipo y sus roles.\n3.  **Configuración de Seguridad:** Como ahora tienes acceso total (incluyendo facturación y datos sensibles), te recomiendo mucho activar la **Autenticación de Dos Factores (2FA)**. Puedes hacerlo en:\n    *   **Configuración > Seguridad > Autenticación de Dos Factores**.\n    *   Usa una app como Google Authenticator o Authy para escanear el código QR.\n\nSi ya tienes acceso al proyecto y quieres empezar a organizar el trabajo, ¿te gustaría que te explique cómo crear **categorías de tickets** o cómo configurar las **notificaciones** para que no se te escape nada?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Oye y si quiero que alguien solo vea pero no borre nada, ¿cómo le hago? No quiero que me borren el trabajo.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Para lograr exactamente eso, el sistema tiene un rol específico diseñado para proteger la integridad de la información: el rol de **Viewer (Observador)**.\n\nComo ahora eres **Administrador**, puedes configurar a esa persona siguiendo estos pasos:\n\n1.  Ve a **Panel de Control > Configuración > Usuarios**.\n2.  Busca a la persona en la lista y haz clic en su nombre para editar su perfil.\n3.  En la opción de **Rol**, selecciona **Viewer**.\n4.  Guarda los cambios.\n\n### ¿Qué podrá (y qué no podrá) hacer esa persona como \"Viewer\"?\n\n*   **Solo lectura:** Podrá entrar al sistema y ver todos los tickets, proyectos y reportes básicos.\n*   **Sin edición:** No podrá cambiar descripciones, ni mover estados de los tickets, ni borrar ningún dato.\n*   **Sin comentarios:** No podrá añadir comentarios a los tickets.\n*   **Seguridad total para ti:** Es el rol ideal para jefes o clientes que solo necesitan estar informados del progreso sin riesgo de que toquen o borren accidentalmente tu trabajo.\n\n### Un detalle de seguridad adicional:\nIncluso para los **Agentes**, el sistema está protegido. Normalmente, solo los **Administradores** tienen el permiso de \"Eliminar\" (DELETE) a través de la configuración o la API. Un Agente común puede editar, pero borrar un ticket completo es una acción restringida.\n\nSi tienes el **Plan Pro**, recuerda que también puedes crear **Permisos Personalizados** si en algún momento necesitas que alguien pueda comentar pero que siga sin poder borrar nada.\n\n¿Te gustaría que te ayude a revisar si algún otro miembro de tu equipo tiene permisos de más?",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me sale algo de permisos heredados... ¿eso qué significa? Me estoy liando más.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "No te preocupes, es un término técnico que suena más complicado de lo que es. En nuestro sistema, los **permisos heredados** significan que no tienes que configurar cada pequeña acción una por una, sino que el usuario recibe (\"hereda\") sus capacidades de dos fuentes principales:\n\n### 1. Herencia por Rol (RBAC)\nComo el sistema utiliza **RBAC (Role-Based Access Control)**, los permisos fluyen de arriba hacia abajo. \n*   Si a alguien le asignas el rol de **Admin**, automáticamente \"hereda\" todos los permisos de los roles inferiores (Manager, Agent y Viewer). \n*   No necesitas marcarle \"permiso para ver\", \"permiso para editar\" y \"permiso para borrar\" por separado; al ser Admin, ya los hereda todos por defecto.\n\n### 2. Herencia por Equipo\nEn la sección de **Gestión de Equipos**, cuando incluyes a un usuario en un equipo específico (por ejemplo, \"Soporte Técnico\"):\n*   Ese usuario \"hereda\" el acceso a todos los tickets y documentos que pertenecen a ese equipo.\n*   Si el equipo tiene permiso para ver el **TKT-001**, todos sus miembros lo verán automáticamente sin que tengas que darles permiso uno a uno.\n\n### ¿Por qué te sale ese mensaje ahora?\nProbablemente te aparece porque estás intentando cambiar un permiso específico y el sistema te avisa que esa persona ya tiene ese permiso \"heredado\" de su rol. Por ejemplo:\n*   Si intentas darle permiso a un **Admin** para \"Ver tickets\", el sistema te dirá que es un **permiso heredado**, porque un Admin ya tiene esa capacidad por su propia naturaleza.\n\n**En resumen:** No es algo que tengas que configurar aparte, es simplemente la forma en que el sistema te dice: *\"Esta persona ya puede hacer esto gracias a su Rol o a su Equipo\"*.\n\nSi quieres que alguien deje de tener un permiso heredado, la única forma es:\n1.  Cambiarle el **Rol** (por ejemplo, de Admin a Agent).\n2.  Sacarlo del **Equipo** que le está dando ese acceso.\n\n¿Esto te aclara un poco más el panorama o hay algún permiso específico que estés intentando quitar y no te deja?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:43:13.616837"
+}

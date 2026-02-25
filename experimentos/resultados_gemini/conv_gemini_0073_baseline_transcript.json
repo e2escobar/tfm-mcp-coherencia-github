@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0073",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Pantalla en blanco al iniciar sesión",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, buenas tardes.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Buenas tardes! Soy tu asistente virtual de soporte técnico y atención al cliente.\n\n¿En qué puedo ayudarte hoy? Si lo deseas, puedo asistirte con:\n*   La **configuración inicial** de tu cuenta o equipo.\n*   Información sobre el estado de **tickets específicos**.\n*   Guías de **instalación y despliegue** (Docker, API, etc.).\n*   Resolución de **problemas técnicos** o dudas frecuentes de nuestra base de conocimientos.\n\nDime cómo puedo apoyarte.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Tengo un problema con la plataforma, no me deja entrar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para acceder a la plataforma. Para ayudarte a resolverlo, te sugiero seguir estos pasos de diagnóstico basados en nuestra documentación de errores de autenticación:\n\n1.  **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean los correctos.\n2.  **Revisa el estado de tu cuenta:** Es posible que tu usuario haya sido deshabilitado por un administrador o que tu token de sesión haya expirado.\n3.  **Limpia el navegador:** Intenta borrar las cookies y el caché de tu navegador, o intenta ingresar desde una ventana de incógnito.\n4.  **Verificación de 2FA:** Si tienes activada la autenticación de dos factores, asegúrate de tener a mano tu aplicación autenticadora o códigos de recuperación.\n5.  **Reseteo de contraseña:** Si no logras recordar tus datos, puedes ir a [https://app.ejemplo.com/login](https://app.ejemplo.com/login) y hacer clic en **\"¿Olvidaste tu contraseña?\"** para recibir un enlace de recuperación en tu email (válido por 24 horas).\n\nSi después de estos pasos sigues sin poder entrar, ¿te aparece algún código de error específico (como un Error 429 o 500) o algún mensaje en pantalla?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "O sea, pongo mi clave y todo bien, pero luego se queda la pantalla en blanco total.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, si después de ingresar tus credenciales la pantalla se queda completamente en blanco, esto suele indicar un problema de carga de la interfaz o un error interno del servidor. Basado en nuestra documentación técnica, te recomiendo seguir estos pasos de diagnóstico:\n\n1.  **Limpieza de Cookies y Caché:** Esta es la causa más común de pantallas en blanco. Por favor, limpia las cookies y el caché de tu navegador o intenta acceder desde una **ventana de incógnito**.\n2.  **Verificar Errores HTTP:** Si tienes conocimientos técnicos, presiona `F12` para abrir las herramientas de desarrollador y revisa la pestaña \"Console\" o \"Network\". \n    *   Si ves un **Error 500 (Internal Server Error)**, el problema podría estar en el servidor o en las variables de entorno.\n    *   Si ves un **Error de SSL**, verifica que la fecha de tu sistema sea correcta y que el certificado no haya expirado.\n3.  **Revisar Extensiones:** Desactiva temporalmente bloqueadores de anuncios (AdBlock) o VPNs, ya que a veces interfieren con la carga de los scripts de la plataforma.\n4.  **Estado del Sistema (Solo si eres Administrador):** \n    *   Si tienes acceso al servidor, revisa los logs en `/var/log/producto/error.log`.\n    *   Verifica si el sistema está lento debido a falta de memoria (se recomiendan mínimo 8GB para performance ideal). Puedes intentar limpiar el caché del sistema en **Configuración > Sistema > Limpiar Caché** si logras entrar desde otro dispositivo.\n\n¿Has intentado ingresar desde un navegador o dispositivo diferente para descartar que sea un problema local?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No carga nada, se queda así un buen rato y no pasa nada. ¿Qué onda?",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo tu frustración. Si la pantalla se queda en blanco por un tiempo prolongado sin cargar nada, lo más probable es que estemos ante un problema de **rendimiento crítico** o un **error de conexión interna** (Error 500).\n\nBasado en nuestra documentación de **Performance y Troubleshooting**, te sugiero realizar estas comprobaciones técnicas de inmediato:\n\n1.  **Diagnóstico de Red:**\n    *   Verifica si tu **Firewall** o **Proxy/VPN** está bloqueando la conexión (asegúrate de que los puertos 80, 443 y 8000 estén abiertos).\n    *   Prueba ejecutar este comando en tu terminal para ver si el servidor responde: `curl -v https://api.ejemplo.com/health`.\n\n2.  **Si eres el Administrador del sistema:**\n    *   **Revisa los Logs:** El archivo `/var/log/producto/error.log` te dirá exactamente qué está fallando en el servidor.\n    *   **Verifica Recursos:** Si el sistema está lento o no carga, puede ser falta de memoria. El requisito recomendado es de **8GB de RAM** y **SSD**. Puedes revisar el uso de CPU con el comando `htop`.\n    *   **Caché y Workers:** Si tienes acceso a la configuración, asegúrate de tener habilitado **Redis** para el caché y escala los workers (mínimo 4 recomendados en el config: `WORKERS=4`).\n\n3.  **Si eres un Usuario final:**\n    *   Por favor, intenta ingresar desde una **ventana de incógnito** o un navegador distinto (Chrome, Firefox, Edge) para descartar conflictos de cookies antiguas.\n    *   Si el problema persiste en todos los navegadores, es probable que sea una incidencia del servidor que debe ser revisada por el equipo técnico de tu organización.\n\n¿Tienes acceso a los logs del servidor o eres usuario final para poder orientarte mejor con el siguiente paso?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya borré las cookies y eso que dicen siempre, pero sigue igual de trabado.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has limpiado las cookies y el caché (o probado en modo incógnito) y el problema persiste, lo más probable es que se trate de un **Error 500 (Internal Server Error)** o un problema de recursos en el servidor.\n\nBasado en nuestra documentación técnica de **Solución de Problemas**, aquí están los siguientes pasos críticos que debes realizar (o reportar a tu equipo de IT):\n\n1.  **Revisión de Logs del Servidor (Paso Fundamental):**\n    Es necesario revisar el archivo de registro en la ruta `/var/log/producto/error.log`. Allí aparecerá la causa exacta de por qué la pantalla se queda en blanco tras el login.\n\n2.  **Verificación de Base de Datos:**\n    Una causa común de este bloqueo tras el login es que el sistema no puede validar la sesión en la base de datos. Asegúrate de que **PostgreSQL** o **MySQL** estén corriendo y aceptando conexiones.\n\n3.  **Ajuste de Recursos (Performance):**\n    Si el sistema está \"trabado\" o extremadamente lento, puede que haya excedido el límite de memoria. \n    *   Verifica que el servidor tenga al menos **8GB de RAM** (mínimo recomendado para performance).\n    *   Si tienes acceso a la configuración, aumenta el límite: `MEMORY_LIMIT=8G`.\n    *   Reinicia los servicios para liberar procesos colgados.\n\n4.  **Variables de Entorno:**\n    Confirma que las variables `DATABASE_URL` y `SECRET_KEY` en tu archivo de configuración sean correctas y estén cargadas.\n\n5.  **Prueba de Conexión Directa:**\n    Desde una terminal, ejecuta: `curl -v https://api.ejemplo.com/health`. Si esto no devuelve un estado \"OK\" o 200, el problema es de red o del servidor web (Nginx/Apache).\n\n**¿Tienes acceso al servidor para revisar los logs o prefieres que revisemos si hay algún ticket de soporte abierto para tu organización sobre este tema?** (Si me proporcionas un ID de ticket o nombre de organización, puedo verificar los datos de ejemplo).",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Estoy en Chrome, pero ya probé en otro y es lo mismo. Me urge porque tengo que entregar un reporte.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia por tu reporte. Si el problema persiste en diferentes navegadores después de limpiar cookies, el fallo no es de tu computadora, sino que está ocurriendo a nivel del **servidor o de la base de datos** al intentar procesar tu sesión.\n\nDado que necesitas una solución rápida para acceder y sacar tu información, estas son las acciones inmediatas que puedes tomar según nuestra documentación técnica:\n\n1.  **Si eres el Administrador o tienes acceso al servidor:**\n    *   **Reinicia los servicios:** Ejecuta `producto-nombre runserver` (o reinicia el contenedor si usas Docker con `docker-compose restart`). Esto suele destrabar procesos de sesión colgados.\n    *   **Limpia el caché del sistema:** Si tienes acceso a la terminal, ejecuta el comando `cache-clear`.\n    *   **Verifica el espacio en disco:** Ejecuta `df -h`. Si el disco está lleno (especialmente los 2GB mínimos requeridos), el sistema dejará de cargar la interfaz tras el login.\n\n2.  **Si eres un Usuario final:**\n    *   **Contacta a tu Administrador de IT inmediatamente:** Infórmale que sospechas de un **Error 500** o un problema de **Memoria en el servidor**, ya que la interfaz no carga tras la autenticación.\n    *   **Acceso alternativo:** Si tu empresa tiene habilitada la **API**, podrías intentar extraer los datos del reporte mediante un cliente como Postman usando el endpoint `GET /tickets` o `GET /reports`, aunque esto requiere una API Key.\n\n3.  **Verificación de Tickets de Soporte:**\n    He revisado nuestros registros y actualmente tenemos el **Ticket TKT-001** con una situación similar: *\"Error de conexión a base de datos en producción\"* donde los usuarios reportan errores al cargar dashboards. Si tu reporte depende de esos datos, es posible que sea la misma causa (Timeouts de PostgreSQL).\n\n**¿Sabes si tu empresa tiene contratado el Plan Enterprise?** Si es así, tienes una **línea directa 24/7** y soporte por teléfono dedicado para resolver esto en menos de 1 hora. Si estás en el Plan Pro, el tiempo de respuesta es de 4 horas.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, no me sale ningún error, solo blanco.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Si la pantalla se mantiene en blanco total sin mostrar un código de error (como un 404 o 500), esto suele ser un síntoma de que el **Frontend (la interfaz) no puede comunicarse con el Backend (el servidor)** después de que te autenticas.\n\nBasado en nuestra **Documentación Técnica de Solución de Problemas**, aquí tienes las últimas 3 comprobaciones críticas que puedes hacer para destrabar esto:\n\n1.  **Verificación de Firewall y Puertos:**\n    Es posible que tu red esté bloqueando el tráfico de la aplicación tras el login. Asegúrate de que los puertos **80, 443 y 8000** estén abiertos en tu red local o corporativa. Si estás usando una **VPN**, desconéctala e intenta de nuevo.\n\n2.  **Error de Certificado SSL:**\n    A veces, si el certificado SSL ha expirado o la cadena de confianza es incorrecta, el navegador bloquea la carga de scripts por seguridad y deja la pantalla en blanco.\n    *   **Comando de diagnóstico:** `openssl s_client -connect dominio.com:443` (Sustituye por tu dominio).\n    *   Verifica que la fecha de tu computadora sea la correcta, ya que un desfase horario causa este error.\n\n3.  **Estado de la Base de Datos (Timeouts):**\n    Tenemos registrado el **Ticket TKT-001** (Error de conexión a base de datos en producción) que causa síntomas idénticos: el usuario entra, pero los dashboards no cargan porque hay **timeouts en PostgreSQL**. Si tu reporte depende de datos históricos, es muy probable que este sea el origen.\n\n**Acción recomendada para tu reporte urgente:**\nSi eres el administrador, intenta reiniciar el servicio de base de datos y limpiar el caché con el comando `cache-clear`. \n\nSi eres usuario final y te urge el reporte, ¿tienes acceso a una **API Key**? Si es así, podrías intentar obtener los datos directamente desde el endpoint:\n`GET https://api.ejemplo.com/v1/tickets?page=1&per_page=100`\nEsto te permitiría obtener la información en formato JSON sin necesidad de que cargue la interfaz gráfica.\n\n**¿Sabes qué plan de soporte tiene tu organización (Básico, Pro o Enterprise)?** Esto determinará si podemos escalar tu caso a una línea telefónica dedicada (Enterprise) para resolverlo de inmediato.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:13:16.974302"
+}

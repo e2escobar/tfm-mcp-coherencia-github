@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0001",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Error de conexión a base de datos",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la base de datos.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento escuchar que estás teniendo inconvenientes con la base de datos. Para poder ayudarte de manera precisa, ¿podrías indicarme qué tipo de error estás experimentando o qué comportamiento observas?\n\nBasado en nuestra documentación técnica, los problemas más comunes suelen estar relacionados con:\n\n1.  **Sincronización de datos:** Si los datos no se actualizan, puede deberse a permisos de usuario, saturación del *connection pool* o necesidad de limpiar el caché (ejecutando `cache-clear`).\n2.  **Errores de conexión:** Verifica si hay bloqueos en el firewall o si el servicio de la base de datos está accesible.\n3.  **Autenticación:** Comprueba que las credenciales sean correctas y que el usuario no esté deshabilitado.\n4.  **Error Interno (500):** Si recibes este error, es recomendable revisar los logs en `/var/log/producto/error.log` para ver el detalle técnico.\n\nSi tienes un mensaje de error específico o un código, por favor compártelo conmigo.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale el error 500 al intentar conectar.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error 500 (Internal Server Error) al intentar conectar a la base de datos suele indicar un problema en el lado del servidor que impide procesar la solicitud.\n\nBasado en nuestra documentación técnica de resolución de problemas, te recomiendo seguir estos pasos de diagnóstico:\n\n1.  **Revisar los Logs del Servidor:** Esta es la forma más rápida de encontrar la causa exacta. Consulta el archivo de registro en:\n    *   `/var/log/producto/error.log`\n2.  **Verificar el Estado de la Base de Datos:** Asegúrate de que el servicio de la base de datos esté activo y sea accesible desde el servidor de aplicaciones.\n3.  **Comprobar Variables de Entorno:** Verifica que las credenciales (host, puerto, usuario y contraseña) en tu archivo de configuración o variables de entorno sean correctas.\n4.  **Verificar Espacio en Disco:** Un disco lleno puede causar este error. Puedes comprobarlo ejecutando:\n    *   `df -h`\n5.  **Permisos de Archivos:** Asegúrate de que el proceso del servidor tenga permisos de escritura en las carpetas de logs y temporales.\n6.  **Modo Debug (Solo para entornos de desarrollo):** Si estás en un entorno de pruebas, puedes activar temporalmente `DEBUG=True` para obtener un trazo detallado del error en la respuesta.\n\n¿Has realizado algún cambio reciente en la configuración o en los permisos del servidor?",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Es un ConnectionTimeout, ya revisé el firewall y parece estar bien. ¿Qué pasa?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que el firewall ya fue revisado. Un error de tipo `ConnectionTimeout` (que a menudo se manifiesta como un error 500 en la aplicación) ocurre cuando el cliente no recibe respuesta del servidor de la base de datos en el tiempo esperado.\n\nBasado en nuestra documentación técnica de **Troubleshooting**, te sugiero verificar los siguientes puntos en este orden:\n\n1.  **Saturación del Connection Pool:**\n    *   Si el número de conexiones simultáneas ha llegado a su límite, las nuevas solicitudes quedarán en espera hasta que expiren.\n    *   **Acción:** Revisa la configuración del *pool* en tu archivo de configuración y verifica si hay conexiones \"colgadas\" o inactivas que no se están cerrando correctamente.\n\n2.  **Resolución de DNS y Conectividad Directa:**\n    *   A veces el tiempo de espera se agota tratando de resolver el nombre del host.\n    *   **Acción:** Intenta realizar un `ping` o un `telnet` al host y puerto de la base de datos desde el servidor de aplicaciones para confirmar que la ruta de red está despejada.\n    *   Comando útil: `curl -v https://[tu-db-host]:[puerto]/health` (si aplica).\n\n3.  **Carga del Servidor de Base de Datos:**\n    *   Si la base de datos está procesando consultas muy pesadas, puede dejar de responder a nuevas peticiones de conexión.\n    *   **Acción:** Revisa el *Slow Query Log* para identificar consultas que estén bloqueando el sistema o consumiendo demasiada CPU/Memoria.\n\n4.  **Logs de Red y Sistema:**\n    *   Revisa el archivo de registro de red: `/var/log/producto/network.log`.\n    *   Busca errores específicos de \"timeout\" o \"refused\" que puedan dar más contexto sobre si el problema es el trayecto o el destino.\n\n5.  **Configuración de Tiempo de Espera (Timeout Settings):**\n    *   Verifica que los valores de `connect_timeout` en tu cadena de conexión no sean demasiado bajos para la latencia actual de tu red.\n\n**¿Tienes algún ticket abierto sobre este tema?** Si es así, por favor facilítame el número (ej. TKT-123) para revisar el historial y ver si hay algún incidente reportado en tu infraestructura.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Lo siento, no tengo respuesta en este momento.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Estoy usando PostgreSQL en el entorno de producción.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Dado que ya has verificado el firewall y los logs generales del servidor, y considerando que estás en un entorno de **producción con PostgreSQL**, un `ConnectionTimeout` suele estar relacionado con la configuración interna de la base de datos o la saturación de recursos.\n\nAquí tienes los pasos específicos para diagnosticar PostgreSQL en producción, basados en nuestras guías de resolución de problemas técnicos:\n\n### 1. Verificar Disponibilidad Inmediata\nEjecuta el siguiente comando desde el servidor de aplicaciones para confirmar si PostgreSQL está aceptando conexiones:\n```bash\npg_isready -h [tu-host-db] -p 5432\n```\n*Si devuelve \"no response\", el servicio podría estar caído o el puerto bloqueado internamente.*\n\n### 2. Revisar el Límite de Conexiones (`max_connections`)\nEn producción, es común alcanzar el límite de conexiones permitidas.\n*   **Acción:** Revisa tu archivo `postgresql.conf` y busca el parámetro `max_connections`.\n*   **Diagnóstico:** Si el número de conexiones activas es igual al máximo, las nuevas peticiones entrarán en espera hasta expirar (timeout).\n*   **Consulta útil (si logras entrar):**\n    ```sql\n    SELECT count(*) FROM pg_stat_activity;\n    ```\n\n### 3. Verificar Permisos en `pg_hba.conf`\nAsegúrate de que la IP del servidor de producción esté autorizada para conectar.\n*   Revisa el archivo `/etc/postgresql/[version]/main/pg_hba.conf`.\n*   Busca líneas que permitan el acceso desde la subred de tu aplicación (ej. `host all all 10.0.0.0/24 md5`).\n\n### 4. Identificar Consultas Bloqueantes (Locks)\nUn timeout puede ocurrir si una transacción está bloqueando las tablas que intentas consultar.\n*   **Acción:** Revisa las consultas activas y su estado:\n    ```sql\n    SELECT pid, now() - query_start AS duration, query, state\n    FROM pg_stat_activity\n    WHERE state != 'idle' ORDER BY duration DESC;\n    ```\n    *Si ves consultas que llevan mucho tiempo en estado `active`, podrían estar causando la cola de espera.*\n\n### 5. Logs Específicos de PostgreSQL\nNo te limites a los logs de la aplicación. Revisa el log directo de PostgreSQL:\n*   Ubicación común: `/var/log/postgresql/postgresql-[version]-main.log`\n*   Busca mensajes como: `\"FATAL: remaining connection slots are reserved for non-replication superuser connections\"` o `\"could not receive data from client: Connection timed out\"`.\n\n### 6. Recursos de Sistema (CPU/RAM/IOPS)\nSi el servidor de base de datos tiene un pico de uso de CPU o IOPS (operaciones de disco), no podrá responder a tiempo al \"handshake\" de la conexión.\n*   Ejecuta `top` o `htop` en el servidor de DB para descartar saturación de hardware.\n\n**¿Has notado si este error ocurre en picos de tráfico o es constante?** Si prefieres que revisemos tu configuración específica, por favor abre un ticket de soporte o facilítame el ID si ya tienes uno (ej: TKT-123) para que pueda consultar el estado actual con el equipo de infraestructura.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, necesito esto arreglado ya, estamos perdiendo datos.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia crítica por la pérdida de datos en producción. Dado que ya has realizado las comprobaciones básicas y el problema persiste con PostgreSQL, debemos pasar a un nivel de diagnóstico profundo y acciones de recuperación inmediata.\n\nBasado en nuestra documentación técnica de **Problemas de Sincronización de Datos** y protocolos de alta disponibilidad, realiza estas acciones **AHORA MISMO**:\n\n### 1. Limpieza de Caché y Resincronización\nSi la base de datos está activa pero las conexiones expiran, puede haber un bloqueo en el nivel de aplicación o caché corrupta. Ejecuta:\n```bash\n# Comando para forzar la limpieza de caché de sincronización\nproducto-cli cache-clear\n```\n*Esto liberará procesos en espera que podrían estar causando el timeout.*\n\n### 2. Diagnóstico de Logs de Sincronización\nBusca errores específicos de transacciones fallidas o pérdida de paquetes en:\n*   `/var/log/producto/sync.log` (Específico para pérdida de datos/sincronización)\n*   `/var/log/producto/error.log` (Busca códigos `500` con `ConnectionTimeout`)\n\n### 3. Verificar el Connection Pool (PGBouncer o similar)\nSi usas un pooler de conexiones (común en PostgreSQL de producción):\n*   Reinicia el servicio del pooler (ej: `sudo systemctl restart pgbouncer`).\n*   Verifica si el pooler ha llegado al límite de `max_client_conn`.\n\n### 4. Identificar Transacciones \"Zombie\" o Bloqueos Largos\nEjecuta esta consulta para matar procesos que lleven más de 5 minutos bloqueando la base de datos (causa común de timeouts en cascada):\n```sql\nSELECT pg_terminate_backend(pid)\nFROM pg_stat_activity\nWHERE state = 'active'\n  AND now() - query_start > interval '5 minutes';\n```\n\n### 5. Escalamiento Inmediato\nSi esto no restablece el servicio en los próximos 2 minutos:\n*   **¿Tienes un ticket de soporte abierto?** Por favor, facilítame el número (ej. **TKT-XXXXX**) para escalarlo manualmente con el equipo de infraestructura de guardia.\n*   Si no tienes uno, **ábrelo ahora mismo** con la etiqueta **\"CRITICAL - DATA LOSS\"** para que se asigne un ingeniero de guardia de inmediato.\n\n**Nota técnica:** Si mencionas que \"están perdiendo datos\", verifica si el disco del servidor de base de datos está al 100% (`df -h`). PostgreSQL deja de escribir (y por tanto, de aceptar conexiones de escritura) si no hay espacio para el WAL (Write Ahead Log).",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T01:42:33.533449"
+}

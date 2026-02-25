@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0072",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Uso de endpoints de tickets",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la API de tickets.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Hola, entiendo que estás teniendo dificultades con la API de tickets. Para poder ayudarte de la mejor manera, ¿podrías indicarme qué tipo de error estás recibiendo o qué acción estás intentando realizar?\n\nBasado en la documentación técnica, aquí tienes los detalles principales para trabajar con el endpoint de tickets:\n\n**Endpoints disponibles:**\n*   `GET /tickets`: Listar tickets (puedes filtrar por `status`, `priority`, `assignee` o `date_range`).\n*   `POST /tickets`: Crear un nuevo ticket.\n*   `GET /tickets/{id}`: Ver el detalle de un ticket específico.\n*   `PATCH /tickets/{id}`: Actualizar un ticket.\n*   `DELETE /tickets/{id}`: Eliminar un ticket.\n\n**Autenticación:**\nAsegúrate de estar enviando las credenciales correctamente en el header:\n*   `Authorization: Bearer <tu_token>`\n\n**Límites (Rate Limiting):**\nSi recibes un **error 429**, es posible que hayas excedido el límite de tu plan:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n\nSi tienes un código de error específico o un mensaje de respuesta, por favor compártelo para darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando usar el endpoint de POST /tickets pero me da error.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder identificar la causa exacta del error al usar `POST /tickets`, sería muy útil saber qué código de estado HTTP estás recibiendo (por ejemplo, un 401, 403, 429 o 500).\n\nMientras tanto, te sugiero revisar los siguientes puntos basados en nuestra documentación técnica:\n\n### 1. Autenticación y Permisos\n*   **Token:** Asegúrate de incluir el header `Authorization: Bearer <token>`.\n*   **Roles:** Para crear tickets, el usuario debe tener un rol de **Admin**, **Manager** o **Agent**. El rol de *Viewer* no tiene permisos para esta operación.\n*   **Expiración:** Si el token ha expirado, recibirás un error de autenticación.\n\n### 2. Límites de la API (Rate Limiting)\nSi el error es un **429 (Too Many Requests)**, has excedido tu cuota:\n*   **Tier Básico:** 1,000 req/hora.\n*   **Burst allowance:** Máximo 20 req/minuto.\n*   Revisa los headers `X-RateLimit-Remaining` y `X-RateLimit-Reset` en la respuesta para saber cuándo puedes reintentar.\n\n### 3. Formato de la Petición\nAsegúrate de que el cuerpo de tu solicitud sea un JSON válido y contenga los campos necesarios. Aunque el sistema permite flexibilidad, los tickets suelen requerir:\n*   `title` (Título)\n*   `description` (Descripción)\n*   `priority` (low, medium, high)\n\n### 4. Configuración del Servidor\nSi recibes un **Error 500**, el problema podría ser interno:\n*   Verifica que la base de datos esté accesible.\n*   Si estás en un entorno de desarrollo, puedes activar temporalmente `DEBUG=True` para ver más detalles del error.\n*   Revisa el log en `/var/log/producto/error.log`.\n\n**¿Qué código de error específico te devuelve el sistema?** Con ese dato podré darte una solución mucho más directa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Sí, el JSON está bien formado.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Si el JSON está bien formado pero sigues recibiendo un error al intentar el `POST /tickets`, el problema suele reducirse a tres áreas específicas según nuestra documentación técnica.\n\nPor favor, verifica lo siguiente:\n\n### 1. Validación de Roles y Permisos\nAsegúrate de que el token que estás usando pertenezca a un usuario con los permisos adecuados.\n*   **Roles permitidos:** Admin, Manager o Agent.\n*   **Restricción:** Si el usuario tiene el rol de **Viewer (Solo lectura)**, el sistema rechazará la creación del ticket con un error de permisos.\n\n### 2. Headers de Autenticación\nConfirma que el header de autorización sea exacto:\n*   `Authorization: Bearer <tu_token>`\n*   Si estás usando **OAuth 2.0**, verifica que el flujo sea el correcto (`authorization_code` o `client_credentials`).\n*   Si el error es un **401**, es posible que el token haya expirado o sea inválido.\n\n### 3. Límites de Tasa (Rate Limiting)\nSi estás realizando muchas pruebas seguidas, podrías estar golpeando el **Burst allowance**:\n*   Límite de ráfaga: **20 req/minuto**.\n*   Si excedes esto, recibirás un error **429**. Revisa los headers de respuesta `X-RateLimit-Remaining` para ver cuántas solicitudes te quedan.\n\n### 4. Diagnóstico del Servidor (Si el error es 500)\nSi el error es un **Internal Server Error (500)**, te sugiero realizar estos pasos de diagnóstico:\n1.  Revisa los logs del servidor en `/var/log/producto/error.log`.\n2.  Verifica que la base de datos (PostgreSQL o MySQL) esté accesible y no haya alcanzado el límite de conexiones.\n3.  Comprueba que el disco no esté lleno (`df -h`).\n\n**¿Podrías decirme qué código de estado HTTP (ej. 401, 403, 429, 500) te devuelve la API?** Eso nos dirá exactamente dónde está la falla.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Me devuelve un 400 Bad Request pero no dice qué campo falta.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente. Un error **400 Bad Request** sin un mensaje descriptivo suele ser frustrante. Basándome en la documentación técnica del sistema de tickets, aquí tienes los puntos clave que debes revisar en tu solicitud `POST /tickets` para solucionar este problema:\n\n### 1. Campos Obligatorios y Formato\nAunque el JSON esté bien formado estructuralmente, el servidor rechazará la petición si faltan campos lógicos o si los valores no son válidos. Asegúrate de incluir:\n*   **`title`**: Cadena de texto.\n*   **`description`**: Cadena de texto.\n*   **`priority`**: Debe ser uno de los valores permitidos: `low`, `medium` o `high`. Si envías un valor distinto, el servidor devolverá un 400.\n\n### 2. Header `Content-Type`\nEs una causa común de errores 400. Asegúrate de que tu petición incluya el siguiente header:\n*   `Content-Type: application/json`\nSi este header falta o es incorrecto (por ejemplo, `text/plain`), el servidor no podrá procesar el cuerpo de la solicitud.\n\n### 3. Tipos de Datos y Enums\nVerifica que los tipos de datos coincidan con lo esperado por la API:\n*   **Asignaciones**: Si estás enviando un `assignee`, asegúrate de que sea el ID de un usuario existente (puedes consultar la lista en `GET /users`).\n*   **Tags**: Si incluyes etiquetas, deben enviarse en el formato correcto (generalmente una lista de strings).\n\n### 4. Límites de Tamaño\n*   Si estás adjuntando una descripción extremadamente larga o muchos datos en campos personalizados, podrías estar excediendo los límites de memoria o de buffer del servidor.\n\n### 5. Diagnóstico adicional\nSi después de revisar lo anterior el error persiste, te recomiendo:\n1.  **Revisar los Logs:** Si tienes acceso al servidor, consulta `/var/log/producto/error.log`. Allí el sistema suele registrar el motivo exacto de la denegación (ej: \"Missing required field: title\").\n2.  **Modo Debug:** Si estás en un entorno de desarrollo, activa temporalmente `DEBUG=True` en las variables de entorno para obtener una respuesta más detallada del error en el cuerpo del HTTP 400.\n\n**¿Estás intentando asignar el ticket a algún usuario o equipo específico en el JSON?** Si es así, verifica que los IDs correspondan a registros activos en el sistema.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Tienen algún ejemplo real de cómo enviar el campo 'priority'?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, de acuerdo con la documentación técnica del sistema de tickets, el campo `priority` es un **enum** que solo acepta tres valores específicos en minúsculas. \n\nAquí tienes un ejemplo real de cómo debe estructurarse el JSON para una petición `POST /tickets`:\n\n```json\n{\n  \"title\": \"Error de acceso al panel\",\n  \"description\": \"El usuario no puede ingresar con sus credenciales de Azure AD.\",\n  \"priority\": \"high\",\n  \"assignee\": \"Ana García\",\n  \"tags\": [\"sso\", \"security\"]\n}\n```\n\n### Detalles importantes sobre el campo 'priority':\n*   **Valores válidos:** Solo puedes usar `low`, `medium` o `high`.\n*   **Sensibilidad a mayúsculas:** Deben enviarse en **minúsculas**. Si envías `\"High\"` o `\"HIGH\"`, el servidor podría devolver un error **400 Bad Request**.\n*   **Relación con SLAs:** Recuerda que la prioridad que elijas afectará los tiempos de respuesta (SLAs) configurados en tu organización.\n\n### Ejemplo de comando cURL:\nSi estás probando desde la terminal, asegúrate de incluir el header de contenido:\n\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n  -H \"Authorization: Bearer TU_TOKEN_AQUÍ\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"title\": \"Problema de rendimiento\",\n    \"description\": \"Carga lenta en reportes de exportación\",\n    \"priority\": \"medium\"\n  }'\n```\n\nSi estás enviando un valor distinto a `low`, `medium` o `high`, esa es casi con seguridad la razón del error 400. ¿Qué valor estás intentando enviar tú?",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo probé así.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya has verificado que el JSON está bien formado, los encabezados son correctos (`Content-Type: application/json`) y el campo `priority` está en minúsculas (`low`, `medium` o `high`), el error **400 Bad Request** podría deberse a un detalle de configuración o validación que no es evidente a simple vista.\n\nBasado en la documentación técnica, revisa estos tres puntos específicos que suelen causar este error:\n\n### 1. Validación de Usuarios (Campo `assignee`)\nSi estás incluyendo el campo `assignee` en tu JSON:\n*   **Existencia:** El nombre o ID del usuario debe existir en el sistema. Por ejemplo, en los datos de ejemplo tenemos a `Ana García`, `Carlos López` o `María Pérez`. Si intentas asignar el ticket a un usuario que no está registrado, la API devolverá un error 400.\n*   **Sugerencia:** Prueba a enviar el JSON **sin el campo `assignee`** para ver si el ticket se crea correctamente (el sistema lo dejará como \"sin asignar\").\n\n### 2. Campos Personalizados (Custom Fields)\nSi tu organización ha configurado **campos personalizados** (mencionados en la sección de Personalización de Workspace), la API podría estar esperando valores para esos campos obligatorios que no estás enviando en el JSON básico.\n*   **Verificación:** Revisa en `Panel de Control > Configuración > Workspace` si hay campos marcados como obligatorios para la creación de tickets.\n\n### 3. Límites de Tasa y Ráfaga (Burst Allowance)\nAunque el error 429 es el estándar para límites excedidos, algunos proxies o configuraciones de Nginx frente a la API pueden devolver un 400 si se detecta un comportamiento anómalo en la ráfaga de peticiones.\n*   Recuerda que el límite es de **20 req/minuto**.\n\n### Próximo paso de diagnóstico:\nSi tienes acceso al servidor o estás en un entorno de desarrollo, la única forma de ver el mensaje de error oculto es:\n1.  Cambiar la variable de entorno a **`DEBUG=True`**.\n2.  Revisar el archivo de log específico: **`/var/log/producto/error.log`**.\n\n**¿Estás intentando adjuntar algún archivo o etiqueta (tags) en la misma petición?** A veces el formato de la lista de tags (ej: `[\"tag1\", \"tag2\"]`) puede causar conflictos si no coincide exactamente con el tipo de dato esperado.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, necesito hablar con alguien de soporte técnico de verdad.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando los pasos técnicos estándar no resuelven un error **400 Bad Request**, es necesario escalar el caso a nuestro equipo de soporte especializado.\n\nDe acuerdo con nuestra documentación sobre el **Horario de Soporte [kb_002]**, el canal de atención depende de tu plan actual. Aquí tienes las opciones para contactar con un agente humano:\n\n### 1. Canales de Soporte según tu Plan\n*   **Plan Enterprise:** Tienes soporte **24/7**. Puedes usar la **línea telefónica dedicada**, el **Slack privado** de tu organización o abrir un ticket con prioridad crítica (tiempo de respuesta: 1 hora).\n*   **Plan Pro:** Disponible de **Lunes a Viernes de 8:00 a 20:00 GMT**. Puedes contactar vía **Chat en vivo** desde el panel o por email.\n*   **Plan Básico:** Disponible de **Lunes a Viernes de 9:00 a 18:00 GMT** vía email/tickets.\n\n### 2. Cómo abrir el caso de escalación\nPara que el equipo técnico pueda resolverlo de inmediato, te recomiendo enviar un correo a soporte o abrir un ticket a través del panel con la siguiente información que ya hemos verificado:\n1.  **Endpoint:** `POST /tickets`\n2.  **Error:** HTTP 400 Bad Request (sin mensaje de cuerpo).\n3.  **Payload:** El JSON que estás enviando (confirmando que `priority` es `low`, `medium` o `high`).\n4.  **Headers:** Confirmar que usas `Content-Type: application/json` y tu `Authorization: Bearer <token>`.\n\n### 3. Información adicional para el técnico\nSi tienes acceso a los logs del servidor para facilitarles el trabajo, podrías adjuntar las últimas líneas de:\n*   `/var/log/producto/error.log`\n\nSi me indicas en qué plan te encuentras, puedo confirmarte el tiempo estimado de respuesta (1h para Enterprise, 4h para Pro, 24h para Básico).",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:12:36.524451"
+}

@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0059",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Crear primer ticket de prueba",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy intentando crear un ticket de prueba como dice la guía pero no me sale nada.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Para ayudarte a crear tu primer ticket de prueba, asegúrate de estar siguiendo los pasos de la **Guía de Inicio Rápido** y que tu rol de usuario tenga los permisos necesarios.\n\nAquí tienes el procedimiento y los puntos que debes verificar según la documentación:\n\n### 1. Procedimiento para crear el ticket\nSi ya completaste la configuración inicial, el flujo básico es:\n1. Accede a tu workspace en `https://app.ejemplo.com`.\n2. Busca el botón o sección de **Tickets**.\n3. Selecciona la opción de **Crear Nuevo**.\n4. Completa los campos (Título, Descripción, Prioridad).\n5. Asígnalo a un miembro del equipo para probar el flujo de notificaciones.\n\n### 2. Verificación de Permisos (Roles)\nSi no ves la opción para crear tickets, es posible que tu rol no lo permita. Verifica en **Panel de Control > Configuración > Usuarios**:\n*   **Admin, Manager y Agent:** Tienen permisos para crear y editar tickets.\n*   **Viewer:** Solo tiene acceso de lectura y **no puede crear tickets**.\n\n### 3. Posibles problemas técnicos\nSi la interfaz no carga o el botón no reacciona, intenta lo siguiente:\n*   **Autenticación:** Revisa si tu sesión ha expirado. Prueba limpiar las cookies del navegador.\n*   **Conexión:** Verifica que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n*   **Logs:** Si eres administrador y tienes acceso al servidor, revisa el archivo `/var/log/producto/error.log` para ver si hay un Error 500 (Internal Server Error).\n\n**Dato importante:** Si estás intentando crearlo a través de la **API**, recuerda que el endpoint es `POST /tickets` y requiere un token de autenticación en el header (`Authorization: Bearer <token>`).\n\n¿Te aparece algún mensaje de error específico o simplemente no encuentras el botón en la interfaz?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error rojo al final.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si el error aparece en rojo al final del proceso, es muy probable que se trate de un **Error HTTP 500 (Internal Server Error)** o un problema de **Conexión/Autenticación**.\n\nBasado en la documentación técnica, te sugiero realizar las siguientes comprobaciones para identificar la causa exacta:\n\n### 1. Diagnóstico de Error 500 (Servidor)\nSi el sistema intenta procesar el ticket pero falla al final:\n*   **Verifica los Logs:** Revisa el archivo `/var/log/producto/error.log` para ver el detalle del fallo.\n*   **Base de Datos:** Asegúrate de que la base de datos esté accesible. Un error común es el **timeout de conexión** (como sucede en el ticket `TKT-001`).\n*   **Espacio en Disco:** Ejecuta el comando `df -h` para confirmar que no te has quedado sin espacio para nuevos registros.\n*   **Modo Debug:** Si estás en un entorno de desarrollo, cambia temporalmente a `DEBUG=True` en tus variables de entorno para ver el detalle del error en pantalla.\n\n### 2. Problemas de Permisos o Sesión\n*   **Token/Cookies:** Limpia las cookies y el caché de tu navegador. Si la sesión es antigua, el servidor podría rechazar la petición de escritura.\n*   **Roles:** Confirma que no tengas asignado el rol de **Viewer**, ya que este rol tiene restringida la creación de tickets.\n\n### 3. Configuración de Red\nSi el error ocurre justo al enviar el formulario:\n*   **Firewall:** Verifica que los puertos **80, 443 y 8000** no estén bloqueados.\n*   **CORS:** Si estás accediendo desde un dominio distinto al configurado, verifica la variable `ALLOWED_HOSTS` en tu configuración.\n\n### 4. Comprobación rápida vía API\nPara descartar si es un problema solo de la interfaz visual, puedes intentar crear el ticket mediante un comando (si tienes acceso a la terminal):\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n  -H \"Authorization: Bearer <TU_TOKEN>\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"title\": \"Ticket de Prueba\", \"description\": \"Probando el sistema\", \"priority\": \"low\"}'\n```\n\n**¿El mensaje de error menciona algo sobre \"Database\", \"Connection\" o \"Unauthorized\"?** Esto me ayudaría a darte la solución exacta.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de que faltan campos, pero ya llené todo creo.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el sistema indica que faltan campos a pesar de haber llenado los básicos, es muy probable que se deba a una de las siguientes configuraciones avanzadas mencionadas en la documentación técnica:\n\n### 1. Campos Personalizados (Custom Fields)\nEn el **Paso 3 de la Personalización del Workspace**, es posible definir **campos customizados**. Si alguien en tu organización ya configuró campos obligatorios adicionales (como \"Departamento\", \"ID de Cliente\" o \"Versión del Software\"), el ticket no se creará hasta que estos se completen.\n*   **Solución:** Revisa si al final del formulario o en pestañas laterales hay campos marcados con un asterisco (*) que no hayas visto.\n\n### 2. Mapeo de Categorías y Workflows\nSegún la guía de **Primeros Pasos**, debes \"Crear categorías de tickets personalizadas\" y \"Definir workflows\".\n*   Verifica que hayas seleccionado una **Categoría** válida.\n*   Asegúrate de haber asignado una **Prioridad** (low, medium, high) y un **Estado** inicial, ya que son obligatorios para el sistema.\n\n### 3. Variables de Entorno Requeridas\nSi eres el administrador y estás configurando el servidor, el sistema podría fallar al validar datos si faltan variables críticas en el archivo de configuración:\n*   **DATABASE_URL:** Conexión a la BD.\n*   **SECRET_KEY:** Seguridad de la sesión.\n*   **ALLOWED_HOSTS:** Dominios permitidos.\n\n### 4. Validación vía API\nSi estás usando la API (`POST /tickets`), el error \"Missing fields\" suele ocurrir por no enviar el JSON con la estructura correcta. Los campos mínimos requeridos son:\n*   `title`\n*   `description`\n*   `priority`\n*   `assignee` (si el workflow exige un responsable desde el inicio).\n\n**Sugerencia rápida:** Intenta crear un ticket con el título **\"Prueba TKT-001\"**, descripción **\"Test de sistema\"**, prioridad **\"low\"** y asegúrate de seleccionar un **Asignado** de la lista desplegable. Si el error persiste, revisa en **Configuración > Workspace** si hay algún \"Campo Personalizado\" marcado como obligatorio.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ah, espera.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Claro, no te preocupes. Tómate tu tiempo para revisar el formulario.\n\nMientras lo haces, te sugiero fijarte especialmente en estos **3 puntos clave** que suelen causar ese error de \"campos faltantes\":\n\n1.  **Asignado (Assignee):** Según el flujo de **\"Primeros Pasos\"**, un ticket de prueba debe ser **asignado a un miembro del equipo**. Asegúrate de haber seleccionado a alguien en el desplegable (por ejemplo, a ti mismo o a un usuario como *Ana García* o *Carlos López*).\n2.  **Prioridad:** El sistema requiere que elijas una (Low, Medium, High).\n3.  **Categoría/Tags:** Si tu organización ya personalizó el workspace, es posible que los **Tags** o una **Categoría** específica sean obligatorios para poder guardar.\n\nSi encuentras el campo que faltaba y logras crearlo, el siguiente paso según la guía es **probar los comentarios y actualizaciones** para familiarizarte con el panel.\n\n¡Quedo atento a si lograste avanzar!",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya encontré lo de la categoría, pero no me deja guardar.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si ya seleccionaste la **Categoría** y el sistema sigue sin dejarte guardar, es probable que te estés encontrando con una restricción de **Roles y Permisos** o un problema de **Configuración de Workflow**.\n\nBasado en la documentación técnica, revisa estos 3 puntos específicos:\n\n### 1. Verifica tu Rol de Usuario\nSi puedes ver el formulario pero el botón \"Guardar\" está inhabilitado o falla al hacer clic:\n*   **Viewer (Observador):** Este rol **solo tiene lectura**. Si tu cuenta tiene este perfil, no podrás crear ni modificar nada.\n*   **Agent (Agente):** Puede gestionar tickets, pero si el sistema tiene **Permisos Personalizados (Plan Pro+)**, podrías tener restringida la creación en ciertas categorías específicas.\n*   **Solución:** Pide a un **Admin** que verifique tu rol en `Panel de Control > Configuración > Usuarios`.\n\n### 2. Configuración de Workflows y Estados\nEn el paso de **Personalización de Workspace**, se definen los estados iniciales. \n*   Asegúrate de que el campo **Estado (Status)** esté configurado como `open` (abierto). Si intentas crear un ticket en un estado no permitido para el inicio (como `resolved`), el sistema bloqueará la acción.\n\n### 3. Problema de Conexión o Sesión (Error Silencioso)\nSi el formulario parece correcto pero no procesa el guardado:\n*   **Sesión Expirada:** Si llevas mucho tiempo con el formulario abierto, tu token de sesión puede haber caducado. Refresca la página (perderás los datos actuales, pero restablecerás la conexión).\n*   **Variables de Entorno:** Si eres el administrador, verifica que la variable `DATABASE_URL` sea correcta. Si el servidor no puede escribir en la base de datos (PostgreSQL/MySQL), el guardado fallará.\n*   **Logs de Error:** Revisa `/var/log/producto/error.log`. Si ves un **Error 500**, el problema es del servidor y no de los datos que ingresaste.\n\n**Sugerencia:** Intenta completar solo los campos mínimos (**Título, Descripción, Prioridad: Low, Asignado: Tú mismo**) y selecciona la categoría más básica disponible. Si aun así no guarda, es casi seguro un tema de **Permisos de tu Rol**.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿me puedes ayudar ya?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Siento la frustración. Para resolverlo de inmediato, vamos a realizar un diagnóstico definitivo basado en los **errores críticos** que detalla la documentación técnica.\n\nPor favor, realiza estas **3 comprobaciones rápidas** en este orden:\n\n### 1. Verifica tu Rol (Causa más probable)\nSi el botón de guardar no reacciona o falla, es posible que tu usuario no tenga permisos de escritura.\n*   Ve a **Panel de Control > Configuración > Usuarios**.\n*   Busca tu nombre y verifica qué **Rol** tienes asignado.\n*   **Si eres \"Viewer\":** No podrás guardar. Necesitas que un Administrador te cambie el rol a **Agent, Manager o Admin**.\n\n### 2. Diagnóstico de Red (Error de Envío)\nSi el formulario es correcto pero \"no sale\" de la pantalla, puede ser un bloqueo de conexión. Ejecuta este comando en tu terminal (si tienes acceso) para ver si el servidor responde:\n*   `curl -v https://api.ejemplo.com/health`\n*   **Si falla:** Verifica que los puertos **80, 443 y 8000** estén abiertos en tu firewall.\n\n### 3. Revisa los Logs del Servidor (Si eres Administrador)\nSi el error persiste tras llenar la Categoría, el servidor está rechazando la petición por un problema interno. Mira el archivo de log:\n*   Comando: `tail -n 20 /var/log/producto/error.log`\n*   **Busca esto:** Si aparece **\"500 Internal Server Error\"**, revisa si la base de datos PostgreSQL/MySQL está activa. Si aparece **\"403 Forbidden\"**, es definitivamente un problema de tus permisos (RBAC).\n\n---\n\n**Solución de emergencia para avanzar:**\nSi necesitas crear el ticket de prueba ahora mismo para cumplir con la guía de onboarding, intenta hacerlo por la **API** con este comando (sustituyendo `<token>` por tu API Key de Configuración > Seguridad):\n\n```bash\ncurl -X POST https://api.ejemplo.com/v1/tickets \\\n  -H \"Authorization: Bearer <token>\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"title\": \"Ticket Prueba Onboarding\", \"description\": \"Test inicial\", \"priority\": \"low\", \"status\": \"open\"}'\n```\n\n**¿Qué sucede exactamente cuando pulsas el botón?** (¿Se queda cargando, no hace nada o sale un nuevo mensaje en rojo?) Con ese detalle podré decirte exactamente qué variable de entorno o permiso falta.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Listo, creo que ya se envió. ¿Cómo sé si quedó bien?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Si el formulario desapareció o recibiste una confirmación, el ticket ya debería estar en el sistema.\n\nPara verificar que quedó bien registrado, puedes seguir estos pasos basados en la documentación:\n\n1.  **Consulta la Lista de Tickets:**\n    Navega a la sección de **Tickets** o utiliza el endpoint de lectura. Deberías ver tu ticket ahí. Si es el primero que creas después de los de ejemplo, probablemente tenga un ID como `TKT-043` (siguiendo al último de la lista, el `TKT-042`).\n\n2.  **Verifica los Detalles:**\n    Haz clic en el ticket para confirmar que:\n    *   El **Estado** sea `open`.\n    *   La **Prioridad** sea la que asignaste (ej. `low`).\n    *   El **Asignado** sea correcto.\n\n3.  **Comprobación vía API (Opcional):**\n    Si prefieres asegurarte mediante la consola, puedes listar los tickets recientes con este comando:\n    `GET /tickets?sort_by=created_at&order=desc`\n    Ahí debería aparecer en la primera posición.\n\n4.  **Notificaciones:**\n    Si configuraste las **Notificaciones** (Email o Slack) en el paso 4 del onboarding, deberías haber recibido un aviso de \"Ticket Created\".\n\n**¿Qué sigue ahora?**\nSegún la **Guía de Inicio Rápido (Paso 5)**, ahora que el ticket está creado, te sugiero:\n*   Añadir un **comentario** de prueba.\n*   Cambiar el estado a **In Progress**.\n*   Intentar **cerrar el ticket** para completar el flujo de aprendizaje.\n\n¿Logras ver el ticket en tu panel principal?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:06:35.347062"
+}

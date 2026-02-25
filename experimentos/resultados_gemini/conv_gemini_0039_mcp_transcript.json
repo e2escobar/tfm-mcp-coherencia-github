@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0039",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy intentando crear mi primer proyecto y no me deja.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo dificultades para crear tu primer proyecto. Para poder ayudarte mejor, ¿podrías indicarme si te aparece algún mensaje de error específico o un código numérico (como el Error 500)?\n\nMientras tanto, basándome en nuestra guía de **Primeros Pasos**, te sugiero revisar los siguientes puntos básicos que suelen causar este problema al inicio:\n\n1.  **Verificación de cuenta:** Asegúrate de haber confirmado tu correo electrónico tras el registro. El enlace de verificación expira a las 24 horas.\n2.  **Configuración de la Organización:** Verifica en `Configuración > General` que la información básica de tu organización esté completa.\n3.  **Permisos de Usuario:** Si formas parte de un equipo, confirma en `Configuración > Usuarios` que tienes los permisos necesarios para crear proyectos.\n4.  **Estado de la Sesión:** A veces, los errores de creación se deben a una sesión expirada o problemas de caché. Te recomiendo:\n    *   Cerrar sesión y volver a entrar.\n    *   Limpiar las cookies de tu navegador.\n\nSi el problema persiste, por favor facilítame el mensaje de error exacto para consultar los logs técnicos específicos (como los errores 500 o fallos de autenticación) y darte una solución definitiva.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un aviso en rojo pero no entiendo qué falta.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo lo frustrante que es encontrarse con un aviso en rojo sin una explicación clara. Basado en nuestra **Guía de Inicio Rápido** y en los errores comunes de configuración, es muy probable que falte un paso obligatorio en la configuración inicial de tu cuenta.\n\nPor favor, revisa estos 3 puntos clave que suelen disparar ese aviso al intentar crear el primer proyecto:\n\n1.  **Campos de Organización incompletos:** Ve a `Configuración > General` y asegúrate de que el **Idioma**, la **Zona Horaria** y el **Formato de Fecha** estén seleccionados y guardados. Si estos campos están vacíos, el sistema bloquea la creación de proyectos.\n2.  **Verificación de Email:** Revisa tu bandeja de entrada. Si no has hecho clic en el enlace de confirmación que enviamos al registrarte, el sistema te permitirá navegar pero no realizar acciones de escritura como crear proyectos. (Recuerda que el link expira a las 24 horas).\n3.  **Campos Personalizados Obligatorios:** Si al intentar crear el proyecto ves un formulario, asegúrate de que no haya ningún campo marcado con un asterisco (*) vacío. A veces el \"aviso en rojo\" es simplemente una alerta de que falta un nombre o una categoría obligatoria.\n\n**¿Podrías intentar lo siguiente?**\n*   Refresca la página (`Ctrl + F5` o `Cmd + R`) para descartar un error de sesión.\n*   Si el aviso en rojo tiene algún texto, aunque sea corto (ej: \"Field required\" o \"Unauthorized\"), por favor escríbelo aquí.\n\nSi después de revisar la configuración general sigues sin poder avanzar, dime y escalaremos el caso con el equipo técnico.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya puse el nombre y la descripción, pero el botón de continuar no se activa.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, si ya completaste el nombre y la descripción pero el botón de **\"Continuar\"** sigue desactivado (gris), generalmente se debe a que falta un parámetro técnico obligatorio que el sistema necesita para inicializar el proyecto.\n\nBasado en la guía de **Configuración Inicial**, por favor verifica estos tres puntos específicos en el formulario de creación:\n\n1.  **Selección de Metodología o Plantilla:** Revisa si hay un selector de \"Tipo de Proyecto\" o \"Plantilla\" (ej. Kanban, Scrum, Soporte). Si no se selecciona una estructura base, el botón no se habilitará.\n2.  **Identificador del Proyecto (Key):** Muchos sistemas generan automáticamente un código corto (ej: \"PROY-01\") al escribir el nombre. Si este campo está vacío o contiene caracteres especiales no permitidos (como espacios o tildes), el formulario se bloquea.\n3.  **Configuración Regional de la Organización:** Según nuestra guía de *Primeros Pasos*, si aún no has configurado la **Zona Horaria** o el **Idioma** en `Configuración > General`, el sistema puede impedir la creación de nuevos elementos. \n\n**Acción recomendada:**\n*   Ve un momento a **Panel de Control > Configuración > General** y asegúrate de que la Zona Horaria esté seleccionada.\n*   Regresa al formulario y verifica si hay algún campo con un borde rojo tenue o un mensaje de \"Campo requerido\" que no sea el nombre o descripción.\n\n¿Te aparece algún campo llamado \"Key\", \"Código\" o \"Plantilla\" que esté vacío?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es que la plataforma es un poco confusa, no encuentro dónde se suben los archivos iniciales.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es comprensible que la interfaz pueda resultar confusa al principio. Según nuestra guía de **Primeros Pasos**, hay una distinción importante que debes tener en cuenta para avanzar:\n\n### 1. ¿Por qué no se activa el botón de \"Continuar\"?\nPara que el sistema te permita avanzar y crear el proyecto (antes de poder subir archivos), debes completar la **Configuración Inicial**. El botón suele quedarse desactivado si falta uno de estos puntos:\n*   **Seleccionar una Plantilla:** Debes elegir un tipo de proyecto (ej. Kanban, Scrum o Soporte).\n*   **ID del Proyecto (Key):** Verifica si hay un recuadro pequeño que pide 3 o 4 letras (ej: \"PROY\"). Si está vacío, el botón no se activará.\n*   **Zona Horaria:** Si es tu primera vez, ve a `Configuración > General` y asegúrate de que la zona horaria y el idioma estén guardados. Sin esto, el sistema bloquea la creación de nuevos elementos.\n\n### 2. ¿Dónde se suben los archivos?\nEn nuestra plataforma, **los archivos no se suben durante la creación del proyecto**, sino una vez que el proyecto ya existe. Tienes dos formas de hacerlo:\n\n*   **Importación masiva (CSV/Excel):** Una vez creado el proyecto, ve al menú lateral `Configuración del Proyecto > Importar Datos`. Allí podrás cargar archivos para crear múltiples tareas o registros de golpe.\n*   **Documentos del proyecto:** Si quieres subir archivos de referencia (PDFs, imágenes, etc.), entra al proyecto ya creado y busca la pestaña **\"Archivos\"** o **\"Documentos\"** en el menú superior.\n*   **Adjuntos en tareas:** También puedes arrastrar archivos directamente dentro de cualquier ticket o tarea que crees.\n\n**Mi recomendación:**\nPrimero, asegúrate de haber seleccionado una **Plantilla** en el formulario donde estás ahora. Una vez que el botón se ponga azul y hagas clic en \"Continuar\", el sistema te llevará al panel principal donde verás la opción de carga de archivos.\n\nSi sigues sin ver el botón activo, ¿podrías confirmarme si ves algún campo llamado \"Plantilla\" o \"Key\" en la pantalla?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Y cuánto tarda en validarse esto? Me urge un poco.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia. Si te refieres a la **activación de tu cuenta y la creación del proyecto**, aquí tienes los tiempos estimados y lo que debes verificar para que sea inmediato:\n\n### 1. ¿Cuánto tarda en validarse?\n*   **Validación de Cuenta (Email):** Es **instantánea**. En cuanto haces clic en el enlace del correo de bienvenida, tu cuenta queda habilitada para crear proyectos. Si no has recibido el correo, revisa tu carpeta de *Spam*.\n*   **Creación del Proyecto:** Una vez que el botón de \"Continuar\" se activa y haces clic, el proyecto se crea en **menos de 5 segundos**. No hay un proceso de revisión humana; es automático.\n\n### 2. ¿Por qué sigue bloqueado si te urge?\nSi el botón \"Continuar\" sigue gris, el sistema está detectando que falta un paso técnico. Basado en la documentación de **Configuración de Cuenta**, revisa esto ahora mismo para desbloquearlo:\n\n*   **Paso Crítico - La \"Key\" (Clave):** Al lado del nombre del proyecto, suele haber un campo pequeño llamado **\"Key\" o \"Clave\"**. Si el sistema no la generó sola, escribe 3 letras (ejemplo: `PRJ`). **Sin esto, el botón nunca se activará.**\n*   **Selección de Plantilla:** Asegúrate de haber hecho clic en uno de los iconos de \"Tipo de Proyecto\" (Kanban, Scrum, etc.). Debe quedar resaltado con un borde azul.\n*   **Zona Horaria:** Como mencioné antes, si es tu primera vez, el sistema a veces requiere que confirmes tu zona horaria en `Configuración > General` antes de permitirte crear el primer registro.\n\n### 3. ¿Dónde subo los archivos rápido?\nEn cuanto logres que el botón se active y se cree el proyecto:\n1.  Entra al proyecto recién creado.\n2.  Busca la pestaña **\"Archivos\"** o **\"Documentos\"** en el menú superior/lateral.\n3.  Arrastra y suelta tus archivos ahí.\n\n**Resumen:** Si completas la **Key** y seleccionas la **Plantilla**, el proceso es **inmediato**. \n\n¿Ves algún recuadro que diga \"Key\", \"Clave\" o \"Código\" que esté vacío? Si lo llenas, el botón debería ponerse azul al instante.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no me deja avanzar de pantalla.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que sigas con el botón bloqueado después de completar el nombre y la descripción. Basado en nuestra guía de **Primeros Pasos** y en los bloqueos comunes de la interfaz, hay un paso administrativo obligatorio que el sistema exige antes de permitirte crear tu primer proyecto.\n\nPor favor, realiza esta comprobación rápida:\n\n1.  **Configuración de Organización (Obligatorio):**\n    El sistema no permite activar el botón de \"Continuar\" si los datos regionales de tu cuenta están vacíos. Ve a **Panel de Control > Configuración > General** y verifica que tengas seleccionados:\n    *   **Idioma**\n    *   **Zona Horaria**\n    *   **Formato de Fecha**\n    Una vez guardes estos cambios, regresa al formulario de creación del proyecto; el botón debería activarse de inmediato.\n\n2.  **Verificación de la \"Key\" (Clave):**\n    Revisa si debajo o al lado del nombre del proyecto hay un campo pequeño que dice **\"Key\" o \"Clave\"**. A veces, si el nombre es muy corto o tiene caracteres especiales, el sistema no la genera automáticamente. Escribe manualmente 3 letras (ej: `PRO`) y observa si el botón cambia de color.\n\n3.  **Selección de Plantilla:**\n    Asegúrate de haber hecho clic físicamente en uno de los iconos de \"Tipo de Proyecto\" (como Kanban o Scrum). Debe aparecer un **recuadro azul o una marca de verificación** sobre el icono elegido.\n\n**¿Por qué te urge y no avanza?**\nSi ya revisaste lo anterior y sigue igual, es posible que tu sesión haya expirado durante el proceso de registro. Te sugiero **cerrar sesión y volver a entrar**, o presionar `Ctrl + F5` para refrescar la caché del navegador.\n\nSi tras hacer esto el botón sigue gris, por favor dime si ves algún mensaje pequeño en rojo en cualquier parte de la pantalla (aunque no parezca un error) o si el campo \"Key\" está vacío.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Mira, mejor pásame con un humano porque esto no funciona nada bien.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Cuando el sistema no responde como se espera, lo mejor es escalar el caso para que un especialista lo revise directamente.\n\nPara poder transferirte con un agente humano o abrir un ticket de soporte técnico prioritario, necesito que me confirmes lo siguiente:\n\n1.  **¿Tienes algún número de ticket previo (TKT-XXX)?** Si es así, dímelo para consultar su estado inmediatamente.\n2.  **Captura de Pantalla:** Como no puedo ver tu pantalla, si pudieras describir exactamente qué dice el aviso en rojo (por pequeño que sea), me ayudaría a categorizar tu problema para el agente.\n\n### Cómo contactar con un humano ahora mismo:\n*   **Chat en vivo:** Si estás dentro de la plataforma, busca el icono de **interrogación (?)** en la esquina inferior derecha y selecciona **\"Hablar con un agente\"**. El horario de atención es de lunes a viernes de 9:00 a 18:00.\n*   **Correo de Soporte:** Puedes escribir a `soporte@plataforma.com` con el asunto **\"ERROR BLOQUEANTE: Creación de primer proyecto\"**. Esto generará un ticket automático que un técnico revisará en menos de 2 horas.\n\n**Mientras te pones en contacto, una última comprobación técnica que suele ser la causa raíz:**\nSi el botón sigue gris, es muy probable que sea un problema de **caché o cookies** de tu navegador que impide que el formulario se envíe. Intenta abrir una **ventana de incógnito** (Ctrl+Shift+N) e intenta crear el proyecto desde ahí. Si en incógnito funciona, solo necesitas limpiar las cookies de tu navegador habitual.\n\nDime si prefieres que yo mismo genere un reporte interno con los detalles que me has dado hasta ahora.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T11:39:49.615993"
+}

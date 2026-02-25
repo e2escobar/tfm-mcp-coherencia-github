@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0135",
+  "system_type": "mcp",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con mi primer proyecto.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Bienvenido! Es genial que estés comenzando con tu primer proyecto. Para ayudarte a dar los primeros pasos de manera exitosa, aquí tienes una guía de inicio rápido basada en nuestro proceso de onboarding:\n\n### Guía de Inicio Rápido (Tiempo estimado: 55 min)\n\n1.  **Crear tu cuenta (5 min):**\n    *   Registra tu organización en [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup).\n    *   Verifica tu email (el enlace expira en 24 horas).\n    *   Completa la información básica de tu organización.\n\n2.  **Configuración inicial (10 min):**\n    *   Ve a **Configuración > General** para ajustar el idioma, zona horaria y formato de fecha.\n    *   En **Configuración > Usuarios**, invita a los miembros de tu equipo.\n    *   Te recomendamos activar la autenticación de dos factores (2FA) en **Configuración > Seguridad**.\n\n3.  **Personalizar tu Workspace (15 min):**\n    *   Crea categorías de tickets personalizadas.\n    *   Define tus flujos de trabajo (workflows) y estados.\n    *   Configura las prioridades y los Acuerdos de Nivel de Servicio (SLAs).\n\n4.  **Integraciones (20 min):**\n    *   Conecta tu correo electrónico para que el soporte vía email sea automático.\n    *   Integra herramientas como Slack o Teams para recibir notificaciones.\n    *   Opcionalmente, puedes conectar Jira o GitHub.\n\n5.  **Tu primer Ticket (5 min):**\n    *   Crea un ticket de prueba para familiarizarte con la interfaz.\n    *   Asígnalo a alguien de tu equipo, añade comentarios y finalmente ciérralo para ver el flujo completo.\n\n**Recursos adicionales:**\n*   Puedes encontrar videos tutoriales detallados en [https://ejemplo.com/tutorials](https://ejemplo.com/tutorials).\n\n¿Hay algún paso específico en el que necesites más detalle o ayuda técnica?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "No entiendo qué tengo que hacer ahora.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente, a veces el inicio puede ser un poco abrumador. Vamos a ir paso a paso para que no te pierdas.\n\nLo primero que debemos confirmar es: **¿Ya tienes una cuenta creada y has verificado tu correo electrónico?**\n\nSi aún no lo has hecho, este es tu **Paso 1**:\n1. Ve a [https://app.ejemplo.com/signup](https://app.ejemplo.com/signup) y registra tu organización.\n2. Revisa tu bandeja de entrada y haz clic en el enlace de verificación (tienes 24 horas antes de que expire).\n\n**Si ya tienes tu cuenta activa, el siguiente paso lógico es la Configuración General:**\n1. Inicia sesión como administrador.\n2. Ve al **Panel de Control > Configuración > General**.\n3. Allí, ajusta el **idioma**, la **zona horaria** y el **formato de fecha** para que todo el equipo trabaje bajo los mismos parámetros.\n\n**¿Lograste entrar al Panel de Control o necesitas que te guíe en el proceso de registro?**\n\n*(Fuente: Guía de Inicio Rápido y Documentación de Configuración General Básica)*",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya entré al panel pero no veo ninguna opción para crear nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que no veas las opciones de creación por una de estas tres razones comunes. Vamos a revisarlas para que puedas avanzar:\n\n### 1. Verifica tu Rol de Usuario\nSi fuiste invitado a la plataforma, es posible que tengas un rol de **\"Viewer\" (Solo lectura)**. Los usuarios con este rol pueden ver la información pero no tienen permisos para crear tickets o proyectos.\n*   **Cómo comprobarlo:** Ve a tu perfil (esquina superior derecha) y revisa si aparece tu rol. Si eres \"Viewer\", deberás pedirle al administrador de tu cuenta que te cambie a **\"Agent\"** o **\"Manager\"**.\n\n### 2. Ubicación del Botón \"Crear\"\nA veces la interfaz puede ser minimalista. Busca estos elementos en tu panel:\n*   **El botón \"+\":** Suele estar en la parte superior derecha de la pantalla o en una burbuja flotante en la esquina inferior derecha.\n*   **Panel Lateral:** Asegúrate de que el menú lateral esté desplegado. Busca secciones llamadas **\"Tickets\"**, **\"Proyectos\"** o **\"Workspace\"**. Al hacer clic en una de estas categorías, debería aparecer el botón de \"Nuevo\" o \"Crear\".\n\n### 3. Configuración del Workspace (Paso Crítico)\nSi acabas de crear la cuenta, el sistema a veces requiere que definas al menos una **Categoría** o un **Workflow** antes de permitirte crear el primer ticket.\n*   **Qué hacer:** Ve a **Configuración > Personalizar Workspace**.\n*   Asegúrate de que haya al menos una categoría activa (ej: \"Soporte Técnico\" o \"General\").\n\n**¿Ves algún menú lateral con nombres como \"Tickets\" o \"Configuración\", o la pantalla está completamente en blanco?** Esto me ayudará a decirte exactamente dónde hacer clic.\n\n*(Fuente: Guía de Primeros Pasos y Documentación de Sistema de Permisos y Roles)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No, no me sale ningún botón azul.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Es posible que el botón no aparezca porque te encuentras en la sección de **Configuración** o en el **Dashboard general**, donde no siempre hay una opción directa de \"Crear\".\n\nPara encontrar el botón azul (que suele decir **\"+ Nuevo Ticket\"** o **\"+ Crear\"**), sigue estos pasos exactos:\n\n1.  **Ve a la sección de Tickets:** En el menú lateral izquierdo, busca un icono de ticket o la palabra **\"Tickets\"**. Haz clic ahí.\n2.  **Busca en la esquina superior derecha:** Una vez dentro de la sección de Tickets, el botón azul debería aparecer en la parte superior derecha de la pantalla.\n3.  **Verifica tu Rol (Muy importante):** Si sigues sin verlo, es probable que tu usuario tenga el rol de **\"Viewer\" (Solo lectura)**.\n    *   Haz clic en tu nombre/foto en la esquina superior derecha.\n    *   Si dice \"Viewer\", no tendrás el botón azul. Necesitas que un administrador te cambie a **\"Agent\"** o **\"Manager\"**.\n4.  **Revisa si el menú está colapsado:** Si solo ves iconos a la izquierda, haz clic en las tres líneas horizontales (menú hamburguesa) arriba a la izquierda para expandir los nombres de las secciones.\n\n**¿Ves la opción \"Tickets\" en el menú de la izquierda?** Si la ves pero al entrar sigue sin haber botón, confírmame qué rol te aparece en tu perfil para ayudarte a solicitar el cambio.\n\n*(Fuente: Guía de Interfaz de Usuario y Sistema de Permisos RBAC)*",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ¿por qué es tan difícil configurar esto?",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho la frustración. Es normal sentirse así cuando la interfaz no parece mostrar lo que uno espera al principio. Vamos a solucionar esto ahora mismo.\n\nSi no ves el **botón azul** de \"Crear\", suele deberse a que el sistema está esperando que completes un paso previo de configuración o que estás en una pantalla de \"resumen\" vacía.\n\nPor favor, intenta estos 3 pasos rápidos en este orden:\n\n1.  **¿Estás en la sección correcta?**\n    En el menú de la izquierda, busca el icono de un **Ticket** o la palabra **\"Tickets\"**. El botón azul para crear suele aparecer *solo* cuando estás dentro de esa sección específica, no en el Dashboard principal.\n\n2.  **Configuración del Workspace (Paso obligatorio):**\n    A veces, el botón de \"Crear\" no aparece hasta que el sistema sabe *qué* tipo de cosas vas a crear.\n    *   Ve a **Configuración** (icono de engranaje ⚙️).\n    *   Busca **\"Categorías\"** o **\"Workflows\"**.\n    *   Asegúrate de que haya al menos una categoría creada (ej: \"General\"). Si no hay ninguna, el botón de \"Nuevo Ticket\" no sabrá dónde clasificarse y podría no mostrarse.\n\n3.  **Verifica tu Rol de Usuario:**\n    Si alguien más te invitó, es muy probable que tengas el rol de **\"Viewer\"** (Observador). Los \"Viewers\" tienen el botón de creación deshabilitado por seguridad.\n    *   Haz clic en tu nombre/foto (arriba a la derecha).\n    *   Si dice **\"Viewer\"**, contacta a tu administrador para que te cambie a **\"Admin\"** o **\"Agent\"**.\n\n**Un truco rápido:** Prueba presionar la tecla `C` en tu teclado. En muchas de nuestras versiones, este es el atajo rápido para abrir la ventana de \"Crear Nuevo\" sin importar en qué pantalla estés.\n\n¿Te aparece algún mensaje que diga \"No tienes permisos\" o \"Configura tu primer workspace\" en el centro de la pantalla?\n\n*(Fuente: Guía de Configuración Inicial y Gestión de Roles)*",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "A ver, ahora sí me apareció un mensaje de verificación.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ese mensaje es precisamente lo que estaba bloqueando las opciones de creación. En nuestra plataforma, por seguridad, **las funciones de escritura (como crear tickets o proyectos) se habilitan solo después de completar la verificación inicial.**\n\nDependiendo de lo que diga el mensaje, esto es lo que debes hacer:\n\n### 1. Si es Verificación de Email:\n*   Revisa la bandeja de entrada del correo con el que te registraste.\n*   Busca un email de \"Soporte\" o \"Bienvenida\" con un botón que dice **\"Confirmar Cuenta\"** o **\"Verificar Email\"**.\n*   **Nota:** Si no lo ves, revisa la carpeta de *Spam* o *Promociones*. El enlace suele expirar en 24 horas.\n\n### 2. Si es Verificación de Seguridad (2FA):\n*   El sistema te pedirá configurar la Autenticación de Dos Factores.\n*   Sigue los pasos en pantalla para escanear el código QR con una app como Google Authenticator o Authy.\n*   Una vez ingreses el código de 6 dígitos, tu cuenta quedará plenamente activa.\n\n### 3. Si es Verificación de Perfil:\n*   Asegúrate de haber completado los campos obligatorios (Nombre, Organización y Zona Horaria).\n\n**¿Qué sucede después?**\nUna vez que completes la verificación, **refresca la página (F5)**. El panel debería actualizarse y ahora sí verás el **botón azul de \"+ Nuevo\"** o **\"Crear\"** en la parte superior derecha o en la sección de Tickets.\n\n**¿Qué dice exactamente el mensaje que te apareció?** Si me das el texto, puedo decirte exactamente qué botón presionar.\n\n*(Fuente: Guía de Onboarding - Paso 1 y 2: Perfil y Seguridad)*",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice, ¿ya puedo empezar?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "¡Excelente! Ahora que has completado la verificación, tu cuenta tiene todos los permisos activos. **Refresca la página (F5)** para asegurarte de que los cambios se apliquen en tu navegador.\n\nAquí tienes los **3 pasos exactos** para comenzar tu primer proyecto/ticket ahora mismo:\n\n1.  **Ve a la sección de Tickets:**\n    En el menú lateral izquierdo, haz clic en el icono que parece un pequeño ticket o que dice **\"Tickets\"**.\n\n2.  **Busca el Botón Azul:**\n    Ahora que estás verificado, debería aparecer un botón azul que dice **\"+ Nuevo Ticket\"** o **\"+ Crear\"** en la esquina superior derecha de la pantalla.\n\n3.  **Crea tu primer \"Ticket de Prueba\":**\n    *   Haz clic en ese botón azul.\n    *   Escribe un título (ej: \"Mi primer proyecto\").\n    *   Selecciona una categoría (si no hay ninguna, el sistema te pedirá crear una rápida como \"General\").\n    *   Haz clic en **\"Guardar\"** o **\"Crear\"**.\n\n**¿Qué sigue después?**\nUna vez creado, verás el ticket en tu lista. Puedes hacer clic en él para:\n*   Añadir comentarios.\n*   Cambiar el estado (de \"Abierto\" a \"En Progreso\").\n*   Asignártelo a ti mismo para ver cómo se ve el flujo de trabajo.\n\n**¿Lograste ver el botón azul después de refrescar la página?** Si aún no aparece, dime qué sección ves en el centro de la pantalla.\n\n*(Fuente: Guía de Inicio Rápido - Paso 5: Primer Ticket)*",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T19:59:23.352696"
+}

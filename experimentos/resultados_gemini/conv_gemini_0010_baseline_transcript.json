@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0010",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar integración con Slack",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda para conectar mi cuenta con Slack.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Con gusto te ayudo a configurar la integración con Slack. Dependiendo de si deseas una configuración a nivel organizacional o personal, aquí tienes los pasos a seguir:\n\n### Configuración de la Integración (Nivel Organización)\nPara conectar el workspace de tu empresa con Slack, sigue estos pasos:\n1. Crea una **Slack App** en [api.slack.com](https://api.slack.com).\n2. Obtén el **OAuth token** de la aplicación que creaste.\n3. Dirígete en nuestra plataforma a **Panel > Integraciones > Slack**.\n4. Introduce el token y selecciona los canales donde deseas recibir las notificaciones.\n\n**Eventos que puedes monitorear:**\n* Creación de nuevos tickets.\n* Actualizaciones de tickets existentes.\n* Menciones a usuarios.\n\n**Comandos disponibles en Slack:**\nUna vez conectado, podrás usar los comandos `/ticket`, `/status` y `/assign` directamente desde Slack.\n\n---\n\n### Configuración de Notificaciones Personales\nSi lo que buscas es recibir tus alertas individuales en Slack:\n1. Ve a **Configuración de Cuenta > Paso 3: Preferencias de Notificaciones**.\n2. En el canal de Slack/Teams, selecciona si deseas recibir **todas las notificaciones** o **solo menciones**.\n\nSi necesitas ayuda con algún paso específico o si prefieres integrar otra herramienta como Jira o GitHub, házmelo saber.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Es que no me aparece la opción en el panel de integraciones.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Si no visualizas la opción de Slack en el **Panel de Integraciones**, es muy probable que se deba a uno de los siguientes dos motivos basados en nuestra documentación técnica:\n\n1.  **Nivel de Permisos (Rol de Usuario):**\n    La gestión de integraciones y webhooks es una función exclusiva del rol **ADMIN (Administrador)**. \n    *   Si tu rol es **Manager**, **Agent** o **Viewer**, no tendrás acceso a la configuración global de la organización.\n    *   **Solución:** Contacta al administrador de tu sistema para que realice la integración o eleve tus permisos.\n\n2.  **Configuración del Plan:**\n    Algunas integraciones avanzadas o personalizaciones dependen del plan contratado. \n    *   Por ejemplo, las integraciones empresariales suelen estar ligadas a los planes **Pro** o **Enterprise**.\n    *   Si estás en un plan básico, verifica en **Panel de Control > Configuración > General** si hay restricciones aplicadas a tu suscripción.\n\n**¿Cómo verificar tu rol actual?**\nPuedes ir a **Configuración > Usuarios** (si tienes acceso) o revisar tu perfil en **Configuración de Cuenta > Paso 1: Perfil Personal** para confirmar qué permisos tienes asignados.\n\nSi confirmas que eres **Admin** y aun así la opción no aparece, por favor indícame si recibes algún mensaje de error específico o si el panel aparece completamente vacío.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No, solo veo las de Google y Outlook. ¿Dónde está la de Slack?",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la confusión. Si solo visualizas las opciones de **Google Calendar, Outlook, Google Drive o Dropbox**, te encuentras en la sección de **Integraciones Personales** (Configuración de Cuenta > Paso 5), la cual está diseñada para conectar herramientas de productividad individuales.\n\nPara configurar la integración con **Slack**, debes acceder a la configuración de nivel organizacional. Sigue esta ruta exacta:\n\n1.  Asegúrate de haber iniciado sesión como **Administrador (Admin)**.\n2.  Navega al **Panel de Control** (no a tu perfil personal).\n3.  Busca la sección **Integraciones** (ubicada fuera de la configuración de usuario).\n4.  Selecciona **Slack**.\n\n**¿Por qué podría no aparecerte?**\n*   **Rol de Usuario:** Si solo ves integraciones personales, es muy probable que tu rol actual sea **Agent** o **Viewer**. Estos roles no tienen permiso para ver el panel de integraciones globales de la organización. Solo el rol **Admin** tiene acceso completo a esta configuración.\n*   **Sección Incorrecta:** Verifica que no estés en \"Configuración de Cuenta\" (donde están las personales), sino en el **Panel de Administración** general.\n\nSi eres el administrador y aun así no aparece la opción de Slack en el panel global, podría ser una limitación del **Plan Básico**, ya que las integraciones empresariales completas suelen estar disponibles a partir del **Plan Pro** o **Enterprise**.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya entré ahí pero me pide un Token de API y no sé de dónde sacarlo.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Para obtener el **OAuth Token** que te solicita el sistema, debes generarlo directamente desde la plataforma de desarrolladores de Slack. Sigue estos pasos detallados:\n\n1.  **Crear la App en Slack:**\n    *   Ve al sitio [api.slack.com](https://api.slack.com).\n    *   Haz clic en **\"Create New App\"**.\n    *   Selecciona **\"From scratch\"** y asígnale un nombre (por ejemplo, \"Soporte Técnico\").\n    *   Selecciona el **Workspace** de tu empresa donde quieres instalarla.\n\n2.  **Configurar Permisos (Scopes):**\n    *   En el menú lateral de Slack API, ve a **\"OAuth & Permissions\"**.\n    *   Busca la sección **\"Scopes\"** y añade los permisos necesarios (como `chat:write`, `incoming-webhook`, etc., dependiendo de qué alertas quieras recibir).\n\n3.  **Instalar la App y Obtener el Token:**\n    *   Sube de nuevo a la parte superior de esa misma página (**OAuth & Permissions**) y haz clic en **\"Install to Workspace\"**.\n    *   Slack te pedirá autorizar la aplicación.\n    *   Una vez autorizada, aparecerá un campo llamado **\"Bot User OAuth Token\"** (comienza usualmente con `xoxb-`).\n\n4.  **Vincular en nuestra plataforma:**\n    *   Copia ese token (`xoxb-...`).\n    *   Regresa a **Panel > Integraciones > Slack** en nuestra aplicación.\n    *   Pega el token en el campo correspondiente y guarda la configuración.\n\nUna vez hecho esto, podrás seleccionar los canales específicos para las notificaciones de tickets y empezar a usar los comandos como `/ticket` o `/status`.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿En la configuración de Slack? Es que hay mil menús, no lo encuentro.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Es comprensible, el panel de **Slack API** tiene muchas opciones. Para obtener el token rápidamente, ignora el resto de menús y ve directo a estos puntos clave:\n\n1.  **Entra a tu App:** En [api.slack.com/apps](https://api.slack.com/apps), haz clic en el nombre de la aplicación que creaste (por ejemplo, \"Soporte Técnico\").\n2.  **Configura Permisos (Paso Crítico):**\n    *   En el menú de la izquierda, busca la sección **Features** y haz clic en **OAuth & Permissions**.\n    *   Baja hasta encontrar la sección **Scopes** (Ámbitos).\n    *   En **Bot Token Scopes**, haz clic en \"Add an OAuth Scope\" y agrega al menos `chat:write` (para que el sistema pueda enviar mensajes).\n3.  **Instala en el Workspace:**\n    *   Sube de nuevo al inicio de esa misma página (**OAuth & Permissions**).\n    *   Verás un botón grande que dice **Install to Workspace** (o *Reinstall to Workspace*). Haz clic en él y dale a \"Permitir\".\n4.  **Copia el Token:**\n    *   Tras autorizarla, en esa misma pantalla aparecerá un cuadro llamado **OAuth Tokens for Your Workspace**.\n    *   Copia el código que empieza por **`xoxb-`** (ese es el **Bot User OAuth Token**).\n\n**Ese es el Token que debes pegar en nuestro Panel > Integraciones > Slack.**\n\n**Un detalle importante:** Una vez que pegues el token en nuestra plataforma, recuerda que para que las notificaciones lleguen a un canal específico de Slack, debes invitar a la aplicación al canal escribiendo `/invite @NombreDeTuApp` dentro de Slack.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo tengo, ¿ahora solo lo pego y ya queda listo?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Casi listo. Una vez que pegues el **OAuth Token** en el campo correspondiente en **Panel > Integraciones > Slack**, solo te faltan un par de pasos finales para que los mensajes empiecen a llegar:\n\n1.  **Guardar la Configuración:** Haz clic en el botón de guardar dentro de nuestra plataforma para que el sistema valide el token.\n2.  **Seleccionar Canales:** En ese mismo panel de nuestra aplicación, ahora deberías poder **seleccionar los canales** de Slack donde quieres que se publiquen las notificaciones (por ejemplo, un canal de `#soporte` o `#alertas`).\n3.  **Invitar al Bot en Slack (Muy Importante):** \n    *   Ve a tu aplicación de Slack.\n    *   Entra al canal donde quieres recibir los avisos.\n    *   Escribe el comando: `/invite @NombreDeTuApp` (sustituye por el nombre que le pusiste a la app en el portal de Slack). Si no haces esto, el bot no tendrá permiso para escribir en el canal aunque el token sea correcto.\n\n**¿Qué eventos empezarás a ver?**\nA partir de ahora, el sistema enviará notificaciones automáticas para:\n*   **Nuevo ticket** (`ticket.created`)\n*   **Actualizaciones** (`ticket.updated`)\n*   **Menciones** a miembros del equipo.\n\nSi en algún momento quieres usar los comandos interactivos, recuerda que ya tienes disponibles `/ticket`, `/status` y `/assign` directamente en Slack. ¡Ya está todo configurado!",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Me dice que el token no es válido, qué frustración... ¿puedes revisar qué pasa?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento mucho la frustración, entiendo que el proceso con los tokens de Slack puede ser confuso. Como asistente virtual, **no tengo acceso directo a tu sistema ni a tus credenciales** para revisarlo internamente, pero basándome en la documentación técnica, el error de \"token no válido\" suele deberse a tres causas comunes que puedes verificar ahora mismo:\n\n1.  **Tipo de Token Incorrecto:**\n    *   Asegúrate de estar copiando el **Bot User OAuth Token** (que comienza con `xoxb-`).\n    *   Si estás usando el *User OAuth Token* (que empieza con `xoxp-`), el sistema podría rechazarlo por falta de permisos de escritura.\n\n2.  **Falta de Permisos (Scopes):**\n    *   Regresa a [api.slack.com](https://api.slack.com) > **OAuth & Permissions**.\n    *   Baja a la sección **Scopes** y verifica que hayas añadido al menos el permiso `chat:write` en la sección **Bot Token Scopes**.\n    *   **Importante:** Si añadiste el permiso *después* de generar el token, debes hacer clic en el botón **\"Reinstall to Workspace\"** en la parte superior de esa misma página para que el token se actualice con los nuevos permisos.\n\n3.  **Copiado incompleto o espacios:**\n    *   Verifica que al pegar el token en nuestro panel no se haya incluido un espacio en blanco al principio o al final.\n    *   Asegúrate de copiar la cadena completa, incluyendo el prefijo `xoxb-`.\n\n**Una prueba rápida de diagnóstico:**\nSi después de reinstalar la app en Slack y copiar el nuevo token sigue fallando, intenta lo siguiente:\n*   Ve a **Panel > Configuración > Sistema > Limpiar Caché** en nuestra plataforma. A veces el sistema mantiene sesiones previas que interfieren con la validación de nuevas integraciones.\n\nSi el error persiste, ¿podrías confirmarme si el token que estás usando empieza efectivamente por `xoxb-`?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T06:46:14.590304"
+}

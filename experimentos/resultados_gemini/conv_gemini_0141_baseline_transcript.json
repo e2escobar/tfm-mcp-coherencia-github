@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0141",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "troubleshooting",
+  "description": "Datos no sincronizando entre sistemas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con la plataforma.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento que estés teniendo inconvenientes con la plataforma. Estoy aquí para ayudarte a resolverlo.\n\nPara poder brindarte la asistencia adecuada, ¿podrías darme más detalles sobre lo que está sucediendo? Por ejemplo, puede ser útil saber si el problema está relacionado con:\n\n*   **Acceso o Autenticación:** Problemas para iniciar sesión, resetear contraseñas o configurar el 2FA.\n*   **Rendimiento:** Si notas que el sistema está lento o los reportes tardan en cargar.\n*   **Errores específicos:** Si visualizas algún mensaje de error (como un Error 500 o problemas de conexión).\n*   **Configuración o Integraciones:** Problemas con Slack, Jira, la API o webhooks.\n*   **Un Ticket existente:** Si necesitas información sobre el estado de un ticket específico (por ejemplo, el TKT-001 o TKT-042).\n\nQuedo atento a tu respuesta para indicarte los pasos a seguir.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Los datos no están pasando de una aplicación a otra.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, parece que estás experimentando un problema de **sincronización de datos** entre aplicaciones.\n\nPara resolver este inconveniente, te sugiero seguir estos pasos de diagnóstico basados en nuestra documentación técnica:\n\n1.  **Verificar Permisos:** Asegúrate de que el usuario que configuró la integración tenga los roles adecuados (Admin o Manager) y que los permisos no hayan sido modificados.\n2.  **Limpiar la Caché:** En ocasiones, datos antiguos pueden causar conflictos. Puedes ejecutar el comando:\n    *   `cache-clear` (o desde el Panel > Configuración > Sistema > Limpiar Caché).\n3.  **Revisar Logs de Sincronización:** Consulta el archivo de registro específico para identificar errores de comunicación o bloqueos:\n    *   Ruta del log: `/var/log/producto/sync.log`\n4.  **Estado de la Base de Datos:** Verifica que no haya conflictos de concurrencia (locks) o problemas en el pool de conexiones.\n\n**Si estás utilizando Webhooks para pasar estos datos:**\n*   Asegúrate de que la URL de destino sea **HTTPS**.\n*   Verifica en el Panel > Integraciones > Webhooks si los eventos correctos están seleccionados.\n*   Revisa los **logs de deliveries** (disponibles por 30 días) para ver si hay errores de red o firmas HMAC inválidas.\n\n¿Podrías confirmarme qué aplicaciones estás intentando conectar (por ejemplo, Jira, Slack, Salesforce) o si estás usando nuestra API directamente? Esto me ayudará a darte una solución más específica.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Del CRM al gestor de facturas, no se actualiza nada.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo, la falta de sincronización entre el CRM y el gestor de facturas es un problema crítico para la operación.\n\nDado que esta comunicación suele depender de nuestra **API** o del sistema de **Webhooks**, te sugiero realizar las siguientes comprobaciones técnicas basadas en nuestra documentación:\n\n1.  **Verificar Límites de la API (Rate Limiting):**\n    *   Si el CRM envía una gran cantidad de datos, podrías estar excediendo el límite de peticiones.\n    *   **Límites por tier:** Gratis (100 req/hora), Básico (1000 req/hora), Pro (10000 req/hora).\n    *   **Diagnóstico:** Revisa si recibes un **Error 429** en los logs del CRM. Puedes verificar los headers de respuesta `X-RateLimit-Remaining` para ver cuántas peticiones te quedan.\n\n2.  **Revisar el Estado de los Webhooks:**\n    *   Si la integración usa webhooks, ve a **Panel > Integraciones > Webhooks**.\n    *   Comprueba si hay fallos en las entregas. El sistema realiza **3 reintentos automáticos** con un retraso exponencial (1, 5 y 15 minutos).\n    *   Asegúrate de que la URL del gestor de facturas sea **HTTPS** y que el `X-Webhook-Signature` sea válido si tienes configurada la firma HMAC.\n\n3.  **Logs de Sincronización y Errores:**\n    *   Accede al servidor y revisa el log específico: `/var/log/producto/sync.log`.\n    *   Si el problema es interno del servidor, revisa `/var/log/producto/error.log` para descartar un **Error 500**.\n\n4.  **Permisos de la API Key:**\n    *   Si estás usando un token o API Key, verifica en **Configuración > Seguridad** que el usuario asociado tenga el rol de **Admin** o **Manager**, ya que los roles de Agent o Viewer tienen restricciones para modificar datos.\n\n**Nota importante:** Si tu CRM es **Salesforce**, actualmente tenemos el **TKT-002** en estado `in_progress` precisamente para mejorar la sincronización bidireccional de leads y oportunidades. Si este es tu caso, es posible que algunas funciones aún no estén totalmente operativas.\n\n¿Sabes si la conexión se realiza mediante nuestra API REST o a través de un webhook configurado manualmente?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no es un tema de conexión.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Si has descartado problemas de conexión, el fallo podría estar en el procesamiento interno de los datos, la lógica de permisos o la configuración de la base de datos.\n\nBasado en la sección de **Problemas de Sincronización de Datos** de nuestra documentación técnica, te sugiero revisar los siguientes puntos:\n\n1.  **Conflictos de Concurrencia (Locks):**\n    *   Es posible que los registros estén bloqueados en la base de datos, impidiendo la actualización.\n    *   **Acción:** Revisa el log en `/var/log/producto/sync.log` en busca de errores de tipo \"lock\" o \"deadlock\".\n\n2.  **Mapeo de Campos Customizados:**\n    *   Si estás pasando datos del CRM al gestor de facturas, asegúrate de que los campos coincidan exactamente. Un error común (como se menciona en el **TKT-015**) es que el mapeo de campos personalizados no sea correcto, lo que hace que la API reciba los datos pero no sepa dónde guardarlos.\n\n3.  **Permisos de Usuario (RBAC):**\n    *   Verifica que el usuario o la API Key utilizada tenga un rol de **Admin** o **Manager**. Los roles de **Agent** o **Viewer** tienen restricciones de escritura que podrían estar bloqueando la creación de facturas desde el CRM.\n\n4.  **Connection Pool de la Base de Datos:**\n    *   Si la conexión es estable pero los datos no se guardan, el \"pool\" de conexiones a la base de datos podría estar saturado.\n    *   **Acción:** Verifica el estado de la base de datos (PostgreSQL o MySQL) y asegúrate de que no haya alcanzado el límite de conexiones simultáneas.\n\n5.  **Memoria y Workers:**\n    *   Si el volumen de datos es alto, el sistema podría estar descartando tareas por falta de recursos.\n    *   **Solución:** Intenta incrementar la memoria asignada en la configuración (`MEMORY_LIMIT=8G`) y escalar el número de workers (`WORKERS=4`) para procesar las peticiones del CRM más rápido.\n\n**¿Has notado si este problema ocurre con todos los registros o solo con algunos específicos?** Si es con registros grandes, podría ser un problema de memoria similar al reportado en el **TKT-003**.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Me urge porque tengo clientes esperando y la información está congelada.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia de tu situación, especialmente con clientes esperando. Cuando la información parece \"congelada\" y los pasos básicos no funcionan, debemos tomar medidas de diagnóstico más profundas de inmediato.\n\nAquí tienes las acciones de emergencia que puedes realizar ahora mismo según nuestra documentación técnica:\n\n### 1. Acción Inmediata de Desbloqueo\n*   **Limpiar Caché del Sistema:** Ve a **Panel > Configuración > Sistema > Limpiar Caché**. Esto fuerza al sistema a invalidar datos antiguos que puedan estar bloqueando la sincronización.\n*   **Cerrar Sesiones Inactivas:** En el mismo panel, cierra las sesiones inactivas para liberar recursos del servidor y del pool de conexiones de la base de datos.\n\n### 2. Verificación de Recursos (Panel de Métricas)\nAccede a **Panel > Métricas** para revisar el uso de recursos en tiempo real. Si ves que el uso de CPU o Memoria está al límite:\n*   **Incrementar Memoria:** Si tienes acceso al archivo de configuración, asegúrate de que `MEMORY_LIMIT` esté al menos en **8G**.\n*   **Escalar Workers:** Aumenta el parámetro `WORKERS=4` para procesar las colas de datos pendientes del CRM más rápido.\n\n### 3. Diagnóstico de Error Crítico (Logs)\nSi los datos no se mueven, es probable que haya un error silencioso. Revisa estos dos archivos específicos:\n*   `/var/log/producto/error.log`: Busca errores **HTTP 500**. Si aparecen, verifica que el espacio en disco no esté lleno (`df -h`) y que la base de datos sea accesible.\n*   `/var/log/producto/sync.log`: Busca \"locks\" o conflictos de concurrencia que podrían estar \"congelando\" las tablas de facturación.\n\n### 4. Soporte y Escalación\nDependiendo de tu plan, estos son los tiempos de respuesta para emergencias críticas:\n*   **Plan Enterprise:** Tienes soporte **24/7** con respuesta en **1 hora** y una línea telefónica dedicada.\n*   **Plan Pro:** Respuesta en **4 horas** (L-V 8:00-20:00 GMT).\n*   **Plan Básico:** Respuesta en **24 horas**.\n\n**¿Deseas que procedamos a abrir un ticket de soporte con prioridad \"High\" (Alta) ahora mismo?** Si es así, confírmame los detalles y lo asociaremos a tu cuenta para que un agente (como Ana García o Carlos López, que gestionan casos de alta prioridad como el TKT-001 o TKT-042) pueda intervenir de inmediato.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Me vas a ayudar o solo me vas a dar respuestas automáticas?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración y la urgencia de tener a tus clientes esperando. Mi objetivo es darte la solución técnica más rápida basada en nuestros protocolos, pero si los pasos de autogestión no están funcionando, lo más efectivo ahora es **escalar tu caso a un agente humano de soporte técnico de inmediato.**\n\nPara desbloquearte lo antes posible, esto es lo que podemos hacer:\n\n1.  **Escalación por Plan de Soporte:**\n    *   Si tienes el **Plan Enterprise**, tienes soporte **24/7** y una línea telefónica dedicada con un tiempo de respuesta de **1 hora**.\n    *   Si estás en el **Plan Pro**, el horario es de **8:00 a 20:00 GMT** (Lunes-Viernes) con respuesta en **4 horas**.\n    *   Si es el **Plan Básico**, el tiempo es de **24 horas**.\n\n2.  **Creación de Ticket de Alta Prioridad:**\n    Puedo redactar ahora mismo un ticket con prioridad **High** (Alta), similar al **TKT-001** (que trata errores de producción), para que agentes como **Ana García** (especialista en bases de datos y migraciones) o **Carlos López** (especialista en integraciones) lo tomen de inmediato.\n\n3.  **Información Crítica para el Técnico:**\n    Para que el agente no pierda tiempo cuando reciba el caso, por favor confírmame estos dos puntos que son los que ellos revisarán primero:\n    *   ¿Has verificado si hay errores **HTTP 500** en el archivo `/var/log/producto/error.log`? (Esto indicaría un fallo del servidor, no de la conexión).\n    *   ¿El problema ocurre con **todos** los clientes o solo con los nuevos? (Esto ayuda a descartar si es un problema de permisos de roles o de la base de datos).\n\n**¿Deseas que proceda a abrir el ticket de soporte con prioridad máxima ahora mismo?** Solo necesito que me confirmes tu plan o el nombre de tu organización para registrarlo.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Dime qué más tengo que hacer para que esto sincronice de una vez.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para que la sincronización se reactive de inmediato, debemos ir más allá de la configuración básica y revisar los componentes que \"mueven\" los datos en segundo plano. Si la conexión es estable pero los datos están \"congelados\", el problema suele estar en el motor de procesamiento o en el almacenamiento.\n\nAquí tienes los pasos técnicos definitivos para forzar la reactivación:\n\n1.  **Verificar Redis y Workers (El \"Motor\" de Sincronización):**\n    Desde la versión 2.0, el sistema requiere **Redis** para gestionar tareas en segundo plano. Si el servicio de Redis o los workers están caídos, los datos del CRM se quedan en una cola y nunca llegan al gestor de facturas.\n    *   **Acción:** Asegúrate de que la variable `REDIS_URL` o `CELERY_BROKER_URL` esté correctamente configurada.\n    *   **Escalado:** Incrementa el número de workers en tu configuración (`WORKERS=4`) para procesar la cola acumulada de clientes.\n\n2.  **Comprobar el Espacio en Disco:**\n    Si el disco del servidor está al 100%, la base de datos (PostgreSQL/MySQL) entrará en modo de solo lectura y no podrá guardar nuevas facturas.\n    *   **Comando:** Ejecuta `df -h` en la terminal del servidor.\n    *   **Solución:** Si está lleno, limpia logs antiguos en `/var/log/producto/` para liberar espacio inmediatamente.\n\n3.  **Revisar el Pool de Conexiones de la Base de Datos:**\n    Si tienes muchos clientes esperando, es posible que el \"connection pool\" esté saturado, impidiendo que el CRM escriba nuevos datos.\n    *   **Acción:** Reinicia el servidor de aplicaciones (`producto runserver` o reinicia el contenedor Docker) para liberar conexiones bloqueadas y refrescar el pool.\n\n4.  **Ejecutar Migraciones Pendientes:**\n    Si hubo una actualización reciente (como a la v2.5 o v3.0), el esquema de la base de datos pudo haber cambiado. Si no se ejecutaron las migraciones, los datos del CRM rebotarán al intentar guardarse en tablas antiguas.\n    *   **Comando:** Ejecuta `producto db migrate` para asegurar que la estructura de la base de datos sea la correcta.\n\n5.  **Validar Variables de Entorno Críticas:**\n    Revisa que `DATABASE_URL` apunte a la base de datos de producción externa y no a una instancia de SQLite (que es solo para desarrollo y no soporta alta concurrencia).\n\n**¿Qué hacer ahora mismo?**\nSi tras reiniciar los workers y verificar el disco el problema persiste, **necesito que me confirmes si ves algún error específico en `/var/log/producto/sync.log`**. \n\nSi prefieres que un ingeniero intervenga ya, puedo abrir un ticket con prioridad **High** (Alta) asignado a **Ana García** (especialista en bases de datos y migraciones) mencionando que ya revisaste Redis, el espacio en disco y el pool de conexiones. ¿Procedo con la apertura del ticket?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T17:57:51.834412"
+}

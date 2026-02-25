@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0078",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "configuration",
+  "description": "Configurar webhooks",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, necesito ayuda con los webhooks.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Claro! Con gusto te ayudo a configurar y entender cómo funcionan los webhooks en nuestra plataforma.\n\nDe acuerdo con nuestra documentación técnica, los webhooks te permiten recibir notificaciones en tiempo real sobre eventos específicos. Aquí tienes los detalles clave para comenzar:\n\n### 1. Eventos Disponibles\nPuedes suscribirte a los siguientes eventos:\n*   `ticket.created`: Cuando se crea un nuevo ticket.\n*   `ticket.updated`: Al realizar cambios en un ticket existente.\n*   `ticket.closed`: Cuando un ticket se marca como cerrado.\n*   `user.created`: Al registrarse un nuevo usuario.\n*   `comment.added`: Cuando se añade un comentario a un ticket.\n\n### 2. Configuración Técnica\nPara activar un webhook, debes realizar una solicitud **POST** al endpoint `/webhooks` con la siguiente estructura:\n*   **URL**: La dirección de tu servidor donde recibirás los datos.\n*   **Events**: Una lista de los eventos que deseas monitorear.\n\n### 3. Seguridad y Reintentos\n*   **Seguridad**: Cada notificación incluye un header `X-Webhook-Signature` (HMAC-SHA256) para que puedas verificar que la solicitud proviene de nosotros.\n*   **Confiabilidad**: Si tu servidor no responde, el sistema realizará **3 reintentos automáticos** con un retraso exponencial (*exponential backoff*).\n\n¿Estás intentando configurar un evento en particular o necesitas ayuda con el código para recibir la notificación? (Fuente: *Webhooks y Eventos - api_webhooks*)",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Quiero conectar mi tienda con Slack.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para conectar tu tienda con Slack, puedes utilizar nuestra integración oficial que permite recibir notificaciones de tickets y gestionar estados directamente desde tus canales.\n\nAquí tienes los pasos para realizar la configuración:\n\n### Pasos para la Integración\n1.  **Crear la App en Slack**: Dirígete a [api.slack.com](https://api.slack.com) y crea una nueva aplicación para tu espacio de trabajo.\n2.  **Obtener Token**: Genera y copia el **OAuth Token** de tu aplicación de Slack.\n3.  **Configuración en el Panel**: Ve a tu panel de administración en nuestra plataforma, navega a **Configuración > Integraciones > Slack** y pega el token obtenido.\n4.  **Seleccionar Canales**: Elige los canales específicos donde deseas recibir las notificaciones automáticas.\n\n### Funcionalidades Disponibles\n*   **Notificaciones Automáticas**: Recibirás alertas sobre nuevos tickets, actualizaciones y menciones.\n*   **Comandos de Slash**: Puedes interactuar con la plataforma directamente desde Slack usando:\n    *   `/ticket`: Para crear un ticket rápido.\n    *   `/status`: Para consultar el estado de un ticket.\n    *   `/assign`: Para asignar un ticket a un miembro del equipo.\n\n¿Necesitas ayuda con algún paso específico de la creación de la App en Slack? (Fuente: *Integración con Slack - integration_slack*)",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No me está funcionando, me sale un error al guardar la URL.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Lamento que estés teniendo problemas para guardar la URL. Este error suele ocurrir por validaciones de seguridad o de conectividad.\n\nBasado en nuestra base de conocimientos y guías técnicas, aquí están las causas más comunes y cómo solucionarlas:\n\n### 1. Requisito de Protocolo HTTPS\nPor seguridad, el sistema **solo acepta URLs que comiencen con `https://`**. Si estás intentando usar `http://`, el formulario rechazará la URL automáticamente. Asegúrate de que tu servidor tenga un certificado SSL válido.\n\n### 2. Validación de Accesibilidad\nAl momento de guardar, nuestro sistema intenta realizar un \"handshake\" o una pequeña petición de prueba a la URL. El guardado fallará si:\n*   **Firewall/Bloqueo**: Tu servidor está bloqueando las peticiones entrantes de nuestras IPs.\n*   **Certificado SSL Inválido**: Si el certificado está vencido o no es de una entidad de confianza (como Let's Encrypt), la conexión fallará.\n*   **Error 500 en tu servidor**: Si tu endpoint responde con un error interno al recibir la petición de prueba.\n\n### 3. Formato de la URL\nAsegúrate de que no haya espacios en blanco al inicio o al final, y que la estructura sea correcta (ejemplo: `https://tu-tienda.com/api/slack-webhook`).\n\n**Para ayudarte mejor, ¿podrías decirme qué mensaje de error específico te aparece o si estás usando una URL de prueba (como ngrok)?**\n\n*(Fuentes: Configuración de webhooks - kb_008 / Problemas de Conexión - trouble_conexion_red)*",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es una de Slack, termina en /hooks/services.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo el problema. El error al guardar la URL ocurre porque estás intentando usar una **URL de Incoming Webhook de Slack** (las que terminan en `/hooks/services`) en nuestra sección de **Webhooks genéricos**, y estos dos sistemas no son compatibles directamente.\n\nNuestra sección de \"Webhooks\" envía datos en un formato técnico específico que Slack no puede leer sin un intermediario. Para que la conexión funcione correctamente, debes usar nuestra **integración oficial de Slack**, que utiliza un **OAuth Token** en lugar de una URL de webhook.\n\nAquí tienes los pasos para hacerlo de la forma correcta:\n\n### 1. Obtener el Token en Slack\nNo uses la URL de \"Incoming Webhook\". En su lugar:\n1. Ve a [api.slack.com/apps](https://api.slack.com/apps) y selecciona tu aplicación.\n2. En el menú lateral, ve a **OAuth & Permissions**.\n3. En la sección **Scopes**, asegúrate de añadir los permisos necesarios (como `chat:write` y `commands`).\n4. Haz clic en **Install to Workspace** y copia el **Bot User OAuth Token** (comienza con `xoxb-`).\n\n### 2. Configurar en nuestra plataforma\n1. Ve a tu panel de administración.\n2. Navega a **Configuración > Integraciones > Slack**.\n3. Pega el **OAuth Token** que copiaste en el paso anterior.\n4. Guarda los cambios.\n\n### ¿Por qué es mejor así?\n*   **Sin errores de guardado**: El sistema validará el token directamente con Slack.\n*   **Funciones extra**: Podrás usar comandos como `/ticket` o `/status` dentro de Slack.\n*   **Formato automático**: Los mensajes se verán correctamente formateados con botones y estados, algo que no podrías hacer con un webhook simple.\n\n**¿Tienes acceso a la sección de \"OAuth & Permissions\" en tu configuración de Slack para obtener ese token?** (Fuente: *Integración con Slack - integration_slack*)",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya revisé los permisos y todo parece bien, pero sigue fallando.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si los permisos parecen estar bien pero la integración sigue fallando, es probable que falte un detalle técnico en la configuración del token o en la instalación de la App en Slack.\n\nPara resolverlo, por favor verifica estos **3 puntos críticos**:\n\n### 1. Tipo de Token Correcto\nAsegúrate de que el token que estás pegando comience con **`xoxb-`** (Bot User OAuth Token).\n*   Si el token empieza con `xoxp-` (User Token), la integración no funcionará correctamente para enviar notificaciones automáticas.\n*   Lo encuentras en Slack API > **OAuth & Permissions** > **Bot User OAuth Token**.\n\n### 2. Scopes (Permisos) Obligatorios\nPara que la conexión sea exitosa, tu App de Slack **debe** tener configurados exactamente estos permisos en la sección \"Scopes\":\n*   `chat:write`: Para que el sistema pueda enviar mensajes a tus canales.\n*   `commands`: Para que puedas usar `/ticket` o `/status`.\n*   `incoming-webhook`: (Opcional, pero recomendado para mayor compatibilidad).\n*   `channels:read`: Para que el sistema pueda listar tus canales y tú puedas elegirlos.\n\n**Importante:** Si agregaste estos permisos *después* de haber instalado la App, debes hacer clic en el botón **\"Reinstall to Workspace\"** en Slack para que los cambios surtan efecto.\n\n### 3. ¿Dónde estás pegando el token?\nAsegúrate de no estar usando la sección de \"Webhooks\" (donde te pedía una URL). Debes ir a:\n**Configuración > Integraciones > Slack** y pegar el token en el campo que dice **\"OAuth Token\"**.\n\n---\n\n**¿Te aparece algún mensaje de error específico al intentar guardar (ej. \"Invalid Token\", \"Missing Scopes\", \"Connection Timeout\")?**\n\nSi prefieres que revisemos tu caso a fondo, puedo abrir un ticket de soporte para que un técnico lo verifique. Solo confírmame si deseas hacerlo. (Fuente: *Integración con Slack - integration_slack*)",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Hay algún paso extra que no esté viendo en el panel?",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, hay un par de detalles técnicos en el panel de Slack que a veces se pasan por alto y son fundamentales para que la conexión se establezca correctamente.\n\nAquí tienes los **3 pasos \"extra\"** que debes verificar en el panel de configuración de tu App en Slack (api.slack.com):\n\n### 1. Configurar la Redirect URL (URL de Redirección)\nAunque estés usando un token, Slack necesita saber a dónde enviar la confirmación.\n*   En el panel de Slack, ve a **OAuth & Permissions**.\n*   Busca la sección **Redirect URLs**.\n*   Añade la URL oficial de nuestra plataforma: `https://api.tu-plataforma.com/auth/slack/callback` (sustituye \"tu-plataforma\" por el dominio que usas para acceder al panel).\n*   **No olvides hacer clic en \"Save URLs\"**.\n\n### 2. Activar la Interactividad (Interactivity)\nSi quieres usar los comandos como `/ticket` o recibir botones en los mensajes:\n*   En el panel de Slack, ve a **Interactivity & Shortcuts**.\n*   Activa el interruptor de **Interactivity** a \"On\".\n*   En **Request URL**, pega: `https://api.tu-plataforma.com/slack/events`.\n*   Haz clic en **Save Changes**.\n\n### 3. Suscripción a Eventos (Event Subscriptions)\nPara que Slack nos avise cuando algo sucede en tu canal:\n*   Ve a **Event Subscriptions** y actívalo (\"On\").\n*   En **Request URL**, usa la misma: `https://api.tu-plataforma.com/slack/events`.\n*   En **Subscribe to bot events**, añade: `message.channels`, `app_mention` y `reaction_added`.\n*   Haz clic en **Save Changes**.\n\n---\n\n**¿Has configurado alguna de estas URLs en el panel de Slack?** Si ya lo hiciste y sigue fallando, por favor facilítame el **ID de tu cuenta** o, si ya tienes un ticket abierto, el número (ej. **TKT-12345**) para revisar los logs de error específicos de tu conexión. (Fuente: *Integración con Slack - integration_slack*)",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T15:50:33.839829"
+}

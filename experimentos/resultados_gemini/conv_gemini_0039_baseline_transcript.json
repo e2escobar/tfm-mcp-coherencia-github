@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0039",
+  "system_type": "baseline",
+  "domain": "atencion_cliente",
+  "category": "onboarding",
+  "description": "Primer proyecto en plataforma",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, estoy intentando crear mi primer proyecto y no me deja.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Hola! Lamento que estés teniendo dificultades para comenzar. Para poder ayudarte mejor, ¿podrías confirmarme en qué paso del proceso te encuentras o si te aparece algún error específico?\n\nSi te refieres a la configuración inicial de tu organización y cuenta, te recomiendo seguir nuestra **Guía de Inicio Rápido**, que suele resolver la mayoría de los problemas de configuración inicial:\n\n1.  **Registro y Verificación:** Asegúrate de haber registrado tu organización en `https://app.ejemplo.com/signup` y, muy importante, **verificar tu email** a través del enlace que recibiste (este expira en 24 horas).\n2.  **Configuración General:** Accede como administrador a **Panel de Control > Configuración > General** para establecer el idioma y la zona horaria.\n3.  **Instalación Técnica:** Si te refieres a la instalación del software en tu servidor, recuerda que los pasos básicos son:\n    *   `pip install producto-nombre`\n    *   `producto-nombre init` (para crear la configuración)\n    *   `producto-nombre db migrate` (para la base de datos)\n    *   `producto-nombre runserver`\n\n**Causas comunes de errores al iniciar:**\n*   **Falta de permisos:** Debes tener un rol de **Admin** para realizar la configuración global.\n*   **Requisitos del sistema:** Verifica que tengas al menos **Python 3.10+** y **4GB de RAM**.\n*   **Variables de entorno:** Si estás en un entorno técnico, asegúrate de tener configuradas `DATABASE_URL` y `SECRET_KEY`.\n\nSi me proporcionas más detalles sobre el mensaje de error que visualizas, podré darte una solución más precisa.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un aviso en rojo pero no entiendo qué falta.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Cuando aparece un aviso en rojo sin un mensaje detallado, suele deberse a que falta algún parámetro obligatorio en la configuración inicial o a un problema de conexión con el servidor.\n\nBasado en la documentación técnica, te sugiero revisar estos **3 puntos críticos** que suelen causar este tipo de alertas:\n\n### 1. Variables de Entorno Obligatorias\nSi estás realizando la instalación técnica, el sistema no iniciará correctamente si faltan estas variables en tu configuración:\n*   **`DATABASE_URL`**: La cadena de conexión a tu base de datos (PostgreSQL 12+, MySQL 8+ o SQLite para dev).\n*   **`SECRET_KEY`**: Una clave de seguridad única para tu instancia.\n*   **`ALLOWED_HOSTS`**: Los dominios desde los cuales se permite el acceso.\n\n### 2. Verificación de Dependencias (Requisitos Mínimos)\nAsegúrate de que tu entorno cumpla con lo siguiente:\n*   **Python 3.10+** (Versiones anteriores no son compatibles con la v3.0).\n*   **4GB de RAM** y **2GB de espacio en disco**.\n*   Si usas Docker, verifica que los volúmenes tengan permisos de escritura.\n\n### 3. Diagnóstico de Conexión\nSi el error ocurre al intentar guardar cambios en el panel web:\n*   **Verifica el Firewall:** Asegúrate de que los puertos **80, 443 o 8000** estén abiertos.\n*   **Estado de la Base de Datos:** Confirma que el servicio de base de datos esté corriendo. Puedes intentar el comando `producto-nombre db migrate` para ver si hay errores de comunicación.\n*   **Logs de Error:** Revisa el archivo `/var/log/producto/error.log` para ver el detalle exacto del aviso en rojo.\n\n**¿Estás intentando configurar el sistema desde la terminal (línea de comandos) o desde la interfaz gráfica del navegador?** Esto me ayudará a darte el comando o la sección exacta que debes revisar.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Ya puse el nombre y la descripción, pero el botón de continuar no se activa.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si el botón de continuar no se activa después de ingresar el nombre y la descripción, lo más probable es que falte algún paso de la **Configuración Inicial** o un requisito de seguridad obligatorio.\n\nBasado en la guía de **Primeros Pasos** y **Configuración de Cuenta**, por favor verifica lo siguiente:\n\n1.  **Verificación de Email:** ¿Ya confirmaste tu cuenta a través del enlace que se envió a tu correo? El sistema suele bloquear el avance en la configuración si el email no ha sido verificado (recuerda que el link expira en 24 horas).\n2.  **Campos Obligatorios Adicionales:** Además del nombre y la descripción, asegúrate de haber completado:\n    *   **Idioma y Zona Horaria:** Ve a `Configuración > General` y verifica que estos campos tengan un valor seleccionado.\n    *   **Configuración de Seguridad:** En algunos planes, es obligatorio configurar la **Autenticación de Dos Factores (2FA)** para continuar. Puedes hacerlo en `Configuración > Seguridad > Autenticación de Dos Factores`.\n3.  **Roles y Permisos:** Asegúrate de que tu usuario tenga el rol de **Admin**. Solo los administradores tienen acceso completo para completar la configuración de la organización y activar el workspace.\n4.  **Validación de Formato:**\n    *   Si estás subiendo un logo, debe ser **JPG o PNG** y no superar los **2MB**.\n    *   Verifica que no haya espacios en blanco innecesarios al inicio o final de los campos de texto.\n\n**Sugerencia rápida:** Intenta recargar la página o limpiar la caché del navegador (`Configuración > Sistema > Limpiar Caché` si tienes acceso, o directamente desde tu navegador), ya que esto suele solucionar problemas de interfaz donde los botones quedan bloqueados.\n\nSi tras revisar esto el botón sigue inactivo, ¿podrías decirme si estás en la pantalla de \"Crear Organización\" o en la de \"Personalizar Workspace\"?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Es que la plataforma es un poco confusa, no encuentro dónde se suben los archivos iniciales.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo que la interfaz puede ser un poco abrumadora al principio. Para subir archivos iniciales o configurar tu perfil y organización, la ubicación depende de **qué tipo de archivo** estés intentando cargar:\n\n### 1. Archivos de tu Perfil (Foto de Usuario)\nSi quieres subir tu foto de perfil (JPG/PNG, máx. 2MB):\n*   Navega a **Configuración > Perfil Personal**.\n*   Allí encontrarás la opción para cargar tu imagen y completar tu información básica (nombre, email, teléfono).\n\n### 2. Archivos de la Organización (Logo)\nSi lo que buscas es personalizar tu espacio de trabajo con un logo:\n*   Ve a **Panel de Control > Configuración > General**.\n*   En esta sección podrás subir el logo de la organización y ajustar el idioma y zona horaria.\n\n### 3. Adjuntos en Tickets (Documentación técnica)\nSi ya estás trabajando en un ticket y necesitas subir archivos de soporte:\n*   Dentro del ticket (por ejemplo, el **TKT-001**), busca la sección de **Attachments** (adjuntos).\n*   Ten en cuenta que si el reporte es muy grande, es preferible usar **CSV** en lugar de Excel para evitar errores de memoria (como se menciona en el ticket **TKT-003**).\n\n### 4. Importación de Datos Masivos\nSi te refieres a subir archivos para migrar datos desde otro sistema (como tickets o usuarios históricos):\n*   Esto se gestiona desde **Panel > Reportes > Exportar/Importar Datos**.\n*   Recuerda que para migraciones grandes (más de 50,000 registros), el proceso puede requerir mapeo de campos customizados, como en el caso del ticket **TKT-015**.\n\n**Nota importante:** Si estás intentando subir archivos para una **integración** (como certificados para SSL o llaves de API), esto se hace específicamente en **Panel > Integraciones**.\n\n¿Cuál de estos tipos de archivos es el que necesitas subir ahora mismo?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "¿Y cuánto tarda en validarse esto? Me urge un poco.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia. El tiempo de validación y configuración depende del proceso específico que estés realizando:\n\n1.  **Verificación de Email (Cuenta Nueva):**\n    *   **Tiempo:** Inmediato.\n    *   En cuanto haces clic en el enlace del email que recibiste al registrarte (`https://app.ejemplo.com/signup`), tu cuenta queda validada. Recuerda que el link expira en **24 horas**.\n\n2.  **Configuración Inicial Completa (Onboarding):**\n    *   **Tiempo estimado:** **55 minutos** en total si sigues todos los pasos.\n    *   Desglose: Crear cuenta (5 min), Configuración inicial (10 min), Personalizar Workspace (15 min), Integraciones (20 min) y Primer Ticket (5 min).\n\n3.  **Instalación Técnica y Base de Datos:**\n    *   **Tiempo:** **10-15 minutos**.\n    *   Ejecutar `producto-nombre db migrate` y `init` es un proceso rápido una vez que los requisitos del sistema (Python 3.10+, 4GB RAM) están listos.\n\n4.  **Soporte Técnico (Si necesitas ayuda externa):**\n    *   Si el botón sigue sin activarse y decides contactar a soporte, los tiempos de respuesta varían según tu plan:\n        *   **Plan Enterprise:** 1 hora (disponible 24/7).\n        *   **Plan Pro:** 4 horas (Lunes-Viernes 8:00-20:00 GMT).\n        *   **Plan Básico:** 24 horas (Lunes-Viernes 9:00-18:00 GMT).\n\n**Mi recomendación para avanzar ya:**\nSi el botón de continuar sigue bloqueado, lo más rápido es **recargar la página (F5)** o **limpiar la caché del navegador**. Si esto no funciona, revisa que hayas seleccionado un **Idioma** y **Zona Horaria** en `Configuración > General`, ya que el sistema no permite avanzar sin esos datos definidos.\n\n¿Lograste recibir el email de verificación? Si no es así, revisa tu carpeta de spam.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no me deja avanzar de pantalla.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que sigas bloqueado después de los pasos anteriores. Si el botón de continuar sigue inactivo y ya verificaste el email, lo más probable es que falte un **parámetro técnico obligatorio** que el sistema requiere para inicializar tu base de datos o el entorno de seguridad.\n\nPor favor, verifica estos **3 puntos específicos** que son los únicos que pueden detener el avance en esta etapa:\n\n1.  **Variables de Entorno Faltantes:**\n    Si estás realizando la instalación, el sistema no te permitirá avanzar a la siguiente pantalla si no has definido estas tres variables en tu archivo de configuración o entorno:\n    *   `DATABASE_URL` (Conexión a PostgreSQL 12+ o MySQL 8+).\n    *   `SECRET_KEY` (Clave de seguridad única).\n    *   `ALLOWED_HOSTS` (Dominios permitidos).\n\n2.  **Configuración de Seguridad Obligatoria (2FA):**\n    En muchas configuraciones iniciales, especialmente si te han asignado un rol de **Admin**, el sistema bloquea el avance hasta que configures la **Autenticación de Dos Factores (2FA)**. \n    *   Ve a **Configuración > Seguridad > Autenticación de Dos Factores**.\n    *   Debes escanear el código QR con una app (Google Authenticator/Authy) e ingresar el código de verificación para que el sistema \"valide\" tu sesión y te permita continuar.\n\n3.  **Migración de Base de Datos Pendiente:**\n    Si estás en la interfaz pero el servidor no responde al botón \"Continuar\", asegúrate de haber ejecutado este comando en tu terminal:\n    *   `producto-nombre db migrate`\n    *   Sin este paso, el sistema no puede crear las tablas necesarias para guardar tu nombre y descripción, por lo que el botón no procesará la acción.\n\n**Una última comprobación rápida:**\nRevisa que el **Formato de Fecha/Hora** y la **Zona Horaria** en `Panel de Control > Configuración > General` no estén vacíos. El sistema soporta UTC, local o personalizada, pero **debe haber una seleccionada**.\n\nSi después de verificar la `SECRET_KEY` y el `2FA` sigues igual, ¿podrías decirme si estás instalando el sistema con **Docker** o mediante **pip install**? Esto me permitirá darte el comando de diagnóstico exacto.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Mira, mejor pásame con un humano porque esto no funciona nada bien.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Para poder transferirte con el equipo de soporte humano adecuado, el tiempo de espera y el canal dependerán del plan que tengas contratado:\n\n*   **Si tienes el Plan Enterprise:** Tienes acceso a una **línea telefónica dedicada 24/7** y un canal de **Slack privado** para atención inmediata. El tiempo de respuesta es de menos de **1 hora**.\n*   **Si tienes el Plan Pro:** Puedes contactarlos a través del **chat en vivo** o email. El horario es de Lunes a Viernes, de 8:00 a 20:00 GMT, con un tiempo de respuesta de **4 horas**.\n*   **Si tienes el Plan Básico:** La atención es exclusivamente por **email o tickets**, de Lunes a Viernes de 9:00 a 18:00 GMT. El tiempo de respuesta es de **24 horas**.\n\n**¿Cómo solicitar la transferencia ahora mismo?**\n1.  **Vía Web:** Dirígete a la página de login (`https://app.ejemplo.com/login`) y haz clic en el botón de soporte o \"Ayuda\" en la esquina inferior.\n2.  **Vía Email:** Envía un correo detallando que el botón de continuar no se activa a pesar de haber completado el nombre, descripción y verificación de cuenta.\n\nSi me indicas qué plan tienes, puedo confirmarte si hay una línea directa disponible en este momento según tu zona horaria.",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T09:53:41.428435"
+}

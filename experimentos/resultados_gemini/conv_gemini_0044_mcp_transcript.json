@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0044",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, mi API ha dejado de funcionar de repente.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés teniendo problemas con la API. Para poder ayudarte a resolverlo lo antes posible, ¿podrías decirme si recibes algún código de error específico (como un 401, 403, 500) o algún mensaje de error?\n\nMientras tanto, basándome en nuestra documentación técnica, aquí tienes los pasos iniciales para diagnosticar los problemas más comunes:\n\n### 1. Problemas de Autenticación (Errores 401/403)\n*   **Verifica tus credenciales:** Asegúrate de que el usuario y la contraseña sean correctos.\n*   **Token expirado:** Si usas tokens, intenta generar uno nuevo.\n*   **Permisos:** Comprueba que el usuario no haya sido deshabilitado o que sus permisos no hayan cambiado.\n\n### 2. Problemas de Conexión\n*   **Verifica el Firewall:** Asegúrate de que los puertos necesarios (80, 443) estén abiertos.\n*   **Prueba de conectividad:** Intenta ejecutar un comando `curl` para ver si el endpoint responde:\n    `curl -v https://api.tuservicio.com/health`\n*   **Certificado SSL:** Revisa que el certificado no haya caducado.\n\n### 3. Errores del Servidor (Error 500)\n*   **Revisa los Logs:** Si tienes acceso al servidor, consulta el archivo de errores en `/var/log/producto/error.log`.\n*   **Base de Datos:** Verifica que la base de datos esté accesible y que no haya problemas de espacio en disco (`df -h`).\n\n**¿Ha habido algún cambio reciente en la configuración o en el entorno antes de que dejara de funcionar?** Esto nos ayudará a identificar la causa raíz más rápido.",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me sale un error 429 en todos los endpoints.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "El error **429 (Too Many Requests)** indica que has excedido el límite de peticiones permitido para tu cuenta en un periodo de tiempo determinado.\n\nDe acuerdo con nuestra documentación técnica sobre **Límites y Quotas de la API**, aquí tienes los detalles clave para solucionar este problema:\n\n### 1. Identifica tus límites actuales\nEl límite depende del plan (tier) que tengas contratado:\n*   **Gratis:** 100 peticiones/hora.\n*   **Básico:** 1,000 peticiones/hora.\n*   **Pro:** 10,000 peticiones/hora.\n*   **Enterprise:** Ilimitado.\n*   **Burst Allowance:** Independientemente del plan, hay un límite de ráfaga de **20 peticiones por minuto**.\n\n### 2. Revisa los Headers de respuesta\nPara saber exactamente cuánto tiempo debes esperar o cuántas peticiones te quedan, revisa los encabezados (headers) que devuelve la API en la respuesta del error 429:\n*   `X-RateLimit-Limit`: El límite total permitido en tu ventana actual.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan antes de ser bloqueado.\n*   `X-RateLimit-Reset`: El tiempo (en formato Unix timestamp) en el que se reiniciará el contador.\n\n### 3. Recomendaciones para solucionar el error\n1.  **Implementa un \"Exponential Backoff\":** Configura tu aplicación para que, al recibir un 429, espere un tiempo antes de reintentar, incrementando el intervalo en cada intento fallido.\n2.  **Optimiza tus llamadas:** Agrupa peticiones si es posible o reduce la frecuencia de consultas innecesarias.\n3.  **Verifica procesos en segundo plano:** Asegúrate de que no haya scripts o tareas programadas (cron jobs) realizando peticiones excesivas simultáneamente.\n4.  **Upgrade de Plan:** Si tu volumen de tráfico ha crecido de forma legítima, podrías necesitar subir de nivel de suscripción.\n\n**¿Sabes en qué plan te encuentras actualmente o te gustaría que revisara si hay algún ticket previo relacionado con tu cuenta?** (Fuente: *Límites y Quotas API - doc_id: api_rate_limits*)",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "No puede ser, mi dashboard dice que me queda el 40% del plan mensual.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Es muy común que ocurra esta confusión. El **40% restante** que ves en tu dashboard se refiere a tu **Cuota Mensual** (el volumen total de peticiones que puedes hacer en un mes), pero el error **429** se dispara por los **Límites de Frecuencia (Rate Limits)**, que controlan qué tan rápido haces esas peticiones.\n\nSegún nuestra documentación técnica (*doc_id: api_rate_limits*), existen dos límites temporales que podrías estar superando aunque te quede cuota mensual:\n\n### 1. Límite por Hora\nDependiendo de tu plan, tienes un máximo de peticiones permitidas cada 60 minutos:\n*   **Plan Básico:** 1,000 req/hora.\n*   **Plan Pro:** 10,000 req/hora.\nSi realizas muchas peticiones en un periodo corto, agotarás el límite de la hora actual aunque te queden miles para el resto del mes.\n\n### 2. Burst Allowance (Límite de Ráfaga)\nEste es el motivo más frecuente del error 429 repentino. Independientemente de tu plan, el sistema permite un máximo de **20 peticiones por minuto**. Si tu aplicación lanza 21 peticiones en pocos segundos, recibirás el error 429 inmediatamente para proteger la estabilidad del servicio.\n\n---\n\n### ¿Cómo confirmarlo?\nTe sugiero revisar los **Headers** de la respuesta 429 que estás recibiendo. Busca estos campos específicos:\n*   `X-RateLimit-Remaining`: Te dirá cuántas peticiones te quedan en la ventana de tiempo actual (probablemente esté en 0).\n*   `X-RateLimit-Reset`: Indica en cuántos segundos se reiniciará tu contador para que puedas volver a enviar peticiones.\n\n**¿Estás realizando algún proceso masivo o sincronización de datos en este momento?** Si es así, podrías implementar una pequeña pausa entre peticiones para no superar el *Burst Allowance*.\n\nSi crees que esto es un error de nuestra parte o necesitas que revisemos tu caso específico, ¿tienes algún número de ticket abierto (TKT-XXX) para que pueda consultar el estado actual de tu cuenta?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "¿Qué límite de ráfaga? Nadie me avisó de eso.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Es una confusión común porque el dashboard suele resaltar la **cuota mensual**, pero existen capas de protección adicionales para asegurar la estabilidad del servicio para todos los usuarios.\n\nDe acuerdo con nuestra documentación técnica (**doc_id: api_rate_limits**), el sistema aplica dos tipos de controles distintos:\n\n### 1. La Cuota Mensual (Lo que ves en tu dashboard)\nEs el volumen total de peticiones que puedes realizar en un mes (por ejemplo, 100,000 peticiones). Como bien dices, aún tienes el 40% disponible.\n\n### 2. El Burst Allowance (Límite de Ráfaga)\nEste es el límite que está disparando el error 429. Independientemente de tu plan (Básico, Pro o Enterprise), el sistema permite un máximo de **20 peticiones por minuto**. \n\n**¿Por qué existe esto?**\nEste límite está diseñado para evitar que picos repentinos de tráfico (como un script que se ejecuta en bucle sin pausas) saturen la infraestructura. Aunque tengas millones de peticiones disponibles al mes, no puedes lanzarlas todas al mismo tiempo.\n\n---\n\n### ¿Cómo solucionarlo ahora mismo?\n\n1.  **Implementa un \"Throttling\":** Asegúrate de que tu aplicación no envíe más de una petición cada 3 segundos (esto te mantendrá por debajo de las 20 por minuto).\n2.  **Revisa los Headers:** En la respuesta del error 429, busca el header `X-RateLimit-Reset`. Te dirá exactamente cuántos segundos faltan para que puedas volver a enviar peticiones.\n3.  **Uso de Colas:** Si necesitas procesar muchos datos, te recomiendo usar una cola de mensajes (como RabbitMQ o Redis) para distribuir las llamadas a la API de forma constante en lugar de enviarlas todas en ráfaga.\n\nSi tu operación requiere superar habitualmente este límite de 20 req/min, por favor facilítame tu **ID de cuenta** o un **número de ticket (TKT-XXX)** si ya has contactado con ventas, para revisar si tu plan permite una excepción o un ajuste en el *Burst Allowance*.\n\n¿Te gustaría que te ayude a abrir un ticket de soporte técnico para revisar si hay alguna configuración específica en tu cuenta que podamos ajustar?",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Pero si solo estoy enviando 10 peticiones por segundo, eso no es nada.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente que 10 peticiones por segundo te parezca un volumen bajo para tu aplicación, pero ahí es donde reside el problema técnico que estás experimentando.\n\nHagamos los cálculos basados en nuestra documentación oficial (**doc_id: api_rate_limits**):\n\n*   **Tu frecuencia actual:** 10 peticiones por segundo = **600 peticiones por minuto**.\n*   **Límite de ráfaga (Burst Allowance):** **20 peticiones por minuto**.\n\nEstás enviando tráfico a una velocidad **30 veces superior** a lo que el sistema permite procesar en ráfaga. Aunque tu dashboard diga que te queda el 40% de tu cuota mensual (el \"depósito\" total), el sistema de seguridad bloquea cualquier flujo que supere las 20 peticiones en un lapso de 60 segundos para proteger la estabilidad de la infraestructura.\n\n### ¿Cómo puedes solucionar esto?\n\n1.  **Reduce la frecuencia:** Para no recibir el error 429, debes espaciar tus llamadas. Lo ideal sería enviar **una petición cada 3 segundos** aproximadamente.\n2.  **Implementa una cola (Queue):** Si tienes muchos datos que procesar, no los lances todos a la vez. Usa un sistema de colas para que tu aplicación los vaya enviando de uno en uno respetando el límite de tiempo.\n3.  **Revisa el Header `X-RateLimit-Reset`:** Cuando recibas el error 429, este header te dirá exactamente cuántos segundos debes esperar antes de que el sistema te permita enviar la siguiente petición.\n\n### ¿Necesitas más velocidad?\nSi tu modelo de negocio requiere procesar 10 peticiones por segundo (lo cual sumaría 36,000 por hora), el plan **Pro** (10,000/hora) o incluso el **Enterprise** serían los adecuados, pero incluso en esos planes, el límite de ráfaga suele requerir una configuración especial por parte de nuestro equipo de ingeniería.\n\n**¿Te gustaría que abriera un ticket de soporte técnico (o tienes ya un TKT-XXX) para que un ingeniero revise si podemos aumentar el límite de ráfaga para tu cuenta específica?** (Fuente: *Límites y Quotas API - doc_id: api_rate_limits*)",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Necesito que me lo subáis ahora mismo, estamos perdiendo clientes.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente la urgencia de tu situación y lamento los inconvenientes que esto está causando a tu negocio. Como asistente virtual, no tengo permisos directos para modificar los límites de los servidores en tiempo real, pero puedo indicarte la ruta más rápida para solucionarlo según nuestros protocolos oficiales.\n\nEl problema es que estás enviando **10 peticiones por segundo (600 por minuto)**, lo cual supera por mucho el **Burst Allowance de 20 peticiones por minuto** establecido para proteger la infraestructura (Fuente: *doc_id: api_rate_limits*).\n\nAquí tienes los pasos de acción inmediata:\n\n### 1. Contacto con Soporte de Emergencia\nDependiendo de tu plan actual, estos son los tiempos de respuesta y canales para solicitar un aumento de ráfaga (Fuente: *kb_002*):\n*   **Plan Enterprise:** Tienes acceso a una **línea directa 24/7** y un canal de **Slack privado**. El tiempo de respuesta es de **menos de 1 hora**. Si este es tu plan, por favor contacta por esos canales ahora mismo.\n*   **Plan Pro:** El tiempo de respuesta es de **4 horas** (L-V 8:00-20:00 GMT).\n*   **Plan Básico:** El tiempo de respuesta es de **24 horas**.\n\n### 2. Mitigación Técnica Inmediata (Para dejar de perder clientes YA)\nPara que tus peticiones dejen de ser rechazadas con el error 429, debes implementar un **limitador de tasa (throttling)** en tu código inmediatamente:\n*   Configura tu script o aplicación para que no envíe más de **1 petición cada 3 segundos**. \n*   Esto detendrá los errores 429 y permitirá que al menos una parte de tu tráfico sea procesada con éxito mientras se gestiona el aumento de límite.\n\n### 3. ¿Tienes un ticket abierto?\nSi ya has contactado con soporte, por favor facilítame el número de ticket (**TKT-XXX**). Puedo revisar su estado actual y ver si hay alguna actualización de los ingenieros de infraestructura para ti.\n\n**¿En qué plan te encuentras actualmente?** Si necesitas subir de plan para obtener límites mayores de ráfaga, puedo indicarte cómo hacerlo desde el Panel de Control > Facturación, aunque para cambios en el *Burst Allowance* específico siempre se requiere la intervención de soporte técnico.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "Sigue bloqueado, ¿cuánto tiempo tengo que esperar?",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Para que tu API vuelva a estar operativa, el tiempo de espera depende de qué límite hayas superado exactamente. Según nuestra documentación técnica (**doc_id: api_rate_limits**), tienes dos formas de saber cuánto tiempo esperar:\n\n### 1. La forma exacta: Revisa el Header `X-RateLimit-Reset`\nEn la respuesta del error 429 que estás recibiendo, busca el encabezado llamado `X-RateLimit-Reset`. \n*   Este valor es un **Unix Timestamp** (un número largo como `1715684400`).\n*   Indica el momento exacto en que tu contador se pondrá a cero.\n*   **Acción:** Puedes usar un conversor de Unix Timestamp online o, en la mayoría de lenguajes de programación, restarle el tiempo actual para saber cuántos segundos faltan.\n\n### 2. La regla del \"Burst Allowance\" (20 req/min)\nComo mencionaste que estabas enviando **10 peticiones por segundo**, agotaste tu cupo de ráfaga de un minuto entero en solo **2 segundos**.\n*   **Tiempo de espera estimado:** Debes detener **todas** las peticiones durante al menos **60 segundos**. \n*   **Importante:** Si tu aplicación sigue intentando conectar mientras estás bloqueado, algunos de nuestros nodos de seguridad podrían extender el bloqueo por detectar un comportamiento de \"reintento agresivo\". \n\n---\n\n### Recomendación Crítica para no perder más clientes:\n1.  **Detén tu script/aplicación por completo** durante 2 minutos para asegurar que todas las ventanas de tiempo (minuto y hora) se limpien.\n2.  **Implementa un límite en tu código:** Antes de reiniciar, configura tu sistema para que no supere las **15 peticiones por minuto** (una cada 4 segundos). Esto te mantendrá en la zona segura mientras gestionamos una solución permanente.\n3.  **Usa el Header `Retry-After`:** Si está presente en la respuesta, este te indica directamente los segundos que debes esperar (ej. `Retry-After: 30`).\n\n**¿Podrías proporcionarme tu ID de cuenta o un número de ticket (TKT-XXX)?** \nSi no tienes uno, puedo ayudarte a redactar la solicitud técnica para que el equipo de infraestructura revise tu caso y considere aumentar tu *Burst Allowance* dado que tu volumen de negocio lo requiere. (Fuente: *Límites y Quotas API - doc_id: api_rate_limits*)",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T13:17:01.533772"
+}

@@ -1,0 +1,72 @@
+{
+  "conversation_id": "conv_gemini_0088",
+  "system_type": "baseline",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Filtrado de datos en API",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Buenas tardes, necesito ayuda con la API.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "¡Buenas tardes! Con gusto te ayudo con la información técnica de nuestra API REST.\n\nPara poder asistirte mejor, ¿podrías indicarme qué necesitas hacer específicamente? Basado en la documentación, puedo proporcionarte detalles sobre:\n\n*   **Autenticación:** Cómo configurar tu API Key (Bearer token), OAuth 2.0 o JWT tokens.\n*   **Endpoints de Tickets:** Cómo listar (`GET`), crear (`POST`), actualizar (`PATCH`) o eliminar (`DELETE`) tickets.\n*   **Endpoints de Usuarios:** Gestión de perfiles, roles y permisos.\n*   **Webhooks:** Configuración de eventos en tiempo real (como `ticket.created` o `comment.added`).\n*   **Límites (Rate Limiting):** Información sobre cuotas según tu plan (desde 100 hasta 10,000 req/hora).\n\nSi ya estás intentando realizar una integración y tienes algún error, recuerda que la URL base es `https://api.ejemplo.com/v1`. ¿En qué paso te encuentras actualmente?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Estoy intentando filtrar los resultados pero no me hace ni caso.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para que los filtros funcionen correctamente en la API, debes asegurarte de estar utilizando los parámetros de consulta (query params) adecuados en el endpoint de tickets.\n\nSegún nuestra documentación de **API Endpoints - Tickets**, el formato correcto es el siguiente:\n\n### 1. Parámetros de filtrado disponibles\nPuedes filtrar tus peticiones `GET /tickets` utilizando estos campos:\n*   `status`: Estado del ticket (ej. `open`, `in_progress`, `resolved`).\n*   `priority`: Prioridad (ej. `low`, `medium`, `high`).\n*   `assignee`: El agente asignado.\n*   `date_range`: Rango de fechas.\n\n### 2. Ejemplo de URL con filtros\nSi deseas listar tickets con prioridad alta y que estén abiertos, la estructura de la URL debe ser:\n`GET https://api.ejemplo.com/v1/tickets?status=open&priority=high`\n\n### 3. Consideraciones adicionales\n*   **Paginación:** Si no ves todos los resultados, recuerda que la API utiliza paginación. Puedes controlarla con `?page=N&per_page=M`.\n*   **Ordenamiento:** Puedes combinar filtros con ordenamiento, por ejemplo: `?sort_by=created_at&order=desc`.\n*   **Autenticación:** Asegúrate de que tu header `Authorization: Bearer <token>` sea válido, de lo contrario la API podría no procesar la solicitud correctamente.\n\nSi los filtros siguen sin aplicarse, ¿podrías compartirme un ejemplo de la URL que estás consultando? Así podré verificar si hay algún error en la sintaxis.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "He puesto los filtros como dice el manual y me sigue devolviendo miles de registros.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "Si estás recibiendo miles de registros a pesar de aplicar los filtros, es muy probable que el problema esté relacionado con la **paginación** o con los **límites de ráfaga (burst allowance)** del sistema.\n\nAquí te detallo los puntos clave de la documentación para solucionar esto:\n\n### 1. Revisa la Paginación\nLa API no devuelve todos los resultados filtrados en una sola respuesta si el volumen es alto. Debes usar los parámetros de paginación para limitar la cantidad de datos por respuesta:\n*   **Parámetros:** `?page=N&per_page=M`\n*   **Ejemplo:** Si solo quieres ver los primeros 20 resultados de tu filtro, la URL debe ser:\n    `GET /tickets?status=open&priority=high&page=1&per_page=20`\n\n### 2. Verifica los Headers de Respuesta\nPara entender por qué recibes tantos datos o si el servidor está procesando bien la solicitud, revisa estos headers en la respuesta de la API:\n*   `X-RateLimit-Limit`: Tu límite total según el tier.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan.\n*   `X-RateLimit-Reset`: Cuándo se reinicia tu contador.\n\n### 3. Límites y Quotas (Rate Limiting)\nTen en cuenta que, dependiendo de tu plan, los límites son:\n*   **Gratis:** 100 req/hora.\n*   **Básico:** 1,000 req/hora.\n*   **Pro:** 10,000 req/hora.\n*   **Enterprise:** Ilimitado.\n*   *Nota:* Existe un **Burst allowance** de 20 req/minuto que podría afectar cómo se procesan ráfagas grandes de datos.\n\n**Sugerencia de diagnóstico:**\nIntenta realizar una prueba con un filtro muy específico y un `per_page` bajo (ejemplo: `per_page=5`). Si aun así recibes más de 5 registros, por favor confímanos:\n1. ¿Qué **endpoint** exacto estás consultando? (ej. `/tickets` o `/users`)\n2. ¿Qué **valor** estás pasando en el parámetro `per_page`?",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "Uso el parámetro de filter[date] pero la respuesta es el JSON completo sin filtrar.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "El problema es que estás utilizando un formato de parámetro (`filter[date]`) que **no está soportado** por nuestra API según la documentación técnica. Nuestra API no utiliza la sintaxis de corchetes para los filtros.\n\nPara filtrar por fecha, debes utilizar el parámetro exacto definido en los **API Endpoints - Tickets**:\n\n### 1. Parámetro Correcto\nEl nombre del parámetro es **`date_range`**.\n\n### 2. Formato de la URL\nDebes estructurar tu petición de la siguiente manera (sustituyendo los valores por el rango que necesites):\n`GET /tickets?date_range=2024-12-01,2024-12-31`\n\n### 3. Otros filtros válidos\nSi intentas filtrar por otros campos, asegúrate de usar los nombres literales sin corchetes:\n*   `status` (ej. `?status=open`)\n*   `priority` (ej. `?priority=high`)\n*   `assignee` (ej. `?assignee=Ana García`)\n\n**Nota importante:** Si envías parámetros que la API no reconoce (como `filter[date]`), el sistema simplemente los ignora y te devuelve la lista completa de tickets (sujeta a paginación), que es exactamente lo que te está sucediendo.\n\nPrueba cambiando `filter[date]` por `date_range` y confirma si ahora los resultados se filtran correctamente.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Ya lo hice y sigue igual, no funciona.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Si después de corregir el nombre del parámetro a `date_range` sigues recibiendo la respuesta completa sin filtrar, es posible que el problema resida en la **autenticación** o en el **formato de la solicitud**.\n\nDe acuerdo con la **Documentación Técnica**, revisemos estos tres puntos críticos:\n\n### 1. Verifica los Headers de Autenticación\nSi la API no reconoce correctamente tu sesión o permisos, podría estar devolviendo una respuesta genérica. Asegúrate de que el header sea exactamente:\n*   `Authorization: Bearer <tu_token>`\n*   Si usas **OAuth 2.0**, verifica que el flujo sea el correcto (`authorization_code` o `client_credentials`).\n\n### 2. Formato de la Fecha y Separadores\nLa documentación menciona el parámetro `date_range`, pero no especifica un formato de fecha complejo. Asegúrate de estar usando el formato estándar que el sistema utiliza internamente (visto en la sección de Tickets): `YYYY-MM-DD`.\n*   **Ejemplo de prueba:** `GET /tickets?date_range=2024-12-01,2024-12-15`\n\n### 3. Diagnóstico de Conexión (Modo Verbose)\nPara descartar que un proxy o firewall esté limpiando los parámetros de tu URL antes de llegar al servidor, te sugiero ejecutar este comando de diagnóstico (disponible en nuestra sección de **Solución de Problemas**):\n`curl -v https://api.ejemplo.com/v1/tickets?date_range=2024-12-01,2024-12-15`\n\n**Información adicional necesaria:**\nSi el comando anterior sigue fallando, ¿podrías confirmarme lo siguiente?\n1.  **¿Qué código HTTP recibes?** (Ej. 200 OK, 429 Too Many Requests, o 500 Internal Server Error).\n2.  **¿Qué Tier/Plan tienes?** (Gratis, Básico, Pro o Enterprise). Algunos filtros avanzados o rangos de exportación dependen del plan (ej. el Plan Básico solo permite 6 meses de histórico).\n\nSi el sistema te devuelve un **Error 429**, recuerda que has excedido el límite de peticiones por hora o el *burst allowance* de 20 req/minuto.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "¿Hay algún problema con el endpoint de clientes? Porque no filtra nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Revisando la **Documentación Técnica Completa**, el motivo por el cual no logras filtrar es que **no existe un endpoint específico de \"clientes\" (`/customers`)** en nuestro sistema.\n\nLos recursos disponibles en la API se dividen únicamente en dos categorías principales:\n\n### 1. Endpoints de Tickets (`/tickets`)\nSi te refieres a filtrar tickets de un cliente específico, debes usar el parámetro de **asignado** o buscar por etiquetas, ya que la documentación solo permite filtrar por:\n*   `status`\n*   `priority`\n*   `assignee` (Agente asignado)\n*   `date_range`\n\n### 2. Endpoints de Usuarios (`/users`)\nSi lo que buscas es filtrar información de personas, el endpoint correcto es `/users`. Los métodos disponibles son:\n*   `GET /users` (Listar todos los usuarios)\n*   `POST /users` (Crear)\n*   `GET /users/{id}` (Ver perfil específico)\n*   `PATCH /users/{id}` (Actualizar)\n*   `GET /users/me` (Tu propio usuario)\n\n**¿Por qué no te funciona el filtro?**\nSi estás intentando llamar a un endpoint como `/customers?filter=...` o similar, el sistema probablemente está ignorando los parámetros porque el endpoint no existe o no está mapeado para filtros complejos. La gestión de \"clientes\" externos (como en el caso de Salesforce o Jira mencionados en los tickets de ejemplo) se maneja a través de **Integraciones** o mediante el mapeo de **campos customizados** en los tickets, pero no tienen un endpoint de filtrado directo en la API básica.\n\n**Sugerencia:**\nSi necesitas obtener datos de una organización o cliente específico:\n1. Usa `GET /users` para identificar al usuario/cliente.\n2. Usa `GET /tickets?assignee=Nombre` si el cliente está registrado como usuario en el sistema.\n\n¿Podrías confirmarme si estás intentando acceder a `/users` o si estás usando una URL distinta?",
+      "turn_number": 6
+    }
+  ],
+  "total_turns": 6,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T10:37:18.309578"
+}

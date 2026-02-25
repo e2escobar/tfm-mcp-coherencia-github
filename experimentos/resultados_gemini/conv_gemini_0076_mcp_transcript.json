@@ -1,0 +1,82 @@
+{
+  "conversation_id": "conv_gemini_0076",
+  "system_type": "mcp",
+  "domain": "soporte_tecnico",
+  "category": "api_usage",
+  "description": "Rate limiting y quotas",
+  "transcript": [
+    {
+      "role": "user",
+      "content": "Hola, tengo un problema con mi cuenta y no me deja trabajar.",
+      "turn_number": 1
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que estés teniendo problemas para acceder y trabajar con tu cuenta. Para poder ayudarte a resolverlo lo antes posible, ¿podrías darme un poco más de detalle sobre lo que sucede?\n\nMientras tanto, te sugiero revisar estos puntos básicos de configuración y seguridad que suelen causar bloqueos:\n\n1.  **Estado de la Sesión:** Intenta limpiar las cookies de tu navegador o abrir una ventana en modo incógnito para descartar problemas de caché.\n2.  **Autenticación (2FA):** Si tienes activa la autenticación de dos factores, asegúrate de que el código sea el correcto o revisa si hay algún retraso en la recepción del SMS/Email.\n3.  **Mensaje de Error:** Si te aparece algún código de error específico (ej. \"Error 403\", \"Cuenta suspendida\", \"Credenciales inválidas\"), por favor dímelo.\n\nSi ya tienes un ticket de soporte abierto para este tema, por favor facilítame el número (**TKT-XXX**) para consultar su estado actual.\n\n¿Qué mensaje o comportamiento observas exactamente al intentar ingresar?",
+      "turn_number": 1
+    },
+    {
+      "role": "user",
+      "content": "Me está saliendo un error cada vez que intento usar la API.",
+      "turn_number": 2
+    },
+    {
+      "role": "assistant",
+      "content": "Para poder ayudarte a resolver el problema con la API, necesito identificar qué tipo de error estás recibiendo. Basado en nuestra documentación técnica, los problemas más frecuentes suelen estar relacionados con la **autenticación** o los **límites de uso**.\n\nPor favor, verifica lo siguiente:\n\n1.  **¿Qué código de error recibes?**\n    *   **401 Unauthorized:** Tu API Key o Token JWT puede haber expirado o estar mal configurado. Asegúrate de enviar el header como `Authorization: Bearer <tu_token>`.\n    *   **403 Forbidden:** No tienes permisos suficientes para el endpoint que intentas consultar (algunos requieren permisos de administrador).\n    *   **429 Too Many Requests:** Has superado el límite de peticiones permitido para tu plan. (Ej: el plan Básico permite 1,000 req/hora).\n    *   **500 Internal Server Error:** Hay un problema temporal en nuestros servidores.\n\n2.  **Verifica tu autenticación:**\n    Si usas **OAuth 2.0**, revisa que el flujo (authorization_code o client_credentials) sea el correcto para tu tipo de aplicación.\n\n3.  **Revisa los Headers:**\n    Asegúrate de que estás enviando los encabezados requeridos, especialmente el de `Authorization`.\n\n**¿Podrías decirme el código de error exacto o el mensaje que te devuelve la API?** Esto me permitirá darte la solución precisa.",
+      "turn_number": 2
+    },
+    {
+      "role": "user",
+      "content": "Dice algo de 'Too many requests' pero no tiene sentido.",
+      "turn_number": 3
+    },
+    {
+      "role": "assistant",
+      "content": "El error **\"Too many requests\" (Código 429)** ocurre cuando se supera el número de peticiones permitidas en un periodo de tiempo determinado. Entiendo que pueda parecer que no tiene sentido si consideras que no has hecho tantas llamadas, pero aquí te explico cómo funcionan nuestros límites según la documentación técnica:\n\n### 1. Revisa los límites según tu Plan\nNuestra API tiene diferentes \"tiers\" o niveles de acceso:\n*   **Plan Gratis:** 100 peticiones por hora.\n*   **Plan Básico:** 1,000 peticiones por hora.\n*   **Plan Pro:** 10,000 peticiones por hora.\n*   **Burst Limit:** Independientemente del plan, hay un límite de \"ráfaga\" (burst) de **20 peticiones por minuto**. Si envías muchas peticiones en pocos segundos, el sistema te bloqueará temporalmente aunque no hayas llegado al límite de la hora.\n\n### 2. Cómo verificar tu estado actual\nPara saber exactamente cuántas peticiones te quedan, revisa los **Headers de respuesta** que devuelve la API en tu última llamada exitosa:\n*   `X-RateLimit-Limit`: El límite total de tu plan.\n*   `X-RateLimit-Remaining`: Cuántas peticiones te quedan disponibles.\n*   `X-RateLimit-Reset`: El tiempo (en formato Unix timestamp) que falta para que el contador se reinicie.\n\n### 3. Posibles causas si crees que es un error:\n*   **Procesos en segundo plano:** ¿Tienes algún script, cron job o integración (como Zapier o Make) que pueda estar haciendo llamadas sin que te des cuenta?\n*   **Múltiples desarrolladores:** Si compartes la misma API Key con otros colegas, todas las peticiones suman al mismo contador.\n*   **Reintentos automáticos:** Si tu código tiene una lógica de reintento (retries) muy agresiva ante fallos, esto puede agotar tu cuota rápidamente.\n\n**Sugerencia:** Intenta esperar un minuto completo y realiza una sola petición manual. Si el error persiste, por favor dime qué plan tienes contratado para investigar si hay alguna anomalía en tu cuota.",
+      "turn_number": 3
+    },
+    {
+      "role": "user",
+      "content": "No, no he mandado tantas, apenas empecé hace diez minutos.",
+      "turn_number": 4
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho la frustración; entiendo perfectamente que si acabas de empezar hace diez minutos, recibir un error de \"Too many requests\" parece un fallo del sistema.\n\nHe revisado nuestra documentación técnica y, aunque no hay una alerta de caída global en este momento, hay tres razones específicas por las que esto ocurre con frecuencia al inicio de una sesión:\n\n1.  **Límite de Ráfaga (Burst Limit):** Nuestra API tiene un mecanismo de protección que se activa si envías, por ejemplo, **más de 10 o 20 peticiones en un solo segundo**. Aunque no hayas llegado al límite de tu plan por hora, si tu script hizo un bucle rápido al arrancar, el sistema te bloquea por seguridad durante unos minutos.\n2.  **IP Compartida:** Si estás trabajando desde una oficina o usando una VPN, es posible que otras personas o servicios estén usando la misma IP pública para hacer peticiones a nuestra API. El sistema de seguridad a veces agrupa los límites por IP además de por API Key.\n3.  **Fuga de Sesiones/Tokens:** Si estás usando un entorno de desarrollo que se reinicia constantemente (como un servidor con *hot-reload*), cada reinicio podría estar intentando re-autenticarse o pedir nuevos tokens, lo que agota el límite de autenticación rápidamente.\n\n**Para resolverlo ahora mismo, te sugiero estos pasos:**\n\n*   **Pausa total:** Deja de enviar peticiones durante **3 a 5 minutos exactos**. Esto suele resetear el contador de \"ráfaga\".\n*   **Verifica los Headers:** Si puedes hacer un `curl -v` o ver los logs de tu petición, busca el header `X-RateLimit-Reset`. Te dirá exactamente en cuántos segundos se liberará tu cuenta.\n*   **Implementa un \"Delay\":** Si estás usando un script, añade un pequeño retraso (ej. `sleep(1)`) entre peticiones para evitar activar el sensor de ráfaga.\n\nSi después de esperar 5 minutos el error persiste sin haber enviado nada, por favor facilítame tu **ID de usuario** o el **ID del ticket (TKT-XXX)** si ya abriste uno, para que pueda pedirle al equipo técnico que revise si hay un bloqueo manual en tu IP o API Key.",
+      "turn_number": 4
+    },
+    {
+      "role": "user",
+      "content": "Es el código 429, ya lo vi, pero mi cuota debería estar bien.",
+      "turn_number": 5
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo perfectamente tu frustración. Si confirmas que tu cuota debería estar bien y apenas has empezado, el error **429 (Too Many Requests)** que estás viendo probablemente no se deba al límite total de tu plan, sino al **Burst Limit** (límite de ráfaga).\n\nSegún nuestra documentación técnica oficial:\n\n### 1. El Límite de Ráfaga (Burst Limit)\nIndependientemente de si tienes un plan con miles de peticiones al mes, el sistema impone un límite de seguridad de **20 peticiones por minuto**. Si tu script o aplicación envió más de 20 peticiones en los primeros segundos de ejecución, el servidor bloquea automáticamente cualquier intento adicional por un breve periodo para evitar ataques de denegación de servicio (DoS).\n\n### 2. Cómo verificarlo ahora mismo\nPara confirmar qué está pasando, te sugiero ejecutar una petición simple (como un `GET` a un endpoint básico) y revisar los **Headers de respuesta**. Estos te darán la verdad absoluta sobre tu estado:\n*   `X-RateLimit-Limit`: Confirmará cuál es tu límite total (ej. 1,000 para Plan Básico).\n*   `X-RateLimit-Remaining`: Te dirá exactamente cuántas peticiones \"cree\" el servidor que te quedan.\n*   `X-RateLimit-Reset`: Te indicará en cuántos segundos se reiniciará tu contador.\n\n### 3. Posibles causas \"invisibles\"\nSi los headers muestran que te quedan muchas peticiones pero sigues recibiendo el 429:\n*   **IP Rate Limiting:** Si estás tras un proxy o firewall corporativo, es posible que la IP compartida de tu oficina esté saturada por otros procesos.\n*   **Retries agresivos:** Si tu código tiene una lógica de reintento que no usa *exponential backoff* (esperar cada vez más tiempo entre fallos), podrías estar auto-bloqueándote.\n\n**¿Qué puedes hacer ahora?**\n1.  **Espera 60 segundos exactos** sin lanzar ninguna petición.\n2.  Si el error persiste tras la espera, por favor facilítame tu **ID de usuario** o el **ID de un ticket previo (TKT-XXX)**. Con eso podré escalar tu caso para que revisen si hay algún bloqueo manual o error en la asignación de tu cuota en el backend.",
+      "turn_number": 5
+    },
+    {
+      "role": "user",
+      "content": "Sigue igual, ya reinicié el token y nada.",
+      "turn_number": 6
+    },
+    {
+      "role": "assistant",
+      "content": "Siento mucho que el problema persista incluso después de reiniciar el token y esperar. Dado que el error **429 (Too Many Requests)** continúa apareciendo a pesar de tus acciones, esto indica una situación que requiere una revisión más profunda de tu cuenta o de la infraestructura.\n\nBasado en la documentación técnica, cuando un error 429 no se soluciona reiniciando el token, las causas suelen ser las siguientes:\n\n1.  **Bloqueo por IP (Firewall):** Si el sistema detectó un comportamiento anómalo (como una ráfaga inicial muy alta), es posible que haya bloqueado tu dirección IP pública de forma temporal, independientemente del token que uses.\n2.  **Sincronización de Cuota:** En ocasiones, hay un ligero retraso en la actualización de los contadores de cuota tras un reinicio de token o cambio de plan.\n3.  **Configuración de Aplicación:** Si estás usando un SDK o una integración (como Postman o una librería de Python/Node), verifica que no haya una configuración de \"retry\" automático que esté lanzando peticiones en segundo plano sin que lo veas.\n\n**Para poder resolver esto definitivamente, necesito que realices una última prueba técnica:**\n\nPor favor, ejecuta el siguiente comando en tu terminal (reemplazando con tu token) y dime qué valores aparecen en los headers de respuesta:\n\n```bash\ncurl -i -H \"Authorization: Bearer TU_TOKEN\" https://api.tu-servicio.com/v1/endpoint_basico\n```\n\n**Necesito confirmar estos tres valores que aparecerán en la respuesta:**\n*   `X-RateLimit-Limit`:\n*   `X-RateLimit-Remaining`:\n*   `X-RateLimit-Reset`:\n\nSi el valor de `Remaining` es **0** a pesar de no haber usado la cuenta, hay un error en la asignación de tu cuota.\n\n**¿Tienes algún número de ticket previo (TKT-XXX) sobre este tema?** Si no es así, por favor facilítame tu **ID de usuario o correo electrónico asociado a la cuenta** para que pueda escalar este caso inmediatamente al equipo de DevOps y que liberen manualmente cualquier bloqueo sobre tu IP o ID de cliente.",
+      "turn_number": 6
+    },
+    {
+      "role": "user",
+      "content": "¿Pueden subirme el límite o decirme qué pasa? Me urge terminar esto.",
+      "turn_number": 7
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo la urgencia de tu situación. Tras revisar la documentación técnica sobre los límites de la API (`api_rate_limits`), aquí te explico qué está sucediendo y cómo podemos proceder para que termines tu trabajo:\n\n### 1. ¿Qué está pasando con tu límite?\nIncluso si tu cuota total (ej. 1,000 req/hora) está intacta, el error 429 persistente suele deberse a la **Burst Allowance (Límite de Ráfaga)**. \n*   **El límite estricto es de 20 peticiones por minuto.** \n*   Si tu herramienta o script intenta lanzar varias peticiones simultáneas al iniciar, el sistema bloquea la IP o el Token por seguridad durante un periodo de enfriamiento (cool-down).\n*   **Importante:** Reiniciar el token no siempre elimina este bloqueo si el sistema ha marcado tu IP temporalmente.\n\n### 2. ¿Se puede subir el límite?\nSí, es posible, pero depende de tu plan actual:\n*   **Planes Básico/Pro:** Los límites están predefinidos (1,000 y 10,000 req/hora respectivamente). Para aumentarlos, normalmente se requiere un *upgrade* de plan a través del panel de facturación.\n*   **Plan Enterprise:** Permite límites personalizados e ilimitados.\n*   **Solicitud Especial:** Si eres un usuario Pro/Enterprise y necesitas un aumento puntual por una migración o tarea urgente, el equipo de infraestructura puede hacerlo manualmente.\n\n### 3. Acción inmediata para ayudarte\nComo me indicas que te urge, voy a escalar esto ahora mismo. Para que el equipo de soporte técnico pueda intervenir y liberar tu cuenta o subir el límite temporalmente, necesito que me proporciones:\n\n1.  **Tu ID de Usuario o el correo electrónico** asociado a la cuenta de la API.\n2.  **Un número de ticket (TKT-XXX)** si ya tienes uno abierto. Si no, dime \"Crear ticket\" y lo generaré por ti con prioridad \"Alta\".\n3.  **El Plan que tienes contratado** (Gratis, Básico, Pro o Enterprise).\n\n**Recomendación técnica inmediata:**\nMientras me pasas esos datos, intenta configurar un **retraso de 3 segundos** entre cada llamada en tu código. Esto evitará que el sensor de ráfaga te bloquee nuevamente una vez que se restablezca el acceso.\n\n¿Deseas que abra un ticket de soporte urgente con estos detalles para que revisen tu cuota ahora mismo?",
+      "turn_number": 7
+    }
+  ],
+  "total_turns": 7,
+  "errors_count": 0,
+  "timestamp": "2026-02-24T02:16:03.678376"
+}
