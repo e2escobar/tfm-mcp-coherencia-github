@@ -4,6 +4,9 @@ node_modules
 # macOS
 .DS_Store
 
+# Secrets
+.env
+
 # Python
 __pycache__/
 *.py[cod]
